@@ -157,11 +157,27 @@ inline void Stage::captain(float power){
             for(float a:{1.f,-1.f}){
                 V pt=q+p.r[1]*(a*(.018f+.048f*on));
                 ship(LIP,pt,p.r*(s==1?I:rx(PI)),0).light=.12f;
+                if(on>.015f){
+                    // Recessed strips ride on each moving lip. Bank drivers
+                    // step outward from the release lane, clear of the throat.
+                    V rail=pt+p.r[2]*(s*.0082f)-p.r[1]*(a*.0144f);
+                    float age=t-doorOpen(1,slot);
+                    float live=ramp(.0f,.38f,age);
+                    float cycle=(t-launchOf(1,slot).utc)/(.002985f*24*16);
+                    for(int cell=0;cell<10;cell++){
+                        float k=cell-4.5f;
+                        float test=ramp(-.12f,.035f,age-.061f*std::abs(k));
+                        float wave=.5f+.5f*cosf(TAU*(cycle-.117f*std::abs(k)));
+                        float gain=(.66f+.32f*live*wave)*(.81f+.3f*rnd(slot*91+cell+(a<0?37:0)));
+                        V loc=rail+p.r[0]*(.0165f*k);
+                        V half=p.r[0]*(cell%5==2?.0042f:.00633f);
+                        spray.line(loc-half,loc+half,ICE*(on*test*gain),.00126f);
+                    }
+                }
             }
-            spray.line(q-p.r[0]*.094f,q+p.r[0]*.094f,ICE*on*3.63f,.0077f);
             if((id==15||id==16)&&s>0){
-                float g=.82f+.5f*sinf(t*6.34f+j);
-                lamp(q+Z*.073f,ICE*on*g,.167f,false);
+                float g=.43f+.19f*sinf(t*6.34f+j);
+                lamp(q+p.r[2]*.073f,ICE*on*g,.14f,false);
             }
         }
     }
