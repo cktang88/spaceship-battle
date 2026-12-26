@@ -221,6 +221,19 @@ python3 -B src/release.py movie/TARE.mp4 movie/TARE-Neutral.mp4
 
 The first command checks the section hashes, type, clocks, 12 chapters, optional subtitle text and timing, and equality of the two 320 kb/s AAC streams. It copies the pictures without another video encode and writes `workshop/processed/release.json` with hashes. The second command runs a complete audio and video decode of each file. The two movies run 6 min 24 s each.
 
+## Smaller movies for a regular checkout
+
+The [screening encoder](src/screening.py) takes a scored full-resolution print. It saves the first 70 seconds and the 19-second launch at original resolution and encodes the complete 24 fps film at 1280 × 536 with 12 chapters and stereo sound. Each file must fit the 100 MiB GitHub limit. The encoder checks the actual file size, presentation times, frame count and audio length before replacing a playable copy. On a slow connection, download a single MP4 from the [README](README.md).
+
+```sh
+source environment.sh
+python3 -B src/screening.py --threads 2
+python3 -B screening/build.py
+python3 -B src/screening.py --check
+```
+
+For a single movie, pass `--only review`, `--only opening` or `--only launch`. To run the structural checks without decoding, use `--check --headers`. The [screening room tests](screening/README.md) also check switching and playback on an offline browser.
+
 ## Research archive
 
 The four inputs fetched by `make ready` cover rendering and the nearby-star catalogue. These commands restore the entire 38-file archive and verify it locally.
