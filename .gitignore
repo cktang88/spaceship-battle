@@ -1,6 +1,8 @@
 # Private generation inputs, frame caches, diagnostics, exports
 /workshop/
 /movie/*.mp4
+!/movie/TARE.mp4
+!/movie/TARE-Neutral.mp4
 !/movie/TARE-Launch.mp4
 !/movie/TARE-Opening.mp4
 !/movie/TARE-Layout.mp4
