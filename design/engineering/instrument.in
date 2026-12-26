@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>TARE • Exterior inspection</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#30353a;--paper:#e1e2dc;--dim:#a4acb2;--flame:#eeb081;--code:12px/1.5 ui-monospace,"Liberation Mono",monospace}
+body{margin:0;background:#0a0e11;color:var(--paper);font:16px/1.5 "Avenir Next",Arial,sans-serif}
+header,footer,.strip,nav,.note,.figure-label,.row,.scale{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header{margin:0 3vw;min-height:72px;border-bottom:1px solid var(--line)}
+.logo{font-weight:500;font-size:20px;letter-spacing:.55em}
+header span:nth-child(2),.sub,.counter,button,.note,select,.figure-label,.scale,dt,dd,.row,small{font:var(--code)}
+header span:nth-child(2),.sub,.note,.scale,dt,.figure-label{color:var(--dim);letter-spacing:.09em;text-transform:uppercase}
+.counter,.sub,em{color:var(--flame);font-style:normal}
+button,select{min-height:36px;cursor:pointer;border:1px solid var(--line);border-radius:3px;background:transparent;color:var(--paper);padding:6px 14px}
+select{background:#11171d;max-width:48%;color:#e4e2dc}
+button:hover,button:focus-visible{border-color:var(--flame);color:var(--flame)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:3vw;padding:28px 3vw 16px;max-width:1880px;margin:auto}
+figure{margin:0;min-width:0}
+.figure-label{font-size:11px;margin-bottom:10px}
+.stage{position:relative;overflow:hidden;background:black;isolation:isolate;aspect-ratio:1024/668;max-height:69vh;cursor:zoom-in;touch-action:pan-y;outline:1px solid #262d32}
+.stage img{position:absolute;display:block;inset:0;max-width:100%;max-height:100%;margin:auto;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.stage.zoomed{cursor:grab;touch-action:none}
+.stage.zoomed:active{cursor:grabbing}
+.stage:focus-visible{outline:1px solid #eda676}
+.scale{padding-top:10px;font-size:10px;color:#939fa5}
+#ruler{height:6px;border:1px solid currentColor;border-top:none;align-self:center}
+.unit{display:flex;align-items:center;gap:8px}
+.tools{display:flex;gap:5px;margin-top:16px}
+.tools button{flex:1;padding:5px}
+aside{padding-top:26px}
+.sub{font-size:12px}
+h1{margin:.22em 0;font-size:clamp(42px,4.15vw,64px);letter-spacing:-.044em;line-height:1.06;font-weight:400}
+h2{margin:.65em 0 .45em;font-size:21px;line-height:1.2;font-weight:400}
+p{color:#bdc4c5;line-height:1.48;margin:.25em 0 1rem;max-width:49ch}
+dl{margin:22px 0 0}
+.row{border-top:1px solid var(--line);margin:0;padding:8px 0;gap:.4em}
+dt{font-size:11px;letter-spacing:.045em}
+dd{margin:0;font-size:12px;text-align:right}
+footer{margin:6px 3vw 0;border-top:1px solid var(--line);padding:17px 0}
+nav{gap:6px}footer .note{font-size:11px}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:4px 3vw 26px;padding-bottom:18px}
+.strip button{height:auto;background:#000;padding:0;white-space:nowrap;overflow:hidden}
+.strip img{width:100%;display:block;aspect-ratio:1024/668}
+.strip span{display:block;text-align:left;padding:4px;font-size:11px}
+.strip button[aria-current=true]{border-color:var(--flame);color:var(--flame)}
+details{margin:10px 3vw 32px;max-width:800px}
+details p{max-width:84ch;font-size:14px;margin-top:12px}summary{font:var(--code);color:var(--dim);cursor:pointer}
+[hidden]{display:none!important}
+@media(max-width:900px){
+ main{grid-template-columns:1fr;gap:16px;padding-top:17px}
+ aside{padding:0}h1{font-size:42px}
+ header{min-height:58px}.logo{font-size:16px}.note{display:none}select{max-width:42%}
+ header span:nth-child(2){font-size:10px}.stage{max-height:none}
+ p{max-width:100%}dl{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+ .row{align-items:flex-start;flex-direction:column;gap:0}dd{text-align:left}
+ footer{flex-wrap:wrap}footer,nav{gap:6px}button,select{padding:6px 8px}
+}
+@media(max-width:540px){
+ header span:nth-child(2){display:none}
+ .figure-label{font-size:9px}
+ .scale{font-size:9px;letter-spacing:0}
+ .unit{gap:.5em}.tools button{font-size:11px}
+ footer select{width:100%;max-width:none}
+}
+</style></head><body>
+<header><span class="logo">TARE</span><span>Exterior inspection &nbsp; / &nbsp; Rán &nbsp; 2300</span><span id="counter" class="counter"></span></header>
+<main><figure>
+<div class="figure-label"><span id="flag"></span><span>Neutral &nbsp; / &nbsp; <em id="id"></em></span></div>
+<div class="stage" role="button" id="stage" tabindex="0" aria-label="Enlarge or restore inspection photograph"><img id="plate" alt="" draggable="false"></div>
+<div class="scale"><div class="unit"><span id="ruler"></span><span id="units"></span></div><span id="note">At aim plane</span></div>
+<div class="tools"><button id="fit">Fit</button><button id="native">1:1 pixels</button><button id="zoomin">Zoom +</button><button id="zoomout">Zoom −</button><button id="grid">Index</button></div>
+</figure>
+<aside aria-live="polite">
+<div id="role" class="sub"></div><h1 id="name"></h1>
+<h2 id="subject"></h2><p id="desc"></p>
+<dl id="data"></dl>
+</aside></main>
+<footer><nav><button id="prev" title="Left arrow">← Previous</button><button id="next" title="Right arrow">Next →</button></nav>
+<select id="menu" aria-label="Select a hull detail"></select>
+<span class="note">Drag to pan when enlarged</span></footer>
+<div id="index" class="strip" hidden></div>
+<details><summary>How to read the plates</summary><p>These are ray-traced exposures of the physical film models. The star can move between inspection views. A black surround isolates the specimen. Star, ring and planetary radiance still contribute on its surface. The horizontal scale refers to the aim plane, so objects farther away appear smaller. Mean luminance excludes empty space and is calculated before exposure or the monitor transfer. The inspection lenses and light levels are independent of the final print.</p><p>Use the arrow keys for the next view. Press Enter on an image to enlarge it. Drag to inspect the exposed mechanism. The number in amber is the permanent camera ID. Gaps mark retired camera positions. All images and measurements are stored in this file.</p></details>
+<script type="application/json" id="datafile"><!--DATA--></script>
+<script>
+'use strict';
+const slides=JSON.parse(document.getElementById('datafile').textContent);
+const el=s=>document.getElementById(s),fmt=(x,p=1)=>x.toLocaleString('en-US',{maximumFractionDigits:p});
+const viewport=el('stage'),img=el('plate'),rail=el('index');
+let active=0,x=0,y=0,z=1,start=null,moved=false;
+function size(){const r=slides[active];return Math.min(viewport.clientWidth/r.pixels,viewport.clientHeight/r.height)}
+function scale(){
+ const r=slides[active],ratio=size()*z;
+ const u=r.mpp/ratio,d=Math.pow(10,Math.floor(Math.log10(87*u)));
+ const w=[1,2,5,10].filter(q=>q*d<=104*u).pop()*d;
+ el('ruler').style.width=w/u+'px';el('units').textContent=fmt(w,4)+' m';
+ el('note').textContent=fmt(ratio*100,0)+'%   /   AIM PLANE';
+}
+function update(){
+ const r=slides[active],m=size()*z;
+ const limit=(v,a)=>Math.max(-a,Math.min(a,v));
+ x=limit(x,Math.max(0,(m*r.pixels-viewport.clientWidth)/2));
+ y=limit(y,Math.max(0,(m*r.height-viewport.clientHeight)/2));
+ img.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';
+ viewport.classList.toggle('zoomed',z>1.001);scale();
+}
+function zoom(q,dx=0,dy=0){
+ const prev=z;z=Math.max(.25,Math.min(Math.max(7,4/size()),q));
+ x=dx+(x-dx)*z/prev;y=dy+(y-dy)*z/prev;update();
+}
+function show(i){
+ active=(i+slides.length)%slides.length;const r=slides[active];
+ el('menu').value=String(active);el('counter').textContent=String(active+1).padStart(2,'0')+'  /  '+slides.length;
+ el('id').textContent='PLATE '+r.plate;el('subject').textContent=r.title;
+ el('flag').textContent=r.flag;el('name').textContent=r.label;el('role').textContent=r.role;el('desc').textContent=r.body;
+ const vals=[['Field width',fmt(r.width,2)+' m'],['Sample spacing',(r.mpp<.5?fmt(r.mpp*1000,2)+' mm':fmt(r.mpp,3)+' m')+' / px'],['Lens',r.lens?fmt(r.lens)+'° horizontal':'Orthographic'],['Exposure',(r.ev>0?'+':'')+fmt(r.ev,3)+' EV'],['Mean surface',fmt(r.lux,1)+' cd/m²'],['Coverage',fmt(100*r.area,1)+'%'],['Throttle',fmt(100*r.throttle,1)+'%'],['Light vector',r.sun],['Sensor',r.pixels+' × '+r.height+' · '+r.passes+' spp']];
+ el('data').replaceChildren();
+ for(const [k,v] of vals){
+   const b=document.createElement('div');b.className='row';const k0=document.createElement('dt'),v0=document.createElement('dd');
+   k0.textContent=k;v0.textContent=v;b.append(k0,v0);el('data').append(b);
+ }
+ if(img.src!==r.src)img.src=r.src;img.alt=r.label+', '+r.title;
+ for(let j=0;j<slides.length;j++)rail.children[j].setAttribute('aria-current',String(j===active));
+ z=1;x=y=0;update();
+ try{history.replaceState(null,'','#'+r.plate)}catch(e){}
+}
+slides.forEach((r,i)=>{
+ r.src='data:image/jpeg;base64,'+r.image;delete r.image;
+ let a=document.createElement('option');a.value=String(i);a.textContent=r.plate+'  /  '+r.label+' · '+r.title;el('menu').append(a);
+ let btn=document.createElement('button'),q=document.createElement('img'),s=document.createElement('span');
+ q.loading='lazy';q.alt='';q.src=r.src;s.textContent=r.plate+' · '+r.label;btn.title=r.title;btn.append(q,s);
+ btn.onclick=()=>{show(i);rail.hidden=true;scrollTo({top:0,behavior:'instant'})};rail.append(btn);
+});
+el('menu').onchange=e=>show(Number(e.target.value));el('fit').onclick=()=>{zoom(1);x=y=0;update()};
+el('native').onclick=()=>zoom(1/size());el('zoomin').onclick=()=>zoom(z*1.6);el('zoomout').onclick=()=>zoom(z/1.6);
+el('grid').onclick=()=>{rail.hidden=!rail.hidden;if(!rail.hidden)rail.scrollIntoView({block:'start'})};
+el('next').onclick=()=>show(active+1);el('prev').onclick=()=>show(active-1);
+function toggle(ev){const a=viewport.getBoundingClientRect();zoom(z>1.01?1:Math.max(2,1/size()),ev?ev.clientX-a.x-a.width/2:0,ev?ev.clientY-a.y-a.height/2:0)}
+viewport.onpointerdown=e=>{start=[e.clientX,e.clientY,x,y];moved=false;viewport.setPointerCapture(e.pointerId)};
+viewport.onpointermove=e=>{if(!start)return;const dx=e.clientX-start[0],dy=e.clientY-start[1];if(Math.hypot(dx,dy)>4)moved=true;if(moved&&z>1){x=start[2]+dx;y=start[3]+dy;update()}};
+viewport.onpointerup=e=>{start=null;if(!moved)toggle(e)};viewport.onpointercancel=()=>start=null;
+addEventListener('keydown',e=>{
+ if(e.target===el('menu'))return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){show(active+(e.key==='ArrowRight'?1:-1));e.preventDefault()}
+ if(e.key==='Enter'&&e.target===viewport)toggle();
+ if(e.key==='Escape'){rail.hidden=true;zoom(1)}
+});
+addEventListener('resize',update);
+show(Math.max(0,slides.findIndex(r=>r.plate===location.hash.slice(1))));
+</script></body></html>
