@@ -48,7 +48,7 @@ peak_pad_time,285.8375,s
 peak_pad_required_gross,44514.9954388923,m2
 peak_ring_density,4.79326777807428,MN/m2
 peak_pad_density,3.86414890962607,MN/m2
-peak_ring_flux,4.06073931440412,GW/m2
+peak_ring_flux,4.06073931472315,GW/m2
 peak_pad_flux,0.819337620560853,GW/m2
 peak_pad_electric,42.4744622498746,TW
 peak_four_pads_electric,92.5048246438475,TW
@@ -58,11 +58,11 @@ hottest_pad,2.43411998115825,TJ
 hottest_pad_local_thermal_mass,34773.142587975,t
 pad_quarter_second_bridge,529.236835526824,t
 extra_each_way,0.476113913873148,PJ
-extra_unsigned_reference,0.438856858494254,PJ
-extra_electric_debit,0.443736902655215,PJ
-extra_converter_heat,4.88004416096025,TJ
-total_peak_electric,2.02520454314299,PW
-total_peak_thermal,7.092627847842,TW
+extra_unsigned_reference,0.438856860767319,PJ
+extra_electric_debit,0.443736904936263,PJ
+extra_converter_heat,4.880044168944,TJ
+total_peak_electric,2.02522275793944,PW
+total_peak_thermal,7.09269159962957,TW
 bound_w,0.0417745902823653,rad_s
 bound_alpha,0.0178417738899564,rad_s2
 bound_beta,0.00266017000768534,rad_s3
@@ -72,6 +72,6 @@ bound_pad_dF,983.980090706191,GN_s
 bound_pad_force,212.617230608843,GN
 bound_ring,4.80259140165068,MN_m2
 bound_pad_density,4.10141262748539,MN_m2
-bound_intake,4.35273491784984,GW_m2
-bound_throughput,2.10028640066406,PW
-bound_peak_loss,7.35100240232421,TW
+bound_intake,4.35273491816949,GW_m2
+bound_throughput,2.10030461705593,PW
+bound_peak_loss,7.35106615969577,TW

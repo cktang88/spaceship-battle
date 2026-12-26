@@ -26,7 +26,7 @@ sheets = {"sizing": ledger}
 checks = []
 # The heads use a separate converter. Use the J07 simultaneous upper limit.
 J11 = {r["key"]: float(r["value"]) for r in c.probe("results")}
-HEADS = J11["head_peak"]*1.e12
+HEADS = .35*c.bearing_motion()[2]
 
 
 def report(key, value, unit):

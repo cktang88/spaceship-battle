@@ -69,7 +69,7 @@ The upper bound is an explicit balanced force allocation. The gaps are below 0.0
 
 ## A distributed force path
 
-The [fitted installation](../../../src/traction.inl) has shoulder centres at (+2700, +90, ±680) and (−2700, −90, ±680) m. The fifth centre is (−830, 0, 0) m. Each 320 × 180 m working rectangle has 16 × 9 cells of 20 m pitch. Projecting one active face per cell gives 51,840 m² within 1 m² of mesh precision. Each site can transfer 259.2 GN under the stated test. At an assumed 1 t/m² of working footprint, the five cost 288,000 t of room 03's 337,316 t. The 49,316 t remainder must cover all other trim equipment and connections. This is a mass allocation, with no measured component technology behind it.
+The [fitted installation](../../../src/traction.inl) has shoulder centres at (+2700, +90, ±680) and (−2700, −90, ±680) m. The fifth centre is (−830, 0, 0) m. Each 320 × 180 m working rectangle has 16 × 9 cells of 20 m pitch. Projecting one active face per cell gives 51,840 m² within 1 m² of mesh precision. Each site can transfer 259.2 GN under the stated test. At an assumed 1 t/m² of working footprint, the five cost 288,000 t of room 03's 337,316 t. Of the remaining 49,316 t the sixteen Pharos launch shoes use 16,000 t. That leaves 33,316 t for trim equipment and connections. This is a mass allocation, with no measured component technology behind it.
 
 **The first placement failed.** At (+2800, +200, ±800) m, only 40,375 of 58,101 vertical columns per fore rectangle intersected the bare ship on both sides. Each revised rectangle passes all 58,101 columns at 1 m spacing and the coarser 2 m grid. Minimum measured bracket depth is 180.02 m at the fore sites and 378.42 m at the reserve. This checks the [outer envelope](shoulders.csv). Voids or other internal equipment can still intervene.
 
@@ -104,7 +104,7 @@ A different fault affects the stern. Losing outer ring 8 raises the remaining ma
 
 ## What does the extra control cost?
 
-For each equivalent site use Pᵢ = fᵢ · (v + ω × rᵢ). The sum agrees with F · v + T · ω. A pad can brake while another draws power. Relative to J11's separate translation and spin converters, book all additional positive cycles and their paired braking separately. On the intact schedule this adds 0.47611 PJ in each direction. At each instant also charge any excess of Σ |fᵢ| (|v_match| + |Ω_Edda| |rᵢ|) over J11's common reaction allowance. This adds 0.43886 PJ with no return credit. These are conservative costs for independent branch conversion, with the same 99.65% one-way efficiency and working recovery as J11. They are additions to the common-loop ledger.
+For each equivalent site use Pᵢ = fᵢ · (v + ω × rᵢ). The sum agrees with F · v + T · ω. A pad can brake while another draws power. Relative to J11's separate translation and spin converters, book all additional positive cycles and their paired braking separately. On the intact schedule this adds 0.47611 PJ in each direction. At each instant also charge any excess of Σ |fᵢ| (|v_match| + |Ω_Edda| |rᵢ|) over J11's common reaction allowance. This adds 0.43886 PJ with no return credit. These are conservative costs for independent branch conversion, with the same 99.65% one-way efficiency and working recovery as J11. The columns marked ‘over J11’ use the common loop as the baseline. The installed totals in [J11](../README.md#j11--where-did-the-impulse-go) already include these costs.
 
 The four active pads account for 6.47 TJ of the branch heat on this basis. One pad can demand 42.47 TW and put out 148.19 GW of heat. At the assumed 70 kJ/kg thermal headroom a quarter-second delay needs 529 t of active local buffering. Holding the hottest pad's whole 2.434 TJ locally would need 34,773 active tonnes. This requires access to the ship bank and rapid distribution. The converter loss already includes that heat.
 
@@ -158,7 +158,7 @@ python3 -B design/engineering/drive/study.py --check
 python3 -B design/engineering/drive/study.py --write
 ```
 
-After a Gannet change alone, set TARE_MESH_DIR to the refreshed mesh directory and run `bash design/engineering/drive/refresh.sh`. It requires the rectangular geometry, verifies the projected openings, retains the bare-hull shoulder survey and rechecks the carrier certificates. For a full remeasurement the following build omits the added traction frames from the surface probe so that they cannot certify themselves. The frames are measured independently. No film frames are generated.
+After a Gannet change alone, set TARE_MESH_DIR to the refreshed mesh directory and run `bash design/engineering/drive/refresh.sh`. It requires the rectangular geometry, verifies the projected openings, retains the bare-hull shoulder survey and rechecks the carrier certificates. If the positions of the carrier mounts change, compute new force and torque witnesses with `--write` after remeasurement. Even a small shift can invalidate the old load intervals. The following build omits the added traction frames from the surface probe so that they cannot certify themselves. The frames are measured independently. No film frames are generated.
 
 ```sh
 source environment.sh
