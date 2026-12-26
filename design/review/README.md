@@ -6,7 +6,7 @@
 
 [How much light reaches each surface](Photometry.md) · [Geometry](Geometry.md) · [Motion and apparent exhaust position](motion/) · [Which drives light](motion/DriveLight.md) · [Fragment replacement](Fragment.md) · [First print](Press.md) · [Joins](rushes/) · [Sound](Sound.md)
 
-[Does the launch fit?](Release.md) · [Fracture geometry](seams/Surface.md) · [Interior clearance and light leaks](seams/) · [Rotating collectors](flight/Wheels.md)
+[Does the launch fit?](Release.md) · [Impact and heat return](Impacts.md) · [Fracture geometry](seams/Surface.md) · [Interior clearance and light leaks](seams/) · [Rotating collectors](flight/Wheels.md)
 
 ## What can be checked
 
