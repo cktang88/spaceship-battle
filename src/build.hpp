@@ -380,6 +380,7 @@ struct Build{
  void fittings(int id);
  void sounding();
  void hardpoints(int id);
+ void corridors(int id);
  void archive(int id);
  void support(int id);
  void civilian(int id);
@@ -405,7 +406,7 @@ struct Build{
     if(rich&&id==SOUND){stat();flagship(id);}
     if(rich&&id==NEEDLE){stat();gantry();}
     out.fit(bounds[id]);
-    if(id==SOUND||id==JUDGE)hardpoints(id);
+    if(id==SOUND||id==JUDGE){hardpoints(id);corridors(id);}
     return std::move(out);
  }
 };
