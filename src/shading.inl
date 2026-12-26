@@ -58,7 +58,7 @@ struct Lighting{
         bool hot=obj.h>=JUDGE&&obj.h<=RAZOR;
         float gain=obj.light;
         if(m==COLD||m==LAMP||m==RED)gain*=.0682f;
-        if(m==BLUE)gain*=obj.h==SOUND?.028f:.064f;
+        if(m==BLUE)gain*=obj.h==SOUND?.028f:obj.h==NEEDLE?.014f:.064f;
         if(m==EMBER)gain*=.076f;
         if(m==AMBER){
             gain*=obj.h==POD?.154f:.046f;
@@ -80,6 +80,15 @@ struct Lighting{
         if(m==BLUE||m==EMBER){
             float phase=obj.clock*5+475*local.y+obj.number*.83f;
             gain*=obj.thr*(.96f+.037f*sinf(phase)+.014f*cosf(phase*4.f));
+            if(m==BLUE&&obj.h==NEEDLE){
+                // Line emission from the narrow refractory returns only.
+                // The machine coasts with a nearly dark channel. The field
+                // itself is invisible. Its load does not imply visible flux.
+                float strip=std::abs(local.y+.00036f);
+                gain*=(.08f+.92f*ramp(.033f,.47f,obj.thr))*
+                      (.09f+.91f*ramp(.00085f,.00059f,strip));
+                return V(71.f,94.f,117.f)*gain;
+            }
         }
         if(m==BLUE&&obj.h==SOUND&&now>278.f&&now<287.f){
             float which=std::abs(local.z)<.45f?282.78f:279.24f+(local.z<0?.81f:0)+(local.y<-.12f?1.612f:0.f);
@@ -128,6 +137,24 @@ struct Lighting{
         V base=tex.paint[m]*color.v();
         float rough=f.rough,metal=f.metal;
         V emiss=radiator(obj,m,local);
+        if(obj.h==NEEDLE){
+            // Cooled SiC and carbon faces, protected by a low-gloss overcoat.
+            // The polished drive edges do not reflect as bare chrome.
+            if(m==BLUE){base=V(.034f,.046f,.058f);rough=.351f;metal=0;}
+            if(m==STEEL||m==IRON||m==INK||m==BLACK){
+                float t=1000.f*local.x;
+                float aft=ramp(-12.f,-18.f,t);
+                rough-=.046f+.047f*aft;
+                base*=V(1.19f,1.043f,.886f);
+                if(dx<.00027f){
+                    float fine=ramp(.00027f,.000022f,dx);
+                    FilmField coat(1000.f*local*V(1.23f,8.74f,8.76f)+V(-4.19f,42.5f,37.64f));
+                    float fade=coat.value*fine;
+                    rough=std::clamp(rough+.048f*fade,.208f,.73f);
+                    base*=1.f+.124f*fade;
+                }
+            }
+        }
         if(m==AMBER&&(obj.h==ARK||obj.h==POD)){
             // The luminous strips also return the local daylight. Mask
             // the narrow seams where adjacent lengths meet.

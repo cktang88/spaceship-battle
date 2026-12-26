@@ -213,11 +213,12 @@ inline void Stage::lightdrive(Body &b,float pixels){
     // A single exhaust replaces the individual wakes as they merge.
     if(resolved<1.f){
         bool blue=b.h==NEEDLE;
-        V p=b.at(blue?V(-.017341f,-.000135f,0):V(-.014893f,0,0));
-        float r=(blue?.002889f:.003097f)*b.size;
+        V p=b.at(blue?V(-.01666f,-.00036f,0):V(-.014893f,0,0));
+        float r=(blue?.002631f:.003097f)*b.size;
         float face=sat(dot(unit(p-cam.p),d));
         float gain=(1-resolved)*b.thr*b.light*(4.38f+5.82f*sq(face));
-        V hue=blue?ICE:FLAME;
+        V hue=blue?mix(ICE,V(.31f,.38f,.445f),.41f):FLAME;
+        if(blue)gain*=.38f;
         drive::trail(spray,cam,p,p-d*r*(3.2f+8.4f*b.thr),hue*gain,r*.69f,.023f,.83f);
         if(resolved<=0)return;
     }
@@ -238,6 +239,25 @@ inline void Stage::lightdrive(Body &b,float pixels){
         float beam=drone?3.4f+8.2f*power:2.1f+4.55f*power;
         float gain=power*b.light*resolved*flick;
         if(b.h>=JUDGE&&b.h<=THORN)gain*=.286f;
+        if(bell.halfZ>0){
+            // The two cassettes present long dark throats. The diffuse
+            // secondary emission follows the slit instead of a round jet.
+            float level=gain*ramp(.081f,.574f,power);
+            V icy=V(.17f,.271f,.383f);
+            if(level>.001f){
+                int count=px<.76f?1:px<3.f?3:9;
+                float step=2*bell.halfZ*b.size/count;
+                float w=std::max(bell.halfY*b.size*.51f,step*.4f);
+                V coat=icy*level*((.29f+.56f*sat(facing))/std::max(1.f,float(count)*w/r));
+                for(int j=0;j<count;j++){
+                    V row=p+b.pose.r[2]*((j+.5f-count*.5f)*step);
+                    drive::trail(spray,cam,row-d*(.74f*r),row-d*r*(1.68f+power*2.5f),coat,w,.086f,.41f);
+                }
+                if(px>12.f&&facing>-.41f)
+                    lamp(p-d*(.81f*r),icy*(.13f*level*ramp(12,20,px)),.76f*r,true);
+            }
+            continue;
+        }
         V hue=bell.cold?V(.174f,.493f,1.f):V(1.f,.206f,.041f);
         V core=mix(hue,ONE,bell.cold?.28f:.13f);
         V axis=-d*r;
