@@ -35,7 +35,7 @@ inline void topcoat(V local,float pixel,float cosine,const Instance &it,const Bo
     float mixRatio=gain*a.value;
     V deriv=transpose(xform)*a.slope*(.00115f*gain);
     // Thin refractory surfaces change burnish faster under the same dose.
-    float variation=working?.195f:pale?.088f:.149f;
+    float variation=working?.195f:pale?.101f:.163f;
     float band=mixRatio;
     if(footprint<.297f*span){
         float detail=ramp(.297f*span,.069f*span,footprint);
@@ -56,6 +56,31 @@ inline void topcoat(V local,float pixel,float cosine,const Instance &it,const Bo
             FilmField d(p*V(22.8f,13.2f,15.2f)+org);
             deriv+=d.slope*V(.0036f,.0021f,.0024f)*fine;
             band+=d.value*(fine*.41f);
+        }
+    }
+    // Large continuous coats show a deposition field on the scale of a
+    // service carriage. Alter colour and microfacet width together. A
+    // polished repair halo changes the grazing lobe without opening a joint.
+    if(span>=17.f && !working && footprint<8.9f){
+        float transfer=ramp(8.9f,1.55f,footprint);
+        // The projected alignment is carried with the rotating mount.
+        V along=V(p.x-.162f*p.z+.31f*p.y,p.y+.19f*p.z,p.z-.024f*p.x);
+        FilmField mid(along*V(.023f,.097f,.095f)+org);
+        float blend=mid.value*transfer;
+        rough+=.074f*blend;
+        deriv+=mid.slope*V(.00035f,.00163f,.00151f)*transfer;
+        band+=1.63f*blend;
+        float local=ramp(.24f,.41f,mid.value+.58f*mixRatio)*transfer;
+        base*=ONE+V(.068f,.053f,.030f)*local;
+        rough-=.064f*local;
+        if(footprint<2.8f){
+            float scan=ramp(2.8f,.38f,footprint);
+            V fine=along*V(.081f,.463f,.392f)+org;
+            FilmField lay(fine+V(11.78f,8.23f,-2.124f)*mid.value);
+            float mottled=scan*lay.value;
+            band+=.94f*mottled;
+            rough+=.083f*mottled;
+            deriv+=lay.slope*V(.00021f,.00111f,.00113f)*scan;
         }
     }
     base*=1.f+variation*band;
