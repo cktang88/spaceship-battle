@@ -98,7 +98,7 @@ struct Stage {
         if(tr.trace(o,d,h))return lit.shade(o,d,h,u,v);
         return sky.view(d,cam.px);
     }
-    V pixel(V dir,float u,float v,float &dist,Hit h)const{
+    V pixel(V dir,float u,float v,float &dist,Hit h,Gather *gather=nullptr)const{
         bool solid=h.t<9999999.f;
         V original=dir,add(0),col;
         if(!shifts.empty()){
@@ -112,7 +112,7 @@ struct Stage {
             col=hole.trace(lit,bending,cam.p,dir,h.t,trace,u,v);
             bent=true;break;
         }
-        if(!bent)col=solid?lit.shade(cam.p,dir,h,u,v):sky.view(dir,cam.px);
+        if(!bent)col=solid?lit.shade(cam.p,dir,h,u,v,gather):sky.view(dir,cam.px);
         for(auto &f:shields)f.composite(cam.p,dir,h.t,col,cam.px);
         for(auto &p:gas)p.mixInto(cam.p,dir,h.t,col);
         dist=h.t*dot(cam.f,original);
@@ -173,7 +173,7 @@ struct Stage {
     void lightdrive(Body &body,float pixels);
 };
 inline void Stage::finish(){
-    lit.px=cam.px;
+    lit.px=cam.px;lit.setSun();
     for(auto &b:cast){
         auto &pos=b.pose.p;
         float radius=maxi(bounds[b.h])*b.size;

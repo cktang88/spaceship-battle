@@ -1,0 +1,93 @@
+#pragma once
+// Units and derivation in design/physics/Photometry.md. One unit of scene
+// luminance is 8,625 cd m^-2. Directional sources carry illuminance / pi.
+struct SkyPatch {
+    V dir,flux;
+    float variance; // half-vector variance
+};
+const SkyPatch yard[5]={
+    {V(-.276979f,-.193893f,-.941110f),V(.0103691f,.0120335f,.0129155f),sq(.171f)},
+    {V(-.299590f,-.726788f,-.618082f),V(.0057989f,.0044725f,.0034069f),sq(.185f)},
+    {V( .469773f,-.630964f,-.617412f),V(.0070725f,.0058272f,.0047297f),sq(.198f)},
+    {V(-.133956f,-.989442f,-.055313f),V(.0036751f,.0032396f,.0027842f),sq(.260f)},
+    {V(-.825747f,-.372178f,-.423823f),V(.0072155f,.0060075f,.0049217f),sq(.200f)}
+};
+inline V openSky(V n){
+    V L(0);
+    for(auto& q:yard)L+=q.flux*sat(dot(q.dir,n));
+    return L;
+}
+struct Coating {
+    V diffuse,f0;
+    float r;
+    Coating(int m,V tint,float rough,float metal):r(rough){
+        // Fraction of area exposing a conductor through the binder.
+        V metalF(.529f,.513f,.494f);
+        float coverage=metal;
+        switch(m){
+        case TITANIUM:metalF=V(.616f,.580f,.542f);coverage=.56f;break;
+        case STEEL:coverage=.49f;break;
+        case IRON:coverage=.34f;break;
+        case COPPER:metalF=V(.912f,.623f,.519f);break;
+        case GOLD:metalF=V(1,.732f,.353f);break;
+        case GLASS:case WHITE:case BONE:case FROST:case STONE:case CHAR:
+        case RADIATOR:case BLACK:case INK:case ORANGE:case SEAM:coverage=0;break;
+        default:coverage=m>=COLD?0:metal*.34f;
+        }
+        f0=mix(V(m==FROST?.019f:.04f),metalF,coverage);
+        diffuse=glm::clamp(tint,O,V(.94f))*(1.f-coverage);
+        if(m==GLASS)diffuse*=.116f;
+    }
+    // GGX distribution with joint Smith masking. The source is divided by
+    // pi, cancelling the normalizer in both the Lambert and specular terms.
+    V eval(V n,V view,V dir,V flux,float variance,float specAmount=1)const{
+        float nl=dot(n,dir);
+        if(nl<=0)return O;
+        V h=unit(dir+view);
+        float nh=sat(dot(n,h)),nv=std::max(.0002f,dot(n,view));
+        float a2=std::min(1.f,sq(sq(r))+variance);
+        float D=a2/sq((1.f-nh*nh)+nh*nh*a2);
+        float gl=nl*sqrtf(nv*nv*(1-a2)+a2);
+        float gv=nv*sqrtf(nl*nl*(1-a2)+a2);
+        float G=.5f/(gl+gv);
+        V F=f0+(ONE-f0)*fifth(1-sat(dot(view,h)));
+        return flux*nl*(diffuse*(ONE-F)+F*(specAmount*D*G));
+    }
+    V fresnel(float nv)const{
+        return f0+(ONE-f0)*fifth(1-sat(nv));
+    }
+};
+// Log-interpolate Planck radiances sampled against the CIE 1931 observer.
+// These are working face temperatures. A grille hides cooler surfaces.
+inline V incandescence(float K){
+    if(K<=850)return O;
+    auto blend=[&](float a,float b,float ar,float ag,float br,float bg){
+        float x=sat((K-a)/(b-a));
+        return V(ar*powf(br/ar,x),ag*powf(bg/ag,x),0);
+    };
+    if(K<1000)return blend(850,1000,.000019f,.00000014f,.0013f,.00001f);
+    if(K<1200)return blend(1000,1200,.0013f,.00001f,.056f,.003f);
+    if(K<1320)return blend(1200,1320,.056f,.003f,.32f,.028f);
+    if(K<1400)return blend(1320,1400,.32f,.028f,.863f,.093f);
+    return blend(1400,1570,.863f,.093f,5.106f,.769f);
+}
+inline V hotFace(const Body& b,int m){
+    float drive=std::max(0.f,b.temp);
+    float k=drive<.42f?mix(715.f,1320.f,drive/.42f):
+                    mix(1320.f,1570.f,(drive-.42f)/1.1f);
+    if(m==GRILLE)k-=260.f;
+    return incandescence(k);
+}
+struct Gather {
+    V energy=O;  // irradiance / pi, with no primary texture
+    V rho=O;     // integrated albedo
+    V guide=O;   // guide normal and camera range for edge stops
+    float t=0;
+    int samples=0;
+    bool record(V e,V r,V n,float distance){
+        if(!samples){guide=n;t=distance;}
+        if(dot(n,guide)<.6f||std::abs(distance-t)>.04f*t)return false;
+        energy+=e;rho+=r;samples++;return true;
+    }
+};
+

@@ -29,7 +29,7 @@ struct Frame {
         cam.lens(l*d*axis,O,49.f,-5.f);
         add(id,O);
     }
-    void finish(){tr.end();lit.px=cam.px;}
+    void finish(){tr.end();lit.px=cam.px;lit.setSun();}
     V pixel(V dir,float u,float v,float &dist)const{
         Hit h;
         V color(0);

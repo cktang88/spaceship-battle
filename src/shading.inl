@@ -35,30 +35,71 @@ struct Textures{
     }
 };
 struct FilmLook{
-    V key=V(1),bounce=V(.087,.137,.183),fill=V(.027,.039,.057);
-    float shadow=.89f,fog=.00039f,glow=1,grain=1,flare=1;
-    float mid=1,sat=.877f;
+    float glow=1,grain=1,flare=1,sat=.98f;
 };
+#include "radiometry.inl"
 struct Lighting{
     Sky &sky;Textures &tex;Trace &tr;
     FilmLook look;
     vector<Source> sources;
     float now=0,px=0;
     int quality=1;
-    V light(V p,V N,V view,V tint,float metal,float rough,V dir,V col,float soft)const{
-        float nls=sat(dot(N,dir));if(nls<.0001f)return O;
-        V halfv=unit(view+dir);
-        float nh=sat(dot(N,halfv)),nl=sat(dot(dir,N)),nv=sat(dot(view,N))+.00001f;
-        float vh=sat(dot(view,halfv));
-        float a=std::max(.005f,rough*rough+soft);
-        float d=a*a/sq(1+nh*nh*(a*a-1));
-        float k=.5f*a;
-        float g=1.f/(4*(nv*(1-k)+k)*(nl*(1-k)+k));
-        V f=mix(V(.047f),tint,metal);
-        f+=fifth(1-vh)*(ONE-f);
-        return col*nl*(tint*(1-.67f*metal)+f*(g*d)*.56f);
+    V sunA,sunB;
+    bool archive=false;
+    void setSun(){
+        sunA=.00339f*unit(cross(sky.sun,X));
+        sunB=cross(sky.sun,sunA);
+        archive=length2(sky.center)<5;
     }
-    V shade(V o,V d,Hit &hit,float a0,float a1,int depth=0)const{
+    V radiator(const Body& obj,int m,V local)const{
+        if(m==FURNACE||m==RADIATOR||m==GRILLE)return hotFace(obj,m);
+        if(m<COLD)return O;
+        bool hot=obj.h>=JUDGE&&obj.h<=RAZOR;
+        float gain=obj.light;
+        if(m==COLD||m==LAMP||m==RED)gain*=.0682f;
+        if(m==BLUE)gain*=.067f;
+        if(m==EMBER)gain*=.076f;
+        if(m==AMBER)gain*=obj.h==POD?.172f:.063f;
+        if(obj.h==ARK&&m==AMBER)gain*=.63f;
+        if(obj.h==GATE)gain*=m==ARC?.021f:.22f;
+        if(hot&&m==EMBER)gain*=.126f+.41f*std::max(.0f,obj.act-1.f);
+        if(hot&&m==RED)gain*=.4f;
+        if(m==BLUE||m==EMBER){
+            float phase=obj.clock*5+475*local.y+obj.number*.83f;
+            gain*=obj.thr*(.96f+.037f*sinf(phase)+.014f*cosf(phase*4.f));
+        }
+        if(m==BLUE&&obj.h==SOUND&&now>278.f&&now<287.f){
+            float which=std::abs(local.z)<.45f?282.78f:279.24f+(local.z<0?.81f:0)+(local.y<-.12f?1.612f:0.f);
+            gain*=.058f+.942f*ramp(which,which+.42f,now);
+        }
+        if(m==AMBER&&obj.h==POD)gain*=.15f+env(fract(obj.clock*.31f),.1f,.026f,.19f,.1f)+env(fract(obj.clock*.31f),.32f,.025f,.43f,.13f);
+        if(m==AMBER&&obj.h==ARK)gain*=.44f+.24f*sq(sinf(obj.clock*.54f));
+        if(m==ARC&&obj.h==GATE)gain*=obj.act;
+        if(m==HALO&&obj.h==GATE)gain*=ramp(.0,.41,obj.act);
+        return finishes[m].glow*gain;
+    }
+    V reflected(V o,V d,Hit &h,float bias)const{
+        auto &it=tr.items[h.inst];
+        const auto &body=tr.bodies[it.body];
+        Paint tint=it.geo->mesh->col[h.prim];
+        const int m=tint.m;
+        V ng=normal(it,h,d),p=o+h.t*d;
+        V n=opticalNormal(it,h,ng,d);
+        V local=transpose(it.pose.r)*(p-it.pose.p)/it.scale;
+        V flux=radiator(body,m,local);
+        V diffuse=sky.arrival?O:archive?V(.015f)*sat(dot(n,unit(sky.center))):openSky(n);
+        V albedo=tex.paint[m]*tint.v();
+        float nl=dot(n,sky.sun);
+        if(nl>0&&dot(ng,sky.sun)>0&&!tr.shadow(p+ng*bias,sky.sun,570,bias))
+            diffuse+=sky.solar*nl;
+        // A single diffuse re-emission at secondary hits. Specular paths
+        // into the stellar disk are handled by the primary microfacet term.
+        const auto &f=finishes[m];
+        Coating coat(m,albedo,f.rough,f.metal);
+        return flux+coat.diffuse*(ONE-coat.f0)*diffuse;
+    }
+    V shade(V o,V d,Hit &hit,float a0,float a1,Gather *gather=nullptr)const{
+
         const auto &it=tr.items[hit.inst];const auto &obj=tr.bodies[it.body];
         V p=o+d*hit.t;
         V local=transpose(it.pose.r)*(p-it.pose.p)/it.scale;
@@ -74,30 +115,8 @@ struct Lighting{
         V base=tex.paint[m]*color.v();
         float rough=f.rough,metal=f.metal;
         bool hot=obj.h>=JUDGE&&obj.h<=RAZOR;
-        V emiss=f.glow;
-        if(m>=COLD){
-            float gain=obj.light;
-            if(m==COLD||m==LAMP||m==RED)gain*=.458f;
-            if(m==BLUE||m==EMBER)gain*=.46f;
-            if(m==AMBER)gain*=.31f;
-            if(obj.h==ARK&&m==AMBER)gain*=.63f;
-            if(obj.h==GATE)gain*=m==ARC?.035f:.23f;
-            if(hot&&m==EMBER)gain*=.046f+.39f*std::max(.0f,obj.act-1.f);
-            if(hot&&m==RED)gain*=.36f;
-            float phase=obj.clock*5+475*uv.y+obj.number*.83f;
-            if(m==BLUE||m==EMBER)gain*=obj.thr*(.93f+.095f*sinf(phase)+.035f*cosf(phase*4.f));
-            if(m==BLUE&&obj.h==SOUND&&now>278.f&&now<287.f){
-                float which=std::abs(local.z)<.45f?282.78f:279.24f+(local.z<0?.81f:0)+(local.y<-.12f?1.612f:0.f);
-                gain*=.058f+.942f*ramp(which,which+.42f,now);
-            }
-            if(m==AMBER&&obj.h==POD)gain*=.15f+env(fract(obj.clock*.31f),.1f,.026f,.19f,.1f)+env(fract(obj.clock*.31f),.32f,.025f,.43f,.13f);
-            if(m==AMBER&&obj.h==ARK)gain*=.44f+.24f*sq(sinf(obj.clock*.54f));
-            if(m==ARC&&obj.h==GATE)gain*=obj.act;
-            if(m==HALO&&obj.h==GATE)gain*=ramp(.0,.41,obj.act);
-            if(m==FURNACE)gain*=.45f+obj.temp*4;
-            if(m==COLD||m==LAMP||m==RED)gain*=.76f;
-            emiss*=gain*look.glow;
-        }else if(m!=STONE&&m!=FROST&&m!=SEAM){
+        V emiss=radiator(obj,m,local);
+        if(m<COLD&&m!=GLASS&&m!=STONE&&m!=FROST&&m!=SEAM){
             float size=std::clamp(span*.056f,.035f,.48f);
             if(obj.h==GATE)size=.927f;
             if(obj.h==NEEDLE||obj.h==RAZOR)size=.032f;
@@ -118,9 +137,9 @@ struct Lighting{
             // Sparse self-lit inspection squares and pale micro-etching
             V circuit=hot?V(1,.211,.037):obj.h==ARK?V(1,.56,.13):V(.76,.87,1);
             float signal=t.lamp+1.1f*b.lamp;
-            emiss+=signal*(hot?2.8f:3.6f)*circuit*obj.light*coverage;
+            emiss+=signal*(hot?.047f:.081f)*circuit*obj.light*coverage;
             if(m==RADIATOR||m==GRILLE){
-                emiss+=obj.temp*obj.temp*(m==RADIATOR?2.4f:.37f)*V(1,.135,.016)*(.61f+.55f*b.albedo)*(.45f+.55f*noise(266*uv.x));
+                emiss*=std::clamp((.68f+.32f*b.albedo)*(.77f+.23f*noise(266*uv.x)),.38f,1.f);
             }
             // Printed technical markings use ship coordinates, never camera coordinates.
             if((obj.h==SOUND||obj.h==JUDGE||obj.h==PICKET||obj.h==POD||obj.h==TENDER)&&an.z>.85f){
@@ -148,71 +167,100 @@ struct Lighting{
             float regolith=.38f+1.176f*f.z+.53f*fb3(local*4.75f,4);
             base*=std::max(.117f,regolith);
         }
-        float bias=std::max(5e-6f,std::min(.00017f,hit.t*9.5e-7f));
+        // Keep offsets in kilometres. A cool shadow corresponds to a real
+        // piece of hardware between the facet and a visible light source.
+        float bias=std::max(3e-6f,std::min(.000135f,hit.t*7.4e-7f));
         V pos=p+ng*bias;
-        float cosSun=dot(ng,sky.sun);
-        V s(0);
-        if(cosSun>0&&!tr.shadow(pos,sky.sun,570,bias*.7f)){
-            s+=light(pos,n,-d,base,metal,rough,sky.sun,sky.solar*look.key,0.f)*ramp(.0,.048,cosSun);
+        float nv=sat(dot(n,-d));
+        Coating coat(m,base,rough,metal);
+        V rho=coat.diffuse*(ONE-coat.f0);
+        V s=emiss;
+        float sn,cs;
+        sincosf(TAU*a1,&sn,&cs);
+        V sun=unit(sky.sun+sqrtf(a0)*(sunA*sn+sunB*cs));
+        if(dot(ng,sun)>0&&dot(n,sun)>0&&!tr.shadow(pos,sun,570,bias*.65f)){
+            s+=coat.eval(n,-d,sun,sky.solar,2.87e-6f);
         }
-        V reflectdir=reflect(d,n);float fc=fifth(1-sat(-dot(n,d)));
-        V ambient=look.fill+look.bounce*(.244f+.756f*sat(dot(n,unit(sky.center))));
-        V glaze=mix(V(.04f),base,metal);
-        V reflection=glaze+fc*(ONE-glaze);
-        float lobe=sat(dot(reflectdir,unit(sky.center)));
-        V planet=look.bounce*sq(sq(lobe))*.57f;
-        V ambientSpec=(planet+.35f*look.fill)*reflection*(1.f-.57f*rough);
-        float occ=1;
-        if(quality>0&&!depth&&m<COLD){
-            // Stratified local occlusion and a short deterministic reflection probe.
-            V t=unit(cross(n,an.y>.9f?Z:Y),X);
-            V b=cross(t,n);
-            float z=sqrtf(a0),r=sqrtf(1.f-a0);
-            V a=n*z+r*(cosf(TAU*a1)*t+sinf(TAU*a1)*b);
-            float range=std::clamp(span*it.scale*.065f,.002f,.26f);
-            if(dot(a,ng)>0&&tr.shadow(pos,a,range,bias))occ=.60f;
-            if(quality>=2&&metal>.36f&&dot(ng,reflectdir)>.08f){
-                Hit h;h.t=range*3.f;
-                if(tr.trace(pos,reflectdir,h,bias)){
-                    auto &nxt=tr.items[h.inst];
-                    auto pm=nxt.geo->mesh->col[h.prim];
-                    V q=tex.paint[pm.m]*pm.v()*(.055f+.33f*sat(dot(normal(nxt,h,reflectdir),sky.sun)));
-                    V emit=finishes[pm.m].glow*tr.bodies[nxt.body].light;
-                    q+=emit/(ONE+emit*.48f);
-                    ambientSpec=mix(ambientSpec,q*reflection,.44f*(1-rough));
+
+        V ri=reflect(d,n);
+        float clarity=ramp(.38f,.123f,rough);
+        V fview=coat.fresnel(nv);
+        V skySpec(0),diffuse(0);
+        V indirect(0);
+        bool glossy=quality>=2&&dot(ng,ri)>.008f&&
+                    (rough<.41f||maxi(fview)>.135f);
+        float visible=1.f;
+        if(!sky.arrival){
+            if(archive){
+                diffuse=V(.015f)*sat(dot(n,unit(sky.center)));
+            }else{
+                // Convolution over the actual planetary disk and four
+                // portions of the ring. Choose the visibility ray in
+                // proportion to the cosine-weighted light at this point.
+                float cumul[5];
+                for(int k=0;k<5;k++){
+                    const auto &q=yard[k];
+                    float nl=dot(n,q.dir);
+                    if(nl>0){
+                        diffuse+=q.flux*nl;
+                        V h=unit(q.dir-d);
+                        float nh=sat(dot(n,h));
+                        float a=sq(sq(rough))+q.variance;
+                        float D=a/sq((1.f-nh*nh)+a*nh*nh);
+                        float G=.5f/(nl*sqrtf(nv*nv*(1-a)+a)+nv*sqrtf(nl*nl*(1-a)+a)+.00001f);
+                        skySpec+=q.flux*(nl*D*G)*coat.fresnel(dot(-d,h));
+                    }
+                    cumul[k]=diffuse.g;
+                }
+                if(quality>0&&diffuse.g>.00006f){
+                    int k=0;
+                    float level=fract(a1+.235f)*diffuse.g;
+                    while(k<4&&level>cumul[k])k++;
+                    V wi=yard[k].dir;
+                    if(dot(wi,ng)<0||tr.shadow(pos,wi,145,bias))visible=0;
                 }
             }
         }
-        s+=occ*(ambient*base*(1-.64f*metal)+ambientSpec);
-        if(obj.h>=SLAT0&&obj.h<=SLAT5){
-            float z=std::abs(local.z);
-            float w=std::abs(local.y);
-            float rim=.21f+expf(-std::abs(w-.94f)*16.6f)+.16f*sq(sinf(7.f*z+4.f*w));
-            s+=V(.0048,.0071,.0115)*rim*(.66f+.115f*(obj.number%4));
-            if(w>.799f&&obj.h==SLAT3)s+=V(.014f,.006f,.0018f);
+        indirect+=visible*diffuse;
+        float localRange=std::clamp(span*it.scale*.47f,.005f,4.5f);
+        if(quality>0&&maxi(rho)>.0012f&&m<COLD){
+            V tangent=unit(cross(n,std::abs(n.y)>.9f?Z:Y));
+            V bitangent=cross(n,tangent);
+            V wi=n*sqrtf(1-a0)+(sn*tangent+cs*bitangent)*sqrtf(a0);
+            Hit h;h.t=localRange;
+            if(dot(ng,wi)>0&&tr.trace(pos,wi,h,bias)){
+                V q=reflected(pos,wi,h,bias);
+                // Finite sample limit on very small emissive details.
+                q*=std::min(1.f,.94f/(maxi(q)+1.e-6f));
+                indirect+=q;
+            }
         }
-        if(hot){
-            float fresnel=.29f+.71f*fc;
-            V rim=V(.017,.024,.036)*powf(1-sat(dot(n,-d)),2.37f);
-            V intake=V(1,.124,.017)*expf(-length(local- X*span*.181f)*10.38f/span);
-            s+=occ*(rim+intake*.061f*obj.act*obj.light*fresnel);
-        }
+        if(!gather||m>=COLD||maxi(rho)<=.0001f||
+           !gather->record(indirect,rho,ng,hit.t))s+=indirect*rho;
+        if(glossy){
+            Hit h;h.t=localRange*1.56f;
+            if(tr.trace(pos,ri,h,bias)){
+                V reflection=reflected(pos,ri,h,bias);
+                float sharp=mix(.44f,.98f,clarity);
+                s+=mix(skySpec*visible,reflection*fview,sharp*(1-.38f*rough));
+            }else{
+                if(clarity>.001f){
+                    // Stellar specular already evaluated analytically.
+                    V env=dot(ri,sky.sun)>.99995f?O:sky.view(ri,sq(rough));
+                    s+=mix(skySpec,env*fview,clarity);
+                }else s+=skySpec;
+            }
+        }else s+=skySpec*visible;
         for(auto &lamp:sources){
             V dist=lamp.p-p;float t2=dot(dist,dist),k=lamp.rad*lamp.rad;
-            if(t2>k*98)continue;
-            float l=sqrtf(t2+.000001f);
+            if(t2>k*121)continue;
+            float l=sqrtf(t2+.000000001f);
             V wi=dist/l;
             if(dot(ng,wi)<0)continue;
-            if(lamp.occlude&&tr.shadow(pos,wi,l*.97f,bias))continue;
-            s+=light(p,n,-d,base,metal,rough,wi,lamp.col*(k/(k+t2))*ramp(98*k,44*k,t2),.16f*k/(k+t2));
+            if(lamp.occlude&&tr.shadow(pos,wi,l*.995f,bias))continue;
+            float angle=k/(k+t2);
+            s+=coat.eval(n,-d,wi,lamp.col*angle*ramp(121*k,64*k,t2),.25f*angle);
         }
-        // Local firelight inside warm bays. Gives dark cavities an interior.
-        if(obj.temp>0&&m<COLD){
-            float lit=dot(ng,it.pose.r*Y)*.4f+.45f;
-            s+=V(.86,.147,.038)*lit*base*obj.temp*obj.temp*.33f;
-        }
-        s+=emiss;
-        float air=sat(look.fog*hit.t);
-        return mix(s,V(.012,.019,.026),air);
+        return glm::max(O,s);
     }
 };
