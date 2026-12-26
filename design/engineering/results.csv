@@ -1,9 +1,9 @@
 case,quantity,value,unit,key
-J07,Aft collar diameter in axial scaling,228.5190037,m,aft_collar
+J07,Aft collar diameter in axial scaling,228.5190297,m,aft_collar
 J07,Structural half-strip,315.1435242,m,strip
-J07,Full yaw projected reach,268.3115895,m,sweep
-J07,Permitted scale factor,1.1745430929,ratio,scale
-J07,Projected area factor within strip,1.3795514771,ratio,area_factor
+J07,Full yaw projected reach,269.3980527,m,sweep
+J07,Permitted scale factor,1.1698062441,ratio,scale
+J07,Projected area factor within strip,1.3684466488,ratio,area_factor
 J07,Growth on doubling all six areas,1.386795367,Mt,growth
 J07,Growth on doubling aft pair only,0.7740581509,Mt,pair
 J07,Six moving heads allowance,0.75846357138,Mt,heads
@@ -13,49 +13,53 @@ J07,Substitute foundry with store at present density,16,PJ,swap_store
 J07,Increase of two roots if mass scales linearly,0.674631061,Mt,two_roots
 J07,Doubled plant in 28 seconds,71.68,TJ,double_energy
 J07,Full doubled thermal flux at same area,1569.7533918,K,double_temperature
-J07,Single-head upper rotating radius,314.8748084,m,arm
-J07,All heads maximum spin energy,3.3277792056,TJ,head_kinetic
-J07,Positive angular work bound,119.8000514,TJ,head_plus
-J07,Simultaneous slew power bound,1.164722722,TW,head_peak
+J07,Single-head upper rotating radius,317.3188072,m,arm
+J07,All heads maximum spin energy,3.3796388775,TJ,head_kinetic
+J07,Positive angular work bound,121.66699959,TJ,head_plus
+J07,Simultaneous slew power bound,1.1828736071,TW,head_peak
 J08,Total cosine-weighted samples,3997696,rays,rays
 J08,Further rays with closures and lifters,5849088,rays,fit_rays
-J08,broad gross,1.7424936796,km²,broad_gross
-J08,broad direct mean,0.68404717675,km²,broad_mean
-J08,broad lowest mean less 3 SE,0.67903185006,km²,broad_low
-J08,slats gross,2.4831567158,km²,slats_gross
-J08,slats direct mean,0.92288919605,km²,slats_mean
-J08,slats lowest mean less 3 SE,0.91713785437,km²,slats_low
-J08,grille gross,0.8774909098,km²,grille_gross
-J08,grille direct mean,0.52959822009,km²,grille_mean
-J08,grille lowest mean less 3 SE,0.52420002104,km²,grille_low
-J08,total gross,3.3606476256,km²,total_gross
-J08,total direct mean,1.4524874161,km²,total_mean
-J08,total lowest mean less 3 SE,1.4451299706,km²,total_low
-J08,extra gross,0.4261378269,km²,extra_gross
-J08,extra direct mean,0.33766526514,km²,extra_mean
-J08,extra lowest mean less 3 SE,0.33494626815,km²,extra_low
+J08,Samples discarded for absent local backing,17,rays,unbacked
+J08,broad gross,1.7424938316,km²,broad_gross
+J08,broad direct mean,1.1730479056,km²,broad_mean
+J08,broad lowest mean less 3 SE,1.1688029691,km²,broad_low
+J08,slats gross,2.4831568818,km²,slats_gross
+J08,slats direct mean,1.4051734064,km²,slats_mean
+J08,slats lowest mean less 3 SE,1.4004620431,km²,slats_low
+J08,grille gross,0.8774910111,km²,grille_gross
+J08,grille direct mean,0.67285468722,km²,grille_mean
+J08,grille lowest mean less 3 SE,0.66778229418,km²,grille_low
+J08,total gross,3.3606478929,km²,total_gross
+J08,total direct mean,2.0780280936,km²,total_mean
+J08,total lowest mean less 3 SE,2.0713771215,km²,total_low
+J08,extra gross,0.4261378761,km²,extra_gross
+J08,extra direct mean,0.16924798951,km²,extra_mean
+J08,extra lowest mean less 3 SE,0.16745381173,km²,extra_low
 J08,weir gross,0.2279538491,km²,weir_gross
-J08,weir direct mean,0.16359347841,km²,weir_mean
-J08,weir lowest mean less 3 SE,0.16253461912,km²,weir_low
-J08,fitted gross,3.3606476256,km²,fitted_gross
-J08,fitted direct mean,1.4459781293,km²,fitted_mean
-J08,fitted lowest mean less 3 SE,1.4370757057,km²,fitted_low
+J08,weir direct mean,0.17181235279,km²,weir_mean
+J08,weir lowest mean less 3 SE,0.17079691621,km²,weir_low
+J08,fitted gross,3.3606478929,km²,fitted_gross
+J08,fitted direct mean,2.0750845338,km²,fitted_mean
+J08,fitted lowest mean less 3 SE,2.0649424974,km²,fitted_low
 J08,Usable Weir bank,31.332624855,TJ,weir_bank
 J08,Usable Sounding bank,106.25439216,TJ,sound_bank
 J08,Idle area required,1.3202004063,km²,idle_area
-J08,Required fraction of two broad faces,0.75765004015,fraction,need_broad
-J08,Measured fraction of two broad faces,0.3925679529,fraction,got_broad
-J08,Largest spar upper direct area,0.26544772434,km²,missing
-J08,Parent alone,218.92584848,GW,parent_rejection
-J08,Intact with all fittings,217.70569056,GW,cool
-J08,Lost spar rejection,177.49244368,GW,damaged
-J08,Weir shoulders,24.622719148,GW,weir_cool
+J08,Required fraction of two broad faces,0.75764997406,fraction,need_broad
+J08,Measured fraction of two broad faces,0.67320060726,fraction,got_broad
+J08,Largest spar upper direct area,0.35539975357,km²,missing
+J08,Parent alone,313.79737677,GW,parent_rejection
+J08,Intact with all fittings,312.82258171,GW,cool
+J08,Lost spar rejection,258.98230839,GW,damaged
+J08,Two lost spars at worst single loss,205.14203507,GW,two_spars
+J08,Without either aft outlet before closures,212.15900804,GW,no_grilles
+J08,Weir shoulders,25.874392312,GW,weir_cool
 J08,Thermal load during 72 h charge,213,GW,recharge
 J08,Heat left at the dock,7.5268817204,GW,shore
-J08,Shortest nominal untethered charge at full service,88.961306707,h,alone
+J08,Shortest self-charge limited by heat and plant only,9.7484399987,h,alone
 J08,Extra thermal load with six roots,117.09677419,GW,field_waste
 J08,Additional heat if all six roots active for full turn,3.2787096774,TJ,six
-J08,Loss of one spar in a full day at idle,2463.0528656,TJ,idle_deficit
+J08,Unrejected idle heat with one spar lost over 24 h,0,TJ,idle_deficit
+J08,Unrejected idle heat with two spars lost over 24 h,74.128169609,TJ,double_deficit
 J08,Nominal direct stellar irradiance,413.95757344,W/m²,solar_nominal
 J08,Hotter stellar sensitivity,440.15819684,W/m²,solar_high
 J08,Bounding box maximum projection sampled,23.810514419,km²,sunlit
@@ -75,7 +79,10 @@ J08,Predicted first failure,185.12,s,break
 J08,Latest stop before overload,183.32,s,latest
 J08,Minimum immediate reroute,21.111111111,GW,reroute
 J08,Relief required once normal valve opens,24.050632911,GW,pressure
-J08,Direct chord between second hit and failed coupling,238.58122307,m,chord
+J08,Direct chord between second hit and failed coupling,275.79450683,m,chord
+J08,Nearest fixed mesh to hit focus,1.094073057,m,strike_skin
+J08,Nearest fixed mesh to vent glow origin,0.002086162567,m,vent_skin
+J08,Nearest-surface chord between cues,276.417166,m,skin_chord
 J08,Same duration limiting power,90.952380952,GW,limit_power
 J08,Larger local sink at original temperature rise,542.85714286,t,mod
 J08,Fraction of whole installed Weir buffer,0.090959503495,percent,mod_share
@@ -129,33 +136,139 @@ J11,Largest probe rotated-axis discrepancy,1.5397836231e-07,unit chord,roterr
 J11,Gannet release,155.52,TJ,needle_release
 J11,Gannet release per parent,155.52,TJ,needle_per_parent
 J11,Gannet release mean power,8.1407010372,TW,needle_rate
+J11,Gannet merge work in each direction,11.537226563,TJ,needle_merge
+J11,Gannet terminal work in each direction,0.0052558603404,TJ,needle_tip
+J11,Gannet merge and tip heat,80.939268992,GJ,needle_feed_heat
+J11,Gannet pre-release attitude work ceiling,58.878898176,GJ,needle_tip_spin
+J11,Gannet peak angular carry at the flight join,5.462232511,m/s,needle_carry
+J11,Gannet upper speed for release cross term,225.66235347,m/s,needle_frame
+J11,Gannet release cross term,77.988909358,TJ,needle_alignment
+J11,Gannet post-release spin input,88.39953606,GJ,needle_spin
+J11,Gannet post-release spin braking,74.8429539,GJ,needle_spin_back
+J11,Gannet post-release spin convergence,0.66490259145,percent,needle_spin_diff
+J11,Gannet per-parent onboard positive rate,31.577730829,TW,needle_feed_peak
+J11,Gannet per-parent additional frame and slew rate,25.002219791,TW,needle_frame_peak
+J11,Gannet per-parent flight throughput allowance,36.118246015,TW,needle_chase_peak
+J11,Gannet per-parent combined launch sizing,92.698196635,TW,needle_group_peak
+J11,Gannet upper converter heat at launch sizing,324.44368822,GW,needle_group_peak_heat
 J11,Gannet uncompensated parent speed,0,m/s,needle_kick
 J11,Gannet maximum ribbon speed,1738.4707031,m/s,needle_max
-J11,Gannet fitted positive work,427.09446887,TJ,needle_gain
-J11,Gannet fitted negative work,326.64431098,TJ,needle_brake
-J11,Gannet motion convergence,0.54624061955,percent,needle_diff
-J11,Gannet peak 0.5 s positive work rate,18.486597107,TW,needle_peak
-J11,Gannet reaction allowance,336.48252838,TJ,needle_reaction
-J11,Gannet positive envelope,933.85869696,TJ,needle_out
-J11,Gannet energy returned before losses,316.84498165,TJ,needle_in
-J11,Gannet post-release largest one-way work,103.35669281,GJ,needle_one
+J11,Gannet fitted positive work,427.04659223,TJ,needle_gain
+J11,Gannet fitted negative work,326.59643434,TJ,needle_brake
+J11,Gannet motion convergence,0.52844778709,percent,needle_diff
+J11,Gannet peak 0.5 s positive work rate,18.486090623,TW,needle_peak
+J11,Gannet reaction allowance,338.55368494,TJ,needle_reaction
+J11,Gannet positive envelope,1023.8338628,TJ,needle_out
+J11,Gannet energy returned before losses,328.4136214,TJ,needle_in
+J11,Gannet post-release largest one-way work,103.4080739,GJ,needle_one
 J11,Gannet single store at carrier density,33.87925834,GJ,needle_cell
-J11,Gannet fleet terminal heat,4.388942824,TJ,needle_fleetheat
+J11,Gannet fleet electrical debit,700.1656936,TJ,needle_debit
+J11,Gannet fleet terminal heat,4.7454522105,TJ,needle_fleetheat
 J11,Vane release,84.000636928,TJ,razor_release
 J11,Vane release per parent,21.000159232,TJ,razor_per_parent
 J11,Vane release mean power,4.2724930095,TW,razor_rate
+J11,Vane merge work in each direction,8.1829324168,TJ,razor_merge
+J11,Vane terminal work in each direction,1.1545171956,TJ,razor_tip
+J11,Vane merge and tip heat,65.476932794,GJ,razor_feed_heat
+J11,Vane pre-release attitude work ceiling,63.773185409,GJ,razor_tip_spin
+J11,Vane peak angular carry at the flight join,15.52171353,m/s,razor_carry
+J11,Vane upper speed for release cross term,93.246903633,m/s,razor_frame
+J11,Vane release cross term,24.94522069,TJ,razor_alignment
+J11,Vane post-release spin input,141.45294088,GJ,razor_spin
+J11,Vane post-release spin braking,119.69683622,GJ,razor_spin_back
+J11,Vane post-release spin convergence,1.1944200475,percent,razor_spin_diff
+J11,Vane per-parent onboard positive rate,4.3342692193,TW,razor_feed_peak
+J11,Vane per-parent additional frame and slew rate,3.5932272195,TW,razor_frame_peak
+J11,Vane per-parent flight throughput allowance,47.881813142,TW,razor_chase_peak
+J11,Vane per-parent combined launch sizing,55.809309581,TW,razor_group_peak
+J11,Vane upper converter heat at launch sizing,195.33258353,GW,razor_group_peak_heat
 J11,Vane uncompensated parent speed,1.1692218182,m/s,razor_kick
-J11,Vane maximum ribbon speed,3193.4602051,m/s,razor_max
-J11,Vane fitted positive work,843.15837611,TJ,razor_gain
-J11,Vane fitted negative work,652.52183131,TJ,razor_brake
-J11,Vane motion convergence,0.47779515433,percent,razor_diff
-J11,Vane peak 0.5 s positive work rate,42.827282264,TW,razor_peak
-J11,Vane reaction allowance,373.30479642,TJ,razor_reaction
-J11,Vane positive envelope,1334.3694107,TJ,razor_out
-J11,Vane energy returned before losses,632.94617637,TJ,razor_in
-J11,Vane post-release largest one-way work,275.08239688,GJ,razor_one
+J11,Vane maximum ribbon speed,3192.5090332,m/s,razor_max
+J11,Vane fitted positive work,843.16897636,TJ,razor_gain
+J11,Vane fitted negative work,652.53243156,TJ,razor_brake
+J11,Vane motion convergence,0.46720905262,percent,razor_diff
+J11,Vane peak 0.5 s positive work rate,42.825581728,TW,razor_peak
+J11,Vane reaction allowance,376.99525383,TJ,razor_reaction
+J11,Vane positive envelope,1364.5372676,TJ,razor_out
+J11,Vane energy returned before losses,642.41001416,TJ,razor_in
+J11,Vane post-release largest one-way work,274.89046488,GJ,razor_one
 J11,Vane single store at carrier density,33.98598334,GJ,razor_cell
-J11,Vane fleet terminal heat,6.902007992,TJ,razor_fleetheat
+J11,Vane fleet electrical debit,729.16834321,TJ,razor_debit
+J11,Vane fleet terminal heat,7.0410897777,TJ,razor_fleetheat
+J11,Parked lifter to hull lower bound,2.302765846,m,pod_fixed
+J11,First two seconds swept gap,1.519325888,m,pod_first
+J11,Remaining swept gap through 301 s,34.03323516,m,pod_more
+J11,Lifter pair clearance,47.23048583,m,pod_pair
+J11,Lifter position agreement six seconds after cue,0.0052015829058,m,pod_check
+J11,Largest flash to fixed mesh offset,0.08000060916,m,pod_flash
+J11,Witness separation from other scene boxes,39.1016677,m,pod_receipt
+J11,Camera separation from shot 47 bodies,173.4486818,m,pod_eye
+J11,Shot 47 smallest box inset at 1920 width,4.831329346,px,pod_screen
+J11,Shot 47 smallest amber flash inset at 1920 width,299.4513855,px,pod_lights
+J11,Largest assisted integrated velocity change,197.07720683,m/s,pod_dv
+J11,Maximum shoe acceleration in 5 ms replay,248.8897538,m/s²,pod_accel
+J11,Peak free-flight centre acceleration,60.05963569,m/s²,pod_free
+J11,Lifter own ring allocation,211.72851692,m/s²,pod_ring
+J11,Peak simultaneous shoes,4,units,pod_count
+J11,Peak reserved shoe throughput,18,TW,pod_power
+J11,Post-release spin work allowance,156.72478939,GJ,pod_rotation
+J11,Post-release work per lifter,1.9731963953,TJ,pod_need
+J11,Lifter storage at reference density,3.9733480341,TJ,pod_cell
+J11,Post-release transient heat per lifter,6.9061873835,GJ,pod_heat
+J11,Lifter heat capacity,15.9918675,GJ,pod_bank
+J11,Common converter gross before steering,18.104948764,PJ,gross
+J11,Common converter return before steering,0.87410463725,PJ,regen
+J11,Common converter debit before steering,17.297493378,PJ,common_cost
+J11,Common converter plus service heat before steering,84.99831602,TJ,combined
+J11,Common converter sample with bearing drives,2.0195613082,PW,common_rate
+J11,Common converter analytic bound,2.3378443421,PW,common_bound
+J11,intact branch cycle each way,0.47611391387,PJ,branch_intact_cycle
+J11,intact extra reference,0.43885686077,PJ,branch_intact_reference
+J11,intact whole debit,17.741230283,PJ,branch_intact_debit
+J11,intact whole heat with a spar off,89.878360189,TJ,branch_intact_heat
+J11,intact gross rate with four shoes,2.1183046171,PW,branch_intact_bus
+J11,intact peak loss with four shoes,7.4140661597,TW,branch_intact_loss
+J11,aft-Z branch cycle each way,0.51726973671,PJ,branch_aft_minus_z_cycle
+J11,aft-Z extra reference,0.51886924327,PJ,branch_aft_minus_z_reference
+J11,aft-Z whole debit,17.82181229,PJ,branch_aft_minus_z_debit
+J11,aft-Z whole heat with a spar off,90.447983811,TJ,branch_aft_minus_z_heat
+J11,aft-Z gross rate with four shoes,2.1649385503,PW,branch_aft_minus_z_bus
+J11,aft-Z peak loss with four shoes,7.5772849261,TW,branch_aft_minus_z_loss
+J11,aft+Z branch cycle each way,0.41616165422,PJ,branch_aft_plus_z_cycle
+J11,aft+Z extra reference,0.52538370523,PJ,branch_aft_plus_z_reference
+J11,aft+Z whole debit,17.827640633,PJ,branch_aft_plus_z_debit
+J11,aft+Z whole heat with a spar off,89.761865009,TJ,branch_aft_plus_z_heat
+J11,aft+Z gross rate with four shoes,2.1666956134,PW,branch_aft_plus_z_bus
+J11,aft+Z peak loss with four shoes,7.583434647,TW,branch_aft_plus_z_loss
+J11,fore-Z branch cycle each way,0.46755037023,PJ,branch_fore_minus_z_cycle
+J11,fore-Z extra reference,0.49908843566,PJ,branch_fore_minus_z_reference
+J11,fore-Z whole debit,17.801613359,PJ,branch_fore_minus_z_debit
+J11,fore-Z whole heat with a spar off,90.029861052,TJ,branch_fore_minus_z_heat
+J11,fore-Z gross rate with four shoes,2.1838190317,PW,branch_fore_minus_z_bus
+J11,fore-Z peak loss with four shoes,7.6433666108,TW,branch_fore_minus_z_loss
+J11,fore+Z branch cycle each way,0.46199726871,PJ,branch_fore_plus_z_cycle
+J11,fore+Z extra reference,0.49813191566,PJ,branch_fore_plus_z_reference
+J11,fore+Z whole debit,17.80061454,PJ,branch_fore_plus_z_debit
+J11,fore+Z whole heat with a spar off,89.987561498,TJ,branch_fore_plus_z_heat
+J11,fore+Z gross rate with four shoes,2.1811650973,PW,branch_fore_plus_z_bus
+J11,fore+Z peak loss with four shoes,7.6340778406,TW,branch_fore_plus_z_loss
+J11,Highest resolved drive torque at the knots,1.1824688825e+15,N m,drive_torque
+J11,Largest resolved force at the knots,2.3923433085,TN,drive_force
+J11,First positive forward component,280.3164886,s,drive_forward
+J11,First positive translation power,283.10176033,s,drive_positive
+J11,Maximum nominal pad force,200.31747948,GN,pad_force
+J11,Single pad peak heat,148.18631395,GW,local_pad
+J11,Hottest pad quarter-second bridge,529.23683553,t,pad_bridge
+J11,Hottest pad total heat,2.4341199812,TJ,pad_heat
+J11,Whole steering loss already included,6.4714365948,TJ,pads
+J11,Nominal electrical increment,0.44373690494,PJ,branch_cost
+J11,Nominal thermal increment,4.8800441689,TJ,branch_heat
+J11,Largest debit among steering contingencies,17.827640633,PJ,outage_cost
+J11,Largest heat with one spar off across contingencies,90.447983811,TJ,outage_heat
+J11,Largest instantaneous contingency bound,2.1838190317,PW,outage_rate
+J11,Largest contingency loss rate,7.6433666108,TW,outage_loss
+J11,Largest contingency load,256.98545261,GN,outage_pad
+J11,Largest contingency flux,4.8947454806,GW/m²,outage_flux
 J11,Dry hull,48,Mt,dry
 J11,Additional material if one Gannet remains,60,t,remain
 J11,Trim either way at one part per million,48,t,trim
@@ -202,47 +315,70 @@ J11,Specific energy at 24 PJ,11.858333336,MJ/kg,density
 J11,Average 28 s power at minimum translational work,573.85371429,TW,avg
 J11,Continuous plant in 28 seconds,35.84,TJ,only_plant
 J11,Departure and attached mass allowance,100,TJ,extra
-J11,Allowable pod release envelope,22.2186019,TJ,pod_cost
+J11,Allowable pod release envelope,30.9418019,TJ,pod_cost
 J11,Three attached payload spin-ups,32.917708439,TJ,attachment
-J11,Input envelope before losses,18.01310665,PJ,gross
-J11,Braking before losses,0.86072090897,PJ,regen
-J11,Debit after both directions,17.218665573,PJ,debit
-J11,Unspent charge lower bound,6.7813344267,PJ,residual
-J11,Peak electrical including projector slew,2.0195430935,PW,peak
-J11,Analytic upper power bound over the burn,2.3378261275,PW,analytic
-J11,Peak clock,307,s,peak_time
-J11,Converter and return heat,66.279832038,TJ,waste
+J11,Installed input before losses,19.019919539,PJ,installed_gross
+J11,Installed return before losses,1.3502185511,PJ,installed_brake
+J11,Debit after both directions,17.741230283,PJ,debit
+J11,Unspent charge lower bound,6.2587697166,PJ,residual
+J11,Sampled steering throughput including projector slew,2.0252227579,PW,peak
+J11,Continuous throughput bound with four simultaneous shoes,2.1183046171,PW,analytic
+J11,Common converter peak clock,307,s,peak_time
+J11,Converter and return heat,71.529295672,TJ,waste
 J11,Six-root transient heat,18.349064516,TJ,cover
-J11,Combined pulse and service heat,84.628896554,TJ,combined
-J11,One spar isolated from T+0,93.380716343,TJ,hurt
-J11,Thermal margin when intact,21.625495606,TJ,margin
-J11,Largest loss fraction supported,0.0046369092143,fraction,threshold
-J11,Minimum return path operating,0.97478689032,fraction,recovery
-J11,Peak converter heating,7.0684008274,TW,peak_heat
-J11,Peak specific heating across active thermal bank,33.261687746,K/s,Kdot
-J11,Throughput demanded of storage mass,0.99785063288,MW/kg,spec_peak
-J11,Quarter second transient heat bridge,1.7671002068,TJ,bridge
-J11,Minimum coverage of active buffer,0.79647433705,fraction,available
-J11,One spar recovery time remaining,451.58819208,s,after_spar
+J11,Installed pulse and service heat,89.878360189,TJ,installed_heat
+J11,One spar isolated from T+0,89.878360189,TJ,hurt
+J11,Two spars isolated from T+0,90.141755421,TJ,hurt_twice
+J11,Thermal margin when intact,16.376031971,TJ,margin
+J11,Largest loss fraction by integrated heat,0.0042980782218,fraction,threshold
+J11,Largest loss fraction by instantaneous heat bound,0.0042455022011,fraction,rate_threshold
+J11,Minimum return path operating,0.98782897081,fraction,recovery
+J11,Sampled converter heating on the installed drive,7.0926915996,TW,peak_heat
+J11,Continuous heating bound including all shoes,7.4140661597,TW,bound_heat
+J11,Sampled bulk heating rate,33.375992538,K/s,Kdot
+J11,Throughput demanded of storage mass,1.0006569393,MW/kg,spec_peak
+J11,Quarter second bridge at continuous bound,1.8535165399,TJ,bridge
+J11,Minimum coverage of active buffer,0.84587901132,fraction,available
+J11,One spar idle rejection margin,52.982308394,GW,after_spar
 J11,Common coordinate acceleration,39.361045821,g,gravity
 J11,Peak including berth spacing,403.04,m/s²,berth_accel
 J11,Peak coordinate ratio,41.098642248,g,real_peak
-J11,Ark swept transverse radius,499.2754459,m,extreme
-J11,Ark bounding sphere,1714.3150017,m,bound
+J11,Ark swept transverse radius,499.5808005,m,extreme
+J11,Ark bounding sphere,1714.4040716,m,bound
 J11,Domain radius,1900,m,region
 J11,Minimum inner radius of gate,10058.99906,m,opening
 J11,Closest approach to gate material,171.04562999,m,gap
+J11,Moving baffle mass at four kg per square metre,2.018209248,Mt,leaf_mass
+J11,Baffle maximum speed,3981.2641084,m/s,leaf_speed
+J11,Baffle maximum coordinate acceleration,3594.8208653,m/s²,leaf_accel
+J11,Largest radial load on a single baffle,30.279640486,GN,leaf_force
+J11,Baffle positive and negative work each,4.1999378202,PJ,leaf_work
+J11,Reserved baffle supply before return,4.2146892325,PJ,leaf_supply
+J11,Baffle net debit,29.451194684,TJ,leaf_cost
+J11,Baffle heating already in auxiliary allowance,29.451194684,TJ,leaf_heat
+J11,Baffle aggregate absolute electrical rate,2.9311340365,PW,leaf_rate
+J11,Control rate left from the same allocation,48.210923062,TW,controls
+J11,Pulse plus baffles at opening,19.983801438,PW,opening_rate
+J11,Staged rate ceiling including controls,76.62153811,PW,system_rate
+J11,Minimum axial margin at checked parking time,7463.164185,m,leaf_ahead
+J11,Minimum parked radial margin to translation cells,1857.54427,m,leaf_gap
+J11,Opening lead before first translated region,4.7919296261,s,leaf_lead
+J11,Gap from rear baffle plane to first station metal,141.501427,m,leaf_standoff
+J11,Axial gap between moving layers,4.999637604,m,leaf_layer
+J11,Minimum sector half-gap normal to fold,7.572271376,mm,leaf_wedge
+J11,Parked radial light clearance,1025.49743,m,lamp_gap
+J11,Projected light clearance ahead of tower,98.74892235,m,lamp_face
 J11,Minimum distance between domain surfaces,892.94150827,m,domain_gap
-J11,Residual acceleration from gradient,0.17143150017,m/s²,gradient
-J11,Residual acceleration from main hull spin,0.22018047164,m/s²,spin
-J11,Worst combined surface load,0.39161197181,m/s²,wet
-J11,Worst surface load in g,0.039933307685,g,wet_g
-J11,Tolerated effective gradient at present spin,0.00015758599096,1/s²,grad_limit
-J11,Tolerated spin at specified gradient,0.025273060461,rad/s,spin_limit
-J11,Maximum first-to-last tidal difference,0.34286300033,m/s²,tip_difference
-J11,Maximum centring error for nominal domain,185.68499833,m,axis_error
+J11,Residual acceleration from gradient,0.17144040716,m/s²,gradient
+J11,Residual acceleration from main hull spin,0.22031513302,m/s²,spin
+J11,Worst combined surface load,0.39175554018,m/s²,wet
+J11,Worst surface load in g,0.039947947584,g,wet_g
+J11,Tolerated effective gradient at present spin,0.00015749925671,1/s²,grad_limit
+J11,Tolerated spin at specified gradient,0.025264982723,rad/s,spin_limit
+J11,Maximum first-to-last tidal difference,0.34288081431,m/s²,tip_difference
+J11,Maximum centring error for nominal domain,185.59592843,m,axis_error
 J11,Peak speed at common end,4068,m/s,exit
-J11,Through each trailing end,312.14739174,PJ,pass_energy
+J11,Through each trailing end,312.14739395,PJ,pass_energy
 J11,Through common 332 s stop,396.12864,PJ,all_energy
 J11,Station impulse,1.8528e+14,N s,ark_impulse
 J11,Momentum-alone free station drift,84.218181818,m/s,free_gate
@@ -264,4 +400,12 @@ J11,Departure heat bound,2.5686348177,PJ,gate_heat
 J11,Arrival-side braking,335.95716,PJ,arrival
 J11,Arrival-side recovered,334.78130994,PJ,arrival_kept
 J11,Arrival-side brake heat,1.17585006,PJ,arrival_hot
+J11,Receiver approach duration,6.5,s,arrival_duration
+J11,Receiver approach coordinate deceleration,380.15384615,m/s²,arrival_a
+J11,Receiver approach affected length,18411.25,m,arrival_distance
+J11,Receiver peak regenerative power,74.230360615,PW,arrival_peak
+J11,Receiver physical rim margin,3264.2409454,m,arrival_rim
+J11,Receiver separation with longitudinal stagger,28.428136977,m,arrival_pair
+J11,Receiver separation without stagger,-384.74569029,m,arrival_lateral
+J11,Gross gate conversion footprint required,17.027008469,km²,terminal_area
 J11,Peak electrical heat transfer at departure,268.00664515,TW,gate_heat_rate

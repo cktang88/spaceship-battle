@@ -1,26 +1,45 @@
 PASS  Closest shadow is at Edda’s rim and the reference orbit stays outside eclipse
+PASS  Every credited radiator ray has both a clear view and backing within 2 cm
 PASS  All credited surfaces together support three-day charging
-PASS  Removing the aft grilles defeats the idle-area claim
+PASS  The broad faces alone cannot support idle services
+PASS  The measured shoulder endpoints can accommodate a bent 450 m return
 PASS  The isolated branch reaches failure at 185.12 s
 PASS  A 30 GW independent exit saves this branch with the same thermal input
 PASS  Station structure does enter the optical image's transverse scale
 PASS  Distance alone cannot select the stressed Weir
 PASS  Independent paths match C++ actors within 3 cm at all 265 half-second stations
 PASS  Both velocity joins into the final burn are continuous
+PASS  Gannet angular work settles within 3% and the two trajectory probes agree on impulse within 1.5%
 PASS  Gannet launch contract matches the shot
 PASS  Gannet work and impulse change less than 1.5% on halving the sample interval
+PASS  Gannet release, staging heat, parent and vehicle counts agree with the timed feed
+PASS  Vane angular work settles within 3% and the two trajectory probes agree on impulse within 1.5%
 PASS  Vane launch contract matches the shot
 PASS  Vane work and impulse change less than 1.5% on halving the sample interval
+PASS  Vane release, staging heat, parent and vehicle counts agree with the timed feed
+PASS  Lifter clearances and the 1.2 s transfer pass with parent support on all sixteen shoes
+PASS  Assisted rates, individual post-release work and transient heat fit their allocations
+PASS  All 216 receipt frames retain positive witness, eye and projected flash margins
 PASS  Halving the integration step changes peak electrical draw by under 0.2% and turn work by under 0.01%
 PASS  Kinetic increments telescope to the analytic change within 1 kJ
 PASS  Allowance covers three payload spin-ups and all sixteen launcher kicks
+PASS  An intact allocation and four distinct single-pad isolation schedules were supplied
+PASS  Distributed heat and charge invert to the independently reported work in each direction
+PASS  The spare replaces each shoulder separately with one cool spar lost, including shoe power
+PASS  Independent steering power and thermal additions are charged exactly once
+PASS  Resolved force and torque at the knots agree with the independent 25 ms replay within one percent
 PASS  The three-day electrical dock feed fills the pulse store
 PASS  The turn fits both the 24 PJ store and 3 PW bus
 PASS  The active heat bank retains a finite margin after isolating the worst spar
 PASS  Dry registered frame is one booked batch and one fighter exceeds trim
+PASS  All 144 optical leaves park clear before the first translated passenger region arrives
+PASS  Each of the eight field lights lies ahead of the tower face and behind the parked baffles
 PASS  Berth 1 clears the full gate by 332 s
 PASS  Berth 2 clears the full gate by 332 s
 PASS  Berth 3 clears the full gate by 332 s
 PASS  Three rotating pressure envelopes fit without overlap
 PASS  A doubled gradient fails the stipulated cell limit
+PASS  The reserved gate baffle mass, work and heating fit the existing allocation
+PASS  The receiving stroke fits a second terminal and needs the longitudinal separation in shot 46
 PASS  Station pulse clears capacity, thermal bank and rate limits
+PASS  The 15 published force allocations recover the simultaneous positive draw at latch

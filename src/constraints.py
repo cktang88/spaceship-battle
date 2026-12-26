@@ -13,7 +13,7 @@ import argparse
 import csv
 import io
 import json
-from math import acos, asin, ceil, cos, degrees, hypot, pi, radians, sin, sqrt, tan
+from math import acos, asin, ceil, cos, degrees, exp, hypot, pi, radians, sin, sqrt, tan
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -241,6 +241,10 @@ def radiator():
             r[k] = float(r[k])
     record("J08", "Total cosine-weighted samples", "rays", sum(int(r["rays"]) for r in rows), "rays")
     record("J08", "Further rays with closures and lifters", "fit_rays", sum(int(r["rays"]) for r in attached), "rays")
+    missed = sum(int(r["rays"])-int(r["backed"]) for r in rows+attached)
+    record("J08", "Samples discarded for absent local backing", "unbacked", missed, "rays")
+    check(all(int(r["escaped"]) <= int(r["backed"]) <= int(r["rays"]) for r in rows+attached),
+          "Every credited radiator ray has both a clear view and backing within 2 cm")
     states = [["case", "clock_s", "gross_km2", "direct_km2", "standard_error_km2", "lower_km2", "lower_GW"]]
     base = {"slat_in", "slat_out"}
     all_hot = base | {"slat_side", "aft_grille"}
@@ -281,6 +285,8 @@ def radiator():
     added = charge_power*(1/plant_eta-1)
     capacity = effective*flux
     damaged = capacity-missing*1e6*flux
+    twice = capacity-2*missing*1e6*flux
+    bare = metrics["slats_low"]*1e6*flux
     for name, key, value, label in [
         ("Usable Weir bank", "weir_bank", bank["tender"]/TJ, "TJ"),
         ("Usable Sounding bank", "sound_bank", bank["sound"]/TJ, "TJ"),
@@ -291,24 +297,29 @@ def radiator():
         ("Parent alone", "parent_rejection", metrics["total_low"]*flux/1000, "GW"),
         ("Intact with all fittings", "cool", capacity/GW, "GW"),
         ("Lost spar rejection", "damaged", damaged/GW, "GW"),
+        ("Two lost spars at worst single loss", "two_spars", twice/GW, "GW"),
+        ("Without either aft outlet before closures", "no_grilles", bare/GW, "GW"),
         ("Weir shoulders", "weir_cool", metrics["weir_low"]*flux/1000, "GW"),
         ("Thermal load during 72 h charge", "recharge", (idle+charge_heat+external_heat)/GW, "GW"),
         ("Heat left at the dock", "shore", added/GW, "GW"),
-        ("Shortest nominal untethered charge at full service", "alone",
-         store*(1/plant_eta-charge_eta)/(capacity-idle-external_heat)/charge_eta/3600, "h"),
+        ("Shortest self-charge limited by heat and plant only", "alone",
+         store/min(rated-baseline,(capacity-idle-external_heat)/(1/plant_eta-charge_eta))/charge_eta/3600, "h"),
         ("Extra thermal load with six roots", "field_waste", field_heat/GW, "GW"),
         ("Additional heat if all six roots active for full turn", "six", 28*field_heat/TJ, "TJ"),
-        ("Loss of one spar in a full day at idle", "idle_deficit", (idle+external_heat-damaged)*86400/TJ, "TJ")
+        ("Unrejected idle heat with one spar lost over 24 h", "idle_deficit", max(0., idle+external_heat-damaged)*86400/TJ, "TJ"),
+        ("Unrejected idle heat with two spars lost over 24 h", "double_deficit", max(0., idle+external_heat-twice)*86400/TJ, "TJ")
     ]:
         record("J08", name, key, value, label)
-    trial("J08", "Broad faces alone", idle/GW, "GW", metrics["broad_low"]*flux/1000, "Even two sides mostly see the ship")
-    trial("J08", "Broad and narrow faces without aft outlets", idle/GW, "GW", metrics["slats_low"]*flux/1000, "Same slats")
+    trial("J08", "Broad faces alone", idle/GW, "GW", metrics["broad_low"]*flux/1000, "Direct sky views on both sides")
+    trial("J08", "Broad and narrow faces without aft outlets", idle/GW, "GW", bare/GW, "Bare parent at idle")
+    trial("J08", "Dock charging without aft outlets", metrics["recharge"], "GW", bare/GW, "Before closure losses")
     trial("J08", "Three days of charging", metrics["recharge"], "GW", capacity/GW, "Only direct cold-sky views credited")
-    trial("J08", "Three days charging from onboard plant", metrics["recharge"]+added/GW, "GW", capacity/GW, "Allow more time or shed load")
+    trial("J08", "Three days charging from onboard plant", metrics["recharge"]+added/GW, "GW", capacity/GW, "Includes plant waste")
     trial("J08", "One spar lost, charging", metrics["recharge"], "GW", damaged/GW, "Fouling stays for the full charge")
+    trial("J08", "Two spars lost, charging", metrics["recharge"], "GW", twice/GW, "Subtract the largest spar twice")
     trial("J08", "Continuous six-root operation", (idle+field_heat+external_heat)/GW, "GW", capacity/GW, "Transient screens only")
     check(capacity > idle+charge_heat+external_heat, "All credited surfaces together support three-day charging")
-    check(metrics["slats_low"]*1e6*flux < idle, "Removing the aft grilles defeats the idle-area claim")
+    check(metrics["broad_low"]*1e6*flux < idle, "The broad faces alone cannot support idle services")
 
 
 def sunlight():
@@ -376,7 +387,9 @@ def cooling():
     relief_time = tail - baseline_arrival - (300.-SEED)/LEVEL
     addon = (hot+left-LIMIT)*GJ/(cp*delta_T)
     sustained = (LIMIT-SEED)/(STRIKE-INLET)
-    chord = 1000*hypot(.473-.256, .145-.079, .411-.337)
+    chord = 1000*hypot(.473-.256, .145-.079, .49390-.337)
+    check(abs(chord-dimensions["weir_chord"]) < .001 and dimensions["weir_skin_chord"] < 450.,
+          "The measured shoulder endpoints can accommodate a bent 450 m return")
     for name, key, value, label in [
         ("Reachable local protection mass", "local", LOCAL/1000, "t"),
         ("Reachable fraction of active Weir buffer", "local_frac", LOCAL/bays["tender", 9]/active, "fraction"),
@@ -391,6 +404,9 @@ def cooling():
         ("Minimum immediate reroute", "reroute", (hot+left-LIMIT)/DELAY, "GW"),
         ("Relief required once normal valve opens", "pressure", (hot+left-LIMIT)/relief_time, "GW"),
         ("Direct chord between second hit and failed coupling", "chord", chord, "m"),
+        ("Nearest fixed mesh to hit focus", "strike_skin", dimensions["strike_surface"], "m"),
+        ("Nearest fixed mesh to vent glow origin", "vent_skin", dimensions["vent_surface"], "m"),
+        ("Nearest-surface chord between cues", "skin_chord", dimensions["weir_skin_chord"], "m"),
         ("Same duration limiting power", "limit_power", sustained, "GW"),
         ("Larger local sink at original temperature rise", "mod", addon/1000, "t"),
         ("Fraction of whole installed Weir buffer", "mod_share", addon/bays["tender", 9]*100, "percent"),
@@ -438,20 +454,25 @@ def cooling():
     output("branch", heat)
 
 
-def bearing():
-    d = dimensions
+def bearing_motion():
+    """Independent geometry input for J07 and the steering solver."""
     # The fraction of 22 assigned to heads, and the cubic scaling law, are
     # design choices under challenge. Fixed heads never grow in this example.
     basic = .60*bays["sound", 22]
     shares = [x**3 for x in (1.72, 1.32, 1.2, .85)]
     moving = basic*sum(shares[:3])/sum(shares)
     aft = basic*shares[0]/sum(shares)
+    peak = .5*moving*dimensions["aft_radius"]**2*(.35*.85)**2
+    return moving, aft, peak
+
+
+def bearing():
+    d = dimensions
+    moving, aft, peak_K = bearing_motion()
     foundry = bays["sound", 17]
     extra = moving*(sqrt(2)**3-1)
     linear = d["aft_keepout"]/d["aft_sweep"]
     # All moving mass at the widest rotating vertex overstates rotor work.
-    yaw_speed = .35*.85
-    peak_K = .5*moving*d["aft_radius"]**2*yaw_speed**2
     turns = ceil(307*.35/pi)+1  # cos² kinetic-energy cycles, plus one boundary
     for name, key, value, label in [
         ("Aft collar diameter in axial scaling", "aft_collar", d["aft_collar"], "m"),
@@ -579,7 +600,7 @@ def coast(t):
     return pos, vel
 
 
-def attitude(t):
+def axes(t):
     early, de = ramp(188, 210, t)[:2]
     one, d1 = ramp(250, 274, t)[:2]
     two, d2 = ramp(273, 305, t)[:2]
@@ -595,6 +616,11 @@ def attitude(t):
     fore = (cy*co, sp, -sy*co)
     up = (sy*sr-cy*sp*cr, co*cr, cy*sr+sy*sp*cr)
     w = (rd+sp*yd, cr*co*yd+sr*pd, cr*pd-sr*co*yd)
+    return fore, up, w
+
+
+def attitude(t):
+    fore, up, w = axes(t)
     angular = tuple(i*j for i, j in zip(I, w))
     global_L = combination((angular[0], fore), (angular[1], up), (angular[2], cross(fore, up)))
     return fore, up, .5*dot(angular, w), global_L, norm(w)
@@ -695,16 +721,33 @@ def fleet_flights():
     answer. A spare 3% is much larger than the difference between probe steps.
     """
     rows = probe("flights")
+    lanes = probe("drive/lanes")
+    feed = read("research/constraints/feed.csv")
     ledger = {}
     for hull, home, release, label in [("needle", "sound", 900., "Gannet"), ("razor", "judge", 628., "Vane")]:
         series = sorted((r for r in rows if r["hull"] == hull), key=lambda r: float(r["dt_s"]))
         first, second = series[:2]
         f = {k: float(x) for k, x in first.items() if k != "hull"}
+        guide = {r["measure"]: float(r["value"]) for r in feed if r["craft"] == hull}
+        spins = sorted((r for r in lanes if r["hull"] == hull), key=lambda r: float(r["dt_s"]))
+        spin = {k: float(x) for k, x in spins[0].items() if k != "hull"}
+        overlap = next(r for r in spins if float(r["dt_s"]) == f["dt_s"])
+        spin_diff = max(abs(float(spins[1][k])/spin[k]-1) for k in ("spin_gain_J_kg_sum", "spin_brake_J_kg_sum"))
+        check(spin_diff < .03 and abs(float(overlap["sum_dv_m_s"])/f["sum_dv_m_s"]-1) < .015,
+              label+" angular work settles within 3% and the two trajectory probes agree on impulse within 1.5%")
         check(abs(f["release_m_s"]-release) < .001 and f["count"] == count[hull], label+" launch contract matches the shot")
         diff = max(abs(float(second[k])/f[k]-1) for k in ("sum_gain_J_kg", "sum_brake_J_kg", "sum_dv_m_s"))
         check(diff < .015, label+" work and impulse change less than 1.5% on halving the sample interval")
         launch = .5*count[hull]*mass[hull]*release**2
         launch_j = count[hull]*mass[hull]*release
+        merge = guide["merge_energy_each_way"]*TJ
+        tip = guide["tip_energy_each_way"]*TJ
+        shuttle = merge+tip
+        _, guide_heat = deposit(shuttle, shuttle, loss)
+        check(abs(guide["release_energy"]*TJ-launch) < 1e3 and
+              abs(guide["merge_plus_tip_heat"]*GJ-guide_heat) < 10 and
+              guide["parents"] == count[home] and guide["vehicles"] == count[hull],
+              label+" release, staging heat, parent and vehicle counts agree with the timed feed")
         # Initial release measured in the parent frame. Matched opposite launch
         # impulses cancel for Gannets. Each red parent has one outboard cluster.
         parent_kick = 0 if hull == "needle" else launch_j/count[home]/mass[home]
@@ -713,21 +756,75 @@ def fleet_flights():
         absolute = f["sum_dv_m_s"]*mass[hull]
         gain = f["sum_gain_J_kg"]*mass[hull]
         brake = f["sum_brake_J_kg"]*mass[hull]
-        correction = bound(f["first_s"], 190)*(1.03*absolute+launch_j)
+        spin_gain = mass[hull]*spin["spin_gain_J_kg_sum"]
+        spin_brake = mass[hull]*spin["spin_brake_J_kg_sum"]
+        # Carry at the end of the short parent track already changes measured
+        # post-release work. The separate cross term below applies at ejection.
+        drift = hypot(190, 2) if hull == "needle" else hypot(52, 41)
+        radius_home = .5*hypot(*(float(ships[home][k]) for k in ("length", "beam", "height")))
+        frame = drift+.008*radius_home
+        # The launch guide uses the parent as its local reaction partner. Count
+        # only the resulting net axial impulse against the distant reference.
+        mismatch = bound(guide["first_move"], 190)
+        correction = mismatch*(1.03*absolute+launch_j)
         correction += recoil(1.03*absolute+launch_j)
-        # Additional 5 m/s on every blue release covers inherited turret motion
-        # relative to its aligned parent. For the red rotating sockets allow 30 m/s.
-        spare = (5. if hull == "needle" else 30.)*launch_j
+        spare = frame*launch_j
+        # Tip attitude h=tau*S(x). |h'| <= 1, total variation of h' = 23/9.
+        # Angular rate and acceleration against virtual time must remain
+        # below 0.28 rad/s and 2 rad/s². Include the parent on both axes.
+        r2 = .25*sum(float(ships[hull][k])**2 for k in ("length", "beam", "height"))
+        turn_factor = mass[hull]*r2*(.28+.008)
+        tip_spin = count[hull]*turn_factor*(.28*23/9+2.1*.12)
+        # I <= mR². Integrating |omega| |alpha| bounds total work in
+        # either direction. Charge it once with no return.
+        tip_rate = turn_factor*(.28*(3.75+10/sqrt(3))/.12+2.1)
         # A 200 km patch bounds tidal acceleration during every fitted exit.
         gravity = mass[hull]*count[hull]*tidal*200e3*40*(f["max_m_s"]+200)
-        gross = launch+kick_energy+spare+1.03*gain+correction+gravity
-        back = .97*brake
+        gross = launch+shuttle+kick_energy+spare+tip_spin+1.03*(gain+spin_gain)+correction+gravity
+        back = shuttle+.97*(brake+spin_brake)
         ledger[hull] = (gross, back)
         rate = launch/(step*count[hull])
+        # Use the feed's independently counted maximum simultaneous stages.
+        # Bound cross terms by parent speed plus reference mismatch, even
+        # when the opposed slots or paired lateral impulses would cancel.
+        concurrency = lambda t: ceil((t+.00008)/(step*count[home]))
+        stack = guide["stack_t"]
+        active_tips = concurrency(.12)
+        force = mass[hull]*(guide["longest_column"]*concurrency(stack)*1.5*guide["stack_speed"]/stack+
+                            guide["axial_concurrent_cap"]*guide["peak_axial_acceleration"]+
+                            guide["merge_concurrent_cap"]*guide["peak_side_acceleration"]+
+                            active_tips*guide["tip_acceleration"])
+        feed_peak = guide["parent_positive_power_bound"]*TW
+        upstream = (force*(frame+mismatch+parent_kick)+active_tips*tip_rate)/(1-loss)
+        # A sum of noncoincident bounds and measured 62.5 ms bins. Include
+        # brake throughput and all craft spinning at their separate maxima.
+        spin_rate = count[hull]/count[home]*mass[hull]*spin["turn_rad_s"]*spin["torque_Nm_kg"]
+        chase = 1.03*(mass[hull]*(f["single_parent_abs_J_kg_s"]+
+                       mismatch*f["single_parent_abs_dv_m_s2"])+spin_rate)/(1-loss)
+        group_peak = feed_peak+upstream+chase
+        group_debit, group_heat = deposit(gross, back, loss)
+        # Red parent totals need not be balanced. Even assigning the entire
+        # flight charge to a single parent tests the allocation conservatively.
+        available = store*bays[home, 8]/bays["sound", 8]
         for name, key, value, units in [
             ("release", "release", launch/TJ, "TJ"),
             ("release per parent", "per_parent", launch/count[home]/TJ, "TJ"),
             ("release mean power", "rate", rate/TW, "TW"),
+            ("merge work in each direction", "merge", merge/TJ, "TJ"),
+            ("terminal work in each direction", "tip", tip/TJ, "TJ"),
+            ("merge and tip heat", "feed_heat", guide_heat/GJ, "GJ"),
+            ("pre-release attitude work ceiling", "tip_spin", tip_spin/GJ, "GJ"),
+            ("peak angular carry at the flight join", "carry", spin["angular_carry_max_m_s"], "m/s"),
+            ("upper speed for release cross term", "frame", frame, "m/s"),
+            ("release cross term", "alignment", spare/TJ, "TJ"),
+            ("post-release spin input", "spin", spin_gain/GJ, "GJ"),
+            ("post-release spin braking", "spin_back", spin_brake/GJ, "GJ"),
+            ("post-release spin convergence", "spin_diff", spin_diff*100, "percent"),
+            ("per-parent onboard positive rate", "feed_peak", feed_peak/TW, "TW"),
+            ("per-parent additional frame and slew rate", "frame_peak", upstream/TW, "TW"),
+            ("per-parent flight throughput allowance", "chase_peak", chase/TW, "TW"),
+            ("per-parent combined launch sizing", "group_peak", group_peak/TW, "TW"),
+            ("upper converter heat at launch sizing", "group_peak_heat", group_peak*loss/GW, "GW"),
             ("uncompensated parent speed", "kick", parent_kick, "m/s"),
             ("maximum ribbon speed", "max", f["max_m_s"], "m/s"),
             ("fitted positive work", "gain", gain/TJ, "TJ"),
@@ -739,11 +836,21 @@ def fleet_flights():
             ("energy returned before losses", "in", back/TJ, "TJ"),
             ("post-release largest one-way work", "one", f["max_gain_J_kg"]*mass[hull]/GJ, "GJ"),
             ("single store at carrier density", "cell", store*bays[hull, 8]/bays["sound", 8]/GJ, "GJ"),
-            ("fleet terminal heat", "fleetheat", loss*(gross/(1-loss)+back)/TJ, "TJ")
+            ("fleet electrical debit", "debit", group_debit/TJ, "TJ"),
+            ("fleet terminal heat", "fleetheat", group_heat/TJ, "TJ")
         ]:
             record("J11", label+" "+name, hull+"_"+key, value, units)
         trial("J11", label+" pays the entire chase in one room 08",
               metrics[hull+"_one"], "GJ", metrics[hull+"_cell"], "No reuse of braking charge at this test")
+        trial("J11", label+" fleet feed and flight without return",
+              gross/(1-loss)/TJ, "TJ", available/TJ, "One parent, reference storage density, capacity test only")
+        trial("J11", label+" fleet flight heat on a single parent",
+              group_heat/TJ, "TJ", bank[home]/TJ, "Includes terminal staging and spin, full return")
+        trial("J11", label+" entire return severed",
+              deposit(gross, back, loss, 0.)[1]/TJ, "TJ", count[home]*bank[home]/TJ,
+              "Dump all braking heat aboard even if all parent banks are free")
+        trial("J11", label+" release and chase per parent",
+              group_peak/TW, "TW", 100., "Stage maxima plus measured flight bins, shared 100 TW design target")
     return ledger
 
 
@@ -774,7 +881,222 @@ def unsampled_bound(head_peak):
     return (translation+rotation+head_peak)/(1-loss)
 
 
+def lighter_shoes():
+    """Replay the 16 independently scheduled Pharos shoes in Stage::lifter.
+
+    During uncoupling, virtual progress a has derivative smoothstep. The
+    carrier is followed at time t-a. After release its orientation freezes
+    and the remaining centre velocity follows one straight line in velocity
+    space, so positive work can be bounded without a long numerical tail.
+    """
+    d = dimensions
+    gap = min(d[k] for k in ("pod_stationary_gap", "pod_launch_gap", "pod_departure_gap", "pod_pair_gap"))
+    m = mass["pod"]
+    pod_r = .5*hypot(*(float(ships["pod"][k]) for k in ("length", "beam", "height")))
+    duration = 1.2
+    peak = dv = cruise = heat = need = extra = disagreement = 0.
+    schedule = []
+    for i in range(16):
+        j, side = i//2, 2*(i%2)-1
+        cue = 267.29+.748*j+.254*side
+        schedule.append(cue)
+        slot = (-1589+303.425*j, -555, 507*side)
+        off = (26*(j-3.5), -128, side*51)
+        far = (-216-12.2*j, 139.9+28*j-(43*max(0, j-3) if side < 0 else 0)-(70 if i==15 else 0), 186.6*side)
+        sample = 6-duration/2
+        advance = 9*(1-exp(-sample/9))
+        lock = cue+duration/2
+        axis, up, *_ = axes(lock)
+        point = combination((1, coast(lock)[0]), (sample, v0), (slot[0], axis), (slot[1], up),
+                            (slot[2], cross(axis, up)), (advance, off), (sample-advance, far))
+        rendered = tuple(1000*d[f"pod_{i}_{k}"] for k in "xyz")
+        disagreement = max(disagreement, norm(sub(point, rendered)))
+        dt, travelled = .005, 0.
+        for k in range(round(duration/dt)+1):
+            u = k*dt/duration
+            rate = u*u*(3-2*u)
+            age = k*dt*u*u*(1-.5*u)
+            fore, up, omega_b = axes(cue+k*dt-age)
+            rx, ry, rz = cross(omega_b, slot)
+            rotation = combination((rx, fore), (ry, up), (rz, cross(fore, up)))
+            relative = add(far, mul(exp(-age/9), sub(off, far)))
+            velocity = combination((1, v0), (1-rate, rotation), (rate, relative))
+            if k:
+                change = norm(sub(velocity, previous))
+                peak = max(peak, change/dt)
+                travelled += change
+            previous = velocity
+        dv = max(dv, travelled)
+        # Bound positive and negative work by their sum, count conversion
+        # loss on all of it, use no braking credit. Reference error is paid
+        # separately from own kinetic work.
+        terminal = add(v0, far)
+        delta = sub(terminal, velocity)
+        fraction = min(1., max(0., -dot(velocity, delta)/dot(delta, delta)))
+        bottom = add(velocity, mul(fraction, delta))
+        kinetic = .5*m*(dot(velocity, velocity)+dot(terminal, terminal)-2*dot(bottom, bottom))
+        cruise = max(cruise, norm(delta)/9)
+        # Body roll through the end of the shot, followed by one arrest.
+        # Two monotone pointing ramps, continuous rates at their joins.
+        p, y, r = radians(31), radians(66), radians(22)
+        pd, yd, rd = p*1.5/4.9, y*1.5/8.32, r*.19
+        variation = 2*(pd+yd)+rd*(.19*87+1)+pd*y+rd*(p+y)
+        rotation = m*pod_r**2*(pd+yd+rd)*variation
+        allowance = m*norm(delta)*bound(cue+duration, 352)+rotation
+        bill = (kinetic+allowance)/(1-loss)
+        need = max(need, bill)
+        heat = max(heat, bill*loss)
+        extra = max(extra, rotation)
+    simultaneous = max(sum(t <= q < t+duration for t in schedule) for q in schedule)
+    areas = {r["hull"]: float(r["area_m2"]) for r in probe("drive/fleet")}
+    ring = areas["pod"]*.90*5e6/m
+    area = 1000.
+    room = {r["quantity"]: float(r["value"]) for r in probe("drive/sizing")}["room03_remaining"]
+    allowance = store*bays["pod", 8]/bays["sound", 8]
+    # The parent fields carry the entire initial effort. No ship torque
+    # from a reaction assumed on an unbudgeted passive rail.
+    rating = area*.9*5e6
+    electrical = area*.9*5e9
+    for name, key, value, unit in [
+        ("Parked lifter to hull lower bound", "pod_fixed", d["pod_stationary_gap"], "m"),
+        ("First two seconds swept gap", "pod_first", d["pod_launch_gap"], "m"),
+        ("Remaining swept gap through 301 s", "pod_more", d["pod_departure_gap"], "m"),
+        ("Lifter pair clearance", "pod_pair", d["pod_pair_gap"], "m"),
+        ("Lifter position agreement six seconds after cue", "pod_check", disagreement, "m"),
+        ("Largest flash to fixed mesh offset", "pod_flash", max(d["pod_flash_0"], d["pod_flash_1"]), "m"),
+        ("Witness separation from other scene boxes", "pod_receipt", d["receipt_witness_gap"], "m"),
+        ("Camera separation from shot 47 bodies", "pod_eye", d["receipt_camera_gap"], "m"),
+        ("Shot 47 smallest box inset at 1920 width", "pod_screen", d["receipt_box_inset"], "px"),
+        ("Shot 47 smallest amber flash inset at 1920 width", "pod_lights", d["receipt_flash_inset"], "px"),
+        ("Largest assisted integrated velocity change", "pod_dv", dv, "m/s"),
+        ("Maximum shoe acceleration in 5 ms replay", "pod_accel", peak, "m/s²"),
+        ("Peak free-flight centre acceleration", "pod_free", cruise, "m/s²"),
+        ("Lifter own ring allocation", "pod_ring", ring, "m/s²"),
+        ("Peak simultaneous shoes", "pod_count", simultaneous, "units"),
+        ("Peak reserved shoe throughput", "pod_power", simultaneous*electrical/TW, "TW"),
+        ("Post-release spin work allowance", "pod_rotation", extra/GJ, "GJ"),
+        ("Post-release work per lifter", "pod_need", need/TJ, "TJ"),
+        ("Lifter storage at reference density", "pod_cell", allowance/TJ, "TJ"),
+        ("Post-release transient heat per lifter", "pod_heat", heat/GJ, "GJ"),
+        ("Lifter heat capacity", "pod_bank", bank["pod"]/GJ, "GJ")
+    ]:
+        record("J11", name, key, value, unit)
+    for name, value, unit, limit, why in [
+        ("Lifters self-launch on own rings", peak, "m/s²", ring, "The heaviest early kick has no parent support"),
+        ("Sixteen launch shoes", 16*area, "t", room, "One tonne per gross square metre from room 03 after steering"),
+        ("Lifter shoe with 4 percent load margin", 1.04*peak*m/1e9, "GN", rating/1e9, "5 MN per active square metre"),
+        ("Unassisted flight after 1.2 seconds", cruise, "m/s²", ring, "Coordinate acceleration of the centre"),
+        ("One lifter powers its own departure trim", need/TJ, "TJ", allowance/TJ, "Ignore all braking credit"),
+        ("One lifter absorbs departure losses", heat/GJ, "GJ", bank["pod"]/GJ, "No cooling credit")
+    ]:
+        trial("J11", name, value, unit, limit, why)
+    check(gap > 0 and disagreement < .03 and 1.04*dv < 235 and cruise < ring < peak < rating/m/1.04 and 16*area < room,
+          "Lifter clearances and the 1.2 s transfer pass with parent support on all sixteen shoes")
+    check(need < allowance and heat < bank["pod"] and rating*(740+bound(267, 275))/(1-loss) < electrical,
+          "Assisted rates, individual post-release work and transient heat fit their allocations")
+    check(d["receipt_frames"] == 216 and min(d[k] for k in
+          ("receipt_witness_gap", "receipt_camera_gap", "receipt_flash_inset")) > 0,
+          "All 216 receipt frames retain positive witness, eye and projected flash margins")
+
+
+def dispatch(gross, back, cover, one_lost, rated_heat):
+    """Charge five alternative steering allocations against the same mission.
+
+    The steering study reports separate positive local work and excess
+    unsigned reference transport in its intact case. For contingencies it
+    publishes debit and loss, an invertible pair at the specified efficiency.
+    """
+    d = {r["quantity"]: float(r["value"]) for r in probe("drive/sizing")}
+    eta = 1-loss
+    shoes = metrics["pod_power"]*TW
+    total = bank["sound"]
+    candidates = [("intact", d["extra_electric_debit"]*PJ, d["extra_converter_heat"]*TJ,
+                   d["bound_pad_force"], d["bound_intake"], d["bound_throughput"]*PW,
+                   d["bound_peak_loss"]*TW)]
+    for row in probe("drive/reserve"):
+        r = {k: float(v) for k, v in row.items() if k != "isolated"}
+        candidates.append((row["isolated"], r["extra_debit_vs_J11_PJ"]*PJ, r["extra_heat_vs_J11_TJ"]*TJ,
+                           r["upper_pad_GN"], r["upper_flux_GW_m2"], r["upper_PW"]*PW, r["upper_heat_TW"]*TW))
+    check(len(candidates) == 5 and len({r[0] for r in candidates}) == 5,
+          "An intact allocation and four distinct single-pad isolation schedules were supplied")
+    worst_heat = worst_debit = worst_rate = worst_waste = worst_load = worst_flux = 0.
+    for name, added, heat, force, flux, rate, waste in candidates:
+        transport = added-heat
+        cycle = (heat-transport*(1/eta-1))/(1/eta-eta)
+        if name == "intact":
+            check(abs(transport-d["extra_unsigned_reference"]*PJ) < 100 and
+                  abs(cycle-d["extra_each_way"]*PJ) < 100,
+                  "Distributed heat and charge invert to the independently reported work in each direction")
+            transport = d["extra_unsigned_reference"]*PJ
+            cycle = d["extra_each_way"]*PJ
+            nominal = (gross+transport+cycle, back+cycle)
+        positive, negative = gross+transport+cycle, back+cycle
+        bill, conversion = deposit(positive, negative, loss)
+        transient = conversion+cover+one_lost
+        bus = rate+shoes
+        handling = waste+loss*shoes
+        if not (min(transport, cycle) >= 0 and positive/eta < store and transient < total and
+                bus < CARRIER_PEAK and handling < rated_heat and force <= 259.2 and flux <= 5.):
+            raise ArithmeticError("Steering isolation failed on "+name)
+        worst_heat = max(worst_heat, transient)
+        worst_debit = max(worst_debit, bill)
+        worst_rate = max(worst_rate, bus)
+        worst_waste = max(worst_waste, handling)
+        worst_load = max(worst_load, force)
+        worst_flux = max(worst_flux, flux)
+        key = "branch_"+name.replace("-", "_minus_").replace("+", "_plus_").lower()
+        for quantity, suffix, value, unit in [
+            ("branch cycle each way", "cycle", cycle/PJ, "PJ"),
+            ("extra reference", "reference", transport/PJ, "PJ"),
+            ("whole debit", "debit", bill/PJ, "PJ"),
+            ("whole heat with a spar off", "heat", transient/TJ, "TJ"),
+            ("gross rate with four shoes", "bus", bus/PW, "PW"),
+            ("peak loss with four shoes", "loss", handling/TW, "TW")
+        ]:
+            record("J11", name+" "+quantity, key+"_"+suffix, value, unit)
+        for label, value, unit, cap, why in [
+            ("gross electrical draw", positive/eta/PJ, "PJ", store/PJ, "Before any recovered charge"),
+            ("net debit", bill/PJ, "PJ", store/PJ, "Reversible branches plus unsigned reference transport"),
+            ("heat and one spar out", transient/TJ, "TJ", total/TJ, "Steering and cooling each lose one channel at most"),
+            ("peak throughput", bus/PW, "PW", CARRIER_PEAK/PW, "Includes simultaneous launch shoe rating"),
+            ("instantaneous converter heat", handling/TW, "TW", rated_heat/TW, "Includes simultaneous launch shoe rating"),
+            ("largest steering pad", force, "GN", 259.2, "Active area times 5 MN per square metre"),
+            ("highest local power density", flux, "GW/m²", 5., "Distributed site bound")
+        ]:
+            trial("J11", "Steering "+name+" "+label, value, unit, cap, why)
+    for name, key, value, unit in [
+        ("Highest resolved drive torque at the knots", "drive_torque", d["peak_torque"], "N m"),
+        ("Largest resolved force at the knots", "drive_force", d["force_peak"], "TN"),
+        ("First positive forward component", "drive_forward", d["first_forward_component"], "s"),
+        ("First positive translation power", "drive_positive", d["first_positive_translation_work"], "s"),
+        ("Maximum nominal pad force", "pad_force", d["peak_pad"], "GN"),
+        ("Single pad peak heat", "local_pad", d["peak_pad_heat"], "GW"),
+        ("Hottest pad quarter-second bridge", "pad_bridge", d["pad_quarter_second_bridge"], "t"),
+        ("Hottest pad total heat", "pad_heat", d["hottest_pad"], "TJ"),
+        ("Whole steering loss already included", "pads", d["four_pad_heat"], "TJ"),
+        ("Nominal electrical increment", "branch_cost", d["extra_electric_debit"], "PJ"),
+        ("Nominal thermal increment", "branch_heat", d["extra_converter_heat"], "TJ"),
+        ("Largest debit among steering contingencies", "outage_cost", worst_debit/PJ, "PJ"),
+        ("Largest heat with one spar off across contingencies", "outage_heat", worst_heat/TJ, "TJ"),
+        ("Largest instantaneous contingency bound", "outage_rate", worst_rate/PW, "PW"),
+        ("Largest contingency loss rate", "outage_loss", worst_waste/TW, "TW"),
+        ("Largest contingency load", "outage_pad", worst_load, "GN"),
+        ("Largest contingency flux", "outage_flux", worst_flux, "GW/m²")
+    ]:
+        record("J11", name, key, value, unit)
+    check(worst_heat < total and worst_rate < CARRIER_PEAK and worst_waste < rated_heat,
+          "The spare replaces each shoulder separately with one cool spar lost, including shoe power")
+    trial("J11", "Sever the hottest pad return after a quarter second", d["hottest_pad"]*1000, "GJ",
+          d["peak_pad_heat"]*.25, "Only a 250 ms local bridge, no transfer to the ship bank")
+    for r in probe("drive/faults"):
+        trial("J11", "Hardware allocation, "+r["case"],
+              max(float(r[x]) for x in ("peak_axial_MN_m2", "peak_pad_MN_m2", "peak_flux_GW_m2"))/5,
+              "rated share", 1., "Largest sampled ratio of applied load or local power to rating")
+    return nominal, d
+
+
 def carrier(flights, rotors):
+    lighter_shoes()
     e = integrate(.025, True)
     coarse = integrate(.05)
     check(abs(e["peak"]/coarse["peak"]-1) < .002 and abs(e["turn_plus"]/coarse["turn_plus"]-1) < .0001,
@@ -792,32 +1114,57 @@ def carrier(flights, rotors):
     pods = count["pod"]*mass["pod"]
     allowance = 100*TJ
     payload_bound = 3*.5*(mass["sound"]-dry)*(.5*hypot(length, width, height)*e["max_omega"])**2
-    pod_bound = pods*(.5*235**2+235*(190+bound(267, 273)))
+    pod_bound = pods*(.5*235**2+235*(191+1800*.08+bound(267, 275)))
     check(payload_bound+pod_bound < allowance, "Allowance covers three payload spin-ups and all sixteen launcher kicks")
     gross = (e["plus"]+e["turn_plus"]+e["upper"]+e["tide"]+e["recoil"]+salvo+slew+allowance)
     back = e["minus"]+e["turn_minus"]+returned+slew-peak_head
-    spending, heat = deposit(gross, back, loss)
     cover = (shield_end-shield_start)*field_heat
     cold = metrics["cool"]*GW
     damaged = metrics["damaged"]*GW
+    twice = metrics["two_spars"]*GW
+    rated_heat = 9*TW
+    # The independent allocation solver uses these common-converter
+    # subtotals as its starting point. Do not add the pads recursively.
+    common_debit, common_heat = deposit(gross, back, loss)
+    common_rate = e["peak"]+metrics["head_peak"]*TW/(1-loss)
+    common_ceiling = unsampled_bound(metrics["head_peak"]*TW)
+    common_sum = common_heat+cover+307*max(0., idle+external_heat-cold)
+    for name, key, value, unit_name in [
+        ("Common converter gross before steering", "gross", gross/PJ, "PJ"),
+        ("Common converter return before steering", "regen", back/PJ, "PJ"),
+        ("Common converter debit before steering", "common_cost", common_debit/PJ, "PJ"),
+        ("Common converter plus service heat before steering", "combined", common_sum/TJ, "TJ"),
+        ("Common converter sample with bearing drives", "common_rate", common_rate/PW, "PW"),
+        ("Common converter analytic bound", "common_bound", common_ceiling/PW, "PW")
+    ]:
+        record("J11", name, key, value, unit_name)
+    (gross, back), drive = dispatch(gross, back, cover, 307*max(0., idle+external_heat-damaged), rated_heat)
+    spending, heat = deposit(gross, back, loss)
+    check(abs((spending-common_debit)/PJ-metrics["branch_cost"]) < 1e-10 and
+          abs((heat-common_heat)/TJ-metrics["branch_heat"]) < 1e-9,
+          "Independent steering power and thermal additions are charged exactly once")
     # No credit for unused steady-state rejection before heat arrives.
     full_heat = heat+cover+307*max(0, idle+external_heat-cold)
     one_lost = heat+cover+307*max(0, idle+external_heat-damaged)
+    two_lost = heat+cover+307*max(0, idle+external_heat-twice)
     thrust = norm(mul(dry, sub(v3, v0)))
-    pulse_peak = e["peak"]+metrics["head_peak"]*TW/(1-loss)
-    analytic = unsampled_bound(metrics["head_peak"]*TW)
+    pulse_peak = drive["total_peak_electric"]*PW
+    thermal_peak = drive["total_peak_thermal"]*TW
+    analytic = metrics["branch_intact_bus"]*PW
+    thermal_ceiling = metrics["branch_intact_loss"]*TW
+    check(abs(drive["peak_torque"]/e["max_torque"]-1) < .01 and abs(drive["force_peak"]*1e12/e["max_force"]-1) < .01,
+          "Resolved force and torque at the knots agree with the independent 25 ms replay within one percent")
     fwd, up, *_ = attitude(307)
     tag = combination((4114, fwd), (121, up), (510, cross(fwd, up)), (1, sub(p3, MOUTH)))
     depth = -dot(tag, COLD)
     offset = norm(cross(tag, COLD))
     force = e["max_force"]
-    rated_heat = 9*TW
-    launch_peak = (metrics["needle_peak"]+2.1*metrics["needle_rate"])*TW
+    launch_peak = metrics["needle_group_peak"]*TW
     # Test a recovery failure without quietly converting energy into nothing.
     lo, hi = 0., .1
     for _ in range(60):
         mid = (lo+hi)/2
-        if deposit(gross, back, mid)[1]+cover < bank["sound"]:
+        if deposit(gross, back, mid)[1]+full_heat-heat < bank["sound"]:
             lo = mid
         else:
             hi = mid
@@ -870,26 +1217,30 @@ def carrier(flights, rotors):
         ("Departure and attached mass allowance", "extra", allowance/TJ, "TJ"),
         ("Allowable pod release envelope", "pod_cost", pod_bound/TJ, "TJ"),
         ("Three attached payload spin-ups", "attachment", payload_bound/TJ, "TJ"),
-        ("Input envelope before losses", "gross", gross/PJ, "PJ"),
-        ("Braking before losses", "regen", back/PJ, "PJ"),
+        ("Installed input before losses", "installed_gross", gross/PJ, "PJ"),
+        ("Installed return before losses", "installed_brake", back/PJ, "PJ"),
         ("Debit after both directions", "debit", spending/PJ, "PJ"),
         ("Unspent charge lower bound", "residual", (store-spending)/PJ, "PJ"),
-        ("Peak electrical including projector slew", "peak", pulse_peak/PW, "PW"),
-        ("Analytic upper power bound over the burn", "analytic", analytic/PW, "PW"),
-        ("Peak clock", "peak_time", e["peak_t"], "s"),
+        ("Sampled steering throughput including projector slew", "peak", pulse_peak/PW, "PW"),
+        ("Continuous throughput bound with four simultaneous shoes", "analytic", analytic/PW, "PW"),
+        ("Common converter peak clock", "peak_time", e["peak_t"], "s"),
         ("Converter and return heat", "waste", heat/TJ, "TJ"),
         ("Six-root transient heat", "cover", cover/TJ, "TJ"),
-        ("Combined pulse and service heat", "combined", full_heat/TJ, "TJ"),
+        ("Installed pulse and service heat", "installed_heat", full_heat/TJ, "TJ"),
         ("One spar isolated from T+0", "hurt", one_lost/TJ, "TJ"),
+        ("Two spars isolated from T+0", "hurt_twice", two_lost/TJ, "TJ"),
         ("Thermal margin when intact", "margin", (bank["sound"]-full_heat)/TJ, "TJ"),
-        ("Largest loss fraction supported", "threshold", lo, "fraction"),
+        ("Largest loss fraction by integrated heat", "threshold", lo, "fraction"),
+        ("Largest loss fraction by instantaneous heat bound", "rate_threshold",
+         rated_heat/(rated_heat+analytic*(1-loss)), "fraction"),
         ("Minimum return path operating", "recovery", 1-(bank["sound"]-full_heat)/back/(1-loss), "fraction"),
-        ("Peak converter heating", "peak_heat", pulse_peak*loss/TW, "TW"),
-        ("Peak specific heating across active thermal bank", "Kdot", pulse_peak*loss/(bays["sound", 9]*active*cp), "K/s"),
+        ("Sampled converter heating on the installed drive", "peak_heat", thermal_peak/TW, "TW"),
+        ("Continuous heating bound including all shoes", "bound_heat", thermal_ceiling/TW, "TW"),
+        ("Sampled bulk heating rate", "Kdot", thermal_peak/(bays["sound", 9]*active*cp), "K/s"),
         ("Throughput demanded of storage mass", "spec_peak", pulse_peak/bays["sound", 8]/1e6, "MW/kg"),
-        ("Quarter second transient heat bridge", "bridge", .25*pulse_peak*loss/TJ, "TJ"),
+        ("Quarter second bridge at continuous bound", "bridge", .25*thermal_ceiling/TJ, "TJ"),
         ("Minimum coverage of active buffer", "available", full_heat/bank["sound"], "fraction"),
-        ("One spar recovery time remaining", "after_spar", (bank["sound"]-one_lost)/(idle+external_heat-damaged), "s")
+        ("One spar idle rejection margin", "after_spar", (damaged-idle-external_heat)/GW, "GW")
     ]:
         record("J11", name, key, value, units)
     for label, x, units, cap, why in [
@@ -897,36 +1248,51 @@ def carrier(flights, rotors):
         ("Continuous supply for turn", metrics["delta"]*1000, "TJ", metrics["only_plant"], "Ignore peak shape for this test"),
         ("A second full reactor for turn", metrics["delta"]*1000, "TJ", metrics["double_energy"], "Both run flat out"),
         ("Continuous services and all six roots", (baseline+field_power)/TW, "TW", rated/TW, "Independent of the impulse path"),
-        ("Peak bus with all bearing drives", pulse_peak/PW, "PW", CARRIER_PEAK/PW, "25 ms turn step"),
-        ("Peak thermal handling", pulse_peak*loss/TW, "TW", rated_heat/TW, "Distributed heat delivery is an assumption"),
+        ("Peak bus with all bearing drives", pulse_peak/PW, "PW", CARRIER_PEAK/PW, "25 ms turn step and one-sided knots"),
+        ("Peak thermal handling", thermal_peak/TW, "TW", rated_heat/TW, "Distributed heat delivery is an assumption"),
         ("Continuous analytic rate envelope", analytic/PW, "PW", CARRIER_PEAK/PW, "No dependence on sampled peak"),
-        ("Continuous analytic thermal envelope", analytic*loss/TW, "TW", rated_heat/TW, "No dependence on sampled peak"),
+        ("Continuous thermal envelope", thermal_ceiling/TW, "TW", rated_heat/TW, "Includes four overlapping launch shoes"),
         ("Put the tab 200 m further outboard", offset+200, "m", 780., "Ordinary alignment still matters"),
         ("One cold bank inaccessible", full_heat/TJ, "TJ", .75*bank["sound"]/TJ, "75 percent of otherwise active mass"),
         ("One spar isolated for 307 s", one_lost/TJ, "TJ", bank["sound"]/TJ, "No material detached"),
+        ("Two spars isolated for 307 s", two_lost/TJ, "TJ", bank["sound"]/TJ, "Twice the largest single loss"),
         ("Sail completely dark until latch", (heat+cover+307*(idle+external_heat))/TJ, "TJ", bank["sound"]/TJ, "Start with a cold bank"),
         ("One spare ship for power", full_heat/TJ, "TJ", bank["sound"]/TJ, "Extra energy does not cool the first ship"),
         ("Carrier and Edda badly matched", (spending+250*e["j"]/(1-loss))/PJ, "PJ", store/PJ, "250 m/s adverse extra mismatch along the impulse path"),
-        ("Initial Gannet release plus chase", launch_peak/TW, "TW", 100., "Binned positive work and twice the release mean, excluding the frame margin"),
+        ("Initial Gannet release plus chase and steering heads", (launch_peak+metrics["head_peak"]*TW/(1-loss))/TW,
+         "TW", 100., "Includes movement of parent, attitude and frame allowances"),
         ("Carrier retains one fighter at the dry check", mass["needle"]/1000, "t", dry*1e-9, "Prior to capture a mass error of 60 t is too large"),
     ]:
         trial("J11", label, x, units, cap, why)
-    sweep = [["one_way_loss_pct", "energy_PJ", "charge_left_PJ", "converter_TJ", "total_TJ", "one_spar_TJ", "fits_intact", "fits_one_spar"]]
+    sweep = [["one_way_loss_pct", "energy_PJ", "charge_left_PJ", "converter_TJ", "total_TJ", "one_spar_TJ",
+              "fits_intact", "fits_one_spar", "two_spars_TJ", "upper_throughput_PW", "upper_loss_TW", "fits_both_rate_limits"]]
     for i in range(101):
         f = i/10000
         cost, q = deposit(gross, back, f)
         normal, partial = full_heat+q-heat, one_lost+q-heat
+        rate = analytic*(1-loss)/(1-f)
         sweep.append([i/100, cost/PJ, (store-cost)/PJ, q/TJ, normal/TJ, partial/TJ,
-                      int(normal < bank["sound"]), int(partial < bank["sound"])])
+                      int(normal < bank["sound"]), int(partial < bank["sound"]), (two_lost+q-heat)/TJ,
+                      rate/PW, rate*f/TW, int(rate <= CARRIER_PEAK and rate*f <= rated_heat)])
         if i in [30, 35, 40, 45, 50, 100]:
             trial("J11", f"{i/100:.2f}% one-way loss", normal/TJ, "TJ", bank["sound"]/TJ, "All brake paths operating")
     for r in [1., .98, .95, 0.]:
-        q = deposit(gross, back, loss, r)[1]+cover
+        q = deposit(gross, back, loss, r)[1]+full_heat-heat
         trial("J11", f"{100*r:g}% of braking work reaches converter", q/TJ, "TJ", bank["sound"]/TJ, "Balance becomes heat on board")
+    for extra in (.0005, .001, .005):
+        f = 1-(1-loss)*(1-extra)
+        q = deposit(gross, back, f)[1]+full_heat-heat
+        trial("J11", f"Additional {extra*100:g}% distribution loss each way", q/TJ, "TJ", bank["sound"]/TJ,
+              "Extra serial stage beyond the stipulated end-to-end efficiency")
+    for label, term in [("merge and tip", (metrics["needle_merge"]+metrics["needle_tip"])*TJ),
+                        ("steering", metrics["branch_intact_cycle"]*PJ),
+                        ("Gannet chase", (metrics["needle_in"]-metrics["needle_merge"]-metrics["needle_tip"])*TJ)]:
+        trial("J11", "Sever the "+label+" recovery path", (full_heat+term*(1-loss))/TJ, "TJ", bank["sound"]/TJ,
+              "Heat stays aboard while every other return works")
     output("loss", sweep)
     check(0 < spending < store < charge_time*charge_power*charge_eta, "The three-day electrical dock feed fills the pulse store")
     check(gross/(1-loss) < store and pulse_peak < analytic < CARRIER_PEAK, "The turn fits both the 24 PJ store and 3 PW bus")
-    check(full_heat < one_lost < bank["sound"] and analytic*loss < rated_heat,
+    check(full_heat <= one_lost < bank["sound"] and thermal_ceiling < rated_heat,
           "The active heat bank retains a finite margin after isolating the worst spar")
     check(dry == mass["ark"]*count["ark"] and mass["needle"] > dry/1e6,
           "Dry registered frame is one booked batch and one fighter exceeds trim")
@@ -954,12 +1320,40 @@ def crossing():
     spin = .021
     wall = spin*spin*outer
     radial = [hypot(y-GATE[1], z-GATE[2]) for _, y, z in ARKS]
+    # The baffles slide along the six parallel axial slots in each cassette.
+    # Account for full registered rectangles, including their tapered voids.
+    # The material loading is an explicit production assumption.
+    widths = [508., 1020., 1528., 2031., 2541., 3049.]
+    loading = 4.   # kg per projected square metre of bounding rectangle
+    plates = [(loading*1969.*width, 12730-(j+.5)*1944,
+               322.81+.056*j-(318.26+.024*(k%6)+.088*j))
+              for k in range(24) for j, width in enumerate(widths)]
+    panel_mass = sum(m for m, _, _ in plates)
+    # Max derivative of smoothstep is 3/2. Max |s' s''| is 2 sqrt(3).
+    outward = sum(.5*m*(1.5*r/dt)**2 for m, r, dt in plates)
+    outward_rate = sum(2*sqrt(3)*m*r*r/dt**3 for m, r, dt in plates)/(1-loss)
+    panel_v = max(1.5*r/dt for _, r, dt in plates)
+    panel_a = max(6*r/dt**2 for _, r, dt in plates)
+    panel_force = max(m*6*r/dt**2 for m, r, dt in plates)
+    panel_cost, panel_heat = deposit(outward, outward, loss)
+    parked = d["slat_checked"]
+    lateral = 1000*d["slat_inner"]-max(radial)-domain
+    baffle_face = 1000*d["slat_front"]
+    ahead = GATE[0]-baffle_face-domain-1000*d["slat_leading_ark_x"]
+    separation = 1000*d["slat_rear"]-half_gate
+    lamp_margin = 1000*(d["slat_inner"]-d["lamp_radius"])
+    check(d["slat_count"] == len(plates) and parked >= 322.81+.056*5 and
+          abs(ark(parked, 0)[0]-1000*d["slat_leading_ark_x"]) < .03 and
+          min(separation, ahead, lateral, d["slat_layer_gap"], d["slat_sector_margin"]) > 0,
+          "All 144 optical leaves park clear before the first translated passenger region arrives")
+    check(d["lamp_front_gap"] > 0 and lamp_margin > 0 and d["lamp_depth"] < d["slat_rear"],
+          "Each of the eight field lights lies ahead of the tower face and behind the parked baffles")
     min_lateral = min(hypot(ARKS[i][1]-ARKS[j][1], ARKS[i][2]-ARKS[j][2]) for i in range(3) for j in range(i))
     tails = []
     gaps = []
     rows = [["berth", "axis_distance_m", "domain_radius_m", "clearance_m", "nose_at_near_face_s",
              "centre_at_plane_s", "tail_at_plane_s", "tail_speed_m_s", "tail_clear_of_far_face_s",
-             "energy_through_plane_PJ", "coordinate_peak_m_s2"]]
+             "energy_through_plane_PJ", "coordinate_peak_m_s2", "nose_at_baffles_s", "field_at_baffles_s"]]
     for j in range(3):
         a = when(j, GATE[0]-half_gate-length_ark)
         b = when(j, GATE[0])
@@ -969,7 +1363,8 @@ def crossing():
         gaps.append(inner-radial[j]-domain)
         gain = .5*mass["ark"]*(u*u-208**2)
         tails.append(gain)
-        rows.append([j+1, radial[j], domain, gaps[-1], a, b, tail, u, far, gain/PJ, ark(322, j)[2]])
+        rows.append([j+1, radial[j], domain, gaps[-1], a, b, tail, u, far, gain/PJ, ark(322, j)[2],
+                     when(j, GATE[0]-baffle_face-length_ark), when(j, GATE[0]-baffle_face-domain)])
         check(far < 332, f"Berth {j+1} clears the full gate by 332 s")
     output("berths", rows)
     # A top-envelope exercise. Keep paying to accelerate the entire train until
@@ -995,8 +1390,30 @@ def crossing():
     # Hold a separate control margin. Auxiliary energy mostly returns to the
     # matched endpoint. Its local loss must also fit, never silently discarded.
     hot = heat+loss*(reverse+held)+.10*aux
+    # No credit for recovered leaf kinetic energy in supply sizing.
+    # Reserve independent control draw over the interval 212..332. The
+    # carrier return has its own path and does not backfeed the passenger bus.
+    controls = (aux-outward/(1-loss))/120
+    early = (force*(max(ark(parked, j)[1] for j in range(3))+v_match))/(1-loss)
+    opening_rate = early+outward_rate+controls
+    system_rate = max(opening_rate, gate_peak+controls)
     delivered = 1.90*TW*charge_eta*charge_time
     arrival = .5*dry*(v*v-1597**2)
+    # Shot 46 is at the other end of a cut. The two ports have distinct
+    # local clocks. Use a 6.5 s matched approach at Sirius before that shot.
+    # Constant deceleration is the limiting idealisation, as in the outbound
+    # stroke. It does not obtain this energy from the source's charge.
+    arrival_time = 6.5
+    arrival_a = (v-1597)/arrival_time
+    arrival_peak = dry*v*arrival_a
+    receive = [(-550.,171.,-771.), (-2280.,-1260.,2330.), (-4010.,3084.,-3801.)]
+    receive_rim = inner-max(hypot(y,z) for _,y,z in receive)-domain
+    receive_pair = min(norm(sub(p, q)) for i,p in enumerate(receive) for q in receive[:i])-2*domain
+    receive_lateral = min(hypot(p[1]-q[1], p[2]-q[2])
+                          for i,p in enumerate(receive) for q in receive[:i])-2*domain
+    # The gate is assigned the same local limits as the emitters on the ship.
+    # Available gross area is a required allocation, not a measured footprint.
+    terminal_area = max(force/5e6, system_rate/5e9)/.90
     center_gradient = tidal_spec*radius_ark
     differential = center_gradient+wall
     for name, key, value, unit_name in [
@@ -1008,6 +1425,26 @@ def crossing():
         ("Domain radius", "region", domain, "m"),
         ("Minimum inner radius of gate", "opening", inner, "m"),
         ("Closest approach to gate material", "gap", min(gaps), "m"),
+        ("Moving baffle mass at four kg per square metre", "leaf_mass", panel_mass/Mt, "Mt"),
+        ("Baffle maximum speed", "leaf_speed", panel_v, "m/s"),
+        ("Baffle maximum coordinate acceleration", "leaf_accel", panel_a, "m/s²"),
+        ("Largest radial load on a single baffle", "leaf_force", panel_force/1e9, "GN"),
+        ("Baffle positive and negative work each", "leaf_work", outward/PJ, "PJ"),
+        ("Reserved baffle supply before return", "leaf_supply", outward/(1-loss)/PJ, "PJ"),
+        ("Baffle net debit", "leaf_cost", panel_cost/TJ, "TJ"),
+        ("Baffle heating already in auxiliary allowance", "leaf_heat", panel_heat/TJ, "TJ"),
+        ("Baffle aggregate absolute electrical rate", "leaf_rate", outward_rate/PW, "PW"),
+        ("Control rate left from the same allocation", "controls", controls/TW, "TW"),
+        ("Pulse plus baffles at opening", "opening_rate", opening_rate/PW, "PW"),
+        ("Staged rate ceiling including controls", "system_rate", system_rate/PW, "PW"),
+        ("Minimum axial margin at checked parking time", "leaf_ahead", ahead, "m"),
+        ("Minimum parked radial margin to translation cells", "leaf_gap", lateral, "m"),
+        ("Opening lead before first translated region", "leaf_lead", rows[1][-1]-parked, "s"),
+        ("Gap from rear baffle plane to first station metal", "leaf_standoff", separation, "m"),
+        ("Axial gap between moving layers", "leaf_layer", d["slat_layer_gap"], "m"),
+        ("Minimum sector half-gap normal to fold", "leaf_wedge", d["slat_sector_margin"]*1000, "mm"),
+        ("Parked radial light clearance", "lamp_gap", lamp_margin, "m"),
+        ("Projected light clearance ahead of tower", "lamp_face", d["lamp_front_gap"], "m"),
         ("Minimum distance between domain surfaces", "domain_gap", min_lateral-2*domain, "m"),
         ("Residual acceleration from gradient", "gradient", center_gradient, "m/s²"),
         ("Residual acceleration from main hull spin", "spin", wall, "m/s²"),
@@ -1040,6 +1477,14 @@ def crossing():
         ("Arrival-side braking", "arrival", arrival/PJ, "PJ"),
         ("Arrival-side recovered", "arrival_kept", arrival*(1-loss)/PJ, "PJ"),
         ("Arrival-side brake heat", "arrival_hot", arrival*loss/PJ, "PJ"),
+        ("Receiver approach duration", "arrival_duration", arrival_time, "s"),
+        ("Receiver approach coordinate deceleration", "arrival_a", arrival_a, "m/s²"),
+        ("Receiver approach affected length", "arrival_distance", (v+1597)*arrival_time/2, "m"),
+        ("Receiver peak regenerative power", "arrival_peak", arrival_peak/PW, "PW"),
+        ("Receiver physical rim margin", "arrival_rim", receive_rim, "m"),
+        ("Receiver separation with longitudinal stagger", "arrival_pair", receive_pair, "m"),
+        ("Receiver separation without stagger", "arrival_lateral", receive_lateral, "m"),
+        ("Gross gate conversion footprint required", "terminal_area", terminal_area/1e6, "km²"),
         ("Peak electrical heat transfer at departure", "gate_heat_rate", gate_peak*loss/TW, "TW")
     ]:
         record("J11", name, key, value, unit_name)
@@ -1053,14 +1498,31 @@ def crossing():
         ("Two pressure regions touch", 2*domain, "m", min_lateral, "Passing means separated even at equal longitudinal pose"),
         ("Hold station without an external impulse partner", j_total/mass["gate"], "m/s", .1, "Illustrative drift tolerance"),
         ("Pulse work including abnormal quarantine", total/PJ, "PJ", GATE_STORE/PJ, "Includes auxiliary allowance but no recovered carrier energy"),
+        ("Parked aperture", max(radial)+domain, "m", d["slat_inner"]*1000, "Includes all baffle triangles"),
+        ("Baffles at 10 kg per square metre", outward*10/loading/(1-loss)/PJ, "PJ", aux/PJ, "Entire auxiliary charge, no braking credit"),
+        ("Baffles without braking recovery", (panel_heat+outward*(1-loss))/PJ, "PJ", .1*aux/PJ, "No other controls using the thermal reserve"),
+        ("Passenger pulse plus controls", system_rate/PW, "PW", GATE_PEAK/PW, "Stage the baffle opening before passenger peak"),
+        ("Quench an untouched store and carrier in 0.1 seconds", reverse/.1/PW, "PW", GATE_PEAK/PW, "Immediate capture does not require immediate stopping"),
+        ("Quench over ten seconds after receipt", reverse/10/PW, "PW", GATE_PEAK/PW, "An independent matched sink and a flat transfer are required"),
+        ("Dump the remaining carrier allocation at capture", metrics["residual"], "PJ", bank["gate"]/PJ, "Even if the whole gate bank were free"),
         ("Deliver same electrical pulse through a 60 PW terminal", gate_peak/PW, "PW", 60., "Increasing total stored energy alone fails"),
         ("Arrival braking into empty storage", arrival*(1-loss)/PJ, "PJ", 400., "Matched local endpoint references assumed"),
+        ("Receiver brakes the three regions in one second", arrival/PW, "PW", GATE_PEAK/PW, "Even the average rate fails"),
+        ("Receiver with a 6.5 second approach", arrival_peak/PW, "PW", GATE_PEAK/PW, "Invisible time at the cut to Sirius"),
+        ("Receiver discards longitudinal stagger", 2*domain, "m", 2*domain+receive_lateral, "Measure centre separation in three dimensions"),
+        ("Receiver keeps longitudinal stagger", 2*domain, "m", 2*domain+receive_pair, "All three have the same outgoing velocity"),
+        ("Gate hardware allowance", terminal_area, "t", bays["gate", 4]/1000, "One tonne per square metre of gross footprint"),
         ("Additional 10 km/s uncompensated velocity from rest", .5*dry*1e8/PJ, "PJ", GATE_STORE/PJ, "Even before the passenger pulse"),
     ]:
         trial("J11", name, x, label, upper, why)
     check(0 < radius_ark < domain < inner-max(radial) and min_lateral > 2*domain, "Three rotating pressure envelopes fit without overlap")
     check(differential < pressure and 2*center_gradient+wall > pressure, "A doubled gradient fails the stipulated cell limit")
-    check(total < GATE_STORE < delivered and gate_peak < GATE_PEAK and hot < bank["gate"], "Station pulse clears capacity, thermal bank and rate limits")
+    check(panel_mass < bays["gate", 12] and panel_heat < .10*aux and controls > 0,
+          "The reserved gate baffle mass, work and heating fit the existing allocation")
+    check(receive_lateral < 0 < min(receive_pair, receive_rim) and arrival_a < 386 and arrival_peak < GATE_PEAK
+          and arrival*loss < bank["gate"] and arrival*(1-loss) < 400*PJ,
+          "The receiving stroke fits a second terminal and needs the longitudinal separation in shot 46")
+    check(total < GATE_STORE < delivered and system_rate < GATE_PEAK and hot < bank["gate"], "Station pulse clears capacity, thermal bank and rate limits")
 
 
 def generate():
@@ -1074,6 +1536,21 @@ def generate():
     flights = fleet_flights()
     carrier(flights, rotors)
     crossing()
+    # Drive/forces publishes signed work and absolute branch ratings. Remove
+    # local braking from the latter to recover the simultaneous positive draw.
+    rates = {}
+    for r in probe("drive/forces"):
+        t = float(r["second"])
+        rates[t] = rates.get(t, 0.)+float(r["absolute_electrical_TW"])*TW
+        rates[t] -= max(0., -float(r["local_work_TW"])*TW)/(1-loss)
+    samples = []
+    for t, w in sorted(rates.items()):
+        p, v = coast(t)
+        tide = dry*tidal*norm(p)*(norm(v)+norm(match(t,p))) if t >= 279 else 0.
+        w += (metrics["head_peak"]*TW+tide)/(1-loss)
+        samples.append([t, round(w/PW, 8)])
+    check(abs(max(r[1] for r in samples)-metrics["peak"]) < 1e-6,
+          "The 15 published force allocations recover the simultaneous positive draw at latch")
     output("results", [results[0]]+sorted(results[1:], key=lambda x: x[0]))
     output("alternatives", [tests[0]]+sorted(tests[1:], key=lambda x: x[0]))
     files["checks.txt"] = "".join("PASS  "+s+"\n" for s in verification)
@@ -1081,12 +1558,18 @@ def generate():
     chart = [[float(r["second"]), round(float(r["pulse_PW"]), 7)]
              for r in csv.DictReader(io.StringIO(files["turn.csv"])) if float(r["second"]) >= 260]
     keys = ("sound_bank threshold cover gross regen cool damaged idle_area fitted_low peak analytic "
+            "installed_gross installed_brake installed_heat debit rate_threshold "
             "sweep strip growth pair foundry impact taper gate_face station bystander held_distance "
             "sep angle dark umbra shadow_time ring speed bound extreme opening ark_peak gate_cost "
             "gravity real_peak wet_g gate_sink gate_heat").split()
     packed = {
         "m": {k: round(metrics[k], 10) for k in keys},
         "chart": chart, "yaw50": dimensions["aft_narrow"],
+        "points": samples, "dispatch": [
+            [label]+[round(metrics["branch_"+key+"_"+suffix], 10) for suffix in ("cycle", "reference", "bus")]
+            for label, key in [("All four active", "intact"), ("Aft −Z isolated", "aft_minus_z"),
+                               ("Aft +Z isolated", "aft_plus_z"), ("Fore −Z isolated", "fore_minus_z"),
+                               ("Fore +Z isolated", "fore_plus_z")]],
         "idle": (idle+external_heat)/GW, "g": g,
         "centres": [[z-GATE[2], y-GATE[1]] for _, y, z in ARKS]
     }
@@ -1112,9 +1595,9 @@ def main():
             target.write_text(data, encoding="utf-8")
     print(f"{len(verification)} checks passed, {len(results)-1} measured or calculated values, {len(tests)-1} trials")
     print("Carrier %.3f PJ of 24, %.2f TJ of %.2f, peak %.3f PW" %
-          (metrics["debit"], metrics["combined"], metrics["sound_bank"], metrics["peak"]))
+          (metrics["debit"], metrics["installed_heat"], metrics["sound_bank"], metrics["peak"]))
     print("Terminal %.3f PJ of 440, heat %.3f PJ of %.3f, peak %.3f PW" %
-          (metrics["gate_cost"], metrics["gate_heat"], metrics["gate_sink"], metrics["ark_peak"]))
+          (metrics["gate_cost"], metrics["gate_heat"], metrics["gate_sink"], metrics["system_rate"]))
 
 
 if __name__ == "__main__":

@@ -24,10 +24,10 @@ I tested the harder proposal, doubling the face area of an existing head. In [th
 
 | Aft pair | Projected reach | Result |
 |---|---:|---|
-| Installed, ±0.85 rad | 268.31 m | At most 1.380 times the face area inside the strip |
-| Double the area, same traverse | 379.45 m | Exceeds the strip |
-| Double the area, ±0.50 rad | 276.53 m | Fits, sacrificing 41.2% of angular range |
-| Double linear size, ±0.50 rad | 391.08 m | Exceeds the strip again |
+| Installed, ±0.85 rad | 269.40 m | At most 1.368 times the face area inside the strip |
+| Double the area, same traverse | 380.99 m | Exceeds the strip |
+| Double the area, ±0.50 rad | 276.58 m | Fits, sacrificing 41.2% of angular range |
+| Double linear size, ±0.50 rad | 391.14 m | Exceeds the strip again |
 
 Assume 60% of room 22 belongs to heads and the rest to their fixed supports. Divide that share in proportion to the cubes of the eight scales. Geometrically similar heads at twice the area cost 2√2 times the original mass. **The smaller refit works.** Its 774,058 extra tonnes fit the 1,349,262 t foundry allocation. Enlarging all six moving heads costs 1,386,795 t before structural changes. A lighter support design could change that result. Doubling the arms' area alone supplies neither an extra reference nor a second exit for trapped heat.
 
@@ -41,27 +41,29 @@ Closing a hole only re-establishes field continuity. Receiver hardware takes the
 
 ### First test the whole ship
 
-The 2300 [design line](../log/designs.csv) gives 200 GW standing waste at 1,320 K. For emissivity 0.88 the outward net flux to 3 K is εσ(T⁴ − 3⁴), about 151.5 kW/m². Required direct area is **1.3202 km²**. I cast cosine-weighted rays from the highest-detail models. A ray counts only if it misses the same ship out to 20 km. Each louver credits either its top or the exposed backing once. A slat credits both broad faces, its long edges and its inboard end. The actuated cap and unmarked iron grilles receive zero credit. The cold backing colors in the beauty pass are artistic materials. The calculation assumes the counted surfaces are coupled to the hot circuit and coated to the same emissivity.
+The 2300 [design line](../log/designs.csv) gives 200 GW standing waste at 1,320 K. With emissivity 0.88 the net flux to 3 K is εσ(T⁴ − 3⁴), about 151.5 kW/m². Required direct area is **1.3202 km²**.
 
-| Survey of the parent model | Gross area | Mean direct area |
+Two tests must pass at each sampled point on the high-detail model. A short reverse ray must encounter solid backing within 2 cm of the designed surface. A second ray, drawn from a cosine distribution across the outward hemisphere, must miss the ship for 20 km. Each louver counts its top or its exposed backing once. Each slat contributes its broad faces, long edges and inboard end. The operating assumption is a common hot coating on these surfaces. The end actuators and four iron shoulder grilles have no cooling credit.
+
+| Survey | Gross area | Mean direct area |
 |---|---:|---:|
-| Both broad faces of 48 slats | 1.7425 km² | 0.6840 km² |
-| Narrow slat walls and ends | 0.7407 km² | 0.2388 km² |
-| Two aft radiator grilles | 0.8775 km² | 0.5296 km² |
-| Total credited | 3.3606 km² | 1.4525 km² |
-| Four iron shoulder grilles excluded from the sum | 0.4261 km² | 0.3377 km² |
-| Weir's ten upper rectangles, separate hull | 0.2280 km² | 0.1636 km² |
+| Both broad faces of 48 slats | 1.7425 km² | 1.1730 km² |
+| Narrow slat walls and ends | 0.7407 km² | 0.2321 km² |
+| Two aft radiator grilles | 0.8775 km² | 0.6729 km² |
+| Sounding total credited | 3.3606 km² | 2.0780 km² |
+| Four excluded grilles | 0.4261 km² | 0.1692 km² |
+| Weir's ten upper rectangles, separate hull | 0.2280 km² | 0.1718 km² |
 
-The broad faces return 39.26% direct visibility. They would need 75.77% on their own. The base [survey](areas.csv) uses 3,997,696 samples across the two hulls, two independent seeds and four clocks. [Each bank](radiation.csv) uses the lowest clock mean minus three estimated sampling errors. Errors are independent Bernoulli variances within each surface, weighted by area and combined in quadrature. This allowance addresses sampling noise. Unknown coatings, changing temperatures, nearby traffic and multiple reflections remain systematics. Internal re-emission is given no additional credit.
+The broad faces return 67.32% direct visibility. They would need 75.76% on their own. The [base survey](areas.csv) uses 3,997,696 samples across the two hulls, two independent seeds and four clocks. The [fitted survey](fitted.csv) adds all 48 separate lips and all 16 attached or departing lighters, using 5,849,088 samples at seven clocks. Across both surveys 17 samples fail the backing test and contribute zero. [Each bank](radiation.csv) uses the lowest clock mean minus three estimated standard errors. The variance of each sampled fraction is weighted by the square of its surface area. These allowances cover sampling noise. Unknown coatings, temperatures, nearby traffic and multiple reflections remain uncertain. No internal re-emission credit is taken.
 
-The parent-only minimum after the sampling allowance is 1.4451 km² or 218.93 GW. A second [fitted survey](fitted.csv) adds all 48 separate shutter leaves and 16 attached or departing lighters, with 5,849,088 more rays at seven clocks including a launch and two lighter releases. It keeps the leaves fitted even in distant shots where the film omits them. The working figure falls to **1.4371 km² or 217.71 GW**. [Isolating the worst spar](spars.csv) subtracts its full upper contribution of 0.26545 km² to give 177.49 GW. Using the intact hull's shadowing after a failure is conservative if the rest of the ship stays clean. The Weir's upper grilles, including obstruction from their new headers, can reject 24.62 GW on the same assumptions.
+The parent alone reaches 313.80 GW after this allowance. The fully fitted working figure is **2.0649 km² or 312.82 GW**. [Isolating the worst spar](spars.csv) subtracts its full upper direct contribution, leaving **258.98 GW**. That still carries the 206 GW standby load including external heating. Subtracting the same maximum twice leaves 205.14 GW. Removing the two aft grilles instead leaves 212.16 GW before the closure masks. This is enough to idle the bare parent but insufficient to certify 213 GW during charging. Running all six shield roots indefinitely would require 323.10 GW.
 
 ### The severed return in shot 26
 
 The following is a calibrated transient. The operating point and threshold reproduce the staged break. The renderer supplies timings and two distinct locations. It does not compute a pressure failure.
 
 1. **109.30 to 181.30 s.** Earlier work leaves 38 GJ in one shoulder. For the plotted history this accumulates linearly. The final shield return accepts the equivalent of 100 GW from 179.50 to 183.70. That is 420 GJ over 4.2 s. The assumed fixed work per interval is part of the scene's threat. Weakening the strike or accepting a gap reduces it.
-2. **181.30 s.** The front of the last packet arrives. A routed 450 m return at 250 m/s gives 1.80 s of delay. The direct separation between the second impact and eventual rupture markers is about 239 m. The assumed route bends around the supporting structure. The stream is a closed return. The 100 GW includes the heat equivalent of arresting its motion. At 70 kJ per kg of usable temperature rise it consumes as much headroom per second as 1,429 t of fresh sink material. That figure is a thermal equivalent, with no such mass leaving the ship.
+2. **181.30 s.** The front of the last packet arrives. A routed 450 m return at 250 m/s gives 1.80 s of delay. The strike focus and vent glow are 275.79 m apart. Fixed metal lies 1.09 m from the strike focus and 2.1 mm from the vent cue. The straight line between those surface points is 276.42 m. The assumed route bends around the supporting structure. The stream is a closed return. The 100 GW includes the heat equivalent of arresting its motion. At 70 kJ per kg of usable temperature rise it consumes as much headroom per second as 1,429 t of fresh sink material. That figure is a thermal equivalent, with no such mass leaving the ship.
 3. **183.70 s.** The second hit severs the common end of the normal relief and its bypass. Isolation seals the contaminated circuit and stops the source immediately. The already isolated chamber holds 38 + 100 × 2.40 = **278 GJ**. Another **180 GJ** is in transit on the damaged side. Even a hypothetical zero-delay control signal cannot recall it. Other ships can take future work.
 4. **185.12 s.** Only 6,000 active tonnes remain thermally reachable. At the assumed heat capacity 140 J/kg/K and a 500 K allowed rise this section reaches its 420 GJ limit after another 1.42 s. A thermally weakened pressure joint opens under existing mechanical load. That removes a structural path. The film shows subsequent separation. This energy would not vaporize a 7.8 Mt ship.
 
@@ -127,52 +129,102 @@ For an increment of ship impulse J and angular momentum change ΔL, add to the l
 
 and allow for quadratic planet recoil, bounded by |J|²/(2M) plus |r × J + ΔL|²/(2I). This is a local Newtonian account with an invented force path. It matters which frame takes the reaction. For the turn, relative speed reaches 22.84 m/s. The signed moving-reference term is −272.51 TJ. I discard that benefit and charge **+363.74 TJ** by summing absolute local bounds. Planet recoil is at most 13.42 J for this maneuver after accounting for the linear work term. The orbital tidal allowance adds 0.441 TJ. Another 250 m/s adverse relative speed along the impulse history would break the energy budget. No free acceleration in arbitrary orbits follows from this example.
 
-### Launch and turn
+### How quickly can the wing launch?
 
-The [flight replay](flights.csv) samples every release and the deterministic ribbon that follows it, including its out-of-plane bend. Positive and negative kinetic increments use the local port frame after release. Initial ejection uses the moving parent's frame. Energy for the later independent combat inserts has no one-to-one trajectory in the edit and is outside this test.
+It takes 19.10 seconds to release 6,400 Gannets and 19.66 seconds for the four Assizes to release 8,192 Vanes. The [feed study](../../research/constraints/Feed.md) follows the columns into the shared exit. The [flight replay](flights.csv) follows the registered vehicles through the deterministic bend after release. Later combat inserts have no unique trajectory for every vehicle in the edit.
 
-| Flight cohort | Ejection | Later positive work | Later braking | Fastest measured exit track |
-|---|---:|---:|---:|---:|
-| 6,400 Gannets at 60 t and 900 m/s | 155.52 TJ | 427.09 TJ | 326.64 TJ | 1.738 km/s |
-| 8,192 Vanes at 52 t and 628 m/s | 84.00 TJ | 843.16 TJ | 652.52 TJ | 3.193 km/s |
+| Whole cohort | Gannets | Vanes |
+|---|---:|---:|
+| Individual mass and release speed | 60 t at 900 m/s | 52 t at 628 m/s |
+| Axial ejection, counted once | 155.520 TJ | 84.001 TJ |
+| Lateral merge, each way | 11.53723 TJ | 8.18293 TJ |
+| Terminal correction, each way | 0.00526 TJ | 1.15452 TJ |
+| Heat from those two reversible stages | 80.94 GJ | 65.48 GJ |
+| Post-release translation gain and braking | 427.05 and 326.60 TJ | 843.17 and 652.53 TJ |
+| Post-release spin gain and braking | 88.40 and 74.84 GJ | 141.45 and 119.70 GJ |
+| Fastest measured exit track | 1.738 km/s | 3.193 km/s |
+| Total gross work and return including margins | 1,023.83 and 328.41 TJ | 1,364.54 and 642.41 TJ |
+| Electrical debit including losses | 700.17 TJ | 729.17 TJ |
+| Converter heat | 4.75 TJ | 7.04 TJ |
 
-Blue launches span 117.49 to 136.591 s, averaging 8.14 TW. Opposed slots nearly cancel initial momentum. Each of the four Assizes pays 21.00 TJ and would take a 1.17 m/s kick without compensation. The red and blue stores are independent. A Gannet store at carrier density holds 33.88 GJ. Its costliest measured post-release one-way track needs 103.36 GJ. For this reason the prepared departure field continues to supply the scheduled exit track. The return path brings braking energy back to the larger machine. The smaller craft spend their own sinks on their subsequent independent passes. This is another demanding assumption. Losing that path could cost the intercept.
+The merge and terminal correction cost **11.54248 TJ blue and 9.33745 TJ red in each direction**. Each stage draws W/η and returns ηW, with the difference deposited as heat. The red terminal correction changes speed along the rail as well as across it. The axial cross term explains why it costs more. Opposed blue slots nearly cancel the initial momentum. Each Assize still pays 21.00 TJ of ejection work and would take a 1.17 m/s kick without compensation.
 
-Two finite-difference spacings, 125 and 62.5 ms, disagree by less than 0.55% on totals. The calculation adds 3% to positive track work, subtracts 3% from available braking and charges an unsigned allowance for the moving anchor. It includes release alignment, tide and parent recoil. The resulting blue allocation is +0.934 and −0.317 PJ. Red is +1.334 and −0.633 PJ across four parents. Its combined modeled converter loss is 6.90 TJ. The release speeds are boundary conditions. The off-camera acceleration inside each launch station is unresolved. Half-second power bins test group rates, without claiming a peak at an individual contact.
+The parent rotates as the vehicle departs. During the final 120 ms the guide uses virtual time h = τS, with S the quintic transition from zero to one. Its rate has magnitude at most one and total variation 23/9. With a 0.28 rad/s relative angular rate cap, an assumed 2 rad/s² virtual acceleration cap and a further 0.1 rad/s² for parent terms, the integral of |ω| |α| mR² bounds the attitude cost. R here is half the box diagonal. Charge 58.88 GJ blue or 63.77 GJ red with no return credit. The much larger release-frame allowance bounds the velocity cross term by absolute axial impulse times parent speed plus 0.008 rad/s times the parent box radius. That costs up to 77.99 and 24.95 TJ even if many ejections cancel. The [angular carry](drive/lanes.csv) at the later handoff reaches 5.46 and 15.52 m/s. Its contribution is already in the sampled post-release track.
+
+Halving the translation interval from 125 to 62.5 ms changes aggregate work and impulse by under 0.54%. The independent angular replay at 31.25 ms shifts totals by under 1.20%. Add 3% to outward work and subtract 3% from braking after release. Also charge the unsigned moving reference, tides and any uncompensated parent recoil.
+
+| Rate check per parent | Sounding | Each Assize |
+|---|---:|---:|
+| Guide maxima, onsite motion | 31.58 TW | 4.33 TW |
+| Moving frame, reference and terminal attitude allowance | 25.00 TW | 3.59 TW |
+| Post-release absolute work and impulse bins plus spin allowance | 36.12 TW | 47.88 TW |
+| Combined sizing against 100 TW | **92.70 TW** | **55.81 TW** |
+
+The stage counts and per-stage maxima bound the guide rate. Flight rates use measured 62.5 ms bins per parent with separate maxima for braking throughput and reference transport. They cannot certify a shorter spike. The parent path must remain engaged during these exits. A Gannet at the carrier's storage density holds 33.88 GJ against 103.41 GJ of positive work on its hardest measured exit. A Vane holds 33.99 GJ against 274.89 GJ. The individual craft take over after the supported exit. Losing the external return can therefore cost the intercept even when sufficient total charge exists.
+
+### Why the stern alone fails
 
 The [turn replay](turn.csv) differentiates the 279 to 307 s Bézier path. It enters at (190, 0, −2) m/s and joins the outgoing velocity of 840 m/s continuously. The independent attitude is yaw about Y, pitch about the rotated Z, then roll about X. A uniform 48 Mt box with the registered dimensions gives principal moments from m(b² + c²)/12. The code rotates the angular momentum vector back into the port frame at every step. This estimates a distribution. It does not identify the contents of every inaccessible bay.
 
-| Sounding, up to physical capture | Work or allowance |
-|---|---:|
-| Translation gain and braking | +16.23640 and −0.16850 PJ |
-| Attitude gain and braking | +0.25886 and −0.25891 PJ |
-| Upper reaction and tide costs | +0.36418 PJ |
-| Launch and initial Gannet tracks, including anchor margin | +0.93386 and −0.31684 PJ |
-| All projector bearings, conservative cycle allowance | +0.11980 and −0.11647 PJ |
-| Attached loads and sixteen lighter releases | +0.10000 PJ allowed |
-| Total gross and recoverable work | **+18.01311 and −0.86072 PJ** |
+A stern-only solution already fails during coast. At 267⁺ the body requires 1.18247 × 10¹⁵ N m of torque with no forward thrust. Positive forward force first appears at 280.3165 s and translational power first turns positive at 283.1018 s. Even at the latch, when the net force points only 3.57° away from the bow, the stern alone would need a common forward cone at least 86.60° wide to close the moment balance. The [independent drive study](drive/README.md) solves the loads on five primary rings, six reserve rings, four active shoulder pads and an offset spare. A centered spare overloads. Put the spare 830 m aft and each of the four single-pad isolations has its own feasible dispatch.
 
-The 100 TJ envelope allows three full angular spin-ups of the embarked mass at the bounding radius, plus 235 m/s apiece for departure. After separation each lighter trims on its own equipment. All heads are charged as if their full moving mass were at the outer radius of the largest articulated head. Oscillating yaw at 0.35 radians of phase per second gives at most 36 positive half-swings of kinetic energy through capture, including one unmatched endpoint.
+| Sounding through physical capture | Positive work | Recoverable work |
+|---|---:|---:|
+| Translation | 16.23640 PJ | 0.16850 PJ |
+| Attitude | 0.25886 PJ | 0.25891 PJ |
+| Reference, tides and recoil allowance | 0.36418 PJ | — |
+| Gannet deployment and supported tracks | 1.02383 PJ | 0.32841 PJ |
+| All moving projector bearings | 0.12167 PJ | 0.11829 PJ |
+| Attached loads and sixteen lighter transfers | 0.10000 PJ | — |
+| Common converter subtotal | 18.10495 PJ | 0.87410 PJ |
+| Simultaneous local traction and braking | 0.47611 PJ | 0.47611 PJ |
+| Additional unsigned transport across separate branches | 0.43886 PJ | — |
+| **Installed total** | **19.01992 PJ** | **1.35022 PJ** |
 
-The continuous 1.28 TW plant could supply 35.84 TJ over the last 28 seconds. A 100 GW dock feed charging at 93% for 72 hours can put 24.1056 PJ into room 08, capped at 24 PJ. This requires 11.86 MJ/kg of allocated store. The dock rejects 7.53 GW of its own conversion heat. The ship allows standing waste of 200 GW, 6 GW of incident and parasitic heat and 7 GW of charging loss. **213 GW fits the fully dressed 217.71 GW rejection budget.** The same charge from the ship's own plant gives 220.53 GW. With all services running the isolated charge requires about 89 hours instead.
+Local force can brake one pad while another still draws power. Summing the local positive work before subtracting any brake return adds 0.44374 PJ net and 4.880 TJ of heat to the common subtotal. This includes the local losses at all steering sites. In the [results](results.csv), gross, regen and combined are the pre-steering inputs retained for the independent solver. The final figures use installed_gross, installed_brake, debit and installed_heat.
 
-The dock test leaves 4.71 GW of cooling margin. If absorbed sunlight, warm surroundings and other external loads together exceed 10.71 GW, the ship must shed service load or slow charging. A first-bounce survey cannot certify environmental performance throughout the entire orbit.
+### Why the lighters need assistance
+
+The 100 TJ allowance covers 32.92 TJ for three spin-ups of attached mass at the bounding radius and 30.94 TJ for sixteen transfers at up to 235 m/s, including the rotating slot and moving reference. The cost calculation still charges the full 100 TJ. For the six moving heads, place all moving mass at the largest measured radius. Oscillating yaw at 0.35 radians of phase per second allows at most 36 positive half-swings through capture, with one unmatched endpoint.
+
+Each Pharos initially inherits its actual moving mount. Across 1.20 s the rate of independent motion rises by smoothstep. Integrating that rate holds the original position and velocity at release and delays free flight by 0.60 s. The first four lighters would overload their own axial rings. The worst 5 ms sample gives 248.89 m/s² against 211.73 m/s² on the pod. A separate 1,000 m² parent shoe for each lighter takes the whole transfer. With 90% active area at 5 MN/m² each supports 4.50 GN versus 3.98 GN measured. Four can overlap, reserving 18 TW at 5 GW per active square metre. At the same hypothetical tonne per square metre these shoes use 16,000 of the 49,316 t remaining in room 03 after steering. Each launcher couples to the external reaction partner. A passive rail would instead transfer significant torque back to Sounding.
+
+The sweep tests place the attached pod 2.30 m from the nearest hull boxes. Each of the sixteen releases keeps at least 1.52 m through the first two seconds and 34.03 m thereafter through 301 s. Four port lighters defer their climb. Their earlier recovery line swept back through the underside as the deck rolled. The last starboard craft also delays its climb. Every pair retains at least 47.23 m through 352 s. The test encloses the fixed triangles, all yaw positions and all lip heights. It subtracts half a time step of possible relative corner motion plus 5 cm for numerical tolerance. Steps are 1/512 s near the shoe and 1/64 s thereafter. The maximum rotational bounds are 0.08 rad/s for Sounding and 0.54 rad/s for a lighter. The centre comparison at six seconds after each cue agrees with the actual film path within 5.2 mm.
+
+After separation the centre velocity approaches its terminal vector exponentially. Its path in velocity space is a straight segment. Splitting that segment at the minimum of squared speed gives positive and negative kinetic work. Paying for both magnitudes up front, including the moving reference and an angular allowance through the end of shot 47, requires at most **1.973 TJ of 3.973 TJ** per lighter. The converter deposits at most 6.91 GJ into 15.99 GJ of local headroom. This assumes the braking path still works. Independent flight peaks at 60.06 m/s². The scripted pressure cells share the applied motion.
+
+In all 216 exposure centres of shot 47 the witness stays at least 39.1 m from the other scene boxes. The moving eye has 173.4 m to the nearest box. At 1,920 × 804 even the enclosing box stays 4.8 pixels inside the frame, and the two amber sources remain 299 pixels inside. This checks projection and separation. Occlusion and brightness still depend on the rendered surfaces.
+
+### Charge and conversion
+
+The continuous 1.28 TW plant supplies only 35.84 TJ in 28 s. A 100 GW dock feed at 93% for 72 hours can put 24.1056 PJ into room 08, capped at 24 PJ. This requires 11.86 MJ/kg of allocated store. The dock rejects 7.53 GW of its own conversion heat. Standing waste of 200 GW, 6 GW of incident and parasitic heat and 7 GW of charging loss give **213 GW against 312.82 GW** of fitted rejection. Using the onboard plant for the same charge gives 220.53 GW and also fits. The energy margin at the dock is tighter. An additional continuous 0.408 GW of leakage over those three days would prevent a complete fill. A partly charged ship can still fly if its remaining supply clears the gross draw.
 
 **How much does the new light cost?** At a stellar temperature of 5,020.38 K and an effective angular radius of 0.00339 rad, σT⁴ sin² α gives 414 W/m². This uses the middle of the visible stellar limb. The eclipse test in J09 uses its outer edge. Project the three visible faces of Sounding’s registered box onto a plane normal to the star. The largest area at quarter-second intervals through latch is 23.81 km² at 250.25 s. At an assumed 35% bolometric absorptance the direct load is 3.45 GW. The emissivity for the ship's cooler infrared spectrum is a separate input.
 
 The upper bound on the box projection at any orientation is the length of the vector of its three face areas, 25.31 km². At 5,098 K with another 10% area allowed for moving hardware, the direct load is 4.29 GW. This leaves 1.71 GW of the 6 GW allowance for reflected light, planetary infrared and parasitic loads. At 70% absorptance direct light alone would exceed that allowance. This sensitivity test does not establish the actual coating or the total diffuse heat load.
 
-The peak measured turn draw including simultaneous bearing drives is **2.020 PW** on a 3 PW bus. The analytic ceiling is 2.338 PW. It bounds translational derivatives by the control polygons, angular rates and accelerations by smoothstep extrema and the reference mismatch by orbital geometry. The sampled and analytic tests answer different questions. The 25 ms turn step resolves the shape of the demand. The ceiling covers unsampled instants. Two comparisons against the 50 ms integration and the film's [actual poses](positions.csv) are included in [the tests](checks.txt).
+A [25 ms body replay](turn.csv) resolves the common translation and spin converter. Its sampled peak including all bearing drives is 2.020 PW, with a separate 2.338 PW ceiling from the control polygon and angular derivative bounds. The [installed branch calculation](drive/forces.csv) resolves simultaneous positive input at **2.025 PW**. Steering redistributes work even when net thrust is zero. Adding all four launch shoes at their ratings to the continuous installed drive bound gives 2.118 PW against 3 PW. This deliberately combines events from different times.
 
 ### Where the heat stays
 
-Let F be gross positive work, B braking work, η the one-way efficiency and f the active fraction of the recovery connection. The electrical debit is F/η − fηB. The heat deposited locally is F(1/η − 1) + B(1 − fη). Unused electrical energy stays in the store.
+Let F and B be positive work and braking work, η the end-to-end one-way efficiency, and f the fraction of braking work delivered to the return. The electrical debit is F/η − fηB. Heat is F(1/η − 1) + B(1 − fη). The same η covers storage, switching, distribution, conversion and field coupling together. This is an ambitious system requirement. Counting a second 0.35% loss on another stage would break the thermal budget.
 
-At η = 99.65% and full recovery, the debit is **17.219 PJ** and the residual allocation is at least **6.781 PJ**. Converter losses total 66.28 TJ. The six feeder roots are budgeted at 60 GW electrical each, over and above 180 GW service. They operate at full equivalent duty from 109.30 through 266.00 s, deliberately longer than some visible runs. A quarter of their supplied work remains as local heat. Add the cost of a 93% generating plant and the incremental waste is 117.10 GW, or another 18.35 TJ. Exported field work goes to remote receivers, including the damaged return discussed above.
+At η = 99.65% and full recovery the electrical debit is **17.741 PJ**, leaving at least **6.259 PJ**. Even without recharge in flight, the gross charge requirement is only 19.087 PJ. The converter and return deposit 71.53 TJ. Six shield roots draw 60 GW each over and above 180 GW of service from 109.30 through 266.00 s. A quarter of root work remains aboard. A 93% generating plant brings incremental waste to 117.10 GW, adding 18.35 TJ. This calculation gives no credit for cooling that excess before capture.
 
-- **84.63 TJ** fits the 106.25 TJ active bank. The pulse needs distributed deposition. A 7.07 TW measured thermal peak implies 33 K/s if spread across all active material. The assumed thermal connections take 9 TW. A quarter-second delay alone would need 1.77 TJ of local headroom. Reaching only 75% of the nominally active material fails.
-- **93.38 TJ** fits if the highest-yield spar stops working at T+0 and the hull stays intact. This leaves roughly 452 seconds of additional idle operation at the same deficit. Losing actual metal could invalidate the dry tag long before that.
-- **113.17 TJ** at 0.50% one-way loss fails. The cutoff is about 0.464%. Letting 5% of the braking work miss the return also fails. [Sweep both sides of that boundary](loss.csv).
+| Challenge | Calculated consequence |
+|---|---|
+| Intact drive | **89.88 TJ** of 106.25 TJ. The sampled 7.093 TW corresponds to 33.4 K/s uniformly spread across the active bank. |
+| Lose one spar at the start | 89.88 TJ by the latch. The surviving direct radiator area still rejects the idle load. |
+| Lose two maximum-yield spars | 90.14 TJ by the latch, with each assigned the largest measured single loss. |
+| Lose any one shoulder and one spar | Across the four [separate dispatches](drive/reserve.csv), at most 17.828 PJ net, 90.45 TJ, 2.184 PW and 7.643 TW. Different cases set different maxima. |
+| Sever the hottest pad's thermal return | A quarter-second bridge handles 37.05 GJ. Keeping all 2.434 TJ there requires about 34,773 active tonnes. A functioning path to the shared bank is essential. |
+| Lose the feed merge and tip return alone | Another 11.50 TJ, still within the intact bank. Losing the entire steering or chase return fails. |
+| Only 95% of braking work reaches the converter | 157.15 TJ, above capacity. A late failure can also exceed a local rate. |
+| 0.50% one-way loss | 120.68 TJ, above capacity. |
+
+A 250 ms heat-transfer delay at the full installed rate needs 1.854 TJ spread across local bridges. At the hottest pad, 148.19 GW alone needs 529 active tonnes. The 6.471 TJ total across four steering pads is already in the conversion calculation. These checks assume pre-isolation and a working reserve. A mid-turn fault can interrupt force and heat paths before a spare engages. The calculation does not certify such a switch.
+
+The [loss sweep](loss.csv) puts the integrated thermal cutoff near 0.4298%. The 9 TW transfer bound becomes inconclusive earlier, at 0.4246%. At least 98.783% of braking work must reach the converter even by the integrated test. The [bench](Bench.html#turn) changes loss, recovery, active pads and cooling damage independently.
 
 **At 307.000 s** the ship's centre is still 5.400 km from the optical centre. Transform the actual forward tag at local (4.114, 0.121, 0.510) km into the port frame. It reaches a calibrated acceptance plane 1.29448 km upstream of the image, with 586.89 m transverse offset inside the depicted 780 m ring. Calibration uses the scripted contact time. A 200 m further lateral error would miss. The first visible chips follow at 307.11 s and the large structural split at 308.66 s. No propellant mass is debited before latch. Even the entire charge plus a generous full-plant allowance represents under 0.272 kg of mass equivalent. Trim is ±48 tonnes on a single cold-tested, continuously bonded 48 Mt loop. One remaining Gannet exceeds that margin and also fails the independent empty-deck rule. No amount of numerical mass matching repairs a missing force path.
 
@@ -181,9 +233,15 @@ At η = 99.65% and full recovery, the debit is **17.219 PJ** and the residual al
 
 Three independent passenger saddles use three separately centered regions with a common destination. There is one qualified ballast loop opposite them. The common coordinate acceleration is **386 m/s²**, or 39.36 g. The smooth adjustment of inter-ship spacing from 318 to 328 s adds 17.04 m/s² to Cradle III just after 322 s. Its brief coordinate peak is **41.10 g**. Ordinary rear thrust would be lethal. The story requires a local free-fall region that carries the cells, occupants and enclosing machinery together. It must follow the additional berth motion too.
 
-The [mesh test](clearance.csv) sweeps every relevant vertex around the spin axis. The longest half-axis is 1,640 m. The maximum transverse envelope is 499.28 m, giving a 1,714.32 m enclosing sphere. Each translated region has radius 1,900 m. Even the tightest slot leaves 171.05 m to the conservative inner gate radius. This inner radius comes from triangle boxes carried through all axial rotations. The minimum lateral separation between regions is 892.94 m. A 1,600 m sphere exposes the tips. A 2,100 m sphere can no longer be certified clear. A common region for the whole group would also have to contain the large separation of their longitudinal ends.
+The [mesh test](clearance.csv) sweeps every relevant vertex around the spin axis. A 1,640 m half-length and 499.58 m transverse radius fit inside a 1,714.40 m sphere. Each moving region has radius 1,900 m. The tightest slot leaves 171.05 m to gate material. The inner radius comes from triangle boxes over all axial rotations. The minimum lateral separation between regions is 892.94 m. A 1,600 m sphere exposes the tips, and a 2,100 m sphere cannot be certified clear.
 
-Allow a gradient of 0.0001 per second squared and a cell limit of 0.05 g. The centre-to-tip residual is at most 0.1714 m/s². Add 0.021² × 499.28 = 0.2202 m/s² from the rotating hull. The total 0.3916 m/s² is 0.0399 g. The full end-to-end difference from the gradient can be 0.343 m/s². The separately rotating service bands are unoccupied. Double the gradient or increase occupied hull spin to 0.03 rad/s and the cell limit fails. A failed region would be catastrophic. Neither the gradient nor the tolerated value is a medical finding.
+Allow a gradient of 0.0001 per second squared and a cell limit of 0.05 g. The centre-to-tip residual is at most 0.1714 m/s². Main hull spin at 0.021 rad/s contributes 0.2203 m/s². The sum is 0.3918 m/s² or 0.0399 g. The full end-to-end difference from the gradient can reach 0.343 m/s². The separately rotating service bands are unoccupied. Double the gradient or increase occupied hull spin to 0.03 rad/s and the cell limit fails. Losing the common region would be catastrophic. The gradient and cell limit are fictional design constraints.
+
+### Can the gate open in time?
+
+The 24 cassettes each have six leaves. Their centre plane is 2.70 km in front of the optical field. The axial stack clears station metal by 141.5 m. The nominal separation between adjacent sliding layers is 5.00 m. Each closed leaf must stay inside its 15° sector. The test projects every vertex onto the two bounding half-planes. Opening only increases that distance. The tightest tip has **7.57 mm** to the edge of its assigned sector. This is positive in the model but leaves very little tolerance for flex or a manufacturing error. The eight light sources lie 98.75 m ahead of the actual tower faces and behind the sliding stack. The parked opening clears their axial sightlines by 1,025 m.
+
+At 323.10 s all 144 leaves are parked, with 7.463 km still separating the leading region from the stack and 4.79 s until it reaches the front face. The parked aperture clears the most offset region by 1.858 km. These are independent of the later crossings of the main frame.
 
 | Cradle | Axis offset | Tail at plane | Tail clear of far face | Speed at plane |
 |---|---:|---:|---:|---:|
@@ -197,16 +255,27 @@ The work through the [three individual tail crossings](berths.csv) is 312.147 PJ
 |---|---:|
 | Passenger pulse | 406.705 PJ |
 | Accidental load through the second Weir's line | 0.542 PJ |
-| Reserved for controls, image receiver and untracked motions | 10.000 PJ |
+| Reserved for the baffles, controls, image receiver and other motions | 10.000 PJ |
 | Required at departure before crediting any return | **417.247 of 440 PJ** |
-| Peak passenger pulse including the reaction allowance | **76.573 of 80 PW** |
-| Heat, including quench and control allowances | **2.569 of 4.531 PJ** |
+| Peak passenger pulse before controls | 76.573 PW |
+| Peak with the scheduled auxiliary service | **76.622 of 80 PW** |
+| Heat including quench and auxiliary allowances | **2.569 of 4.531 PJ** |
 
-A prepared yard feed of 1.90 TW for 72 hours at 93% supplies up to 458 PJ. Yard infrastructure takes precharge heat. The 440 PJ reserve is 3.48 MJ/kg in room 08. The departure converter must handle about 268 TW of peak heating during the translation. A 5% increase in the electrical peak would exceed the bus. Controls and cleanup must avoid that peak. The independent 10 PJ allocation is a ceiling chosen for the story, with at most 10% lodged as local heat. It is not a simulated impact history.
+Assign 4 kg to each square metre of a leaf's bounding rectangle, including tapered voids. This gives 2.018 Mt charged against room 12. For each programmed radial distance L over time T, the smoothstep has peak speed 1.5 L/T, peak acceleration 6 L/T² and peak absolute mechanical power 2√3 mL²/T³. The fastest leaf reaches 3.981 km/s. The greatest acceleration reaches 3,595 m/s² and one element takes as much as 30.28 GN of radial force. The story stipulates a uniform body force on each leaf. The programmed timing pairs opposed sectors, cancelling their ideal net linear impulse. A drive failure on one side would require a different schedule.
 
-The terminal can accept the whole carrier as a return load. Its center-of-mass kinetic energy plus even an untouched 24 PJ store would amount to 40.934 PJ. The gate heat account includes a 0.35% quench loss on that bound and takes no credit for the recovered energy toward the passenger pulse. A local dump of the carrier's residual 6.78 PJ would exceed the terminal heat bank. Exchange into separate return storage or export through the paired loop is essential.
+Accelerating the leaves takes 4.200 PJ of positive mechanical work and braking takes the same amount back. The electrical supply before recovery is 4.215 PJ and the loss is 29.45 TJ. Both fit inside the existing 10 PJ auxiliary charge and 1 PJ local heat provision. A 10 kg/m² design would exhaust that charge with the baffles alone. A total loss of regeneration would defeat the heat allowance even with the lighter leaves.
 
-At Sirius the visible speed is 1,597 m/s. In matched endpoint frames the conservative common end speed gives 335.96 PJ of braking, with 334.78 PJ recovered into a stipulated 400 PJ of empty receiving storage and 1.176 PJ left as heat. An unmatched 10 km/s bulk speed from rest would add 2,400 PJ for this mass. The film assumes frame matching and a separate paired-station service. The calculation cannot supply that service from the listed stores.
+An allowance of 48.21 TW over 120 seconds spends the remainder of the auxiliary charge. During opening the sum of the independent maxima for leaves, passengers and controls stays below 19.98 PW. The leaves have stopped by the later passenger peak. Using 5 GW/m², 5 MN/m² and 90% effective coverage as on Sounding requires a minimum gross terminal conversion footprint of 17.03 km². The room 04 mass budget can carry this at a tonne per gross square metre. No detailed thermal plumbing or structural fit for those terminal converters is established.
+
+A 1.90 TW yard feed for 72 hours at 93% supplies up to 458 PJ. Yard infrastructure takes precharge heat. The 440 PJ reserve is 3.48 MJ/kg in room 08. The departure converter must handle about 268 TW of peak heating during translation. A 5% increase in the passenger peak would exceed the bus. At most 10% of auxiliary spending may lodge as local heat.
+
+The gate can also receive the carrier. Its centre-of-mass kinetic energy plus even an untouched 24 PJ store would amount to 40.934 PJ. A 0.35% quench loss on that bound is charged to the gate. No recovered energy is credited to the passenger pulse. Dumping Sounding's remaining 6.26 PJ locally would overwhelm the whole terminal heat bank. A 0.1 s stop would also exceed the 80 PW port rate. The latch takes custody first. A separate matched sink accepting the upper load over the next ten seconds at constant power needs 4.094 PW. This is an assumed transfer capacity. A detailed debris trajectory is outside this calculation.
+
+### A second station at Sirius
+
+The cut to shot 46 skips 6.5 seconds of whole-region braking at the receiving end. Matching the conservative incoming speed of 4,068 m/s to the visible 1,597 m/s at uniform deceleration requires **380.15 m/s² over 18.41 km**. The stroke peaks at 74.23 PW, below the assumed 80 PW receiving rating. Braking in one second fails even on average. Of 335.96 PJ removed, 334.78 PJ returns to a stipulated 400 PJ of empty receiving storage and 1.176 PJ remains as heat.
+
+The actual receiving offsets in [shot 46](../../src/direction.inl) include a 1,730 m longitudinal stagger. The three translated regions clear the ring by at least 3.264 km and each other by only 28.43 m. Flatten the three centres onto one plane and the nearest two regions overlap by 384.75 m. Their common velocity preserves this separation. These checks require matched endpoint frames and independently positioned saddles. An unmatched 10 km/s bulk speed from rest alone would add 2,400 PJ. Neither the stores nor the calculations supply the interstellar passage itself.
 
 ## Audit and repeat
 
@@ -227,14 +296,18 @@ make prep
 make workshop/meshes/complete
 g++ -std=c++20 -O1 -Iworkshop/tools/usr/include -fopenmp \
   design/engineering/measure.cpp -l:libembree4.so.4 -o workshop/bin/tare-measure
-workshop/bin/tare-measure 2048
+TARE_PRECISE=1 TARE_QUICK_BVH=1 workshop/bin/tare-measure 2048
+python3 -B design/engineering/drive/study.py --reuse
 python3 -B src/constraints.py
+python3 -B design/engineering/drive/study.py --check
 python3 -B src/constraints.py --check
 ```
 
+The optional second argument to the probe selects an existing output directory. The optional third argument selects all, geometry, clearance, motion or flight. Geometry runs the surface, sweep and receipt tests. Motion samples both actor tracks and the quarantine cast. Flight reuses the same single pass of the 62.5 ms trajectories for its 125 ms comparison. If the drive mounting geometry changed, follow the [drive remeasurement procedure](drive/README.md) and solve fresh witnesses with --write before replaying the constraint tables. The ordinary --reuse path only accepts force certificates that still verify.
+
 The probe uses the same articulated model, actor transforms and deterministic launch code as the film. It builds no movie frames. Hardware, math libraries and changed mesh order can shift the last digits of the Monte Carlo survey. The Python replay reads the stored survey. Run the C++ command after geometry or blocking changes.
 
-The optional command `node design/engineering/test-bench.js` checks all 15 presets and the extremes of the 13 controls using the embedded data. It verifies numerical behavior and finite SVG coordinates. Browser typography and layout are outside that test.
+The optional command `node design/engineering/test-bench.js` checks all 17 presets, the five steering allocations and the extremes of the 14 controls using the embedded data. It verifies numerical behavior and finite SVG coordinates. Browser typography and layout are outside that test.
 
 ### Grounding and limits
 

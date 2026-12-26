@@ -1,19 +1,21 @@
 case,proposal,result,unit,allowance,fits,qualification
-J07,Double area at full sweep,379.44988881,m,315.1435242,no,Projected side clearance only
-J07,Double area and reduce yaw to 0.50 rad,276.53417857,m,315.1435242,yes,Possible if narrow pointing is acceptable
-J07,Double linear aperture at reduced yaw,391.0783858,m,315.1435242,no,Same bearing axis
+J07,Double area at full sweep,380.98637981,m,315.1435242,no,Projected side clearance only
+J07,Double area and reduce yaw to 0.50 rad,276.57599008,m,315.1435242,yes,Possible if narrow pointing is acceptable
+J07,Double linear aperture at reduced yaw,391.1375162,m,315.1435242,no,Same bearing axis
 J07,Larger aft pair from foundry,0.7740581509,Mt,1.349262122,yes,With restricted traverse
 J07,All moving pairs from foundry,1.386795367,Mt,1.349262122,no,No spare mass for foundations
 J07,Duplicate conversion plant,2.023893184,Mt,1.349262122,no,No direct gain in pulse discharge rate
 J07,Duplicate reservoir,2.023893183,Mt,1.349262122,no,Doubles capacity but no extra sinks
 J07,Two extra shield roots,0.674631061,Mt,1.349262122,yes,"Possible in refit, old local outlet remains"
 J07,Duplicate shield exchange,2.023893183,Mt,1.349262122,no,Before extra pipe routes
-J08,Broad faces alone,200,GW,102.86799592,no,Even two sides mostly see the ship
-J08,Broad and narrow faces without aft outlets,200,GW,138.93918681,no,Same slats
-J08,Three days of charging,213,GW,217.70569056,yes,Only direct cold-sky views credited
-J08,Three days charging from onboard plant,220.52688172,GW,217.70569056,no,Allow more time or shed load
-J08,"One spar lost, charging",213,GW,177.49244368,no,Fouling stays for the full charge
-J08,Continuous six-root operation,323.09677419,GW,217.70569056,no,Transient screens only
+J08,Broad faces alone,200,GW,177.0644765,no,Direct sky views on both sides
+J08,Broad and narrow faces without aft outlets,200,GW,212.15900804,yes,Bare parent at idle
+J08,Dock charging without aft outlets,213,GW,212.15900804,no,Before closure losses
+J08,Three days of charging,213,GW,312.82258171,yes,Only direct cold-sky views credited
+J08,Three days charging from onboard plant,220.52688172,GW,312.82258171,yes,Includes plant waste
+J08,"One spar lost, charging",213,GW,258.98230839,yes,Fouling stays for the full charge
+J08,"Two spars lost, charging",213,GW,205.14203507,no,Subtract the largest spar twice
+J08,Continuous six-root operation,323.09677419,GW,312.82258171,no,Transient screens only
 J08,Absorb 35% of direct stellar flux,4.2886354485,GW,6,yes,"Hotter star, 10% extra projected area, before diffuse and parasitic loads"
 J08,Absorb 70% of direct stellar flux,8.577270897,GW,6,no,"Hotter star, 10% extra projected area, before diffuse and parasitic loads"
 J08,Damaged manifold,458,GJ,420,no,All heat already committed is still arriving
@@ -39,43 +41,134 @@ J09,Block a clock path across a 10 km gap for a 10 ms confirmation,10,ms,50,yes,
 J10,Use distance to select Weir without nearer craft,9.04736805,km,3.40718222,no,Other intact craft pass inside any such radius
 J10,Uniformly push both halves of an unbroken ship,0,GN,50,yes,Balanced force through the centre gives no extra axial reaction
 J10,Load only one half through the caught return,52.602947864,GN,50,no,"Illustrative 50 GN sustained rating, no claim of instantaneous fracture"
-J11,Gannet pays the entire chase in one room 08,103.35669281,GJ,33.87925834,no,No reuse of braking charge at this test
-J11,Vane pays the entire chase in one room 08,275.08239688,GJ,33.98598334,no,No reuse of braking charge at this test
-J11,Single pulse store,18.076373959,PJ,24,yes,No braking credit needed for capacity
+J11,Gannet pays the entire chase in one room 08,103.4080739,GJ,33.87925834,no,No reuse of braking charge at this test
+J11,Gannet fleet feed and flight without return,1027.4298673,TJ,24000,yes,"One parent, reference storage density, capacity test only"
+J11,Gannet fleet flight heat on a single parent,4.7454522105,TJ,106.25439216,yes,"Includes terminal staging and spin, full return"
+J11,Gannet entire return severed,332.00962594,TJ,106.25439216,no,Dump all braking heat aboard even if all parent banks are free
+J11,Gannet release and chase per parent,92.698196635,TW,100,yes,"Stage maxima plus measured flight bins, shared 100 TW design target"
+J11,Vane pays the entire chase in one room 08,274.89046488,GJ,33.98598334,no,No reuse of braking charge at this test
+J11,Vane fleet feed and flight without return,1369.3299223,TJ,33655.367113,yes,"One parent, reference storage density, capacity test only"
+J11,Vane fleet flight heat on a single parent,7.0410897777,TJ,139.06785564,yes,"Includes terminal staging and spin, full return"
+J11,Vane entire return severed,647.20266889,TJ,556.27142256,no,Dump all braking heat aboard even if all parent banks are free
+J11,Vane release and chase per parent,55.809309581,TW,100,yes,"Stage maxima plus measured flight bins, shared 100 TW design target"
+J11,Lifters self-launch on own rings,248.8897538,m/s²,211.72851692,no,The heaviest early kick has no parent support
+J11,Sixteen launch shoes,16000,t,49315.531,yes,One tonne per gross square metre from room 03 after steering
+J11,Lifter shoe with 4 percent load margin,4.1415255032,GN,4.5,yes,5 MN per active square metre
+J11,Unassisted flight after 1.2 seconds,60.05963569,m/s²,211.72851692,yes,Coordinate acceleration of the centre
+J11,One lifter powers its own departure trim,1.9731963953,TJ,3.9733480341,yes,Ignore all braking credit
+J11,One lifter absorbs departure losses,6.9061873835,GJ,15.9918675,yes,No cooling credit
+J11,Steering intact gross electrical draw,19.08672307,PJ,24,yes,Before any recovered charge
+J11,Steering intact net debit,17.741230283,PJ,24,yes,Reversible branches plus unsigned reference transport
+J11,Steering intact heat and one spar out,89.878360189,TJ,106.25439216,yes,Steering and cooling each lose one channel at most
+J11,Steering intact peak throughput,2.1183046171,PW,3,yes,Includes simultaneous launch shoe rating
+J11,Steering intact instantaneous converter heat,7.4140661597,TW,9,yes,Includes simultaneous launch shoe rating
+J11,Steering intact largest steering pad,212.61723061,GN,259.2,yes,Active area times 5 MN per square metre
+J11,Steering intact highest local power density,4.3527349182,GW/m²,5,yes,Distributed site bound
+J11,Steering aft-Z gross electrical draw,19.208316853,PJ,24,yes,Before any recovered charge
+J11,Steering aft-Z net debit,17.82181229,PJ,24,yes,Reversible branches plus unsigned reference transport
+J11,Steering aft-Z heat and one spar out,90.447983811,TJ,106.25439216,yes,Steering and cooling each lose one channel at most
+J11,Steering aft-Z peak throughput,2.1649385503,PW,3,yes,Includes simultaneous launch shoe rating
+J11,Steering aft-Z instantaneous converter heat,7.5772849261,TW,9,yes,Includes simultaneous launch shoe rating
+J11,Steering aft-Z largest steering pad,255.10963075,GN,259.2,yes,Active area times 5 MN per square metre
+J11,Steering aft-Z highest local power density,4.8590171137,GW/m²,5,yes,Distributed site bound
+J11,Steering aft+Z gross electrical draw,19.113390992,PJ,24,yes,Before any recovered charge
+J11,Steering aft+Z net debit,17.827640633,PJ,24,yes,Reversible branches plus unsigned reference transport
+J11,Steering aft+Z heat and one spar out,89.761865009,TJ,106.25439216,yes,Steering and cooling each lose one channel at most
+J11,Steering aft+Z peak throughput,2.1666956134,PW,3,yes,Includes simultaneous launch shoe rating
+J11,Steering aft+Z instantaneous converter heat,7.583434647,TW,9,yes,Includes simultaneous launch shoe rating
+J11,Steering aft+Z largest steering pad,256.40149754,GN,259.2,yes,Active area times 5 MN per square metre
+J11,Steering aft+Z highest local power density,4.8836230167,GW/m²,5,yes,Distributed site bound
+J11,Steering fore-Z gross electrical draw,19.138572574,PJ,24,yes,Before any recovered charge
+J11,Steering fore-Z net debit,17.801613359,PJ,24,yes,Reversible branches plus unsigned reference transport
+J11,Steering fore-Z heat and one spar out,90.029861052,TJ,106.25439216,yes,Steering and cooling each lose one channel at most
+J11,Steering fore-Z peak throughput,2.1838190317,PW,3,yes,Includes simultaneous launch shoe rating
+J11,Steering fore-Z instantaneous converter heat,7.6433666108,TW,9,yes,Includes simultaneous launch shoe rating
+J11,Steering fore-Z largest steering pad,256.98545261,GN,259.2,yes,Active area times 5 MN per square metre
+J11,Steering fore-Z highest local power density,4.8947454806,GW/m²,5,yes,Distributed site bound
+J11,Steering fore+Z gross electrical draw,19.132040089,PJ,24,yes,Before any recovered charge
+J11,Steering fore+Z net debit,17.80061454,PJ,24,yes,Reversible branches plus unsigned reference transport
+J11,Steering fore+Z heat and one spar out,89.987561498,TJ,106.25439216,yes,Steering and cooling each lose one channel at most
+J11,Steering fore+Z peak throughput,2.1811650973,PW,3,yes,Includes simultaneous launch shoe rating
+J11,Steering fore+Z instantaneous converter heat,7.6340778406,TW,9,yes,Includes simultaneous launch shoe rating
+J11,Steering fore+Z largest steering pad,251.60214877,GN,259.2,yes,Active area times 5 MN per square metre
+J11,Steering fore+Z highest local power density,4.7922108746,GW/m²,5,yes,Distributed site bound
+J11,Sever the hottest pad return after a quarter second,2434.1199812,GJ,37.046578487,no,"Only a 250 ms local bridge, no transfer to the ship bank"
+J11,"Hardware allocation, five primaries",0.95865355561,rated share,1,yes,Largest sampled ratio of applied load or local power to rating
+J11,"Hardware allocation, all eleven",0.80485888604,rated share,1,yes,Largest sampled ratio of applied load or local power to rating
+J11,"Hardware allocation, 80 percent usable",1.0784852501,rated share,1,no,Largest sampled ratio of applied load or local power to rating
+J11,"Hardware allocation, load on light envelope",1.7601470972,rated share,1,no,Largest sampled ratio of applied load or local power to rating
+J11,"Hardware allocation, outer 8 out",1.1528809565,rated share,1,no,Largest sampled ratio of applied load or local power to rating
+J11,"Hardware allocation, outer 8 out plus reserves",0.93745632378,rated share,1,yes,Largest sampled ratio of applied load or local power to rating
+J11,"Hardware allocation, centre out plus reserves",1.1083108285,rated share,1,no,Largest sampled ratio of applied load or local power to rating
+J11,"Hardware allocation, centre out plus reserves and axial spill",1,rated share,1,yes,Largest sampled ratio of applied load or local power to rating
+J11,"Hardware allocation, centre and outer 8 out plus reserves and spill",1,rated share,1,yes,Largest sampled ratio of applied load or local power to rating
+J11,"Hardware allocation, half box inertia",0.95865355561,rated share,1,yes,Largest sampled ratio of applied load or local power to rating
+J11,"Hardware allocation, 1.5 times box inertia",0.95865355561,rated share,1,yes,Largest sampled ratio of applied load or local power to rating
+J11,"Hardware allocation, double box inertia",0.97029151208,rated share,1,yes,Largest sampled ratio of applied load or local power to rating
+J11,"Hardware allocation, aft-Z pad out",1.5294743436,rated share,1,no,Largest sampled ratio of applied load or local power to rating
+J11,"Hardware allocation, aft+Z pad out",1.5310995606,rated share,1,no,Largest sampled ratio of applied load or local power to rating
+J11,"Hardware allocation, fore-Z pad out",1.198094402,rated share,1,no,Largest sampled ratio of applied load or local power to rating
+J11,"Hardware allocation, fore+Z pad out",1.176590233,rated share,1,no,Largest sampled ratio of applied load or local power to rating
+J11,"Hardware allocation, centre of mass X -50 m",0.95865355561,rated share,1,yes,Largest sampled ratio of applied load or local power to rating
+J11,"Hardware allocation, centre of mass X +50 m",0.95865355561,rated share,1,yes,Largest sampled ratio of applied load or local power to rating
+J11,"Hardware allocation, centre of mass Y -50 m",0.95865355561,rated share,1,yes,Largest sampled ratio of applied load or local power to rating
+J11,"Hardware allocation, centre of mass Y +50 m",0.95865355561,rated share,1,yes,Largest sampled ratio of applied load or local power to rating
+J11,"Hardware allocation, centre of mass Z -50 m",0.95865355561,rated share,1,yes,Largest sampled ratio of applied load or local power to rating
+J11,"Hardware allocation, centre of mass Z +50 m",0.95865355561,rated share,1,yes,Largest sampled ratio of applied load or local power to rating
+J11,Single pulse store,19.08672307,PJ,24,yes,No braking credit needed for capacity
 J11,Continuous supply for turn,16067.904,TJ,35.84,no,Ignore peak shape for this test
 J11,A second full reactor for turn,16067.904,TJ,71.68,no,Both run flat out
 J11,Continuous services and all six roots,0.54,TW,1.28,yes,Independent of the impulse path
-J11,Peak bus with all bearing drives,2.0195430935,PW,3,yes,25 ms turn step
-J11,Peak thermal handling,7.0684008274,TW,9,yes,Distributed heat delivery is an assumption
-J11,Continuous analytic rate envelope,2.3378261275,PW,3,yes,No dependence on sampled peak
-J11,Continuous analytic thermal envelope,8.1823914463,TW,9,yes,No dependence on sampled peak
+J11,Peak bus with all bearing drives,2.0252227579,PW,3,yes,25 ms turn step and one-sided knots
+J11,Peak thermal handling,7.0926915996,TW,9,yes,Distributed heat delivery is an assumption
+J11,Continuous analytic rate envelope,2.1183046171,PW,3,yes,No dependence on sampled peak
+J11,Continuous thermal envelope,7.4140661597,TW,9,yes,Includes four overlapping launch shoes
 J11,Put the tab 200 m further outboard,786.88887429,m,780,no,Ordinary alignment still matters
-J11,One cold bank inaccessible,84.628896554,TJ,79.69079412,no,75 percent of otherwise active mass
-J11,One spar isolated for 307 s,93.380716343,TJ,106.25439216,yes,No material detached
-J11,Sail completely dark until latch,147.87089655,TJ,106.25439216,no,Start with a cold bank
-J11,One spare ship for power,84.628896554,TJ,106.25439216,yes,Extra energy does not cool the first ship
-J11,Carrier and Edda badly matched,26.925652749,PJ,24,no,250 m/s adverse extra mismatch along the impulse path
-J11,Initial Gannet release plus chase,35.582069285,TW,100,yes,"Binned positive work and twice the release mean, excluding the frame margin"
+J11,One cold bank inaccessible,89.878360189,TJ,79.69079412,no,75 percent of otherwise active mass
+J11,One spar isolated for 307 s,89.878360189,TJ,106.25439216,yes,No material detached
+J11,Two spars isolated for 307 s,90.141755421,TJ,106.25439216,yes,Twice the largest single loss
+J11,Sail completely dark until latch,153.12036019,TJ,106.25439216,no,Start with a cold bank
+J11,One spare ship for power,89.878360189,TJ,106.25439216,yes,Extra energy does not cool the first ship
+J11,Carrier and Edda badly matched,27.448217459,PJ,24,no,250 m/s adverse extra mismatch along the impulse path
+J11,Initial Gannet release plus chase and steering heads,93.885224841,TW,100,yes,"Includes movement of parent, attitude and frame allowances"
 J11,Carrier retains one fighter at the dry check,60,t,48,no,Prior to capture a mass error of 60 t is too large
-J11,0.30% one-way loss,75.133152971,TJ,106.25439216,yes,All brake paths operating
-J11,0.35% one-way loss,84.628896554,TJ,106.25439216,yes,All brake paths operating
-J11,0.40% one-way loss,94.133741928,TJ,106.25439216,yes,All brake paths operating
-J11,0.45% one-way loss,103.64770281,TJ,106.25439216,yes,All brake paths operating
-J11,0.50% one-way loss,113.17079293,TJ,106.25439216,no,All brake paths operating
-J11,1.00% one-way loss,208.90684583,TJ,106.25439216,no,All brake paths operating
-J11,100% of braking work reaches converter,84.628896554,TJ,106.25439216,yes,Balance becomes heat on board
-J11,98% of braking work reaches converter,101.78306427,TJ,106.25439216,yes,Balance becomes heat on board
-J11,95% of braking work reaches converter,127.51431584,TJ,106.25439216,no,Balance becomes heat on board
-J11,0% of braking work reaches converter,942.33728235,TJ,106.25439216,no,Balance becomes heat on board
-J11,Main pressure cells,0.39161197181,m/s²,0.4903325,yes,Rigid spin plus residual common-field gradient
-J11,Double the gradient,0.56304347198,m/s²,0.4903325,no,Same spin
-J11,Spin the occupied ring at 0.03 rad/s,0.62077940148,m/s²,0.4903325,no,Service rotations must be unoccupied
-J11,Use a 1.6 km translation region,1714.3150017,m,1600,no,Tip can be outside the field
-J11,Use the specified region,1714.3150017,m,1900,yes,Envelope holds at every rotation
+J11,0.30% one-way loss,79.631173145,TJ,106.25439216,yes,All brake paths operating
+J11,0.35% one-way loss,89.878360189,TJ,106.25439216,yes,All brake paths operating
+J11,0.40% one-way loss,100.13515775,TJ,106.25439216,yes,All brake paths operating
+J11,0.45% one-way loss,110.40158032,TJ,106.25439216,no,All brake paths operating
+J11,0.50% one-way loss,120.67764239,TJ,106.25439216,no,All brake paths operating
+J11,1.00% one-way loss,223.97164941,TJ,106.25439216,no,All brake paths operating
+J11,100% of braking work reaches converter,89.878360189,TJ,106.25439216,yes,Balance becomes heat on board
+J11,98% of braking work reaches converter,116.78821591,TJ,106.25439216,no,Balance becomes heat on board
+J11,95% of braking work reaches converter,157.1529995,TJ,106.25439216,no,Balance becomes heat on board
+J11,0% of braking work reaches converter,1435.3711464,TJ,106.25439216,no,Balance becomes heat on board
+J11,Additional 0.05% distribution loss each way,100.09924218,TJ,106.25439216,yes,Extra serial stage beyond the stipulated end-to-end efficiency
+J11,Additional 0.1% distribution loss each way,110.32968187,TJ,106.25439216,no,Extra serial stage beyond the stipulated end-to-end efficiency
+J11,Additional 0.5% distribution loss each way,192.51900537,TJ,106.25439216,no,Extra serial stage beyond the stipulated end-to-end efficiency
+J11,Sever the merge and tip recovery path,101.38044392,TJ,106.25439216,yes,Heat stays aboard while every other return works
+J11,Sever the steering recovery path,564.32587536,TJ,106.25439216,no,Heat stays aboard while every other return works
+J11,Sever the Gannet chase recovery path,405.64045018,TJ,106.25439216,no,Heat stays aboard while every other return works
+J11,Main pressure cells,0.39175554018,m/s²,0.4903325,yes,Rigid spin plus residual common-field gradient
+J11,Double the gradient,0.56319594734,m/s²,0.4903325,no,Same spin
+J11,Spin the occupied ring at 0.03 rad/s,0.62106312761,m/s²,0.4903325,no,Service rotations must be unoccupied
+J11,Use a 1.6 km translation region,1714.4040716,m,1600,no,Tip can be outside the field
+J11,Use the specified region,1714.4040716,m,1900,yes,Envelope holds at every rotation
 J11,Grow all regions to 2.1 km,10087.95343,m,10058.99906,no,Geometric safety can no longer be certified
 J11,Two pressure regions touch,3800,m,4692.9415083,yes,Passing means separated even at equal longitudinal pose
 J11,Hold station without an external impulse partner,84.218181818,m/s,0.1,no,Illustrative drift tolerance
 J11,Pulse work including abnormal quarantine,417.24697647,PJ,440,yes,Includes auxiliary allowance but no recovered carrier energy
+J11,Parked aperture,9887.95343,m,11745.4977,yes,Includes all baffle triangles
+J11,Baffles at 10 kg per square metre,10.536723081,PJ,10,no,"Entire auxiliary charge, no braking credit"
+J11,Baffles without braking recovery,4.2146892325,PJ,1,no,No other controls using the thermal reserve
+J11,Passenger pulse plus controls,76.62153811,PW,80,yes,Stage the baffle opening before passenger peak
+J11,Quench an untouched store and carrier in 0.1 seconds,409.344,PW,80,no,Immediate capture does not require immediate stopping
+J11,Quench over ten seconds after receipt,4.09344,PW,80,yes,An independent matched sink and a flat transfer are required
+J11,Dump the remaining carrier allocation at capture,6.2587697166,PJ,4.5307937061,no,Even if the whole gate bank were free
 J11,Deliver same electrical pulse through a 60 PW terminal,76.573327187,PW,60,no,Increasing total stored energy alone fails
 J11,Arrival braking into empty storage,334.78130994,PJ,400,yes,Matched local endpoint references assumed
+J11,Receiver brakes the three regions in one second,335.95716,PW,80,no,Even the average rate fails
+J11,Receiver with a 6.5 second approach,74.230360615,PW,80,yes,Invisible time at the cut to Sirius
+J11,Receiver discards longitudinal stagger,3800,m,3415.2543097,no,Measure centre separation in three dimensions
+J11,Receiver keeps longitudinal stagger,3800,m,3828.428137,yes,All three have the same outgoing velocity
+J11,Gate hardware allowance,17027008.469,t,126574554.33,yes,One tonne per square metre of gross footprint
 J11,Additional 10 km/s uncompensated velocity from rest,2400,PJ,440,no,Even before the passenger pulse
