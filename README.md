@@ -20,6 +20,11 @@ The repository holds the original scene, ship designs, assumptions, staging and 
 |---|---|
 | [Research](research/) | Choreography, spaceflight, astronomy and source credits |
 | [Design](design/) | History, fleet register, rules, drawings and independent reviews |
+| [Development history](design/futures/) | Change a discovery or qualification date and follow its effects on the port |
+| [Engineering](design/engineering/) | 36 departments, ship masses, thermal and mechanical limits |
+| [Propulsion](design/engineering/propulsion/) | Test thrust vectoring, grid density, exhaust and energy assumptions |
+| [Exterior](design/engineering/Exterior.md) | First-hit exposure, material budgets and a neutral inspection of 45 details |
+| [Independent challenges](design/review/) | Counterexamples, revisions and unresolved questions |
 | [Renderer](src/) | CPU ray tracing, animation, cameras, light transport and editorial tools |
 | [Atlas](studio/) | Offline Three.js fleet inspection and settlement history |
 | [Blocking](blocking/) | Camera paths and formations in three dimensions |
