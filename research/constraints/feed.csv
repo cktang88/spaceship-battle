@@ -1,0 +1,132 @@
+craft,measure,value,unit
+needle,vehicles,6400,per fleet
+needle,parents,1,per fleet
+needle,open_mouths,24,per parent
+needle,cuts,24,per parent
+needle,columns,20,per mouth
+needle,longest_column,14,vehicles
+needle,repeat,0.07164,s
+needle,slot_spacing,64.476,m
+needle,stack_speed,30.0111669458,m/s
+needle,stack_t,0.599776744186,s
+needle,acceleration_t,0.344081889953,s
+needle,merge_t,0.28,s
+needle,straight_t,0.165555555556,s
+needle,first_move,116.10058581,s
+needle,first_release,117.49,s
+needle,last_release,136.591015,s
+needle,deepest_center,122,m
+needle,leading_center,681,m
+needle,cap_gap,34.9,m
+needle,single_1km_throw_acceleration,405,m/s²
+needle,single_1km_first_displacement,1.039288644,m
+needle,single_1km_min_starts,7,parallel starts
+needle,single_start_max_throw,27.3497011579,m
+needle,clock_mismatch,10.6542968581,µs
+needle,shortest_column,13,vehicles
+needle,max_transverse_span,26.7262529868,m
+needle,max_vertical_span,11.3864040275,m
+needle,column_gap_u,2.07374701321,m
+needle,column_gap_v,0.4135959725,m
+needle,column_gap_s,4.8,m
+needle,first_merged_separation,61.9912328247,m
+needle,merge_axial_gap,19.7912328247,m
+needle,handoff_sphere_gap,17.289183577,m
+needle,tip_envelope,1.86058226905,m
+needle,tip_energy_each_way,0.00525586034043,TJ per fleet
+needle,tip_acceleration,209.028498482,m/s²
+needle,wall_gap_u,5.17720817574,m
+needle,wall_gap_v,4.79712932241,m
+needle,adjacent_raw_cut_gap,132.854,m
+needle,minimum_ready,0.378654785156,s
+needle,open_gap_v,40.2067979863,m
+needle,door_entry_margin,0.273503674045,s
+needle,door_exit_margin,0.29271910102,s
+needle,conditional_stop_gap,39.1173066406,m
+needle,conditional_stop_acceleration,7063.74938303,m/s²
+needle,release_energy,155.52,TJ per fleet
+needle,merge_energy_each_way,11.5372265625,TJ per fleet
+needle,merge_plus_tip_each_way,11.5424824228,TJ per fleet
+needle,merge_plus_tip_heat,80.9392689917,GJ per fleet
+needle,merge_heat,80.9024133589,GJ per fleet
+needle,merge_heat_without_recovery,11.5777486829,TJ per fleet
+needle,peak_side_speed,332.688518873,m/s
+needle,peak_axial_acceleration,3792.65310871,m/s²
+needle,peak_side_acceleration,3658.62487481,m/s²
+needle,peak_load,227.559186523,MN
+needle,peak_guide_impulse,19.9613111324,MN s
+needle,peak_speed,959.521573801,m/s
+needle,parent_positive_power_bound,31.5777308289,TW
+needle,axial_concurrent_cap,116,per parent
+needle,merge_concurrent_cap,94,per parent
+needle,bare_gradient_delta_at_entry,3628.62963771,m/s²
+needle,vehicle_boxes,56.9088,million m³ per parent
+needle,cold_pitch_boxes,100.55808,million m³ per parent
+needle,room13_schematic,111.362658792,million m³ per parent
+needle,rooms13_15_schematic,222.725317584,million m³ per parent
+needle,active_galleries,303.988232,million m³ per parent
+needle,all_galleries,303.988232,million m³ per parent
+needle,all_cut_box_fraction,0.972720009625,%
+razor,vehicles,8192,per fleet
+razor,parents,4,per fleet
+razor,open_mouths,16,per parent
+razor,cuts,32,per parent
+razor,columns,8,per mouth
+razor,longest_column,16,vehicles
+razor,repeat,0.1536,s
+razor,slot_spacing,96.4608,m
+razor,stack_speed,29.296875,m/s
+razor,stack_t,0.6144,s
+razor,acceleration_t,0.821546580455,s
+razor,merge_t,0.429936305732,s
+razor,straight_t,0.269108280255,s
+razor,first_move,126.865008834,s
+razor,first_release,129,s
+razor,last_release,148.6584,s
+razor,deepest_center,621,m
+razor,leading_center,1161,m
+razor,cap_gap,109.9,m
+razor,single_1km_throw_acceleration,197.192,m/s²
+razor,single_1km_first_displacement,2.32617148416,m
+razor,single_1km_min_starts,4,parallel starts
+razor,single_start_max_throw,77.539049472,m
+razor,clock_mismatch,9.47265624518,µs
+razor,shortest_column,16,vehicles
+razor,max_transverse_span,26.7200746699,m
+razor,max_vertical_span,35.3345434781,m
+razor,column_gap_u,9.07992533007,m
+razor,column_gap_v,4.4654565219,m
+razor,column_gap_s,5.8,m
+razor,first_merged_separation,93.5009038023,m
+razor,merge_axial_gap,59.3009038023,m
+razor,handoff_sphere_gap,49.853252054,m
+razor,tip_envelope,1.72660832317,m
+razor,tip_energy_each_way,1.1545171956,TJ per fleet
+razor,tip_acceleration,184.740678882,m/s²
+razor,wall_gap_u,5.31015022027,m
+razor,wall_gap_v,7.73272826095,m
+razor,adjacent_raw_cut_gap,6,m
+razor,minimum_ready,1.06399719238,s
+razor,release_energy,84.000636928,TJ per fleet
+razor,merge_energy_each_way,8.18293241679,TJ per fleet
+razor,merge_plus_tip_each_way,9.33744961239,TJ per fleet
+razor,merge_plus_tip_heat,65.4769327937,GJ per fleet
+razor,merge_heat,57.3811199151,GJ per fleet
+razor,merge_heat_without_recovery,8.21167327325,TJ per fleet
+razor,peak_side_speed,251.133363075,m/s
+razor,peak_axial_acceleration,1093.12692532,m/s²
+razor,peak_side_acceleration,1798.61575265,m/s²
+razor,peak_load,93.5280191379,MN
+razor,peak_guide_impulse,13.0589348799,MN s
+razor,peak_speed,676.351954273,m/s
+razor,parent_positive_power_bound,4.33426921925,TW
+razor,axial_concurrent_cap,86,per parent
+razor,merge_concurrent_cap,45,per parent
+razor,bare_gradient_delta_at_entry,864.085748625,m/s²
+razor,vehicle_boxes,29.4912,million m³ per parent
+razor,cold_pitch_boxes,106.16832,million m³ per parent
+razor,room13_schematic,74.7886528595,million m³ per parent
+razor,rooms13_15_schematic,149.577305719,million m³ per parent
+razor,active_galleries,402.268032,million m³ per parent
+razor,all_galleries,804.536064,million m³ per parent
+razor,all_cut_box_fraction,2.3654871809,%
