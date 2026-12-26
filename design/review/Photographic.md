@@ -2,7 +2,7 @@
 
 **Change the direction of the key light first.** At the midpoint of 04, just 1.0% of the visible transport surfaces receive sunlight. On the Assize hulls in 08 the figure is 0.2%. The viewer is reading a few large lamps against broad, almost uniformly shaded surfaces. The deck shadows in 06 show what is possible with this geometry.
 
-This review covers the B12 scene and meshes before the geometry revision. The 72-frame studies are from B7. The earlier [screen images](../screen/) and flat camera study serve as comparisons. References to line numbers describe the version tested.
+This review covers the B12 scene and meshes before the geometry revision. The 72-frame studies are from B7. The [current frames](../screen/) replace the retired lighting studies. The flat camera study preserves the blocking. References to line numbers describe the version tested.
 
 ## Same scene, two sun positions
 
@@ -76,7 +76,7 @@ In the 08 square all 210 sampled pixels have at least one channel at 250 or abov
 
 I decoded both three-second, 1,920 × 804 studies at 24 fps with FFmpeg. Across all 72 frames of 04, a 534 × 272 box at (830,514) around the lower transport has 2,940–3,185 warm pixels between the fifth and ninety-fifth percentiles (R > 161 and R − B > 60). The bright hoop pattern persists as the hull turns. The same dark side dominates all six views sampled at half-second intervals.
 
-In the retired 02 study, mean display luma in a 10 × 10 patch at (559,378) drops from 52.6 to 22.7 between frames 34 and 35. This supports the earlier [escort finding](Renderer.md). It does not test the replacement render. The older [26 still](../screen/26.jpg) has a hard rectangle around the flare. A fresh B12 render at frame 103, width 760, four samples and 145° shutter shows a continuous halo. Retire the old still from quality approval.
+In the retired 02 study, mean display luma in a 10 × 10 patch at (559,378) drops from 52.6 to 22.7 between frames 34 and 35. This supports the earlier [escort finding](Renderer.md). It does not test the replacement render. The retired still from 26 has a hard rectangle around the flare. A fresh B12 render at frame 103, width 760, four samples and 145° shutter shows a continuous halo. Retire the old still from quality approval.
 
 ## Changes in the scene, in priority order
 
