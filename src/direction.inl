@@ -105,6 +105,21 @@ inline void Stage::assembly(){
 }
 
 
+// Both lenses see the same hull and the same two failing returns. Avoid
+// resetting the shard count, clock or world orientation across the cut.
+namespace shoal {
+constexpr float release=89.51f;
+const V site(-.0781978f,.0625973f,.0119285f);
+inline Body rupture(Stage &s,V p){
+    Body b{PICKET,{p,flight(-3.4,14.71,-6)}};
+    b.clock=s.t;b.thr=.817f;
+    float hit=s.t-release;
+    s.snap(b,hit,196,V(.033,-.122,-.026),.82f);
+    s.vent(b,site,V(.275385,.961334,0),hit,.127f,871,true);
+    s.vent(b,V(.195764,-.038643,.0896465),V(.045723,-.998954,0),hit-.713f,.076f,457);
+    return b;
+}
+}
 inline void Stage::inspection(){
     float ease=sc(u);
     switch(id){
@@ -161,15 +176,13 @@ inline void Stage::inspection(){
         blockade();wings(1);
         break;}
     case 11:{
-        V p=cutmark(t);M orient1=flight(-3.4,14.71,-6);
-        float hit=a-2.51f;
+        V p=cutmark(t);
+        float hit=t-shoal::release;
         camera(p+V(-.046f+.482f*u,.461f+.721f*u,1.289f+.211f*ease),
            p+V(.074f-.195f*ease,.044f+.063f*ease,.015),48.15f+6.13f*u,3.61f-8.74f*ease,1.082f,Y,.024f);
         leadLine();
-        Body b{PICKET,{p,orient1}};b.clock=t;b.thr=.817f;
-        snap(b,hit,196,V(.033,-.122,-.026),.82f);
-        V site(-.0781978f,.0625973f,.0119285f);
-        V cut=b.at(site);
+        Body b=shoal::rupture(*this,p);
+        V cut=b.at(shoal::site);
         V source=cut+V(1.314f,.24f,-.64f);
         float peak=env(hit,-.66f,.55f,.04f,.491f);
         if(peak>0){
@@ -178,8 +191,6 @@ inline void Stage::inspection(){
             seam(source,slice,Y,FLAME,.0067f,t,peak*1.6f,419,1);
             flash(slice,BRASS,.082f,peak*.56f);
         }
-        vent(b,site,V(.275385,.961334,0),hit,.127f,871,true);
-        vent(b,V(.195764,-.038643,.0896465),V(.045723,-.998954,0),hit-.713f,.076f,457);
         nudge(2.51f,.392f);nudge(3.22f,.173f);
         ship(PICKET,p+V(.43,-1.8,-5.84),flight(-2,14,-7),.61f);
         ship(PICKET,p+V(-.916f,.63f,-3.62f),flight(-2,14,1.4f*a),.61f);
@@ -194,9 +205,7 @@ inline void Stage::inspection(){
             V c=p+V(.33f*j,.45f*j,.92f*j)+V(.21f*j,.287f*j,.08f*j)*q;
             ship(PICKET,c,m*ry(.412f*q),.579f,1,j+4);
         }
-        Body b{PICKET,{p,flight(-3.4,14.71,-6)}};b.thr=.77f;
-        snap(b,t-89.51f,196,V(.033,-.122,-.026),.82f);
-        chips(p+V(0,-.2,0),Y,O,a+3.49f,.184f,871,144);
+        shoal::rupture(*this,p);
         blockade();wings(1);
         for(int j=0;j<3;j++){
             float dt=a-1.412f*j-.54f;
