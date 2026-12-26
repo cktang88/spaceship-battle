@@ -61,6 +61,7 @@ def work(args,x,n,a,z):
     print(md,flush=True)
     start=time.monotonic()
     stream=[exe,'--w','1920','--cpu',str(args.cpus),'--shot',str(n),'--first',str(a),'--n',str(z),'--quality',str(opt['quality']),'--spp',str(opt['spp']),'--adaptive',str(opt['tol']),'--angle',str(opt['angle']),'--csv',str(tmp)+'.csv','--log10']
+    if 'gate' in opt:stream+=['--gate',str(opt['gate'])]
     encode=codec(str(tmp)+'.mp4')
     with target(name,'log').open('wb') as log:
         log.write((json.dumps(md)+'\n').encode())

@@ -4,10 +4,11 @@
 #include "blocking.inl"
 #include "direction.inl"
 #include "windows.inl"
+#include "capture.inl"
 // Portable linear, shutter-sampled CPU movie pipeline. One copy of the geometry
 // cache covers a whole reel. Each primary ray sees a new shutter position.
 struct Options{
-    int width=1032,height=0,passes=1,quality=0,threads=4;
+    int width=1032,height=0,gate=0,passes=1,quality=0,threads=4;
     int shot=1,first=0,nframes=0,stride=1,end=0,frame=0;
     float fraction=.5f,shutter=.48f;
     bool log10=false,pipe=false,plan=false,packet=true,neutral=false,filter=true;
@@ -20,6 +21,7 @@ struct Options{
             auto next=[&](){if(i+1>=argc)throw runtime_error("Missing value");return string(argv[++i]);};
             if(k=="--w")width=stoi(next());
             else if(k=="--h")height=stoi(next());
+            else if(k=="--gate")gate=stoi(next());
             else if(k=="--quality")quality=stoi(next());
             else if(k=="--spp")passes=stoi(next());
             else if(k=="--cpu")threads=stoi(next());
@@ -44,6 +46,7 @@ struct Options{
             else throw runtime_error("Unknown "+k);
         }
         if(!height)height=2*int(round(width/2.39/2));
+        if(gate&&(gate<64||gate>width||gate%4))throw runtime_error("Invalid film gate");
         if(!end)end=shot;
         if(passes<1||passes>64||width<32||threads<1)throw runtime_error("Render inputs");
     }
@@ -282,11 +285,11 @@ struct Engine{
     }
     void render(const Shot &shot,int f){
         int frame=round(shot.start*24)+f;
-        int w=opt.width,h=opt.height;
+        int w=opt.gate?opt.gate:opt.width,h=opt.gate?2*int(round(.5*opt.height*w/opt.width)):opt.height;
         int count=shot.id==48?1:opt.passes;
         Image im(w,h),sample(w,h);
         vector<float> depth(w*h);
-        Watch watch;
+        Watch watch;auto begin=clock();
         Camera camera;FilmLook look;int total=0,streaks=0;
         double planning=0,trace=0;
         bool adapt=opt.adaptive>0&&!opt.plan&&(count==4||count==6||count==8);
@@ -316,6 +319,10 @@ struct Engine{
             for(int i=0;i<w*h;i++)im.p[i]+=sample.p[i]*(1.f/count);
         }
         gather(im,count,camera.px,adapt);
+        if(opt.gate){
+            capture::conform(im,opt.width,opt.height);w=opt.width;h=opt.height;
+            camera.W=w;camera.H=h;camera.px=2*camera.tanHalf/w;camera.aspect=float(w)/h;
+        }
         if(!opt.linear.empty()){
             ofstream pfm(opt.linear+"/"+pad(shot.id)+"-"+pad(f,4)+".pfm",ios::binary);
             pfm<<"PF\n"<<w<<" "<<h<<"\n-1.0\n";
@@ -334,7 +341,7 @@ struct Engine{
             ofstream output(file,ios::binary);output<<"P6\n"<<w<<" "<<h<<"\n255\n";output.write((char*)pix.data(),pix.size());
         }
         }
-        if(f%3==0||!opt.pipe)cerr<<"cut "<<shot.id<<" f "<<f<<" count "<<count<<" active "<<fraction<<" instances "<<total<<" lines "<<streaks<<" layout "<<planning<<" draw "<<trace-planning<<" total "<<watch.elapsed()<<endl;
+        if(f%3==0||!opt.pipe)cerr<<"cut "<<shot.id<<" f "<<f<<" count "<<count<<" active "<<fraction<<" instances "<<total<<" lines "<<streaks<<" layout "<<planning<<" draw "<<trace-planning<<" cpu "<<double(clock()-begin)/CLOCKS_PER_SEC<<" total "<<watch.elapsed()<<endl;
     }
 };
 int main(int argc,char **argv)try{
