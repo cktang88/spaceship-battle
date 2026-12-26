@@ -27,7 +27,7 @@ def build_capture():
     subprocess.run([str(out)],cwd=ROOT,check=True)
 def tile(shot,mid):
     from PIL import Image
-    shots=['selects','t9','t8','plate7','plate6','deck']
+    shots=['selects','t9','t8','plate7','plate6','deck','studies']
     for d in shots:
         sub=ROOT/'workshop'/d
         paths=[p for p in sub.glob('%02d-*.*'%shot) if p.suffix in ('.ppm','.png','.jpg','.jpeg')]
