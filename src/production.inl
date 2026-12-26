@@ -199,50 +199,72 @@ inline void Stage::finish(){
     }
     tr.end();
 }
+#include "nozzles.inl"
 inline void Stage::lightdrive(Body &b,float pixels){
-    if(b.h==GATE||b.thr<.004f||b.light<.005f)return;
-    V d=b.pose.r[0];float power=b.thr;float heat=b.light;
-    float len=bounds[b.h].x*b.size;
-    bool red=b.h>=JUDGE&&b.h<=RAZOR;
-    bool shuttle=b.h==ARK||b.h==POD;
-    bool small=b.h==NEEDLE||b.h==RAZOR;
-    V hue=red?FLAME:shuttle?BRASS:ICE;
-    float edge=sat(dot(unit(b.pose.p-cam.p),d));
-    float flick=.92f+.069f*noise(t*11.2f+b.number*.126f);
-    auto jet=[&](float x,float y,float z,float rad,float weight){
-        V p=b.at(bounds[b.h]*V(x,y,z));float w=rad*len;
+    if(b.h>=GATE||b.thr<.004f||b.light<.005f)return;
+    V d=b.pose.r[0];
+    bool drone=b.h==NEEDLE||b.h==RAZOR;
+    float resolved=drone?ramp(3.f,11.f,pixels):1.f;
+    // The distant proxy combines all mouths at their area centroid. Its
+    // radius is the root of the sum of their squared radii (LOD 0, in km).
+    // A single exhaust replaces the individual wakes as they merge.
+    if(resolved<1.f){
+        bool blue=b.h==NEEDLE;
+        V p=b.at(blue?V(-.017341f,-.000135f,0):V(-.014893f,0,0));
+        float r=(blue?.002889f:.003097f)*b.size;
+        float face=sat(dot(unit(p-cam.p),d));
+        float gain=(1-resolved)*b.thr*b.light*(4.38f+5.82f*sq(face));
+        V hue=blue?ICE:FLAME;
+        drive::trail(spray,cam,p,p-d*r*(3.2f+8.4f*b.thr),hue*gain,r*.69f,.023f,.83f);
+        if(resolved<=0)return;
+    }
+    int detail=quality<0?0:pixels>145?2:pixels>38?1:0;
+    const auto &layout=drive::mounts(tr,b.h,detail);
+    float flick=.984f+.032f*noise(t*8.1f+b.number*.126f);
+    for(auto &bell:layout.bells){
+        V p=b.at(bell.lip),v=p-cam.p;
+        float r=bell.radius*b.size;
         float power=b.thr;
         if(b.h==SOUND&&t>278&&t<287){
-            float start=z==0?282.78f:279.24f+(z<0?.81f:0)+(y<-.08f?1.612f:0.f);
-            power=(.049f+ramp(start,start+.61f,t)*(.47f+.622f*::ramp(start,285.36f,t)));
-            w*=.87f;
+            float start=std::abs(bell.lip.z)<.45f?282.78f:
+                279.24f+(bell.lip.z<0?.81f:0)+(bell.lip.y<-.12f?1.612f:0.f);
+            power*=.058f+.942f*ramp(start,start+.42f,t);
         }
-        float l=len*power*(small?.52f:.116f)*weight;
-        float h=heat*power*(.077f+.87f*sq(edge))*flick;
-        if(small)h=heat*(.45f+1.31f*edge)*flick*power;
-        spray.line(p,p-d*l,hue*h*1.63f,w,.02f,.81f);
-        spray.line(p,p-d*l*1.48f,hue*h*.186f,w*1.65f,.01f,.83f);
-        if(pixels>20.f) spray.line(p,p-d*l*.53f,mix(hue,ONE,.56f)*h*3.1f,w*.43f,.03f,.6f);
-        if(small||pixels<54.f)spray.point(p-d*w*.17f,hue*h*(small?21.f:6.f),w*.91f);
-        if(pixels>160&&weight>=.94f&&power>.38f)
-            lamp(p-d*w*.85f,hue*power*.53f,w*2.7f,false);
-    };
-    if(small){jet(-.45f,0,0,.137f,1);return;}
-    if(pixels<37){jet(-.465f,0,0,.061f,.88f);return;}
-    switch(b.h){
-    case SOUND:
-        for(float j:{-1.f,1.f})for(float s:{-1.f,1.f})jet(-.492f,-.078f+j*.126f,.308f*s,.023f,1);
-        jet(-.492f,-.075f,0,.032f,1.21f);break;
-    case ARK:
-        jet(-.508,0,0,.052f,1);
-        for(int j=0;j<8;j++)jet(-.495f,.257f*cosf(j*.25f*PI),.257f*sinf(j*.25f*PI),.025f,.47f);
-        break;
-    case POD:
-        for(float y:{-1.f,1.f})for(float z:{-1.f,1.f})jet(-.499f,y*.228f,z*.34f,.044f,.6f);break;
-    case TENDER:case PICKET:
-        jet(-.495,0,0,.043f,1);for(float j:{-1.f,1.f})jet(-.471f,0,j*.311f,.031f,.75f);break;
-    case JUDGE:case WRIT:case THORN:
-        jet(-.477f,0,0,.04f,.7f);break;
-    default:break;
+        float range=std::max(.0001f,length(v)),facing=dot(v,d)/range;
+        float px=r/(range*cam.px);
+        float beam=drone?3.4f+8.2f*power:2.1f+4.55f*power;
+        float gain=power*b.light*resolved*flick;
+        if(b.h>=JUDGE&&b.h<=THORN)gain*=.286f;
+        V hue=bell.cold?V(.174f,.493f,1.f):V(1.f,.206f,.041f);
+        V core=mix(hue,ONE,bell.cold?.28f:.13f);
+        V axis=-d*r;
+        float detailed=ramp(1.74f,3.92f,px);
+        if(detailed<1.f){
+            // Keep an unresolved jet aligned with its own engine axis.
+            float radiance=gain*(1-detailed)*(drone?1.99f:1.08f)*(1.f+1.04f*sq(sat(facing)));
+            drive::trail(spray,cam,p,p+axis*beam,mix(hue,core,.46f)*radiance,.62f*r,.036f,.72f);
+        }
+        if(detailed<=0.f)continue;
+        // Integrate an optically thin, expanding column. The projected
+        // Gaussian samples get wider downrange. Dilution follows area and
+        // the emitting fraction falls off as the exhaust cools. The same
+        // samples project into a short bright core when viewed from aft.
+        float energy=gain*detailed*(drone?2.63f:.87f);
+        for(float x=.165f;x<beam;){
+            float u=x/beam;
+            float w=.51f+.119f*x;
+            float step=1.03f*w;
+            float cool=expf(-2.43f*u)*ramp(1.f,.71f,u);
+            float emission=.689f*energy*sq(.51f/w)*cool;
+            spray.point(p+axis*x,mix(core,hue,ramp(0,.41f,u))*emission,w*r);
+            x+=step;
+        }
+        // Only large, resolved mouths cast appreciable local light. Keep
+        // the source near the throat so the lip and neighbouring struts
+        // can shadow it without bathing the whole stern in blue.
+        if(bell.radius>=.61f*layout.largest&&px>12.f&&facing>-.67f){
+            float spill=.48f*gain*ramp(12,20,px);
+            lamp(p+axis*.43f,core*spill,.91f*r,true);
+        }
     }
 }

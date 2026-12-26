@@ -274,23 +274,23 @@ inline void Stage::smallcraft(V pos,V dir,int side,float roll,float thrust,int n
     V r=pos-cam.p;
     float d=dot(r,cam.f),clip=std::max(.14f,d)*cam.tanHalf;
     if(d<-.15f||std::abs(dot(r,cam.r))>1.13f*clip+.48f||std::abs(dot(r,cam.u))>.51f*clip+.45f)return;
-    float l=side==1?.038f:.032f;
-    float size=l/(cam.px*std::max(.015f,length(r)));
-    float facing=sat(dot(unit(r),dir)*.5f+.5f);
+    int h=side==1?NEEDLE:RAZOR;
+    float size=maxi(bounds[h])/(cam.px*std::max(.015f,length(r)));
     if(size>2.55f){
-        auto &b=ship(side==1?NEEDLE:RAZOR,pos,orient(dir)*rx(roll),thrust,1,number);
+        auto &b=ship(h,pos,orient(dir)*rx(roll),thrust,1,number);
         b.light=gain;
-        if(size>5.26f)return;
+        if(size>4.7f)return;
+    }else{
+        // Stage::finish lights instanced craft. Use the same plume here
+        // for the subpixel vehicles, with no second luminous proxy on top.
+        Body proxy{h,{pos,orient(dir)*rx(roll)}};proxy.thr=thrust;proxy.light=gain;
+        lightdrive(proxy,size);
     }
-    float lod=1-ramp(2.55f,5.26f,size);
-    V hue=side==1?ICE:FLAME;
-    float flash=(.37f+1.61f*sq(facing))*(.68f+.41f*sq(sinf(roll*2+number*.17f)));
-    spray.line(pos+dir*(.14f*l),pos-dir*(l*(.47f+1.47f*thrust)),hue*(gain*thrust*lod*flash*4.71f),l*.092f,.24f,.78f);
-    spray.point(pos-dir*(.29f*l),hue*(gain*thrust*lod*flash*19.f),l*.147f);
-    if(size>.4f){
-        float spec=std::max(0.f,cosf(roll*3.1f+number*.041f));
-        spray.line(pos+dir*(.38f*l),pos-dir*(l*.31f),MILK*(gain*lod*.49f*sq(spec)),l*.133f);
-    }
+    // Faint reflected light gives the unresolved body a length and heading.
+    float glint=.22f+.78f*sq(std::max(0.f,cosf(roll*3.1f+number*.041f)));
+    float hull=gain*(1-ramp(1.9f,4.7f,size))*glint;
+    V lengthwise=dir*bounds[h].x;
+    drive::trail(spray,cam,pos+lengthwise*.34f,pos-lengthwise*.32f,MILK*(.16f*hull),.113f*bounds[h].x,.88f,.36f);
 }
 // A lane is deterministic in the local frame until it clears the hard parts.
 // The middle of that lane bends in three axes. Later sections fan apart and
