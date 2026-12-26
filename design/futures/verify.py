@@ -139,6 +139,59 @@ def comparisons():
         need(q[k]['ran_open']=='2224' and q[k]['fare']=='','FTL vs planet traction')
     need(q['narrow']['assembly']=='2264' and q['narrow']['fare']=='2304','propagated delays')
 
+def turn_check():
+    # Rebuild the energy ledger using the two independently published
+    # masses and a different form of the mass integral. This standard-
+    # library check does not rerun or assume optimality of the solver.
+    m,r=h.jet['dry_kg'],h.jet['added_kg']
+    reduced=m*(m+r)/r
+    samples={float(x['first_s']):{k:float(v) for k,v in x.items()} for x in h.read(h.HERE/'shoulder.csv')}
+    need(len(samples)==10 and min(samples)==267 and max(samples)==279,'turn samples')
+    last_lift=round(267.29+.748*7+.254+1.2,2)
+    prior=math.inf
+    for start,q in sorted(samples.items()):
+        use=q['dive_metric_m_s']+q['pre_dive_metric_m_s']-q['error_allowance_m_s']
+        bound=.5*reduced*use**2/1e15
+        available=480.+(307-start)*float(h.era[2300]['electricMW'])*1e-9
+        fixed=.5*r*(q['fixed_speed_km_s']*1000)**2/.99/1e15
+        close(bound,q['minimum_directed_PJ'],'jet energy floor')
+        close(available,q['store_plus_plant_PJ'],'uncommitted plant credit')
+        close(100*bound/available,q['floor_efficiency_pct'],'threshold efficiency')
+        close(bound/.99,q['minimum_99pct_PJ'],'conversion allowance')
+        close(bound/.99-available,q['short_by_PJ'],'net deficit',atol=3e-6)
+        close(fixed,q['fixed_input_PJ'],'candidate energy',rtol=6e-8)
+        need(bound/.99<fixed<prior,'turn handover monotonicity')
+        need(q['fixed_total_peak_PW']*(307-start)>=fixed*.99,'peak energy')
+        need(q['fixed_peak_GW_m2']*4*129600+1>=q['fixed_total_peak_PW']*1e6,'maximum face density')
+        prior=fixed
+    close(samples[279.]['fixed_input_PJ'],h.alternative(h.reference)['plasma_input_PJ'],'independent turn')
+    flux=samples[279.]['fixed_peak_GW_m2']*1e9
+    loss=flux*(1/.99-1)*.01
+    close((loss/(h.EPS*h.SIGMA))**.25,3240,'hypothetical face equilibrium',atol=1)
+    close(loss/(h.EPS*h.SIGMA*1320**4),36.28,'direct exposure ratio',atol=.01)
+    close(35682/(100*flux)*1e9,6.56,'diffuse white match in ppb',atol=.01)
+    disk=129600/math.pi
+    close(flux*1e-6*100*disk/(10000**2+disk),2244,'diffuse disk lux',atol=1)
+    edge=samples[last_lift]
+    generation=20*float(h.era[2300]['electricMW'])*1e-6
+    burn=307-last_lift
+    close((edge['fixed_input_PJ']-480)*1000/burn,255.4,'charge rate to close candidate',atol=.01)
+    supply=480+generation*burn/1000
+    need(edge['minimum_99pct_PJ']<supply<edge['fixed_input_PJ'],'larger reactor remains unresolved')
+    close(480e3/generation/3600,5.21,'ideal precharge time',atol=.01)
+    close(samples[279.]['fixed_input_PJ']*1e3/(28*generation),661,'mean generation factor',atol=1)
+    close(samples[279.]['fixed_total_peak_PW']*1e3/(.99*generation),1113,'peak generation factor',atol=1)
+    need(0<edge['short_by_PJ']<edge['initial_spin_PJ'],'narrow gap can change with spin credit')
+    need(samples[276.]['fixed_input_PJ']<480,'late handover fits')
+    need(samples[274.]['short_by_PJ']<0<samples[274.]['fixed_input_PJ']-samples[274.]['store_plus_plant_PJ'],'open question')
+
+def local_links():
+    for name in ('README.md','Hearing.md','viewer.in'):
+        content=(h.HERE/name).read_text(encoding='utf-8')
+        for target in re.findall(r'(?:\]\(|href=")([^#?")]+)',content):
+            if '://' not in target and '$' not in target:
+                need((h.HERE/target).is_file(),'missing link '+name+' to '+target)
+
 def main():
     arg=argparse.ArgumentParser()
     arg.add_argument('--tables',action='store_true')
@@ -146,9 +199,11 @@ def main():
     schedules()
     census()
     comparisons()
+    turn_check()
+    local_links()
     for name,body in h.outputs(not opt.tables).items():
         need((h.HERE/name).read_text(encoding='utf-8')==body,'derived output differs '+name)
     print(f'PASS {len(h.tests)} trials, {len(h.nodes)} qualifications, {len(h.YEARS)} dates, '
-          f'{len(h.tests)*len(h.YEARS)*36:,} department states and all reference controls')
+          f'{len(h.tests)*len(h.YEARS)*36:,} department states, 10 jet handovers, local links and all reference controls')
 if __name__=='__main__':
     main()
