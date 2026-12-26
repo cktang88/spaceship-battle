@@ -187,7 +187,7 @@ def conform(a):
         inp=['ffmpeg','-nostdin','-y','-v','warning','-threads','1','-f','concat','-safe','0',
              '-i',str(listing),'-i',str(a.audio),'-i',str(a.dir/'chapters.txt')]
         if clean:inp+=['-i',str(release.SIDECAR)]
-        options=['-map','0:v:0','-map','1:a:0','-map_chapters','2','-map_metadata','-1',
+        options=['-map','0:v:0','-map','1:a:0','-map_chapters','2','-map_metadata','2',
                  '-c:v','copy','-c:a','aac','-ar','48000','-b:a','320k',
                  '-metadata:s:a:0','title=Original score and contact signals',
                  '-metadata:s:a:0','language=und','-metadata:s:v:0','language='+('und' if clean else 'eng'),

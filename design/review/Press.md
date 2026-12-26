@@ -20,4 +20,6 @@ In a test mux, FFmpeg enabled the lone subtitle track by default. The [release c
 
 The crossing rule stayed legible as the engine rose in shot 02 at local frames 178, 184 and 191. The two remaining samples at 196 and 200 retain clear space around the punctuation. One distant ship comes close to the full stop. At normal size its blue return is distinct from the type.
 
+A separate clock rehearsal used the six opening sections followed by timed black leader. Dropping all metadata also erased the chapter names, leaving twelve correctly timed but empty entries. Selecting the chapter file as the metadata source preserved the names. Both rehearsal files passed the checks for 9,216 frame timestamps, 109 required sync positions, twelve titled chapters, identical AAC streams and the optional caption round trip. These tests cover assembly. The leader carries no evidence about the remaining picture.
+
 After assembly, decode both films through frame 9,215, compare audio, verify all 12 chapters and confirm the neutral cut offers all 31 records with subtitles off by default.
