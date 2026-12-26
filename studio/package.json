@@ -1,0 +1,19 @@
+{
+  "name": "tare-atlas",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Offline production atlas for TARE",
+  "type": "module",
+  "scripts": {
+    "build": "cd .. && python3 studio/build.py",
+    "test": "cd .. && python3 studio/test.py"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "6.0.0",
+    "@fontsource/ibm-plex-mono": "6.0.0",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "three": "0.188.0"
+  }
+}
