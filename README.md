@@ -4,7 +4,9 @@
 
 Three districts are leaving a ringed planet. A port can put them through to Sirius if it consumes an equal mass. The reserve was signed out three weeks ago.
 
-[**Download TARE · full film · 6:24**](https://media.githubusercontent.com/media/cktang88/spaceship-battle/main/movie/TARE.mp4)  ·  [Neutral cut · 6:24](https://media.githubusercontent.com/media/cktang88/spaceship-battle/main/movie/TARE-Neutral.mp4)  ·  [All videos](movie/)
+[**Play the full film · 6:24 · 87 MiB**](https://raw.githubusercontent.com/cktang88/spaceship-battle/main/movie/TARE-Review.mp4)
+
+[Full resolution · 6:24](https://media.githubusercontent.com/media/cktang88/spaceship-battle/main/movie/TARE.mp4)  ·  [Neutral cut · 6:24](https://media.githubusercontent.com/media/cktang88/spaceship-battle/main/movie/TARE-Neutral.mp4)  ·  [All videos](movie/)
 
 [**Play the launch · 19 s**](https://raw.githubusercontent.com/cktang88/spaceship-battle/main/movie/TARE-Launch.mp4)  ·  [**Watch from the beginning · 70 s**](https://raw.githubusercontent.com/cktang88/spaceship-battle/main/movie/TARE-Opening.mp4)  ·  [**Camera layout · 6:24**](https://raw.githubusercontent.com/cktang88/spaceship-battle/main/movie/TARE-Layout.mp4)
 
@@ -14,17 +16,18 @@ Three districts are leaving a ringed planet. A port can put them through to Siri
 
 **6 min 24 s · 51 shots · 24 fps · 1,920 × 804 · stereo**
 
-The first complete edit is in review. For a quick look, play **TARE-Launch.mp4**. In nineteen seconds a carrier opens its bays, the first rank clears the hull and the camera moves into the formation. **TARE-Opening.mp4** starts at the beginning of the film and runs for seventy seconds. Both have the score and sound effects.
+The [compact download](https://raw.githubusercontent.com/cktang88/spaceship-battle/main/movie/TARE-Review.mp4) includes all 9,216 frames of the first edit, the stereo mix and 12 chapters. It plays on its own. For a quick look, play **TARE-Launch.mp4**. In nineteen seconds a carrier opens its bays, the first rank clears the hull and the camera moves into the formation. **TARE-Opening.mp4** starts at the beginning of the film and runs for seventy seconds. Both have the score and sound effects.
 
-After downloading the project, open [Screening.html](movie/Screening.html) locally and press **Play film**. The [player](screening/) lets you switch views at the same point in the film, step a frame at a time and jump to any of 51 camera setups.
+After downloading the project, open [Screening.html](movie/Screening.html) locally and press **Play film**. The [player](screening/) uses the compact copy if the full print is missing. It lets you switch views at the same point in the film, step a frame at a time and jump to any of 51 camera setups.
 
 | Edition | File | What to look for |
 |---|---|---|
+| Compact | [TARE-Review.mp4](https://raw.githubusercontent.com/cktang88/spaceship-battle/main/movie/TARE-Review.mp4) | 1,280 × 536 · H.264 · 24 fps · stereo · 87 MiB |
 | Film | [TARE.mp4](https://media.githubusercontent.com/media/cktang88/spaceship-battle/main/movie/TARE.mp4) | The finished print treatment, with port records in the picture |
 | Neutral | [TARE-Neutral.mp4](https://media.githubusercontent.com/media/cktang88/spaceship-battle/main/movie/TARE-Neutral.mp4) | Hull detail, shadows and reflected light before creative grading. Port records are optional in the player. |
 | Layout | `TARE-Layout.mp4` | A silent 8 fps study of the formations, camera moves and cuts |
 
-If your browser downloads an MP4, open the saved file to play it. For a local copy with the full-resolution film, install [Git LFS](https://git-lfs.com/) and run `git lfs pull` in the checkout. The [two excerpts and camera layout](movie/) use regular Git.
+If your browser downloads an MP4, open the saved file to play it. For a local copy with the full-resolution film, install [Git LFS](https://git-lfs.com/) and run `git lfs pull` in the checkout. The [compact film, two excerpts and camera layout](movie/) use regular Git.
 
 Browse the [full-size frames](design/screen/) or [ship plans](design/plans/). Sound source recordings, downloaded reference materials and render caches stay outside the repository.
 
