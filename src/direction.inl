@@ -28,9 +28,9 @@ inline void Stage::assembly(){
         // Ring six has lost its long-standing shadow. We travel just above
         // the machinery, with the far jaw initially masking the primary.
         ship(CRADLE,cradle);iceShutter();
-        V p=cradle+V(-1.91f+1.102f*u,-1.04f+1.17f*sq(u),1.224f-.068f*u);
-        V aim=cradle+V(.872f+1.57f*u,-.82f+1.5f*slow,-.874f+.007f*u);
-        camera(p,aim,67.5f-5.31f*u,-2.42f+2.054f*u,.71f+.17f*u,Y,.008f);
+        V p=cradle+V(-1.912f+1.09f*u,.46f+.463f*u,1.413f-.72f*u);
+        V aim=cradle+V(.19f+1.44f*u,-.79f+.511f*slow,-.11f-.314f*u);
+        camera(p,aim,67.5f-5.31f*u,-2.42f+2.054f*u,1.214f-.121f*u,Y,.008f);
         drift(478,3.5f,.21f);
         rockfall(cradle+V(2.2,2.85,-6.9),V(-.052,.005,.014),138,7.6,356,.49f);
         station();
@@ -44,16 +44,16 @@ inline void Stage::assembly(){
         ship(RELAY,V(-46.6,9,36.26),flight(12.8f,-36,4.3f*u),0);
         break;}
     case 3:{
-        V p=cradle+V(3.298f-.432f*u,.702f+2.183f*u,3.311f-1.731f*u);
-        camera(p,mix(cradle+V(-1.5,1.48f,.572f),train(t)+V(.41,-.41,-.87),.327f+.667f*slow),53.71f+1.41f*u,6-4.34f*u,1.13f);
+        V p=cradle+V(3.826f-3.62f*u,1.422f+10.98f*slow,3.89f-.489f*u);
+        camera(p,mix(cradle+V(-1.5,.114f,.572f),train(t)+V(.41,-.41,-.87),.145f+.858f*ramp(.015f,.642f,u)),60.71f-16.71f*slow,6-4.34f*u,1.16f);
         ship(CRADLE,cradle);iceShutter();
         arks();captain();wings(-1,.36f);
         rockfall(cradle+V(-3,2.7,-.49),V(.058,.016,-.037f),86,4.14f,147,.37f);
         break;}
     case 4:{
         V p=train(t);
-        V eye=p+V(-14.68f+6.28f*u,.07f-2.376f*u,21.06f+.84f*u);
-        camera(eye,p+V(-3.12f+.86f*u,-.16f,1.28f),48.42f+.68f*u,-2.22f-.317f*u,1.036f,Y,.009f);
+        V eye=p+V(-15.31f+5.34f*u,2.614f-3.17f*u,22.43f+1.46f*u);
+        camera(eye,p+V(-3.12f+.86f*u,-.16f,1.28f),48.42f+.68f*u,-2.22f-.317f*u,1.19f,Y,.009f);
         arks();
         for(int j=0;j<4;j++){
             V q=p+V(-4.3f+.57f*a-1.41f*j,.243f+.73f*j,4.93f-.82f*j);
@@ -64,9 +64,9 @@ inline void Stage::assembly(){
         break;}
     case 5:{
         Pose b=carrier(t);
-        V eye=b.at(V(4.31f-6.44f*u,-1.73f+.184f*u,2.14f+6.23f*u));
-        V aim=b.at(V(1.27f-1.92f*u,-.19f,-.187f));
-        camera(eye,aim,76.f-13.18f*u,-11.6f+8.29f*u,.93f+.13f*slow,Y,.012f);
+        V eye=b.at(V(4.31f-6.44f*u,-.681f+3.918f*slow,2.14f+6.23f*u));
+        V aim=b.at(V(1.27f-1.92f*u,-.11f+.29f*u,-.187f));
+        camera(eye,aim,76.f-13.18f*u,-11.6f+8.29f*u,1.173f-.092f*slow,Y,.012f);
         captain();arks();wings(-1,.56f);
         for(int i=0;i<3;i++)
             ship(RELAY,b.at(V(-3.26f+.54f*a+.17f*i,-.995f-.021f*i,1.823f-.11f*i)),b.r*flight(-2,1,-3),0,.077f);
@@ -110,8 +110,8 @@ inline void Stage::inspection(){
     switch(id){
     case 8:{
         Pose m=court(t);
-        V p=m.p+V(-4.343f-5.36f*u,-1.84f+3.48f*u,2.482f+5.661f*u);
-        camera(p,m.p+V(-.63f-1.3f*u,-.213f-.04f*u,.071f),58.f+8.f*u,7.3f+2.4f*u,1.17f,Y,.013f);
+        V p=m.p+V(-5.92f-4.16f*u,-1.41f+6.28f*u,-2.55f-2.98f*u);
+        camera(p,m.p+V(-1.07f-.28f*u,-.165f+.39f*u,.071f),56.f+5.f*u,7.3f+2.4f*u,1.29f,Y,.013f);
         blockade();wings(1);station();
         for(int j=0;j<4;j++)
             ship(THORN,m.p+V(-3.651f-.26f*j-.307f*a,1.31f+j*.591f,1.62f+.773f*j+.042f*a),flight(-6,203,18),.4f);
@@ -119,7 +119,7 @@ inline void Stage::inspection(){
     case 9:{
         V p=cutmark(t);
         V main=court(t).p;
-        camera(p+V(-5.65f+.23f*a,1.19f,4.17f+2.18f*u),
+        camera(p+V(-5.65f+.23f*a,2.94f-1.01f*u,4.17f+2.18f*u),
             mix(p+V(.82f,.11f,.27f),main+V(-4.27f,-4.42f,3.31f),.014f+.223f*ease),
             52.6f-12.6f*u,5.3f-3.8f*ease,1.084f,Y,.0134f);
         blockade();wings(1);station();
@@ -163,7 +163,7 @@ inline void Stage::inspection(){
     case 11:{
         V p=cutmark(t);M orient1=flight(-3.4,14.71,-6);
         float hit=a-2.51f;
-        camera(p+V(-.046f+.482f*u,.318f+.21f*u,1.41f+.34f*ease),
+        camera(p+V(-.046f+.482f*u,.461f+.721f*u,1.289f+.211f*ease),
            p+V(.074f-.195f*ease,.044f+.063f*ease,.015),48.15f+6.13f*u,3.61f-8.74f*ease,1.082f,Y,.024f);
         leadLine();
         Body b{PICKET,{p,orient1}};b.clock=t;b.thr=.817f;
@@ -187,7 +187,7 @@ inline void Stage::inspection(){
     case 12:{
         V p=cutmark(t);M m=flight(-2,20,5);
         V dir=unit(court(t).p-p);
-        camera(p+V(-4.187f,1.31f-.119f*a,3.31f+.371f*u),p+dir*2.31f,54.41f-7.61f*u,6.7f-2.071f*u,1.06f);
+        camera(p+V(-4.187f,3.36f-.091f*a,4.56f+.817f*u),p+dir*2.04f,54.41f-7.61f*u,6.7f-2.071f*u,1.06f);
         for(int j=-3;j<=3;j++)if(j){
             float q=ramp(1.31f,6.6f,a);
             V c=p+V(.33f*j,.45f*j,.92f*j)+V(.21f*j,.287f*j,.08f*j)*q;
@@ -315,8 +315,8 @@ inline void Stage::crossfire(){
         break;}
     case 19:{
         V p=court(t,2).p+V(-13.81f,1.04f,3.13f);
-        camera(p+V(5.01f-1.61f*u,3.281f-3.826f*u,-7.48f+.44f*u),p+V(-.827f-2.29f*ease,-.193f-2.591f*ease,.411f),
-          38.2f-4.9f*u,-16.38f+4.38f*u,1.111f,Y,.021f);
+        camera(p+V(5.01f-1.61f*u,5.41f-1.173f*u,-7.48f+.44f*u),p+V(-.827f-2.29f*ease,-.193f-2.591f*ease,.411f),
+          38.2f-4.9f*u,-16.38f+4.38f*u,1.32f,Y,.021f);
         for(int i=0;i<366;i++){
             Seed s(54224+i);
             int row=i%9;
@@ -456,8 +456,8 @@ inline void Stage::crossfire(){
     case 27:{
         Pose c=court(t);
         V m=c.p;
-        camera(m+V(-10.76f,1.3f-.363f*a,12.6f-5.387f*u),m+V(-.82f,.372f-.436f*u,.74f),
-            59.2f-11.53f*u,-11.6f+8.9f*u,1.144f,Y,.014f);
+        camera(m+V(-11.61f,6.27f-.489f*a,11.92f-5.492f*u),m+V(-.82f,.372f-.436f*u,.74f),
+            55.2f-11.53f*u,-11.6f+8.9f*u,1.18f,Y,.014f);
         blockade();station();wings(1);
         for(int i=-1;i<=1;i+=2){
             float q=ease*3.83f+.786f;
@@ -789,9 +789,9 @@ inline void Stage::receipt(){
         sky.solar=V(1.676f,2.14f,2.819f);
         sky.starlight=.00052f;sky.day=1.09f;
         lit.look.sat=.831f;
-        V eye=V(5.41f+.637f*a,1.671f-1.43f*u,21.78f-3.867f*u);
-        V target=V(2.42f+a*.943f,.859f,-1.01f);
-        camera(eye,target,56.63f-3.34f*u,4.21f-2.9f*u,.731f+u*.264f,Y,.006f);
+        V eye=V(7.467f+.754f*a,1.134f-2.527f*u,-21.103f+.143f*u);
+        V target=V(-4.937f+a*1.526f,1.804f+.27f*u,-2.63f);
+        camera(eye,target,59.63f-1.47f*u,4.21f-2.9f*u,.571f+u*.152f,Y,.006f);
         anchor=V(-3.124f,1,-2.11);
         ship(GATE,anchor,I,0).act=.672f;
         float power=1-ramp(5.32f,10.78f,a);
