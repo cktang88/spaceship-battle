@@ -330,6 +330,11 @@ inline void Stage::fitMotion(int n,int side,V &loc,V &aim,float &thrust,float &r
     float flank=(b.branch&2)?1.f:-1.f;
     float lambda=std::min(age,b.coast);
     float parentAt=b.utc+lambda;
+    auto lead=[&](float dt){
+        if(side!=1||n!=1837)return 0.f;
+        float a=lin(.26f,1.96f,dt);
+        return .79f*cube(a)*(10.f-15.f*a+6.f*a*a);
+    };
     Pose parent=side>0?carrier(parentAt):court(parentAt,b.parent);
     V p0=parent.at(b.position(lambda));
     V v=parent.r*b.tangent(lambda);
@@ -346,7 +351,7 @@ inline void Stage::fitMotion(int n,int side,V &loc,V &aim,float &thrust,float &r
     if(age<=b.coast){
         loc=p0;
         aim=unit(v+floating*ramp(.39f,b.coast,age));
-        roll=parent.r[1].z+.046f*age;
+        roll=parent.r[1].z+.046f*age-lead(age);
         thrust=.034f+.47f*env(age,.017f,.143f,1.19f,.482f)+.142f*ramp(1.91f,b.coast,age);
         return;
     }
@@ -365,10 +370,28 @@ inline void Stage::fitMotion(int n,int side,V &loc,V &aim,float &thrust,float &r
     V p1=p0+(v+floating)*(run/3.f);
     V p2=center-arrive*(run/3.f);
     loc=path(p0,p1,p2,center,s)+arrive*std::max(.0f,age2-run);
-    aim=unit((p1-p0)*sq(1-s)+(p2-p1)*2.f*s*(1-s)+(center-p2)*sq(s));
+    // Thrust need not share the velocity vector. Relax the attitude
+    // separately while leaving the path and its derivative unchanged.
+    // The final 0.53 s carry the last cubic direction into a fixed aim.
+    auto ease=[](float a){a=sat(a);return cube(a)*(10.f-15.f*a+6.f*a*a);};
+    float u=mix(s,1.f,ease((age2-run+.53f)/.53f));
+    aim=unit((p1-p0)*sq(1-u)+(p2-p1)*2.f*u*(1-u)+(center-p2)*sq(u));
     float f=ramp(.48f,1.f,s);
     loc+=drift*f*((.317f+.834f*phi)*f);
-    roll=parent.r[1].z+.046f*b.coast+up*(.87f+.274f*phi)*s+f*sinf(t*1.2f+n);
+    roll=parent.r[1].z+.046f*b.coast+up*(.87f+.274f*phi)*u+f*sinf(t*1.2f+n)-lead(age);
+    if(age2<.53f){
+        // Continue the incoming angular velocity through the first instant
+        // of independent flight, then transfer to the crossing attitude.
+        M orient0=(side>0?carrier(t):court(t,b.parent)).r;
+        const float dt=.03125f;
+        auto axle=[&](float a){return side>0?carrier(a).r:court(a,b.parent).r;};
+        V spin=(axle(t+dt)-axle(t-dt))*b.position(age)/(2*dt);
+        V move=side>0?V(.19,0,-.002):V(-.052,0,.041);
+        V nose=unit(orient0*b.tangent(age)+move+spin);
+        float e=ease(age2/.53f);
+        aim=unit(mix(nose,aim,e));
+        roll=mix(orient0[1].z+.046f*age-lead(age),roll,e);
+    }
     thrust=.071f+.13f*ramp(.18,.0,s)+.461f*env(s,.11f,.073f,.41f+.07f*phi,.072f)+.411f*env(s,.681f,.24f,.906f,.172f);
     float passed=age2-run+1.24f*drift.z;
     if(passed>0){
@@ -378,7 +401,7 @@ inline void Stage::fitMotion(int n,int side,V &loc,V &aim,float &thrust,float &r
         loc+=nudge*(f*pass*passed*.413f);
         aim=unit(aim+f*pass*nudge);
         thrust+=.54f*env(passed,.18,.61,3.131,2.708);
-        roll+=.381f*up*passed;
+        roll+=.381f*up*passed*ease(passed/.63f);
         if(passed>1.57f+124*sq(sq(r.u())))thrust=-1;
     }
 }
@@ -395,11 +418,16 @@ inline void Stage::streams(int count,int side,int variant){
         if(t<b.utc){
             if(t+.35f<b.utc||count<limit)break;
             Pose parent=side>0?carrier(t):court(t,b.parent);
-            Pose release=side>0?carrier(b.utc):court(b.utc,b.parent);
-            V loc=parent.at(b.merged(t-b.utc));
+            float age=t-b.utc;
+            V loc=parent.at(b.merged(age));
             float apparent=maxi(bounds[side>0?NEEDLE:RAZOR])/(cam.px*std::max(.01f,length(loc-cam.p)));
             if(apparent<.95f)continue;
-            M R=parent.r*transpose(release.r)*orient(release.r*b.v)*rx(release.r[1].z);
+            // A short tip before departure avoids jumping from rigid transport
+            // to a finite slew rate. At egress h'(0)=1, h''(0)=0.
+            float a=lin(-.12f,0.f,age);
+            float h=age*cube(a)*(10.f-15.f*a+6.f*a*a);
+            M release=side>0?carrier(b.utc+h).r:court(b.utc+h,b.parent).r;
+            M R=parent.r*transpose(release)*orient(release*b.tangent(h))*rx(release[1].z+.046f*h);
             auto &unit=ship(side>0?NEEDLE:RAZOR,loc,R,.034f*ramp(-.084f,0,t-b.utc),1,n);
             unit.light=(side==1?.611f:.856f)*ramp(-.11f,-.035f,t-b.utc);
             continue;

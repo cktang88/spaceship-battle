@@ -273,8 +273,7 @@ inline void Stage::crossfire(){
         Pose c=carrier(t);
         V p,d;float thrust,roll;
         fitMotion(n,1,p,d,thrust,roll,b);
-        float yaw=ramp(.26f,1.96f,t-b.utc);
-        M m=orient(d)*rx(roll-.79f*yaw);
+        M m=orient(d)*rx(roll);
         V eye=p+c.r*V(-.068f+.017f*u,.012f+.018f*ease,.019f+.041f*ease);
         camera(eye,p+c.r*V(.008f*ease,.001,.009),57.8f-6.12f*u,-5.58f-16.14f*ease,.928f,c.r[1],.031f);
         ship(NEEDLE,p,m,thrust*.32f,1,n);
