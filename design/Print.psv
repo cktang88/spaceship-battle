@@ -1,32 +1,32 @@
 in|out|pos|voice|heading|line1|line2
 0.79|7.66|tr|compact|RÁN   /   11 JUL 2300|By order of Iria Sen, the Solar Compact|took 48 million tonnes of civil ice.
 8.52|15.65|bl|civil|EDDA   /   28 JUL|Debris from the collision will|cross the port in six days.
-16.64|23.61|bl|civil|RÁN   /   03 AUG    +    FIRST FRAGMENT|Evacuation in progress.|Impact in six minutes.
-24.94|33.41|bl|civil|PORT AUDIT   /   CIVIL ICE|Declared by Sen    48,000,000 t|Measured                                0 t
+16.64|23.61|bl|civil|RÁN   /   03 AUG|First fragments over South Arc.|The debris front arrives in six minutes.
+24.94|33.41|bl|civil|PORT AUDIT   /   CIVIL ICE|Sen declared   48,000,000 t|In the berth   0 t
 34.73|42.42|tl|civil|THE CROSSING TO SIRIUS|For every tonne sent through the ring,|the port must consume one tonne.
 43.68|50.63|br|civil|RETURN WEIGHT|The ice was their passage.
-51.78|60.28|tr|civil|SOUTH ARC   /   LAST THREE DISTRICTS|96,000 people in suspension|48,000,000 t
+51.78|60.28|tr|civil|SOUTH ARC   /   LAST THREE DISTRICTS|96,000 asleep in three amber hulls.|Together they weigh 48,000,000 t.
 61.99|69.39|br|blue|RÁN ESCORT   /   CARRIER SOUNDING|One other weight is certified.|The carrier, empty.
-70.95|77.58|tr|blue|PILOT TAVI OR   /   DISTRESS CLAIM|Send the port audit to Sirius|with the districts.
+70.95|77.58|tr|blue|RÁN   /   TAVI OR   /   DISTRESS CLAIM|Send the port audit to Sirius|with the districts.
 79.03|87.53|bl|compact|SOLAR COMPACT   /   IRIA SEN|Quarantine the ring.|No passage. No audit.
 89.28|95.53|br|compact|QUARANTINE FLEET|Steer the intake beyond|the carrier’s reach.
-96.53|103.31|bl|blue|RÁN ESCORT|Hold the tow. Keep the intake here.
-118.28|123.61|bl|blue|FIRST LOSS   /   ESCORT|Weapons released.
+96.53|103.31|bl|blue|RÁN ESCORT|Hold the tow.|Keep the intake here.
+118.28|123.61|bl|blue|RÁN ESCORT   /   FIRST LOSS|Shoal is gone.|Return fire.
 125.68|131.34|tl|blue|CARRIER SOUNDING|Transfer shields to the convoy.|Free the launch circuit.
-153.10|158.53|br|blue|SOUNDING    /    24 BAYS|Launch all 6,400 drones.
-175.51|179.74|tl|blue|HIGH FLIGHT|Draw them high.
+153.10|158.53|br|blue|SOUNDING   /   24 BAYS|Launching 6,400 drones.
+175.51|179.74|tl|blue|HIGH FLIGHT|Copy our pilot signal.|Draw them high.
 180.96|186.56|bl|blue|LOW FLIGHT|Cut the steering lines.
-199.89|204.85|br|compact|QUARANTINE FLEET|Steering lost.
+199.89|204.85|br|compact|QUARANTINE FLEET|Both steering lines severed.|The intake is within their reach.
 222.15|227.83|bl|compact|QUARANTINE   /   DISCHARGE BEGUN|Ring closes in 120 seconds.
 229.71|235.49|bl|civil|RETURN INTAKE   /   LOCAL POSITION|A window into a distant black hole.
-260.05|265.45|tr|civil|PORT SCALE   /   INTAKE ACTIVE|Broken hulls cannot pay.
+260.05|265.45|tl|civil|PORT SCALE   /   INTAKE ACTIVE|One intact hull required.|Fragments rejected.
 267.19|273.52|bl|civil|DEBRIS FRONT   /   UNDER TWO MINUTES|96,000 still waiting.
-281.80|288.44|br|blue|SOUNDING   /   PILOT EBB|Release all minds.|Leave the approach running.
-297.29|302.73|bl|blue|16 LIGHTERS CLEAR|Empty weight    48,000,000 t
-312.10|317.15|tr|compact|QUARANTINE FLEET|Cut the keel before it registers.
+281.80|288.44|br|blue|SOUNDING   /   PILOT EBB|Get every mind off this ship.|Leave the approach running.
+297.29|302.73|bl|blue|SOUNDING   /   16 LIGHTERS CLEAR|No minds aboard.|Empty weight    48,000,000 t
+312.10|317.15|tr|compact|QUARANTINE FLEET|Cut the keel before it registers.|Forty-nine tonnes will do.
 333.73|340.37|bl|civil|PORT SCALE   /   ACCEPTED|48,000,000 t|11 seconds before closure.
 342.22|346.80|bl|civil|QUARANTINE OVERRIDDEN|One passage to Sirius.
-356.97|361.34|br|civil|SIRIUS   /   ARRIVALS|96,000 received.
-361.80|366.81|br|civil|AUDIT DELIVERED|Withdrawal and false declaration.|Both signed by Iria Sen.
-367.86|372.41|bl|civil|RÁN   /   SOUTH ARC|One beacon.
+356.97|361.34|tl|civil|SIRIUS   /   ARRIVALS|All 96,000 received.
+361.80|366.81|tl|civil|AUDIT DELIVERED|Withdrawal and false declaration.|Both signed by Iria Sen.
+367.86|372.41|bl|civil|RÁN   /   SOUTH ARC|One beacon still transmitting.
 376.56|383.46|ct|title||TARE|
