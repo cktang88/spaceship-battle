@@ -8,17 +8,19 @@ These image-generated **design studies** start from early neutral 3D frames. The
 
 Each moving leaf spans 190 m along the ship. This first view has the protective cover removed. Where does the weight go when the bay opens? Look for the fixed kingposts, the drive rollers behind the doors, the cable drums beside the overhead accumulators and the bends in each return pipe. The 38 m machines must pass between the doors.
 
-## Flight body
+## Gannet at launch
 
-![Three ceramic-lined engines and a heat exchanger in the back of a Gannet](Gannet.png)
+![Graphite interceptor with split recessed field drive](Gannet-Shear.png)
 
-A drone needs a way to get thrust into its spine. The three collars seat into framed mounts. A return line follows the main feed through its brace. The white parts shield the graphite underbody. Here we tested interlocking tiles, with enough clearance for a service tool. We rejected those exposed edges after looking at the loads and repair strategy.
+The current study fixes a dark, swept 38 m silhouette around one protected recess. A 1 m separation preserves the independent returns of its two rectangular field couplers. Each active face is 6.25 × 1.74 m. The serrations along the back edge of the outboard wings interrupt the two cooling circuits at the hinges. A pair of flush optical baselines track above and below the spine. There is no flight deck.
+
+The [model](../../src/gannet.inl) is built in metres. The terminal camera sees the ceramic lip, two rows of cooling vanes and the deep guide tongues behind the working surfaces. [A projection test](../engineering/drive/slots.hpp) checks every triangle of each mounted body for an obstruction. [The load study](../engineering/drive/README.md) compares the two openings with the idealized steering requirement. The slots carry a fictional distributed field. They do not accelerate reaction mass through a rectangular propellant nozzle.
+
+The earlier circular drives and pale fairings survive in [one early study](Gannet.png), a [second design pass](GannetFlight.png) and the [historical measurements](../engineering/drive/prior-gannet.csv). They are retired.
 
 ## The second pass
 
 ![Intermediate study of a covered launch gallery](ApronFlight.png)
-
-![Intermediate study with shielded propulsion sockets](GannetFlight.png)
 
 Those broad overlaps were a guess about replacement. If the repair robot can cut back to sound material and refinish the surface, a predetermined joint at every replacement boundary is a liability. The film keeps a smooth coating over a compliant face and cuts through it at actual motion, thermal or optical boundaries. There is still a dust screen and a gap below it. The emitting throat needs a separate liner. The gallery needs a moving leaf. Both requirements survive a change in fabrication technology.
 
