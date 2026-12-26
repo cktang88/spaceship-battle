@@ -2,7 +2,9 @@
 
 For an immediate look at the design, save the [engineering bench](design/engineering/Bench.html), [propulsion comparison](design/engineering/propulsion/Propulsion.html) or [development history](design/futures/Futures.html) and open the HTML locally. The [drawings](design/plans/), [shot list](design/Timeline.csv) and [review exhibits](design/review/) are also tracked.
 
-A fresh checkout can generate both picture versions. The [fleet and camera viewers](#offline-viewers-and-models), GLBs, [research files](#research-archive), sound recordings and finished films live outside Git. Links to generated files work after their build or restore step. For a film build, [prepare the assets](#one-neutral-frame), [capture the camera originals](#render-one-section) and [develop both pictures](#develop-both-pictures). Finish with a [silent review](#silent-review) or [conform with sound](#sound-and-final-conform).
+To watch the film, run `git lfs pull` and open [the screening room](movie/Screening.html) locally. The [player guide](screening/) covers the launch, opening, camera study, chapters and comparison modes. To work on the source without downloading the masters, use `GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/cktang88/spaceship-battle.git`. Both picture versions can be rendered from source.
+
+The [fleet and camera viewers](#offline-viewers-and-models), GLBs, [research files](#research-archive) and individual sound recordings are separate build products. Links to generated files work after their build or restore step. For a film build, [prepare the assets](#one-neutral-frame), [capture the camera originals](#render-one-section) and [develop both pictures](#develop-both-pictures). Finish with a [silent review](#silent-review) or [conform with sound](#sound-and-final-conform).
 
 The source reflects the latest revisions. Production used several generations of meshes and lighting. The [capture settings](src/picture.json) describe the current build. Frame values, render times and file hashes can vary with hardware, compilers and libraries.
 

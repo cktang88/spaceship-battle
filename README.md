@@ -16,7 +16,7 @@ Three districts are leaving a ringed planet. A port can put them through to Siri
 
 The first complete edit is in review. For a quick look, play **TARE-Launch.mp4**. In nineteen seconds a carrier opens its bays, the first rank clears the hull and the camera moves into the formation. **TARE-Opening.mp4** starts at the beginning of the film and runs for seventy seconds. Both have the score and sound effects.
 
-The screening bundle keeps these files together in `movie/`. Open an MP4 directly, or open `Screening.html` to switch views at the same point in the film.
+After downloading the project, open [Screening.html](movie/Screening.html) locally and press **Play film**. The [player](screening/) lets you switch views at the same point in the film, step a frame at a time and jump to any of 51 camera setups.
 
 | Edition | File | What to look for |
 |---|---|---|
@@ -32,7 +32,7 @@ Browse the [full-size frames](design/screen/) or [ship plans](design/plans/). So
 |---|---|---|---|---|---|---|
 | Withdrawal | Reserve | Inspection | Crossfire | Intake | Tare | Receipt |
 
-[Build from source](BUILD.md) · [Inspect the fleet](studio/README.md) · [Replay the camera moves](blocking/README.md)
+[Use the player](screening/) · [Build from source](BUILD.md) · [Inspect the fleet](studio/README.md) · [Replay the camera moves](blocking/README.md)
 
 The build guide covers a single neutral frame, the offline viewers and both movie editions. A source checkout generates the large viewers and restores the reference plates from the original publishers.
 
