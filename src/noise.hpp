@@ -1,5 +1,6 @@
 #pragma once
 #include "core.hpp"
+#include "lattice.hpp"
 #if defined(__unix__) && !defined(TARE_DISABLE_MMAP)
 #include <sys/mman.h>
 #include <fcntl.h>
@@ -11,14 +12,16 @@ inline float noise(float x){
 }
 inline float n2(float x,float y){
     int i=int(floorf(x)),j=int(floorf(y));float u=sc(x-i),v=sc(y-j);
-    return mix(mix(cell(i,j),cell(i+1,j),u),mix(cell(i,j+1),cell(i+1,j+1),u),v);
+    float c[4];lattice4(c,i,j);
+    return mix(mix(c[0],c[1],u),mix(c[2],c[3],u),v);
 }
 inline float n2(V2 p){return n2(p.x,p.y);}
 inline float n3(V p){
     V f=floor(p);V a=p-f;V b=a*a*(3.f-2.f*a);
     int x=int(f.x),y=int(f.y),z=int(f.z);
-    float s=mix(mix(cell(x,y,z),cell(x+1,y,z),b.x),mix(cell(x,y+1,z),cell(x+1,y+1,z),b.x),b.y);
-    float t=mix(mix(cell(x,y,z+1),cell(x+1,y,z+1),b.x),mix(cell(x,y+1,z+1),cell(x+1,y+1,z+1),b.x),b.y);
+    float c[8];lattice8(c,x,y,z);
+    float s=mix(mix(c[0],c[1],b.x),mix(c[2],c[3],b.x),b.y);
+    float t=mix(mix(c[4],c[5],b.x),mix(c[6],c[7],b.x),b.y);
     return mix(s,t,b.z);
 }
 inline float fb(V2 p,int n=5){

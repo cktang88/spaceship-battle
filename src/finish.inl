@@ -1,4 +1,5 @@
 #pragma once
+#include "lattice.hpp"
 // A differentiable scalar field in the material, including d(field)/d(position).
 // No face projection, so a change of dominant axis cannot introduce a seam.
 struct FilmField {
@@ -7,8 +8,8 @@ struct FilmField {
     explicit FilmField(V p) {
         V i=floor(p),u=p-i,v=u*u*(V(3)-2.f*u);
         int x=int(i.x),y=int(i.y),z=int(i.z);
-        float a=cell(x,y,z),b=cell(x+1,y,z),c=cell(x,y+1,z),d=cell(x+1,y+1,z);
-        float e=cell(x,y,z+1),f=cell(x+1,y,z+1),g=cell(x,y+1,z+1),h=cell(x+1,y+1,z+1);
+        float m[8];lattice8(m,x,y,z);
+        float a=m[0],b=m[1],c=m[2],d=m[3],e=m[4],f=m[5],g=m[6],h=m[7];
         float ab=mix(a,b,v.x),cd=mix(c,d,v.x),ef=mix(e,f,v.x),gh=mix(g,h,v.x);
         float near=mix(ab,cd,v.y),far=mix(ef,gh,v.y);
         value=mix(near,far,v.z)-.5f;
