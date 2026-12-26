@@ -43,7 +43,7 @@ On the escort carrier **Sounding**, the cut releases a restraint. The ship gives
 
 The carrier opens twenty-four doors.
 
-High above the ships the first of 6,400 Gannets make a dozen glints into a convincing imitation of a pilot. The red clocks rise to meet it. Down below, the second flight turns behind the black line. It cuts the bronze eye and goes on to the return splice. The free ends disappear into the anchors. There is still time to shut the port. There is no longer a way to choose where it will discharge.
+High above the ships the first of 6,400 Gannets make six glints into a convincing imitation of a pilot. The red clocks rise to meet it. Down below, the second flight turns behind the black line. It cuts the bronze eye and goes on to the return splice. The free ends disappear into the anchors. There is still time to shut the port. There is no longer a way to choose where it will discharge.
 
 One Weir has been feeding a patch longer than its damaged wing can bear. The breaker opens. The energy already on the way pushes the joint past its limit 1.42 seconds later. The joint gives way.
 
