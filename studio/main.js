@@ -26,7 +26,7 @@ const shapeChoice=()=>`<div class="select">
  ['free','Oblique'],['side','Broadside'],['top','Dorsal'],['keel','Ventral'],['fore','Bow'],['aft','Stern']
  ].map(([name,text])=>`<option value="${name}"${state.axis===name?' selected':''}>${text}</option>`).join('')}${
      state.mode==='hull'&&ship().studies?.length?
-     `<optgroup label="Close views">${ship().studies.map((p,i)=>`<option value="study-${i}" ${state.axis==='study-'+i?'selected':''}>${escape(({Stern:'Drives',Registration:'Registry'})[p.name]||p.name)}</option>`).join('')}</optgroup>`:''
+     `<optgroup label="Close views">${ship().studies.map((p,i)=>`<option value="study-${i}" ${state.axis==='study-'+i?'selected':''}>${escape(({Stern:'Drives',Registration:'Registry',Bearing:'Director'})[p.name]||p.name)}</option>`).join('')}</optgroup>`:''
  }</select>${icon('down',14)}</div>`
 const faceOption=h=>{
     const active=isFine(h.key)

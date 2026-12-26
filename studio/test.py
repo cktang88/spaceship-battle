@@ -123,12 +123,62 @@ def lighting(page,opts,soft):
         # Coasting engines stay dark. A bright dot is not required when a
         # close study covers nothing but carbon-coated surfaces in shadow.
         assert result['count']>100 and result['mean']>8
-        assert result['peak']>(38 if 'gannet' in tag or 'ran' in tag else 90)
+        assert result['peak']>(38 if 'gannet' in tag or 'ran' in tag or 'stern' in tag or 'director' in tag else 90)
         assert result['contacts']==0
         if opts.images:snap(page,opts.images/(('soft-' if soft else 'webgl-')+tag+'.jpg'))
         return result
     def click(css):
         page.evaluate('q=>document.querySelector(q).click()',css)
+    if opts.director:
+        # Verify the camera crop and the separate material assignments
+        # introduced with the two aft directors and escort throats.
+        def select(name):
+            page.select_option('#view-axis',label=name)
+            draw(page)
+            page.wait_for_selector('#loading',state='hidden')
+            draw(page)
+            assert page.locator('#view-axis option:checked').inner_text()==name
+        def fine(key):
+            assert page.get_attribute('[data-do="fine"]','aria-pressed')=='true'
+            full=page.evaluate('k=>document.getElementById("fine-"+k).dataset',key)
+            assert f"{int(full['triangles']):,}" in page.locator('.quality-count').inner_text()
+        assert page.locator('#shipname').inner_text()=='Gannet'
+        inspect('gannet-open')
+        click('#list [data-ship="tender"]')
+        inspect('weir-open')
+        select('Thermal')
+        fine('tender')
+        assert page.is_disabled('[data-do="tags"]')
+        inspect('weir-thermal')
+        select('Stern')
+        assert not page.is_disabled('[data-do="tags"]')
+        inspect('weir-stern')
+        click('#list [data-ship="picket"]')
+        select('Stern')
+        inspect('shoal-stern')
+        click('#list [data-ship="sound"]')
+        select('Director')
+        fine('sound')
+        inspect('director')
+        if not soft:
+            click('#stageopts [data-do="port-light"]')
+            inspect('director-ran')
+            click('#stageopts [data-do="port-light"]')
+        select('Liner')
+        inspect('sound-liner')
+        select('Oblique')
+        click('#stageopts [data-do="fine"]')
+        draw(page)
+        page.wait_for_selector('#loading',state='hidden')
+        assert page.get_attribute('[data-do="fine"]','aria-pressed')=='false'
+        click('#list [data-ship="picket"]')
+        with page.expect_download() as wait:
+            page.locator('#modelTools button[data-do="export"]').click()
+        d=wait.value
+        actual=(HERE.parent/'design/models/picket.glb').read_bytes()
+        assert Path(d.path()).read_bytes()==actual
+        print('Exact full-detail GLB download',d.suggested_filename,len(actual),flush=True)
+        return
     if opts.gannet:
         click('#list [data-ship="needle"]')
         initial=inspect('gannet')
@@ -217,7 +267,7 @@ def exercise(br,opts,soft):
         frame(page,1280,800)
     graphics='Canvas 2D' if soft else 'WebGL 2'
     assert page.locator('#model').get_attribute('data-renderer')==graphics,(graphics,issues)
-    if opts.lighting or opts.gannet:
+    if opts.lighting or opts.gannet or opts.director:
         lighting(page,opts,soft)
         assert not requests,requests
         assert not issues,issues
@@ -266,6 +316,7 @@ def exercise(br,opts,soft):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
+    parser.add_argument('--director',action='store_true',help='Inspect the aft directors, master liner, escort drives and thermal bank. Verify the Shoal download.')
     parser.add_argument('--gannet',action='store_true',help='Check Gannet labels, stern and ventral views, current mesh metadata, phone selection and download.')
     parser.add_argument('--lighting',action='store_true',help='Check three shaded exteriors, labels, optical counts and a byte-accurate GLB download.')
     parser.add_argument('--software',action='store_true',help='Disable WebGL2 and test the fallback.')

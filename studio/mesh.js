@@ -24,7 +24,7 @@ function body(key){
     function attr(i){
         const a=g.accessors[i],view=g.bufferViews[a.bufferView]
         const T=({5126:Float32Array,5123:Uint16Array,5125:Uint32Array,5121:Uint8Array})[a.componentType]
-        const count=({VEC3:3,VEC4:4,SCALAR:1})[a.type]
+        const count=({VEC2:2,VEC3:3,VEC4:4,SCALAR:1})[a.type]
         const ar=new T(bytes.buffer,bytes.byteOffset+off+(view.byteOffset||0)+(a.byteOffset||0),count*a.count)
         return new THREE.BufferAttribute(ar,count,!!a.normalized)
     }
@@ -41,6 +41,7 @@ function body(key){
             const geo=new THREE.BufferGeometry()
             geo.setAttribute('position',attr(prim.attributes.POSITION))
             geo.setAttribute('color',attr(prim.attributes.COLOR_0))
+            if(prim.attributes.TEXCOORD_0!==undefined)geo.setAttribute('uv',attr(prim.attributes.TEXCOORD_0))
             geo.setIndex(attr(prim.indices))
             geo.computeBoundingSphere()
             const smooth=prim.attributes.NORMAL!==undefined
@@ -91,15 +92,35 @@ function lightScene(shadow){
     const fill=new THREE.DirectionalLight(0xa5cfff,shadow?.741:1.66)
     const rim=new THREE.DirectionalLight(0xc2deff,shadow?1.237:2.51)
     scene.add(sky,key,fill,rim)
-    return {scene,key,fill,rim,resize(r){
-        key.position.set(-.38,.90,-.18).normalize().multiplyScalar(r*2.1)
+    const sun=new V(-.38,.9,-.18).normalize()
+    const right=new V().crossVectors(new V(0,1,0),sun).normalize()
+    const up=new V().crossVectors(sun,right)
+    let radius=0
+    // Preserve the full shadow depth and aim. Crop only its orthographic
+    // bounds when the instrument occupies a small part of a large hull.
+    // The bounds stay fixed through manual orbits, preventing shimmer.
+    function shadowCrop(site,coverage=0){
+        const c=key.shadow.camera
+        const size=site?Math.min(radius,Math.max(site.width,coverage)*1.04):radius
+        const target=new V()
+        if(site&&size<radius)target.fromArray(site.aim)
+        const x=target.dot(right),y=target.dot(up)
+        if(c.left===x-size&&c.bottom===y-size&&c.right===x+size)return false
+        c.left=x-size;c.right=x+size;c.bottom=y-size;c.top=y+size
+        c.updateProjectionMatrix()
+        key.shadow.bias=-.00041*size/radius
+        key.shadow.normalBias=size*.00036
+        key.shadow.needsUpdate=true
+        return true
+    }
+    return {scene,key,fill,rim,shadowCrop,resize(r){
+        key.position.copy(sun).multiplyScalar(r*2.1)
         fill.position.set(.24,.114,.96).multiplyScalar(r*2.4)
         rim.position.set(.83,.202,-.512).multiplyScalar(r*2.1)
         const c=key.shadow.camera
-        c.left=c.bottom=-r;c.right=c.top=r;c.near=.05*r;c.far=r*6
-        c.updateProjectionMatrix()
-        key.shadow.normalBias=r*.00036
-        key.shadow.needsUpdate=true
+        radius=r
+        c.near=.05*r;c.far=r*6
+        shadowCrop(null)
     }}
 }
 
@@ -437,7 +458,10 @@ export class ModelView{
             portLight.value=state.mode==='hull'&&state.portLight
             this.main.fill.position.set(.24,.114-1.105*below,.96).multiplyScalar(this.shellMax*2.4)
             this.main.fill.intensity=.741+1.24*below
-            const shadow=this.dirty||state.mode==='compare'
+            const site=state.mode==='hull'&&this.focusSite
+            const extent=site?(Math.hypot(w,h)*.6+Math.hypot(c.panX,c.panY))/this.pxPerMetre:0
+            const changed=this.main.shadowCrop(site,extent)
+            const shadow=this.dirty||changed||state.mode==='compare'
             actor.shadowMap.needsUpdate=shadow
             actor.clear()
             actor.render(this.main.scene,this.cam)

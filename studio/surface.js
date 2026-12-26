@@ -161,6 +161,30 @@ const shading=`
                     band+=d.w*(fine*.41);
                 }
             }
+            // The broad service sweep on a large ceramic sheet changes
+            // gloss and slope together. It leaves no panel boundaries.
+            if(span>=17. && skin.z==1. && footprint<8.9){
+                float transfer=diminish(8.9,1.55,footprint);
+                vec3 along=vec3(p.x-.162*p.z+.31*p.y,p.y+.19*p.z,p.z-.024*p.x);
+                vec4 mid=finishField(along*vec3(.023,.097,.095)+org);
+                float amplitude=(slot==2.||slot==3.||slot==4.)?.56:1.;
+                float blend=mid.w*transfer*amplitude;
+                roughnessFactor+=.074*blend;
+                slope+=mid.xyz*vec3(.00035,.00163,.00151)*transfer;
+                band+=1.63*blend;
+                float halo=smoothstep(.24,.41,mid.w+.58*mixRatio)*transfer;
+                diffuseColor.rgb*=1.+vec3(.068,.053,.030)*halo;
+                roughnessFactor-=.064*halo;
+                if(footprint<2.8){
+                    float scan=diminish(2.8,.38,footprint);
+                    vec3 fine=along*vec3(.081,.463,.392)+org;
+                    vec4 lay=finishField(fine+vec3(1.78,1.23,-.614)*mid.w);
+                    float mottled=scan*lay.w*amplitude;
+                    band+=.94*mottled;
+                    roughnessFactor+=.083*mottled;
+                    slope+=lay.xyz*vec3(.00021,.00111,.00113)*scan;
+                }
+            }
             diffuseColor.rgb*=(1.+skin.x*band)*(1.+vec3(.015,-.003,-.026)*mixRatio);
             roughnessFactor=clamp(roughnessFactor+skin.y*band,.22,.89);
             vec3 grad=normalMatrix*(slope*skin.z);
@@ -182,6 +206,19 @@ const shading=`
         vec2 slope=(t.gb-vec2(.502))+.81*(b.bg-vec2(.502))*vec2(-1.,1.);
         normal=normalize(normal-normalMatrix*(du*slope.x+dv*slope.y)*.41*visibility);
     }
+    // Rán's escorts keep their lateral apertures cold. The central
+    // alignment line occupies a narrow strip, well inside the drive.
+    // The GLB carries the radiance at the peak and a baked emissive map.
+    // Use the analytic profile in WebGL to cover subpixel widths.
+    if((id==1.||id==2.) && (slot==18.||slot==19.) && objectPoint.x<-.409*hullDimensions.x){
+        vec3 face=id==1.?vec3(-52.,120.42,113.44):vec3(-22.87,55.02,41.55);
+        diffuseColor.rgb=vec3(.0104,.0136,.0173);
+        float footprint=max(.019,metre/face.y);
+        float y=abs(objectPoint.y-face.x)/face.y;
+        float stripe=diminish(.057+footprint,abs(.057-footprint),y)*min(1.,.057/footprint);
+        float edge=diminish(.555+footprint,.403-footprint,abs(objectPoint.z)/face.z);
+        totalEmissiveRadiance*=abs(objectPoint.z)>62.?0.:stripe*edge;
+    }
     if(id==3. && slot==19.){
         float strip=abs(objectPoint.y+.36);
         totalEmissiveRadiance*=.09+.91*diminish(.85,.59,strip);
@@ -192,6 +229,25 @@ const shading=`
         float cell=fract(u+.03);
         float resolve=diminish(2.45,.29,metre);
         totalEmissiveRadiance*=mix(1.,(.39+.53*smoothstep(.02,.19,cell)*diminish(.99,.76,cell))/.79,resolve);
+    }
+    // The only mobile hull with a tiled finish is the local, exposed
+    // liner of the carrier's master throat. The rest stays continuous.
+    if(id==0. && slot==0. && dominant.x>.998 && abs(objectPoint.x+4016.)<4.){
+        vec2 q=(objectPoint.yz+vec2(74.872,0.))*vec2(1.026,.975);
+        float radius=length(q);
+        if(radius>219. && radius<386.){
+            float fade=smoothstep(219.,250.,radius)*diminish(386.,365.,radius)*diminish(18.,3.,metre);
+            int band=int(floor((radius-253.)/39.));
+            float sector=6.2831853/32.;
+            float angle=atan(q.y,q.x)/sector+.5*float(band);
+            float side=(.5-abs(fract(angle)-.5))*radius*sector;
+            float end=(.5-abs(fract((radius-253.)/39.)-.5))*39.;
+            float seed=coatCell(ivec3((int(floor(angle))+16)&31,band,0));
+            float tile=(.69+.55*seed)*(.24+.76*smoothstep(.47,2.74+.33*max(metre,1.6),min(side,end)));
+            float oxide=diminish(366.,260.,radius)*(.76+.23*seed);
+            diffuseColor.rgb*=mix(vec3(1.),tile*(1.-oxide*vec3(.045,.167,.337)),fade);
+            roughnessFactor=mix(roughnessFactor,.53+.21*seed,fade);
+        }
     }
     // Registration masks are in the as-built frame. Each hull gets only the
     // one registered text zone and its opposite-side counterpart.
@@ -244,12 +300,12 @@ const monitor=`
 `
 export function finish(m,key,dimensions,pivot,smooth){
     const p=m.pbrMetallicRoughness
-    // The Rán disk drives coast in the viewer. Their inspection GLBs keep
+    // The carrier drive coasts in the viewer. Its inspection GLB keeps
     // the 0.12 working sample. For these faces the renderer's gain is linear
     // in throttle, so the 0.004 coast state is 1/30 of that visible return.
     // Gannet uses a distinct nonlinear channel and keeps its own sample.
     const slot=m.extras.filmMaterial
-    const coast=slot===19&&['sound','tender','picket'].includes(key)?1/30:1
+    const coast=slot===19&&key==='sound'?1/30:1
     const glow=m.emissiveFactor?coast*(m.extensions?.KHR_materials_emissive_strength?.emissiveStrength||1):0
     const base=new THREE.Color().fromArray(p.baseColorFactor)
     const mat=new THREE.MeshStandardMaterial({
@@ -258,7 +314,7 @@ export function finish(m,key,dimensions,pivot,smooth){
         emissiveIntensity:glow
     })
     mat.name=m.name
-    mat.userData={color:base.clone(),emission:glow}
+    mat.userData={color:base.clone(),emission:glow,alignment:m.extras.alignmentReturn,aperture:m.extras.aperture_m}
     mat.customProgramCacheKey=()=>'tare-continuous-v2'
     mat.onBeforeCompile=shader=>{
         const index=keys.indexOf(key),white=slot===3||slot===4
@@ -268,7 +324,7 @@ export function finish(m,key,dimensions,pivot,smooth){
         Object.assign(shader.uniforms,surfaceMaps(),portUniforms,{
             partOffset:{value:new THREE.Vector3(...pivot)},
             coating:{value:new THREE.Vector4(index,slot,scale,white?1:0)},
-            skin:{value:new THREE.Vector3(work?.195:white||slot===2?.088:.149,work?.111:.068,work?1.7:1)},
+            skin:{value:new THREE.Vector3(work?.195:white||slot===2?.101:.163,work?.111:.068,work?1.7:1)},
             marking:{value:new THREE.Vector4(...(sign[key]||[0,0,1,-1]))},
             hullDimensions:{value:new THREE.Vector3(...dimensions)}
         })

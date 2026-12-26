@@ -62,6 +62,17 @@ export class Software {
                 const br=matColor.r,bg=matColor.g,bb=matColor.b
                 const er=emit?emit.r*level:0,eg=emit?emit.g*level:0,eb=emit?emit.b*level:0
                 const index=g.index?.array,n=index?index.length:a.length/3
+                // The two Rán escort classes share one centerline alignment
+                // return. Its UV is fitted to the same transverse plane as
+                // the embedded GLB map. Avoid lighting the outer throats.
+                const align=material.userData.alignment&&g.attributes.uv?.array
+                const [_,ry,rz]=align?material.userData.aperture:[0,0,0]
+                const footprint=align?Math.max(.019,1/(units*ry)):0
+                let alignment=1
+                const fade=(a,b,value)=>{
+                    const u=Math.max(0,Math.min(1,(a-value)/(a-b)))
+                    return u*u*(3-2*u)
+                }
                 const diffuse=1-.38*material.metalness
                 const exponent=12+146*(1-material.roughness)**3
                 const hot=.054+.571*material.metalness
@@ -72,9 +83,9 @@ export class Software {
                     const fill=Math.max(0,x*fx+y*fy+z*fz)*(1+1.67*below),rim=Math.max(0,x*rx+y*ry+z*rz)
                     const glossy=day*hot*Math.pow(Math.max(0,x*hx+y*hy+z*hz),exponent)
                     const cold=(1-z)*(1-z)*(.009+.019*rim)
-                    const r=ra*(.076+.157*fill+.201*rim+day*1.29)+glossy+er+.71*cold
-                    const g=ga*(.094+.216*fill+.264*rim+day*1.124)+glossy*.91+eg+.81*cold
-                    const b=ba*(.139+.291*fill+.397*rim+day*.962)+glossy*.78+eb+cold
+                    const r=ra*(.076+.157*fill+.201*rim+day*1.29)+glossy+er*alignment+.71*cold
+                    const g=ga*(.094+.216*fill+.264*rim+day*1.124)+glossy*.91+eg*alignment+.81*cold
+                    const b=ba*(.139+.291*fill+.397*rim+day*.962)+glossy*.78+eb*alignment+cold
                     R=290*Math.sqrt(r/(1+r));G=290*Math.sqrt(g/(1+g));B=290*Math.sqrt(b/(1+b))
                 }
                 const idx=index
@@ -92,10 +103,8 @@ export class Software {
                     ra=br*diffuse*gain*(colors?colors.getX(f):1)
                     ga=bg*diffuse*gain*(colors?colors.getY(f):1)
                     ba=bb*diffuse*gain*(colors?colors.getZ(f):1)
-                    if(!normal){
-                        const scale=-facing/Math.sqrt(nx*nx+ny*ny+nz*nz)
-                        lightPixel(nx*scale,ny*scale,nz*scale)
-                    }
+                    const scale=normal?0:-facing/Math.sqrt(nx*nx+ny*ny+nz*nz)
+                    if(!normal&&!align)lightPixel(nx*scale,ny*scale,nz*scale)
                     const dux=by/nz,dvx=-ay/nz,duy=-bx/nz,dvy=ax/nz
                     for(let y=ylo;y<=yhi;y++){
                         let u=dux*(xlo+.5-x0)+duy*(y+.5-y0),v=dvx*(xlo+.5-x0)+dvy*(y+.5-y0)
@@ -104,6 +113,14 @@ export class Software {
                             const z=z0+az*u+bz*v,i=x+y*w
                             if(z<depth[i])continue
                             depth[i]=z
+                            if(align){
+                                const s0=2*f,s1=2*idx[j+1],s2=2*idx[j+2],t=1-u-v
+                                const sz=4*Math.abs(align[s0]*t+align[s1]*u+align[s2]*v-.5)
+                                const sy=4*Math.abs(align[s0+1]*t+align[s1+1]*u+align[s2+1]*v-.5)
+                                const stripe=fade(.057+footprint,Math.abs(.057-footprint),sy)*Math.min(1,.057/footprint)
+                                alignment=sz*rz>62?0:stripe*fade(.555+footprint,.403-footprint,sz)
+                                if(!normal)lightPixel(nx*scale,ny*scale,nz*scale)
+                            }
                             if(normal){
                                 const t=1-u-v
                                 const vx=facing*(t*sn[i0]+u*sn[i1]+v*sn[i2])
