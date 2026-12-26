@@ -1,0 +1,11 @@
+measurement,value,unit
+aft_keepout,315.1435242,m
+aft_collar,228.5190037,m
+aft_sweep,268.3115895,m
+aft_narrow,195.5391929,m
+aft_radius,314.8748084,m
+ark_outer,0.4992754459,km
+ark_half_length,1.639999986,km
+gate_inner,10.05899906,km
+fixed_gate_vertex_from_mouth,9.63300705,km
+gate_half_length,2.059999943,km

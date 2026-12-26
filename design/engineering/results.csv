@@ -1,0 +1,267 @@
+case,quantity,value,unit,key
+J07,Aft collar diameter in axial scaling,228.5190037,m,aft_collar
+J07,Structural half-strip,315.1435242,m,strip
+J07,Full yaw projected reach,268.3115895,m,sweep
+J07,Permitted scale factor,1.1745430929,ratio,scale
+J07,Projected area factor within strip,1.3795514771,ratio,area_factor
+J07,Growth on doubling all six areas,1.386795367,Mt,growth
+J07,Growth on doubling aft pair only,0.7740581509,Mt,pair
+J07,Six moving heads allowance,0.75846357138,Mt,heads
+J07,Foundry,1.349262122,Mt,foundry
+J07,Pulse store doubling,2.023893183,Mt,double_store
+J07,Substitute foundry with store at present density,16,PJ,swap_store
+J07,Increase of two roots if mass scales linearly,0.674631061,Mt,two_roots
+J07,Doubled plant in 28 seconds,71.68,TJ,double_energy
+J07,Full doubled thermal flux at same area,1569.7533918,K,double_temperature
+J07,Single-head upper rotating radius,314.8748084,m,arm
+J07,All heads maximum spin energy,3.3277792056,TJ,head_kinetic
+J07,Positive angular work bound,119.8000514,TJ,head_plus
+J07,Simultaneous slew power bound,1.164722722,TW,head_peak
+J08,Total cosine-weighted samples,3997696,rays,rays
+J08,Further rays with closures and lifters,5849088,rays,fit_rays
+J08,broad gross,1.7424936796,km²,broad_gross
+J08,broad direct mean,0.68404717675,km²,broad_mean
+J08,broad lowest mean less 3 SE,0.67903185006,km²,broad_low
+J08,slats gross,2.4831567158,km²,slats_gross
+J08,slats direct mean,0.92288919605,km²,slats_mean
+J08,slats lowest mean less 3 SE,0.91713785437,km²,slats_low
+J08,grille gross,0.8774909098,km²,grille_gross
+J08,grille direct mean,0.52959822009,km²,grille_mean
+J08,grille lowest mean less 3 SE,0.52420002104,km²,grille_low
+J08,total gross,3.3606476256,km²,total_gross
+J08,total direct mean,1.4524874161,km²,total_mean
+J08,total lowest mean less 3 SE,1.4451299706,km²,total_low
+J08,extra gross,0.4261378269,km²,extra_gross
+J08,extra direct mean,0.33766526514,km²,extra_mean
+J08,extra lowest mean less 3 SE,0.33494626815,km²,extra_low
+J08,weir gross,0.2279538491,km²,weir_gross
+J08,weir direct mean,0.16359347841,km²,weir_mean
+J08,weir lowest mean less 3 SE,0.16253461912,km²,weir_low
+J08,fitted gross,3.3606476256,km²,fitted_gross
+J08,fitted direct mean,1.4459781293,km²,fitted_mean
+J08,fitted lowest mean less 3 SE,1.4370757057,km²,fitted_low
+J08,Usable Weir bank,31.332624855,TJ,weir_bank
+J08,Usable Sounding bank,106.25439216,TJ,sound_bank
+J08,Idle area required,1.3202004063,km²,idle_area
+J08,Required fraction of two broad faces,0.75765004015,fraction,need_broad
+J08,Measured fraction of two broad faces,0.3925679529,fraction,got_broad
+J08,Largest spar upper direct area,0.26544772434,km²,missing
+J08,Parent alone,218.92584848,GW,parent_rejection
+J08,Intact with all fittings,217.70569056,GW,cool
+J08,Lost spar rejection,177.49244368,GW,damaged
+J08,Weir shoulders,24.622719148,GW,weir_cool
+J08,Thermal load during 72 h charge,213,GW,recharge
+J08,Heat left at the dock,7.5268817204,GW,shore
+J08,Shortest nominal untethered charge at full service,88.961306707,h,alone
+J08,Extra thermal load with six roots,117.09677419,GW,field_waste
+J08,Additional heat if all six roots active for full turn,3.2787096774,TJ,six
+J08,Loss of one spar in a full day at idle,2463.0528656,TJ,idle_deficit
+J08,Nominal direct stellar irradiance,413.95757344,W/m²,solar_nominal
+J08,Hotter stellar sensitivity,440.15819684,W/m²,solar_high
+J08,Bounding box maximum projection sampled,23.810514419,km²,sunlit
+J08,Maximum projection sample time,250.25,s,sunlit_at
+J08,All-attitude projected area bound,25.307521099,km²,sun_limit
+J08,Absorbed direct starlight at sampled maximum,3.4497899699,GW,star_load
+J08,Upper direct load at 35 percent absorption,4.2886354485,GW,hot_load
+J08,Reachable local protection mass,6000,t,local
+J08,Reachable fraction of active Weir buffer,0.01340455841,fraction,local_frac
+J08,Local onset of distress,181.3,s,onset
+J08,Hit and source disconnection,183.7,s,trip
+J08,Local load at disconnection,278,GJ,hot
+J08,Heat committed but still upstream,180,GJ,left
+J08,Local threshold,420,GJ,limit
+J08,Unrelieved terminal load,458,GJ,final_load
+J08,Predicted first failure,185.12,s,break
+J08,Latest stop before overload,183.32,s,latest
+J08,Minimum immediate reroute,21.111111111,GW,reroute
+J08,Relief required once normal valve opens,24.050632911,GW,pressure
+J08,Direct chord between second hit and failed coupling,238.58122307,m,chord
+J08,Same duration limiting power,90.952380952,GW,limit_power
+J08,Larger local sink at original temperature rise,542.85714286,t,mod
+J08,Fraction of whole installed Weir buffer,0.090959503495,percent,mod_share
+J08,Extra allocation at all ten shoulder units,7238.0952381,t,refit
+J08,Excess margin with 20 percent larger buffer,46,GJ,plus20
+J08,"Heat equivalent per second, no credit for radiation",1428571.4286,kg/s,massrate
+J08,Whole-ship allowance with no radiant cooling,41.77683314,TJ,all_buffer
+J08,Equivalent full-load thermal time for a single Weir,313.32624855,s,weir_time
+J08,All 18 sharing one 100 GW stream ideally,5639.8724739,s,weir_rotation
+J08,All 18 split one stream per ark ideally,1879.9574913,s,three_rotation
+J09,Star to Edda separation,95.929381066,deg,sep
+J09,Edda angular radius,23.678642385,deg,angle
+J09,Signed centre projection toward star,-15433.40892,km,axial
+J09,Normal to stellar direction,148600.70622,km,perp
+J09,Lateral distance to infinite shadow cylinder,88600.70622,km,lateral
+J09,Closest geometric point shadow,89934.838931,km,dark
+J09,Full eclipse including stellar limb,89974.245464,km,umbra
+J09,Point shadow including local gate offset,89937.703842,km,offset_dark
+J09,Star elevation above reference orbital plane,57.411463618,deg,beta
+J09,Closest angular gap between limbs on circular orbit,33.517388975,deg,orbital_gap
+J09,Absolute height above ring plane,43300.112612,km,ring
+J09,Frozen point-shadow travel at 840 m/s,29.740356789,h,shadow_time
+J09,Frozen full-shadow travel at 840 m/s,29.75338805,h,umbra_time
+J09,One-way 8.4 km delay,28.019383997,µs,keel_delay
+J09,One-way 200 km delay,0.6671281904,ms,port_delay
+J09,Bolometric isotropic proxy at 200 km,0.39788735773,W/m²,proxy
+J09,Cold-sky shutters closed for the 360 s engagement,72,TJ,blanket_loss
+J09,Time to fill idle ship bank with shutters closed,531.2719608,s,blanket_time
+J10,Critical optical impact,1753,m,impact
+J10,Deflection taper end,13.83117,km,taper
+J10,Centre of apparatus,14.69965986,km,station
+J10,Closest fixed gate vertex,9.63300705,km,gate_face
+J10,Equivalent Schwarzschild radius,674.73001459,m,rs
+J10,Impossible local mass,0.22846341964,solar masses,hole
+J10,Impossible acceleration at station,1.4032235627e+11,m/s²,fake_g
+J10,Connected Weir acceleration,13.48793535,m/s²,pull
+J10,Connected Weir total force,105.20589573,GN,load
+J10,Half-frame load scale,52.602947864,GN,half_load
+J10,Connected Weir added impulse,1.2950845764e+12,N s,held_j
+J10,Connected Weir work until first separation,0.40162453996,PJ,held_work
+J10,Pre-separation peak mechanical power,41.359885039,TW,held_peak
+J10,Conservative reaction correction,138.23762485,TJ,held_frame
+J10,Load displacement versus free coast,1021.95456,m,miss
+J10,Closest sampled bystander during lock,3.40718222,km,bystander
+J10,Bystander encounter time,219.958328,s,near_t
+J10,Donor distance same instant,9.04736805,km,held_distance
+J10,Smallest sampled centre angle,3.86127877,deg,angle_min
+J10,Other box distance to held centre,1.49079049,km,hold_min
+J11,Largest probe position discrepancy,0.0054400000008,m,poserr
+J11,Largest probe rotated-axis discrepancy,1.5397836231e-07,unit chord,roterr
+J11,Gannet release,155.52,TJ,needle_release
+J11,Gannet release per parent,155.52,TJ,needle_per_parent
+J11,Gannet release mean power,8.1407010372,TW,needle_rate
+J11,Gannet uncompensated parent speed,0,m/s,needle_kick
+J11,Gannet maximum ribbon speed,1738.4707031,m/s,needle_max
+J11,Gannet fitted positive work,427.09446887,TJ,needle_gain
+J11,Gannet fitted negative work,326.64431098,TJ,needle_brake
+J11,Gannet motion convergence,0.54624061955,percent,needle_diff
+J11,Gannet peak 0.5 s positive work rate,18.486597107,TW,needle_peak
+J11,Gannet reaction allowance,336.48252838,TJ,needle_reaction
+J11,Gannet positive envelope,933.85869696,TJ,needle_out
+J11,Gannet energy returned before losses,316.84498165,TJ,needle_in
+J11,Gannet post-release largest one-way work,103.35669281,GJ,needle_one
+J11,Gannet single store at carrier density,33.87925834,GJ,needle_cell
+J11,Gannet fleet terminal heat,4.388942824,TJ,needle_fleetheat
+J11,Vane release,84.000636928,TJ,razor_release
+J11,Vane release per parent,21.000159232,TJ,razor_per_parent
+J11,Vane release mean power,4.2724930095,TW,razor_rate
+J11,Vane uncompensated parent speed,1.1692218182,m/s,razor_kick
+J11,Vane maximum ribbon speed,3193.4602051,m/s,razor_max
+J11,Vane fitted positive work,843.15837611,TJ,razor_gain
+J11,Vane fitted negative work,652.52183131,TJ,razor_brake
+J11,Vane motion convergence,0.47779515433,percent,razor_diff
+J11,Vane peak 0.5 s positive work rate,42.827282264,TW,razor_peak
+J11,Vane reaction allowance,373.30479642,TJ,razor_reaction
+J11,Vane positive envelope,1334.3694107,TJ,razor_out
+J11,Vane energy returned before losses,632.94617637,TJ,razor_in
+J11,Vane post-release largest one-way work,275.08239688,GJ,razor_one
+J11,Vane single store at carrier density,33.98598334,GJ,razor_cell
+J11,Vane fleet terminal heat,6.902007992,TJ,razor_fleetheat
+J11,Dry hull,48,Mt,dry
+J11,Additional material if one Gannet remains,60,t,remain
+J11,Trim either way at one part per million,48,t,trim
+J11,Roll moment of inertia,3.55232e+16,kg m²,Ix
+J11,Yaw moment of inertia,3.096976e+17,kg m²,Iy
+J11,Pitch moment of inertia,2.903056e+17,kg m²,Iz
+J11,Change in translational energy,16.067904,PJ,delta
+J11,Positive translation,16.236401457,PJ,positive
+J11,Regenerative translation,0.16849745713,PJ,negative
+J11,Rotational input,0.25886462239,PJ,turn_plus
+J11,Rotational braking,0.258906198,PJ,turn_minus
+J11,Peak rotational energy,0.2579885414,PJ,rotation
+J11,Largest body angular speed,0.041551563665,rad/s,angular
+J11,Translation peak force,2.3913697703,TN,force
+J11,Translation peak acceleration,49.820203547,m/s²,accel
+J11,Body peak torque,1.1814152001e+15,N m,torque
+J11,Vector impulse magnitude,3.7361183351e+13,N s,impulse
+J11,Path-integrated impulse magnitude,3.8692050881e+13,N s,total_j
+J11,Angular impulse variation,3.0333697028e+16,N m s,total_ang
+J11,Photon drive equivalent,1.120060099e+22,J,photons
+J11,24 PJ equivalent lost mass,0.26703601345,kg,light_mass
+J11,Upper rest-energy debit including full rated services,0.27173737868,kg,trim_energy
+J11,Edda mass,9.228230932e+26,kg,edda
+J11,Edda gravitational parameter,6.1591981709e+16,m³/s²,mu
+J11,Edda rotational inertia model,1.3288652542e+42,kg m²,planet_I
+J11,Orbital frequency,0.00013590523711,rad/s,orbit
+J11,Circular port speed,20.304242425,km/s,speed
+J11,Orbital inclination,16.847582546,deg,inclination
+J11,Planet centre one way,0.49834475823,s,edda_latency
+J11,Residual lever speed in powered turn,22.838931233,m/s,match
+J11,Signed moving-reference work,-272.5052965,TJ,signed
+J11,Unsigned reference allowance,363.74084543,TJ,reference
+J11,Additional tidal work,0.44097688219,TJ,tides
+J11,Planet quadratic recoil bound,13.417806038,J,recoil
+J11,Upper planet translation kick,4.1927917892e-14,m/s,dv_planet
+J11,Upper planet spin change,4.35586763e-21,rad/s,dw_planet
+J11,Angular misalignment at latch,0.90978551628,deg,nose_error
+J11,First latch centre distance,5.4,km,distance
+J11,Tag plane distance upstream of mouth,1294.4795154,m,tag
+J11,Lateral offset of dry tab,586.88887429,m,tag_radius
+J11,Clearance inside the 780 m acceptance ring,193.11112571,m,tab_gap
+J11,72 h delivered storage,24.1056,PJ,charge
+J11,Specific energy at 24 PJ,11.858333336,MJ/kg,density
+J11,Average 28 s power at minimum translational work,573.85371429,TW,avg
+J11,Continuous plant in 28 seconds,35.84,TJ,only_plant
+J11,Departure and attached mass allowance,100,TJ,extra
+J11,Allowable pod release envelope,22.2186019,TJ,pod_cost
+J11,Three attached payload spin-ups,32.917708439,TJ,attachment
+J11,Input envelope before losses,18.01310665,PJ,gross
+J11,Braking before losses,0.86072090897,PJ,regen
+J11,Debit after both directions,17.218665573,PJ,debit
+J11,Unspent charge lower bound,6.7813344267,PJ,residual
+J11,Peak electrical including projector slew,2.0195430935,PW,peak
+J11,Analytic upper power bound over the burn,2.3378261275,PW,analytic
+J11,Peak clock,307,s,peak_time
+J11,Converter and return heat,66.279832038,TJ,waste
+J11,Six-root transient heat,18.349064516,TJ,cover
+J11,Combined pulse and service heat,84.628896554,TJ,combined
+J11,One spar isolated from T+0,93.380716343,TJ,hurt
+J11,Thermal margin when intact,21.625495606,TJ,margin
+J11,Largest loss fraction supported,0.0046369092143,fraction,threshold
+J11,Minimum return path operating,0.97478689032,fraction,recovery
+J11,Peak converter heating,7.0684008274,TW,peak_heat
+J11,Peak specific heating across active thermal bank,33.261687746,K/s,Kdot
+J11,Throughput demanded of storage mass,0.99785063288,MW/kg,spec_peak
+J11,Quarter second transient heat bridge,1.7671002068,TJ,bridge
+J11,Minimum coverage of active buffer,0.79647433705,fraction,available
+J11,One spar recovery time remaining,451.58819208,s,after_spar
+J11,Common coordinate acceleration,39.361045821,g,gravity
+J11,Peak including berth spacing,403.04,m/s²,berth_accel
+J11,Peak coordinate ratio,41.098642248,g,real_peak
+J11,Ark swept transverse radius,499.2754459,m,extreme
+J11,Ark bounding sphere,1714.3150017,m,bound
+J11,Domain radius,1900,m,region
+J11,Minimum inner radius of gate,10058.99906,m,opening
+J11,Closest approach to gate material,171.04562999,m,gap
+J11,Minimum distance between domain surfaces,892.94150827,m,domain_gap
+J11,Residual acceleration from gradient,0.17143150017,m/s²,gradient
+J11,Residual acceleration from main hull spin,0.22018047164,m/s²,spin
+J11,Worst combined surface load,0.39161197181,m/s²,wet
+J11,Worst surface load in g,0.039933307685,g,wet_g
+J11,Tolerated effective gradient at present spin,0.00015758599096,1/s²,grad_limit
+J11,Tolerated spin at specified gradient,0.025273060461,rad/s,spin_limit
+J11,Maximum first-to-last tidal difference,0.34286300033,m/s²,tip_difference
+J11,Maximum centring error for nominal domain,185.68499833,m,axis_error
+J11,Peak speed at common end,4068,m/s,exit
+J11,Through each trailing end,312.14739174,PJ,pass_energy
+J11,Through common 332 s stop,396.12864,PJ,all_energy
+J11,Station impulse,1.8528e+14,N s,ark_impulse
+J11,Momentum-alone free station drift,84.218181818,m/s,free_gate
+J11,Station peak force,18.93696,TN,ark_force
+J11,Planet recoil for passenger stroke,307.67401341,J,gate_recoil
+J11,Maximum opposed frame speed,49.290727854,m/s,gate_frame
+J11,Passenger reaction and tides,9.1531098914,PJ,ark_margin
+J11,Peak common mechanical rate,75.371904,PW,ark_power
+J11,Upper pulse rate including motion correction,76.573327187,PW,ark_peak
+J11,Translation electrical draw,406.70521815,PJ,ark_draw
+J11,Abnormal quarantine-loop work,0.54175831892,PJ,held_draw
+J11,Auxiliary field reserve,10,PJ,aux
+J11,Full departure envelope,417.24697647,PJ,gate_cost
+J11,24 PJ store and frame braking upper bound,40.9344,PJ,ballast
+J11,Gate input capacity 72 h,458.0064,PJ,gate_charge
+J11,Gate store density,3.4762121212,MJ/kg,gate_density
+J11,Gate active thermal capacity,4.5307937061,PJ,gate_sink
+J11,Departure heat bound,2.5686348177,PJ,gate_heat
+J11,Arrival-side braking,335.95716,PJ,arrival
+J11,Arrival-side recovered,334.78130994,PJ,arrival_kept
+J11,Arrival-side brake heat,1.17585006,PJ,arrival_hot
+J11,Peak electrical heat transfer at departure,268.00664515,TW,gate_heat_rate

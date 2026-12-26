@@ -1,0 +1,26 @@
+PASS  Closest shadow is at Edda’s rim and the reference orbit stays outside eclipse
+PASS  All credited surfaces together support three-day charging
+PASS  Removing the aft grilles defeats the idle-area claim
+PASS  The isolated branch reaches failure at 185.12 s
+PASS  A 30 GW independent exit saves this branch with the same thermal input
+PASS  Station structure does enter the optical image's transverse scale
+PASS  Distance alone cannot select the stressed Weir
+PASS  Independent paths match C++ actors within 3 cm at all 265 half-second stations
+PASS  Both velocity joins into the final burn are continuous
+PASS  Gannet launch contract matches the shot
+PASS  Gannet work and impulse change less than 1.5% on halving the sample interval
+PASS  Vane launch contract matches the shot
+PASS  Vane work and impulse change less than 1.5% on halving the sample interval
+PASS  Halving the integration step changes peak electrical draw by under 0.2% and turn work by under 0.01%
+PASS  Kinetic increments telescope to the analytic change within 1 kJ
+PASS  Allowance covers three payload spin-ups and all sixteen launcher kicks
+PASS  The three-day electrical dock feed fills the pulse store
+PASS  The turn fits both the 24 PJ store and 3 PW bus
+PASS  The active heat bank retains a finite margin after isolating the worst spar
+PASS  Dry registered frame is one booked batch and one fighter exceeds trim
+PASS  Berth 1 clears the full gate by 332 s
+PASS  Berth 2 clears the full gate by 332 s
+PASS  Berth 3 clears the full gate by 332 s
+PASS  Three rotating pressure envelopes fit without overlap
+PASS  A doubled gradient fails the stipulated cell limit
+PASS  Station pulse clears capacity, thermal bank and rate limits

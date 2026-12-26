@@ -1,0 +1,81 @@
+case,proposal,result,unit,allowance,fits,qualification
+J07,Double area at full sweep,379.44988881,m,315.1435242,no,Projected side clearance only
+J07,Double area and reduce yaw to 0.50 rad,276.53417857,m,315.1435242,yes,Possible if narrow pointing is acceptable
+J07,Double linear aperture at reduced yaw,391.0783858,m,315.1435242,no,Same bearing axis
+J07,Larger aft pair from foundry,0.7740581509,Mt,1.349262122,yes,With restricted traverse
+J07,All moving pairs from foundry,1.386795367,Mt,1.349262122,no,No spare mass for foundations
+J07,Duplicate conversion plant,2.023893184,Mt,1.349262122,no,No direct gain in pulse discharge rate
+J07,Duplicate reservoir,2.023893183,Mt,1.349262122,no,Doubles capacity but no extra sinks
+J07,Two extra shield roots,0.674631061,Mt,1.349262122,yes,"Possible in refit, old local outlet remains"
+J07,Duplicate shield exchange,2.023893183,Mt,1.349262122,no,Before extra pipe routes
+J08,Broad faces alone,200,GW,102.86799592,no,Even two sides mostly see the ship
+J08,Broad and narrow faces without aft outlets,200,GW,138.93918681,no,Same slats
+J08,Three days of charging,213,GW,217.70569056,yes,Only direct cold-sky views credited
+J08,Three days charging from onboard plant,220.52688172,GW,217.70569056,no,Allow more time or shed load
+J08,"One spar lost, charging",213,GW,177.49244368,no,Fouling stays for the full charge
+J08,Continuous six-root operation,323.09677419,GW,217.70569056,no,Transient screens only
+J08,Absorb 35% of direct stellar flux,4.2886354485,GW,6,yes,"Hotter star, 10% extra projected area, before diffuse and parasitic loads"
+J08,Absorb 70% of direct stellar flux,8.577270897,GW,6,no,"Hotter star, 10% extra projected area, before diffuse and parasitic loads"
+J08,Damaged manifold,458,GJ,420,no,All heat already committed is still arriving
+J08,Trip every source on the hit,458,GJ,420,no,The baseline already does this
+J08,Two additional upstream roots,458,GJ,420,no,No extra exit downstream of the break
+J08,Fresh donor after impact,458,GJ,420,no,Restores coverage elsewhere but leaves the old line full
+J08,Independent 30 GW exit,410.6,GJ,420,yes,Normal relief begins at the 300 GJ setting
+J08,Independent 20 GW exit,426.4,GJ,420,no,Insufficient return capacity
+J08,30 GW exit delayed by half a second,425.6,GJ,420,no,The duty window closes
+J08,Source stops 0.40 s before impact,418,GJ,420,yes,The carrier gives up the last local cover
+J08,Source stops 0.30 s before impact,428,GJ,420,no,There is still too much heat on the way
+J08,Last stream 20 percent lower,374,GJ,420,yes,Possible if the original strike is weaker
+J08,Last stream limited to 91 GW,420.2,GJ,420,no,Still slightly over
+J08,Last stream limited to 90 GW,416,GJ,420,yes,42 GJ of expected return work must be avoided
+J08,Last stream split equally before the local throat,248,GJ,420,yes,Requires a second local path
+J08,Last stream 20 percent higher,542,GJ,420,no,Same damaged exit
+J08,Move 500 active tonnes to this shoulder,458,GJ,455,no,"Permanent redesign, no way to redirect material after isolation"
+J08,Move 543 active tonnes to this shoulder,458,GJ,458.01,yes,"Permanent redesign, no way to redirect material after isolation"
+J08,Move 1200 active tonnes to this shoulder,458,GJ,504,yes,"Permanent redesign, no way to redirect material after isolation"
+J08,Emergency ejector accepting trapped heat at 25 GW,413,GJ,420,yes,An independent outlet functioning from impact would save the ship
+J09,Outrun shadow separation even at full orbital speed plus 840 m/s,89934.838931,km,7379.3406062,no,"349 s to the earliest debris, ignore braking"
+J09,Block a clock path across a 10 km gap for a 10 ms confirmation,10,ms,50,yes,A 100 m opaque chord at 2 km/s removes 50 ms of mutual view
+J10,Use distance to select Weir without nearer craft,9.04736805,km,3.40718222,no,Other intact craft pass inside any such radius
+J10,Uniformly push both halves of an unbroken ship,0,GN,50,yes,Balanced force through the centre gives no extra axial reaction
+J10,Load only one half through the caught return,52.602947864,GN,50,no,"Illustrative 50 GN sustained rating, no claim of instantaneous fracture"
+J11,Gannet pays the entire chase in one room 08,103.35669281,GJ,33.87925834,no,No reuse of braking charge at this test
+J11,Vane pays the entire chase in one room 08,275.08239688,GJ,33.98598334,no,No reuse of braking charge at this test
+J11,Single pulse store,18.076373959,PJ,24,yes,No braking credit needed for capacity
+J11,Continuous supply for turn,16067.904,TJ,35.84,no,Ignore peak shape for this test
+J11,A second full reactor for turn,16067.904,TJ,71.68,no,Both run flat out
+J11,Continuous services and all six roots,0.54,TW,1.28,yes,Independent of the impulse path
+J11,Peak bus with all bearing drives,2.0195430935,PW,3,yes,25 ms turn step
+J11,Peak thermal handling,7.0684008274,TW,9,yes,Distributed heat delivery is an assumption
+J11,Continuous analytic rate envelope,2.3378261275,PW,3,yes,No dependence on sampled peak
+J11,Continuous analytic thermal envelope,8.1823914463,TW,9,yes,No dependence on sampled peak
+J11,Put the tab 200 m further outboard,786.88887429,m,780,no,Ordinary alignment still matters
+J11,One cold bank inaccessible,84.628896554,TJ,79.69079412,no,75 percent of otherwise active mass
+J11,One spar isolated for 307 s,93.380716343,TJ,106.25439216,yes,No material detached
+J11,Sail completely dark until latch,147.87089655,TJ,106.25439216,no,Start with a cold bank
+J11,One spare ship for power,84.628896554,TJ,106.25439216,yes,Extra energy does not cool the first ship
+J11,Carrier and Edda badly matched,26.925652749,PJ,24,no,250 m/s adverse extra mismatch along the impulse path
+J11,Initial Gannet release plus chase,35.582069285,TW,100,yes,"Binned positive work and twice the release mean, excluding the frame margin"
+J11,Carrier retains one fighter at the dry check,60,t,48,no,Prior to capture a mass error of 60 t is too large
+J11,0.30% one-way loss,75.133152971,TJ,106.25439216,yes,All brake paths operating
+J11,0.35% one-way loss,84.628896554,TJ,106.25439216,yes,All brake paths operating
+J11,0.40% one-way loss,94.133741928,TJ,106.25439216,yes,All brake paths operating
+J11,0.45% one-way loss,103.64770281,TJ,106.25439216,yes,All brake paths operating
+J11,0.50% one-way loss,113.17079293,TJ,106.25439216,no,All brake paths operating
+J11,1.00% one-way loss,208.90684583,TJ,106.25439216,no,All brake paths operating
+J11,100% of braking work reaches converter,84.628896554,TJ,106.25439216,yes,Balance becomes heat on board
+J11,98% of braking work reaches converter,101.78306427,TJ,106.25439216,yes,Balance becomes heat on board
+J11,95% of braking work reaches converter,127.51431584,TJ,106.25439216,no,Balance becomes heat on board
+J11,0% of braking work reaches converter,942.33728235,TJ,106.25439216,no,Balance becomes heat on board
+J11,Main pressure cells,0.39161197181,m/s²,0.4903325,yes,Rigid spin plus residual common-field gradient
+J11,Double the gradient,0.56304347198,m/s²,0.4903325,no,Same spin
+J11,Spin the occupied ring at 0.03 rad/s,0.62077940148,m/s²,0.4903325,no,Service rotations must be unoccupied
+J11,Use a 1.6 km translation region,1714.3150017,m,1600,no,Tip can be outside the field
+J11,Use the specified region,1714.3150017,m,1900,yes,Envelope holds at every rotation
+J11,Grow all regions to 2.1 km,10087.95343,m,10058.99906,no,Geometric safety can no longer be certified
+J11,Two pressure regions touch,3800,m,4692.9415083,yes,Passing means separated even at equal longitudinal pose
+J11,Hold station without an external impulse partner,84.218181818,m/s,0.1,no,Illustrative drift tolerance
+J11,Pulse work including abnormal quarantine,417.24697647,PJ,440,yes,Includes auxiliary allowance but no recovered carrier energy
+J11,Deliver same electrical pulse through a 60 PW terminal,76.573327187,PW,60,no,Increasing total stored energy alone fails
+J11,Arrival braking into empty storage,334.78130994,PJ,400,yes,Matched local endpoint references assumed
+J11,Additional 10 km/s uncompensated velocity from rest,2400,PJ,440,no,Even before the passenger pulse
