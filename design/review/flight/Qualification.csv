@@ -1,0 +1,219 @@
+subject,quantity,unit,archived_M30,flight_M34
+Sounding,sweep,m,269.398053,248.83382
+Sounding,scale,ratio,1.16980624,1.26648188
+Sounding,area_factor,ratio,1.36844665,1.60397636
+Sounding,arm,m,317.318807,310.091597
+Sounding,head_kinetic,TJ,3.37963888,3.22744364
+Sounding,head_plus,TJ,121.667,116.187971
+Sounding,head_peak,TW,1.18287361,1.12960527
+Sounding,rays,rays,3997696,3997696
+Sounding,fit_rays,rays,5849088,5849088
+Sounding,unbacked,rays,17,17
+Sounding,broad_mean,km²,1.17304791,1.17301135
+Sounding,broad_low,km²,1.16880297,1.16875021
+Sounding,slats_mean,km²,1.40517341,1.40494986
+Sounding,slats_low,km²,1.40046204,1.40021559
+Sounding,grille_mean,km²,0.672854687,0.672070065
+Sounding,grille_low,km²,0.667782294,0.667027703
+Sounding,total_mean,km²,2.07802809,2.07701992
+Sounding,total_low,km²,2.07137712,2.07040609
+Sounding,extra_mean,km²,0.16924799,0.169496704
+Sounding,extra_low,km²,0.167453812,0.167703868
+Sounding,fitted_mean,km²,2.07508453,2.07412053
+Sounding,fitted_low,km²,2.0649425,2.06404845
+Sounding,got_broad,fraction,0.673200607,0.673179626
+Sounding,missing,km²,0.355399754,0.355604523
+Sounding,parent_rejection,GW,313.797377,313.650273
+Sounding,cool,GW,312.822582,312.68714
+Sounding,damaged,GW,258.982308,258.815846
+Sounding,two_spars,GW,205.142035,204.944551
+Sounding,no_grilles,GW,212.159008,212.121672
+Sounding,alone,h,9.74844,9.76081585
+Sounding,double_deficit,TJ,74.1281696,91.1907528
+Sounding,gross,PJ,18.1049488,18.0994697
+Sounding,regen,PJ,0.874104637,0.868777804
+Sounding,common_cost,PJ,17.2974934,17.2973033
+Sounding,combined,TJ,84.998316,84.9604281
+Sounding,common_rate,PW,2.01956131,2.01950785
+Sounding,common_bound,PW,2.33784434,2.33779089
+Sounding,branch_intact_debit,PJ,17.7412303,17.7410402
+Sounding,branch_intact_heat,TJ,89.8783602,89.8404723
+Sounding,branch_intact_bus,PW,2.11830462,2.11825116
+Sounding,branch_intact_loss,TW,7.41406616,7.41387907
+Sounding,branch_aft_minus_z_debit,PJ,17.8218123,17.8216222
+Sounding,branch_aft_minus_z_heat,TJ,90.4479838,90.4100959
+Sounding,branch_aft_minus_z_bus,PW,2.16493855,2.16488509
+Sounding,branch_aft_minus_z_loss,TW,7.57728493,7.57709783
+Sounding,branch_aft_plus_z_debit,PJ,17.8276406,17.8274505
+Sounding,branch_aft_plus_z_heat,TJ,89.761865,89.7239771
+Sounding,branch_aft_plus_z_bus,PW,2.16669561,2.16664216
+Sounding,branch_aft_plus_z_loss,TW,7.58343465,7.58324755
+Sounding,branch_fore_minus_z_debit,PJ,17.8016134,17.8014233
+Sounding,branch_fore_minus_z_heat,TJ,90.0298611,89.9919732
+Sounding,branch_fore_minus_z_bus,PW,2.18381903,2.18376558
+Sounding,branch_fore_minus_z_loss,TW,7.64336661,7.64317952
+Sounding,branch_fore_plus_z_debit,PJ,17.8006145,17.8004245
+Sounding,branch_fore_plus_z_heat,TJ,89.9875615,89.9496736
+Sounding,branch_fore_plus_z_bus,PW,2.1811651,2.18111164
+Sounding,branch_fore_plus_z_loss,TW,7.63407784,7.63389075
+Sounding,outage_cost,PJ,17.8276406,17.8274505
+Sounding,outage_heat,TJ,90.4479838,90.4100959
+Sounding,outage_rate,PW,2.18381903,2.18376558
+Sounding,outage_loss,TW,7.64336661,7.64317952
+Sounding,installed_gross,PJ,19.0199195,19.0144405
+Sounding,installed_brake,PJ,1.35021855,1.34489172
+Sounding,debit,PJ,17.7412303,17.7410402
+Sounding,residual,PJ,6.25876972,6.2589598
+Sounding,peak,PW,2.02522276,2.0251693
+Sounding,analytic,PW,2.11830462,2.11825116
+Sounding,waste,TJ,71.5292957,71.4914078
+Sounding,installed_heat,TJ,89.8783602,89.8404723
+Sounding,hurt,TJ,89.8783602,89.8404723
+Sounding,hurt_twice,TJ,90.1417554,90.164495
+Sounding,margin,TJ,16.376032,16.4139198
+Sounding,threshold,fraction,0.00429807822,0.00430034612
+Sounding,rate_threshold,fraction,0.0042455022,0.00424560888
+Sounding,recovery,fraction,0.987828971,0.987752493
+Sounding,peak_heat,TW,7.0926916,7.09250451
+Sounding,bound_heat,TW,7.41406616,7.41387907
+Sounding,Kdot,K/s,33.3759925,33.3751121
+Sounding,spec_peak,MW/kg,1.00065694,1.00063053
+Sounding,bridge,TJ,1.85351654,1.85346977
+Sounding,available,fraction,0.845879011,0.845522434
+Sounding,after_spar,GW,52.9823084,52.8158458
+Sounding,aft_narrow,m,195.568758,170.299069
+Sounding,pod_stationary_gap,m,2.30276585,2.30276585
+Sounding,pod_launch_gap,m,1.51932589,1.51932589
+Sounding,pod_departure_gap,m,34.0332352,34.0332352
+Sounding,pod_pair_gap,m,47.2304858,47.2304858
+Sounding,double area at sweep,m,380.98638,351.904163
+Sounding,double area at narrow,m,276.57599,240.839254
+Both fleets,protected channel checks without intrusion,tests,168,168
+Both fleets,faces submitted to channel clipping,tests,133522,133526
+Sounding,minimum moving sphere gap,m,,321.444726
+Sounding,fixed aft dust cover along X,m,,299.613953
+Sounding,fixed aft dust cover along Z,m,,280.80672
+Sounding,aft director to fixed hull lower gap,m,,0.626756119
+Sounding,outer limit of unresolved hub overlaps elsewhere,m,,95.5453233
+Sounding,absolute bearing power upper bound,TW,,1.1128208
+Sounding,bearing work upper bound each way,TJ,,93.2892498
+Sounding,smallest live pad face in installed mesh,m²,,51840.1118
+Sounding,smallest frame to channel lower gap,m,,21.2213891
+Sounding,"5 ms grid, single outage and 360 m² lost per site",MN/m²,,4.99193665
+Sounding,"5 ms grid, single outage and 360 m² lost per site",GW/m²,,4.92896384
+Sounding,"5 ms grid, single outage and 720 m² lost per site",MN/m²,,5.02709114
+Sounding,"5 ms grid, single outage and 720 m² lost per site",GW/m²,,4.96367486
+Sounding,"aft-Z isolated, 5 ms upper bound",GN,255.109631,255.109631
+Sounding,"aft-Z isolated, peak witness time",s,,286.367432
+Sounding,"aft-Z isolated, witnessed force",GN,,250.44871
+Sounding,"aft-Z isolated, refined upper bound",GN,,250.54871
+Sounding,"aft+Z isolated, 5 ms upper bound",GN,256.401498,256.401498
+Sounding,"aft+Z isolated, peak witness time",s,,286.527246
+Sounding,"aft+Z isolated, witnessed force",GN,,251.740577
+Sounding,"aft+Z isolated, refined upper bound",GN,,251.840577
+Sounding,"fore-Z isolated, 5 ms upper bound",GN,256.985453,256.985453
+Sounding,"fore-Z isolated, peak witness time",s,,279
+Sounding,"fore-Z isolated, witnessed force",GN,,251.763618
+Sounding,"fore-Z isolated, refined upper bound",GN,,251.863618
+Sounding,"fore+Z isolated, 5 ms upper bound",GN,251.602149,251.602149
+Sounding,"fore+Z isolated, peak witness time",s,,279
+Sounding,"fore+Z isolated, witnessed force",GN,,246.380315
+Sounding,"fore+Z isolated, refined upper bound",GN,,246.480315
+Sounding,"single outage and 360 m² lost per site, force lower bound",MN/m²,,4.8904607
+Sounding,"single outage and 360 m² lost per site, force upper bound",MN/m²,,4.89245568
+Sounding,"single outage and 360 m² lost per site, electrical upper bound",GW/m²,,4.83073782
+Sounding,"single outage and 720 m² lost per site, force lower bound",MN/m²,,4.92490057
+Sounding,"single outage and 720 m² lost per site, force upper bound",MN/m²,,4.92690959
+Sounding,"single outage and 720 m² lost per site, electrical upper bound",GW/m²,,4.8647571
+Sounding,"single outage and 1440 m² lost per site, force lower bound",MN/m²,,4.99525629
+Sounding,"single outage and 1440 m² lost per site, force upper bound",MN/m²,,4.99729402
+Sounding,"single outage and 1440 m² lost per site, electrical upper bound",GW/m²,,4.93425363
+Sounding,"single outage and 1800 m² lost per site, force lower bound",MN/m²,,5.03119338
+Sounding,"single outage and 1800 m² lost per site, force upper bound",MN/m²,,5.03324577
+Sounding,"single outage and 1800 m² lost per site, electrical upper bound",GW/m²,,4.96975186
+Sounding,two spar standby deficit to capture,TJ,,0.324022699
+Sounding,aft −Z isolated with two spar losses,percent return required,,98.8763167
+Sounding,worst heat at 1% missed return,TJ,,104.546082
+Sounding,worst heat at 1.2% missed return,TJ,,107.308475
+Gate,sector margin allowing for transform rounding,mm,,5.18346116
+Sounding,moving hardware to launch corridor lower gap at tier 1,m,,418.902222
+Sounding,moving hardware to launch corridor lower gap at tier 2,m,,419.759016
+Assize,moving hardware to launch corridor lower gap at tier 1,m,,32.9389453
+Assize,moving hardware to launch corridor lower gap at tier 2,m,,60.3686296
+Assize,known tier 1 crossing at zero clock,witness,,1
+Assize,wheel pair axial separation at tier 2,m,,38.2725
+Assize,wheels to fixed hull lower gap at tier 2,m,,4.75531714
+Writ,known tier 1 crossing at zero clock,witness,,1
+Writ,wheel pair axial separation at tier 2,m,,18.2216763
+Writ,wheels to fixed hull lower gap at tier 2,m,,1.45041602
+Harrow,known tier 1 crossing at zero clock,witness,,1
+Harrow,wheel pair axial separation at tier 2,m,,4.75995243
+Harrow,wheels to fixed hull lower gap at tier 2,m,,0.585090088
+Gannet,room 08 at carrier density,GJ,,33.8792583
+Gannet,room 09 usable heat,MJ,,162.4875
+Gannet,sampled transport and spin at 31.25 ms,GW,,44.6427372
+Gannet,two-mouth transfer rating,GW,,97.8750002
+Gannet 125 ms,largest rise from prior kinetic minimum,GJ,,83.3833964
+Gannet 125 ms,store exceeded even at perfect recovery,craft,,6400
+Gannet 125 ms,largest conversion heat if local,MJ,,598.208118
+Gannet 125 ms,heat bank exceeded without cooling,craft,,6400
+Gannet 125 ms,store exceeded with favorable allowances,craft,,3384
+Gannet 125 ms,sampled translation alone,GW,,44.0639338
+Gannet 125 ms,store exceeded after ribbon alone,craft,,21
+Gannet 125 ms,heat bank exceeded after ribbon alone,craft,,1036
+Gannet 125 ms,largest rise after ribbon,GJ,,38.5685138
+Gannet 125 ms,largest conversion heat after ribbon,MJ,,275.02121
+Gannet 62.5 ms,largest rise from prior kinetic minimum,GJ,,83.5344103
+Gannet 62.5 ms,store exceeded even at perfect recovery,craft,,6400
+Gannet 62.5 ms,largest conversion heat if local,MJ,,599.400223
+Gannet 62.5 ms,heat bank exceeded without cooling,craft,,6400
+Gannet 62.5 ms,store exceeded with favorable allowances,craft,,3385
+Gannet 62.5 ms,sampled translation alone,GW,,44.5519719
+Gannet 62.5 ms,store exceeded after ribbon alone,craft,,23
+Gannet 62.5 ms,heat bank exceeded after ribbon alone,craft,,1062
+Gannet 62.5 ms,largest rise after ribbon,GJ,,38.6026462
+Gannet 62.5 ms,largest conversion heat after ribbon,MJ,,275.332037
+Gannet,terminal pass survivors,craft,,3894
+Gannet,quartic backward difference maximum error,m/s²,,0.533093617
+Gannet,greatest one-sided terminal force,MN,,81.3760158
+Gannet,force over usable area at that instant,MN/m²,,4.15714001
+Gannet,mouth-only moment test failures,craft,,3119
+Gannet,largest moment ratio serial,index,,3080
+Gannet,required moment lower bound,MN m about Z,,578.122401
+Gannet,available moment upper bound,MN m about Z,,85.1512491
+Gannet,minimum outside force on that craft,MN,,13.6975799
+Vane,room 08 at carrier density,GJ,,33.9859833
+Vane,room 09 usable heat,MJ,,171.9375
+Vane,sampled transport and spin at 31.25 ms,GW,,50.9729957
+Vane,two-mouth transfer rating,GW,,135.605195
+Vane 125 ms,largest rise from prior kinetic minimum,GJ,,252.471944
+Vane 125 ms,store exceeded even at perfect recovery,craft,,8112
+Vane 125 ms,largest conversion heat if local,MJ,,1813.01001
+Vane 125 ms,heat bank exceeded without cooling,craft,,8150
+Vane 125 ms,store exceeded with favorable allowances,craft,,5436
+Vane 125 ms,sampled translation alone,GW,,50.6662117
+Vane 125 ms,store exceeded after ribbon alone,craft,,0
+Vane 125 ms,heat bank exceeded after ribbon alone,craft,,410
+Vane 125 ms,largest rise after ribbon,GJ,,33.7585463
+Vane 125 ms,largest conversion heat after ribbon,MJ,,237.224799
+Vane 62.5 ms,largest rise from prior kinetic minimum,GJ,,252.570395
+Vane 62.5 ms,store exceeded even at perfect recovery,craft,,8118
+Vane 62.5 ms,largest conversion heat if local,MJ,,1813.76699
+Vane 62.5 ms,heat bank exceeded without cooling,craft,,8153
+Vane 62.5 ms,store exceeded with favorable allowances,craft,,5440
+Vane 62.5 ms,sampled translation alone,GW,,50.6916769
+Vane 62.5 ms,store exceeded after ribbon alone,craft,,0
+Vane 62.5 ms,heat bank exceeded after ribbon alone,craft,,431
+Vane 62.5 ms,largest rise after ribbon,GJ,,33.790666
+Vane 62.5 ms,largest conversion heat after ribbon,MJ,,238.948236
+Vane,terminal pass survivors,craft,,4946
+Vane,quartic backward difference maximum error,m/s²,,0.274618986
+Vane,greatest one-sided terminal force,MN,,70.5145484
+Vane,force over usable area at that instant,MN/m²,,2.59999435
+Vane,mouth-only moment test failures,craft,,732
+Vane,largest moment ratio serial,index,,7179
+Vane,required moment lower bound,MN m about Y,,426.895799
+Vane,available moment upper bound,MN m about Y,,385.404252
+Vane,minimum outside force on that craft,MN,,1.34751578
+Sounding,"2×2 corner lost at 279 s, usual controller",MN/m²,,5.00362718
+Sounding,"2×2 corner lost at 279 s, with opposed 1 GN trim",MN/m²,,4.9980576

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Audit the three fitted tiers. Also used by the independent Gannet probes."""
 import csv
+import filecmp
 import io
 import os
 from pathlib import Path
@@ -13,7 +14,7 @@ MESH=Path(os.environ.get('TARE_MESH_DIR','workshop/meshes'))
 OUT=Path(__file__).resolve().parent
 
 
-def load(path):
+def parts(path):
     # Linux cache layout in src/trace.hpp. Positions are already in km.
     with path.open('rb') as f:
         def read(dtype,n):
@@ -25,20 +26,55 @@ def load(path):
             return read(dtype,count*width).reshape(count,width)
         scale=read('<f4',6)
         assert np.isfinite(scale).all() and np.all(scale[:3]>0)
-        parts=int(read('<u4',1)[0])
-        assert 0<parts<=32
-        for i in range(parts):
+        count=int(read('<u4',1)[0])
+        assert 0<count<=32
+        for i in range(count):
             drive=int(read('<u4',1)[0])
             assert 0<=drive<=6
-            assert np.isfinite(read('<f4',7)).all()
+            joint=read('<f4',7)
+            assert np.isfinite(joint).all()
             pos=array('<f4',3)
             tri=array('<u4',3)
             paint=array('<u2',2)
             assert np.isfinite(pos).all() and len(tri)==len(paint)
             if len(tri):
                 assert tri.max()<len(pos) and paint[:,0].max()<28
-            yield drive,pos,tri,paint
+            yield drive,joint,pos,tri,paint
         assert not f.read(1)
+
+
+def load(path):
+    for drive,_,pos,tri,paint in parts(path):
+        yield drive,pos,tri,paint
+
+
+def compare(previous):
+    """Check the M30 to M34 refit, including the motion metadata."""
+    names = sorted(p.name for p in MESH.glob('*.dat'))
+    assert len(names) == 84 and names == sorted(p.name for p in previous.glob('*.dat'))
+    changed, additions, shifts = [], {}, []
+    for name in names:
+        old, new = previous/name, MESH/name
+        if filecmp.cmp(old, new, shallow=False):
+            continue
+        changed.append(name)
+        with old.open('rb') as a, new.open('rb') as b:
+            # Fitting transform and part count.
+            assert a.read(28) == b.read(28), name
+        for i, (a, b) in enumerate(zip(parts(old), parts(new), strict=True)):
+            assert a[0] == b[0] and a[1].tobytes() == b[1].tobytes(), (name, i)
+            if len(a[3]) != len(b[3]):
+                additions[name, i] = len(b[3])-len(a[3])
+            else:
+                assert np.array_equal(a[3], b[3]) and np.array_equal(a[4], b[4]), (name, i)
+                delta = np.abs(a[2].astype(float)-b[2]).max(initial=0.)*1.e6
+                shifts.append((delta, name, i))
+    print('Changed files', len(changed), *changed)
+    print('Additional triangles by part', additions)
+    print('Largest coordinate change at fixed topology (mm, file, part)', max(shifts))
+    assert len(changed) == 23 and max(shifts)[0] < 27.001
+    assert additions == {('sound2.dat', 0): 66928,
+                         ('sound2.dat', 1): 35757, ('sound2.dat', 3): 35756}
 
 
 def survey(path):
@@ -105,4 +141,9 @@ def main():
 
 
 if __name__=='__main__':
-    main()
+    if len(sys.argv)==3 and sys.argv[1]=='--compare':
+        compare(Path(sys.argv[2]))
+    elif sys.argv[1:] in ([], ['--check']):
+        main()
+    else:
+        sys.exit('mesh.py [--check | --compare PREVIOUS_MESH_DIR]')
