@@ -18,3 +18,9 @@ The nearby-star selection, conversion to light-years, epoch offsets, regrouping 
 The films and games in the notebook are linked for study. Copies of their assets and soundtrack recordings are excluded. Science clips are retained in their original formats. The 3D animation uses newly built models and motion.
 
 The [sky texture](data/starmap.exr) is [Deep Star Maps 2020, NASA SVS 4851](https://svs.gsfc.nasa.gov/4851/), visualization by Ernie Wright, Goddard Space Flight Center. The 8K galactic OpenEXR comes from Hipparcos-2, Tycho-2 and Gaia DR2 with supplementary catalogues. The movie uses this high-dynamic-range texture for distant stars. Nearby stellar parallax relative to Rán is not applied to this all-sky plate. The separately simulated settlement graph uses HYG positions.
+
+### Restoring the local files
+
+Run `python3 src/restore.py` with Python 3.11 or later from the project root to download the sixteen original files from the [publishers](downloads.tsv). Use `--render` for just the star chart, Moon data and catalogue. Use `--check` for a local SHA-256 check against the [manifest](media.sha256). The script preserves changed files.
+
+Stellar coordinates and derived tables in [the population simulation](../design/log/) carry the HYG 4.2 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) terms. David Nash compiled HYG at Astronexus. This project selects a local sample, assigns invented names and histories where applicable, models travel and projects the results for the Atlas.
