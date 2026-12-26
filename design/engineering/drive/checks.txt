@@ -1,0 +1,31 @@
+PASS  All 89 mouths across the registered hulls agree in count at three detail levels
+PASS  Every equal-area radius reproduces the fitted ellipse
+PASS  Four proposed pad centres have full measured coverage above and below at 1 and 2 metre spacing
+PASS  The earlier outboard placement leaves the measured envelope
+PASS  Exactly the centre and four outer rings are scheduled as primaries
+PASS  All five built cassette frames match the assigned centres and active areas
+PASS  The reserve frame clears the nearest guide by over 21 m with matching upper and lower bounds
+PASS  The reserve lies inside every sampled pre-installation column at both grid intervals
+PASS  needle rail and cubic velocity estimates agree within 5 cm/s across the entire fleet
+PASS  needle peak turn rate changes under 2 percent on the finer grid and the forward axis avoids vertical
+PASS  needle spends over 35 percent of sampled impulse behind the nose and has an analytic peak above the grid
+PASS  needle angular rate mismatch stays below 0.01 rad/s at the shortest window
+PASS  needle nine angular joins sampled on both sides
+PASS  razor rail and cubic velocity estimates agree within 5 cm/s across the entire fleet
+PASS  razor peak turn rate changes under 2 percent on the finer grid and the forward axis avoids vertical
+PASS  razor spends over 35 percent of sampled impulse behind the nose and has an analytic peak above the grid
+PASS  razor angular rate mismatch stays below 0.01 rad/s at the shortest window
+PASS  razor nine angular joins sampled on both sides
+PASS  Position, velocity, attitude, angular momentum and reference match J11 through latch
+PASS  Euler torque matches the port-frame angular momentum derivative
+PASS  Both expendable-mass examples exceed the 48 tonne trim at the same final mass
+PASS  The apportioned forces reproduce all components within 0.01 N and 5 N m, local powers within 10 W
+PASS  Halving the midpoint interval changes extra cycling, reference, peak draw and pad load by under 0.1 percent
+PASS  Continuous turn and simultaneous head power envelopes fit 3 PW, 9 TW and 5 GW per active square metre
+PASS  The between-sample bound fits the assigned loading on all nominal primary and steering sites
+PASS  J11 with the full extra cycles and unsigned branch allowance fits the active bank and unregenerated store
+PASS  Isolating the centre distinguishes axial-only dispatch from a shared fallback
+PASS  Any three shoulder stations alone overload at the 279 s start
+PASS  The 830 m aft reserve carries each single pad outage while a central spare overloads under the same dispatch
+PASS  Independent lower and upper local load witnesses agree within 0.001 MN per square metre
+PASS  Stern steering alone fails at onset and exceeds the chosen load rating at latch

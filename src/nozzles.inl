@@ -4,6 +4,8 @@ struct Bell {
     V lip;
     float radius;
     bool cold;
+    // A collimator has a rectangular working face. All dimensions in km.
+    float halfY=0,halfZ=0;
 };
 struct Mounts {
     vector<Bell> bells;
@@ -27,7 +29,14 @@ struct Mounts {
             --i;
             // The front of the ring is at (.294-.04) radii, the rear
             // of the disk at (.36+.025). All axes point along the keel.
-            V size=(hi-lo)/hull.sketchScale;
+            V extent=hi-lo;
+            if(extent.x<1e-8f&&mat==BLUE&&extent.y>0&&extent.z>0){
+                float r=sqrtf(extent.y*extent.z/PI);
+                bells.push_back({.5f*(lo+hi),r,true,.5f*extent.y,.5f*extent.z});
+                largest=std::max(largest,r);
+                continue;
+            }
+            V size=extent/hull.sketchScale;
             float a=.5f*size.y/.738f;
             if(!(a>0)||std::abs(size.x-.131f*a)>.006f*a)continue;
             V p=.5f*(lo+hi);p.x=lo.x-.254f*a*hull.sketchScale.x;
