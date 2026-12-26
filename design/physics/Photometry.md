@@ -28,7 +28,7 @@ The [production key](../../src/production.inl) has linear RGB (1.480, 1.290, 1.1
 
 ## Edda and its rings
 
-Edda has radius 60,000 km at 149,400 km from the gate. Its angular radius is 23.679°, solid angle 0.529 sr and projected solid angle divided by π is (1/2.49)² = 0.16129 on an Edda-facing receiver. The unit vector toward Rán is proportional to (−0.38, 0.90, −0.18). Star and planet are 95.929° apart in the yard sky. The phase angle at Edda is 84.071°. The gate sees the rings from 16.85° above their plane and Rán lights them from 56.76° above it.
+Edda has radius 60,000 km at 149,400 km from the gate. Its angular radius is 23.679°, solid angle 0.529 sr and projected solid angle divided by π is (1/2.49)² = 0.16129 on an Edda-facing receiver. The unit vector toward Rán is proportional to (−0.38, 0.90, −0.18). Star and planet are 95.929° apart in the yard sky. The phase angle at Edda is 84.071°. A depleted band at 2.49 planetary radii protects the port at the two crossings of the ring plane. The clear half-width is 120 km with a further 60 km taper on each side. The gate sees the rings from 16.85° above their plane and Rán lights them from 56.76° above it.
 
 [The sky integral](skylight.cpp) samples equal solid angles over the sphere. For a white diffuse receiver of normal **n** the reflected scene color is the sum over incoming directions **d** of
 
@@ -40,22 +40,22 @@ A second evaluation sets cloud and limb brightness to zero while leaving the for
 
 | Receiver normal | Disk and limb, % of direct key | Rings, % of direct key | Total illumination from Edda and rings |
 |---|---:|---:|---:|
-| Toward Edda | 0.873 | 1.066 | 692 lx |
+| Toward Edda | 0.872 | 1.066 | 691 lx |
 | Away from Edda | 0 | 0.0002 | < 0.1 lx |
 | Toward Rán | 0.103 | 0.042 | 52 lx |
-| Away from Rán | 0.015 | 0.667 | 243 lx |
+| Away from Rán | 0.015 | 0.666 | 243 lx |
 | +X | 0.007 | 0.214 | 79 lx |
-| −X | 0.254 | 0.527 | 279 lx |
+| −X | 0.254 | 0.526 | 279 lx |
 | +Y | 0.0007 | 0 | < 1 lx |
-| −Y | 0.175 | 0.965 | 407 lx |
+| −Y | 0.175 | 0.964 | 407 lx |
 | +Z | 0 | 0.010 | 4 lx |
 | −Z | 0.837 | 0.722 | 556 lx |
 
-The strongest entry in this table is 5.69 stops below the stellar key. The disk supplies a slightly cool reflection. The warm rings span much of the lower sky and leave the combined light close to neutral. For an Edda-facing plane the integrated RGB is approximately **(0.02682, 0.02535, 0.02354)**. A sunlit neighbor with diffuse reflectance 0.6 filling one quarter of the receiver's projected hemisphere can supply roughly 5,350 lux. A local reflected ray can matter more than the entire planet.
+The strongest entry in this table is 5.69 stops below the stellar key. The disk supplies a slightly cool reflection. The warm rings span much of the lower sky and leave the combined light close to neutral. For an Edda-facing plane the integrated RGB is approximately **(0.02680, 0.02533, 0.02352)**. A sunlit neighbor with diffuse reflectance 0.6 filling one quarter of the receiver's projected hemisphere can supply roughly 5,350 lux. A local reflected ray can matter more than the entire planet.
 
 ### Independent bounds
 
-A smooth Lambert sphere gives a simple check. For every ray hitting the sphere, use the outward surface normal **q** at the near intersection and radiance proportional to ρ max(**q** · **s**, 0), with **s** toward the star. This handles the curved horizon at the actual distance. About **59.2%** of the projected disk is daylit. For an Edda-facing receiver the integral is **0.03204 ρ** times the key. Varying the assumed diffuse reflectance ρ from 0.2 to 0.65 gives 0.64–2.08%. The cloud shader's 0.873% is equivalent to ρ ≈ 0.27 at this view. That equivalence includes the limb and ring shadows. A planetary Bond albedo averages over directions and wavelengths. A geometric albedo refers to full phase. For scale, [NASA's Saturn fact sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html) lists 0.342 and 0.499 respectively.
+A smooth Lambert sphere gives a simple check. For every ray hitting the sphere, use the outward surface normal **q** at the near intersection and radiance proportional to ρ max(**q** · **s**, 0), with **s** toward the star. This handles the curved horizon at the actual distance. About **59.2%** of the projected disk is daylit. For an Edda-facing receiver the integral is **0.03204 ρ** times the key. Varying the assumed diffuse reflectance ρ from 0.2 to 0.65 gives 0.64–2.08%. The cloud shader's 0.872% is equivalent to ρ ≈ 0.27 at this view. That equivalence includes the limb and ring shadows. A planetary Bond albedo averages over directions and wavelengths. A geometric albedo refers to full phase. For scale, [NASA's Saturn fact sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html) lists 0.342 and 0.499 respectively.
 
 For a separate ring check, take the same vertical optical depth τ and integrate once-scattered light through a plane layer. The incidence and exit cosines relative to the ring normal are μ₀ and μ. On the illuminated side, with an isotropic phase function and unit single-scattering albedo, the normalized radiance is
 
@@ -63,7 +63,7 @@ For a separate ring check, take the same vertical optical depth τ and integrate
 π L / E_star = ¼ × μ₀ / (μ + μ₀) × [1 − exp(−τ (1/μ + 1/μ₀))]
 ```
 
-With Edda blocking the far side and casting a hard shadow this gives 2.039% of key on the same receiver. The shader gives 1.066%, corresponding to a scattering factor of 0.52 under this approximation. Forward scattering, clumping and multiple scattering change that factor. The [Cassini backlit plate](https://science.nasa.gov/resource/in-saturns-shadow/) illustrates how strongly phase affects the appearance of a ring.
+With Edda blocking the far side and casting a hard shadow this gives 2.038% of key on the same receiver. The shader gives 1.066%, corresponding to a scattering factor of 0.52 under this approximation. Forward scattering, clumping and multiple scattering change that factor. The [Cassini backlit plate](https://science.nasa.gov/resource/in-saturns-shadow/) illustrates how strongly phase affects the appearance of a ring.
 
 ### A five-direction approximation
 
@@ -72,14 +72,14 @@ With Edda blocking the far side and casting a hard shadow this gives 2.039% of k
 | Source | Direction toward source | Linear RGB weight |
 |---|---|---|
 | Edda | −0.276979, −0.193893, −0.941110 | 0.0103691, 0.0120335, 0.0129155 |
-| Ring 1 | −0.299590, −0.726788, −0.618082 | 0.0057989, 0.0044725, 0.0034069 |
-| Ring 2 | +0.469773, −0.630964, −0.617412 | 0.0070725, 0.0058272, 0.0047297 |
-| Ring 3 | −0.133956, −0.989442, −0.055313 | 0.0036751, 0.0032396, 0.0027842 |
-| Ring 4 | −0.825747, −0.372178, −0.423823 | 0.0072155, 0.0060075, 0.0049217 |
+| Ring 1 | −0.195711, −0.977845, −0.074267 | 0.0039250, 0.0034317, 0.0029301 |
+| Ring 2 | −0.820249, −0.375658, −0.431361 | 0.0073434, 0.0060973, 0.0049833 |
+| Ring 3 | +0.477238, −0.644104, −0.597808 | 0.0070169, 0.0058043, 0.0047279 |
+| Ring 4 | −0.261078, −0.710961, −0.652972 | 0.0054475, 0.0041831, 0.0031721 |
 
-The reference uses 1.5 million sky directions, a 0.0004 rad footprint and 1,024 training normals. On 1,554 separate normals the luminance error as a percentage of direct key is **0.0213% RMS, 0.0491% at the 95th percentile and 0.1074% maximum**. Relative errors in near-black patches can be large. These tests omit local occlusion and interreflection.
+The reference uses 1.5 million sky directions, a 0.0004 rad footprint and 1,024 training normals. On 1,554 separate normals the luminance error as a percentage of direct key is **0.0216% RMS, 0.0503% at the 95th percentile and 0.1050% maximum**. Relative errors in near-black patches can be large. These tests omit local occlusion and interreflection.
 
-Increasing the reference to six million samples moves the Edda-facing total from 1.9380% to 1.9389%. At 1.5 million samples and 360 seconds of cloud motion it is 1.9383%. Varying the footprint from 0.00002 to 0.0008 rad yields 1.9341–1.9398%. A static approximation is reasonable during the yard sequence.
+Increasing the reference to six million samples moves the Edda-facing total from 1.9375% to 1.9384%. At 1.5 million samples and 360 seconds of cloud motion it is 1.9378%. Varying the footprint from 0.00002 to 0.0008 rad yields 1.9336–1.9393%. A static approximation is reasonable during the yard sequence.
 
 ## What the hull returns
 

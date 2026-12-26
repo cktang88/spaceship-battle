@@ -36,6 +36,8 @@ struct Sky{
             for(float at:{1.303f,1.424f,1.548f,1.616f,1.889f,1.912f,2.021f,2.342f,2.41f}){
                 w+=.21f*expf(-sq((at-x)*573.f));
             }
+            // The maintenance patrol clears both nodes of the inclined port orbit.
+            w*=ramp(.002f,.003f,std::abs(x-2.49f));
             rings[i]=w*(.18f+g*g*1.07f);
         }
         ringlod.clear();ringlod.push_back(rings);
