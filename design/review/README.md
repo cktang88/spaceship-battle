@@ -6,6 +6,8 @@
 
 [How much light reaches each surface](Photometry.md) · [Geometry](Geometry.md) · [Motion and apparent exhaust position](motion/) · [Which drives light](motion/DriveLight.md) · [Fragment replacement](Fragment.md) · [First print](Press.md) · [Joins](rushes/) · [Sound](Sound.md)
 
+[Does the launch fit?](Release.md) · [Fracture geometry](seams/Surface.md) · [Interior clearance and light leaks](seams/) · [Rotating collectors](flight/Wheels.md)
+
 ## What can be checked
 
 - The [M34 flight qualification](Qualification.md) compares the final carrier with the M30 engineering reference. It tests steering hardware in the installed mesh, the changing director speed and whether the small craft can turn on their aft drives alone. Its [replay](flight/replay.sh) leaves the M30 tables intact.
