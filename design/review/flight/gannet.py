@@ -72,6 +72,10 @@ def examine(tier):
     u=(.850-.798)/(.850-.590)
     taper=.09+.91*(.850-.590)*(u**3-.5*u**4)/(.870-.798)
     effective=lands-rarea*(1-taper)
+    # Keep the combined returning width of the comb constant even when
+    # each distant facet represents six 7 mm guides.
+    assert abs(lands-(1.8+2*.504*1.061))<2.e-5
+    assert abs(effective-1.274075)<2.e-5
     print(f'Tier {tier}   {len(t)} triangles   {opening:.5f} m² openings   '
           f'{lands:.5f} m² luminous lands   {100*lands/opening:.3f}%   '
           f'{effective:.5f} m² at centre brightness')
