@@ -1,0 +1,6 @@
+{
+  "default": {"spp": 4, "quality": 2, "tol": 0.115},
+  "16": {"spp": 6, "angle": 106},
+  "18": {"spp": 6, "angle": 79},
+  "20": {"spp": 6, "angle": 80}
+}

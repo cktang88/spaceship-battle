@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lease a single independent range, stream RGB, verify and publish atomically.
+"""Lease a single independent range, stream 10-bit camera-log RGB, verify and publish atomically.
 A stopped worker can be restarted on its command line. Leases end on process exit.
 """
 import argparse,csv,sys,os,json,subprocess,datetime,time,fcntl,hashlib,math,re
@@ -47,12 +47,19 @@ def work(args,x,n,a,z):
     tmp=root/(name+f'.writing-{os.getpid()}')
     opt=settings(x,n)
     exe=opt.get('bin',x.get('bin',args.bin))
-    md={'worker':args.worker,'utc':utc(),'count':z,'shot':n,'first':a,'file':name+'.mp4','settings':opt,
+    md={'transfer':'TARElog1', 'worker':args.worker,'utc':utc(),'count':z,'shot':n,'first':a,'file':name+'.mp4','settings':opt,
         'bin':exe,'build':hashlib.sha256(Path(exe).read_bytes()).hexdigest()[:12]}
     print(md,flush=True)
     start=time.monotonic()
-    stream=[exe,'--w','1920','--cpu',str(args.cpus),'--shot',str(n),'--first',str(a),'--n',str(z),'--quality',str(opt['quality']),'--spp',str(opt['spp']),'--adaptive',str(opt['tol']),'--angle',str(opt['angle']),'--csv',str(tmp)+'.csv','--pipe']
-    encode=['ffmpeg','-nostdin','-hide_banner','-loglevel','error','-y','-filter_threads','1','-f','rawvideo','-pix_fmt','rgb24','-r','24','-s','1920x804','-i','-','-an','-vf','scale=out_color_matrix=bt709:out_range=tv','-pix_fmt','yuv444p10le','-c:v','libx264','-crf','10','-preset','veryfast','-threads','1','-colorspace','bt709','-color_trc','bt709','-color_primaries','bt709','-g','24','-x264-params','colorprim=bt709:transfer=bt709:colormatrix=bt709','-movflags','+faststart',str(tmp)+'.mp4']
+    stream=[exe,'--w','1920','--cpu',str(args.cpus),'--shot',str(n),'--first',str(a),'--n',str(z),'--quality',str(opt['quality']),'--spp',str(opt['spp']),'--adaptive',str(opt['tol']),'--angle',str(opt['angle']),'--csv',str(tmp)+'.csv','--log10']
+    # Give x264 the three full-range planes untouched, flag identity matrix
+    # on the bitstream. FFmpeg decodes these directly as gbrp10le.
+    encode=['ffmpeg','-nostdin','-hide_banner','-loglevel','error','-y','-filter_threads','1',
+        '-f','rawvideo','-pix_fmt','yuv444p10le','-r','24','-s','1920x804','-i','-','-an',
+        '-pix_fmt','yuv444p10le','-c:v','libx264','-crf','8','-preset','veryfast','-threads','1',
+        '-colorspace','rgb','-color_range','pc','-color_primaries','bt709','-g','24',
+        '-x264-params','colorprim=bt709:colormatrix=GBR:chroma-qp-offset=-2',
+        '-metadata','comment=TARElog1 RGB. Use src/negative.hpp to develop.', '-movflags','+faststart',str(tmp)+'.mp4']
     with target(name,'log').open('wb') as log:
         log.write((json.dumps(md)+'\n').encode())
         log.flush()
@@ -66,7 +73,7 @@ def work(args,x,n,a,z):
     result=json.loads(subprocess.check_output(['ffprobe','-loglevel','error','-show_streams','-of','json',str(tmp)+'.mp4']))
     assert len(result['streams'])==1
     h=result['streams'][0]
-    assert int(h['nb_frames'])==z and h['width']==1920 and h['height']==804 and h['r_frame_rate']=='24/1' and h['pix_fmt']=='yuv444p10le'
+    assert int(h['nb_frames'])==z and h['width']==1920 and h['height']==804 and h['r_frame_rate']=='24/1' and h['pix_fmt']=='gbrp10le' and h['color_range']=='pc' and h['color_space']=='gbr'
     with open(str(tmp)+'.csv') as f:
         rows=list(csv.DictReader(f))
         assert len(rows)==z and all(int(row['frame'])==24*int(shots[n]['start'])+a+i and int(row['shot'])==n for i,row in enumerate(rows))

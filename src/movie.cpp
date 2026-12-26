@@ -1,4 +1,5 @@
 #include "production.inl"
+#include "negative.hpp"
 #include "effects.inl"
 #include "blocking.inl"
 #include "direction.inl"
@@ -8,7 +9,7 @@ struct Options{
     int width=1032,height=0,passes=1,quality=0,threads=4;
     int shot=1,first=0,nframes=0,stride=1,end=0,frame=0;
     float fraction=.5f,shutter=.48f;
-    bool pipe=false,plan=false,packet=true,neutral=false,filter=true;
+    bool log10=false,pipe=false,plan=false,packet=true,neutral=false,filter=true;
     string linear;
     float adaptive=0;
     string dir="workshop/checks",list="",csv="";
@@ -34,6 +35,7 @@ struct Options{
             else if(k=="--adaptive")adaptive=stof(next());
             else if(k=="--single")packet=false;
             else if(k=="--pipe")pipe=true;
+            else if(k=="--log10"){log10=true;pipe=true;}
             else if(k=="--layout")plan=true;
             else if(k=="--linear")linear=next();
             else if(k=="--neutral")neutral=true;
@@ -270,11 +272,17 @@ struct Engine{
             for(int j=h-1;j>=0;--j)pfm.write((const char*)&im.p[j*w],w*sizeof(V));
             if(!pfm)throw runtime_error("Error writing scene-linear frame");
         }
+        if(opt.log10){
+            auto codes=negative::scan(im.p,camera.exposure);
+            cout.write((const char*)codes.data(),codes.size()*sizeof(uint16_t));
+            if(!cout)throw runtime_error("Writing camera negative");
+        }else{
         auto pix=printFrame(im,camera,look,frame,!opt.plan&&!opt.neutral,opt.neutral);
         if(opt.pipe)cout.write((char*)pix.data(),pix.size());
         else{
             string file=opt.dir+"/"+pad(shot.id)+"-"+pad(f,4)+".ppm";
             ofstream output(file,ios::binary);output<<"P6\n"<<w<<" "<<h<<"\n255\n";output.write((char*)pix.data(),pix.size());
+        }
         }
         if(f%3==0||!opt.pipe)cerr<<"cut "<<shot.id<<" f "<<f<<" count "<<count<<" active "<<fraction<<" instances "<<total<<" lines "<<streaks<<" layout "<<planning<<" draw "<<trace-planning<<" total "<<watch.elapsed()<<endl;
     }
