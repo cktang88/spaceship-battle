@@ -108,8 +108,13 @@ inline Pose Stage::lifter(float time,int i)const{
     int n=i/2;
     V slot=podSlot(i);
     float cue=podCue(i);
-    Pose c=carrier(std::min(time,cue));
-    float a=std::max(0.f,time-cue);
+    // Smoothly remove the carrier connection. Progress is the time
+    // integral of the cubic zero-slope speed ramp. Both translation
+    // and the turn start with the inertial motion at the actual shoe.
+    float since=std::max(0.f,time-cue);
+    float u=std::min(1.f,since/1.2f);
+    float a=since<=1.2f?since*sq(u)*(1.f-.5f*u):since-.6f;
+    Pose c=carrier(time-a);
     V off(0,-.128,side*.051f);
     off.x=.026f*(n-3.5f);
     float d=9.f*(1-expf(-a/9.f));
