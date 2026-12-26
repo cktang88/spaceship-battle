@@ -1,34 +1,53 @@
 # TARE · Independent review
 
-[Read the hearing and rulings](Hearing.md) for the case against the first cut, the changes it prompted and the counterexamples that still work. The numbered clocks start at the opening of the empty rack. Prologue positions use negative times relative to that event.
+[The hearing and rulings](Hearing.md) track objections from the first cut through the current ship designs. The numbered clocks start at the opening of the empty rack. Prologue positions use negative times relative to that event. The cut into shot 46 skips 6.5 seconds of receiver braking. The film keeps its original length.
 
 ## What can be checked
 
-- [Exhibits](Exhibits.csv) collect independent arithmetic and re-additions of explicitly identified engineering samples. [Alternatives](Alternatives.csv) enumerates exact mass matches, including combinations which fail the single-frame rule.
-- [Launch](Launch.csv) checks every scheduled departure time and nearby drone pairs at 10 Hz through the protected 3.2 s and 2.1 s sections. The first craft in each lane and all 16 lighters also receive [track probes](Paths.csv) through the parent mesh. The test follows the centre and eight corners for 0.40 s on drones and 2 s on lighters. Parent articulation is frozen at release. [Doors](Doors.csv) sweeps the envelope of each carrier shutter with inward rays at 1 m intervals.
-- [Before](FirstStandoff.csv) and [after](Standoff.csv) compare how far an attached vehicle must move outward to clear the carrier. Negative values indicate free space. Each sample projects the high-detail child vertices and a grid across its inboard box face onto the parent. The first result is a historical exhibit. Regenerating the corrected model cannot reproduce the old penetration.
-- [Lens](Lens.csv) checks all 120 frames of shot 16 through a 160 × 67 ray grid. Only the carrier, doors and near Gannets are traced. Lighting, glare and more distant bodies are excluded.
-- [Sightlines](Sightlines.csv) checks visible cast entries in the numbered shots at 8 Hz, increased to 24 Hz for shots 34 and 37–39. Primary pairs compare Sounding and the three passenger districts with other unsplit large ship boxes. Debris, drones, gate structure, split hulls and images are excluded. Lighter pairs receive a separate check in shots 37–39. Counts include repeated times. Distances to intake are projected box clearances in km along the centre line. A negative value is possible while the optical image forms inside its emitter. Camera-box intrusions are fractions of the corresponding hull dimension. Neither test proves contact between actual surfaces.
+- The [exhibit ledger](Exhibits.csv) collects independent arithmetic and sums of explicitly identified engineering samples. [Alternatives](Alternatives.csv) lists exact mass matches, including combinations that fail the single-frame rule.
+- [Geometry](Geometry.md) compares the [flight cache](flight/Meshes.csv) with the glTF exports and the fleet dimensions. The [Gannet check](flight/Gannet.csv) casts from each corner of the registration marks into the wing. [Photometry](Photometry.md) compares the emitting strips, working temperatures, infrared rejection and reflected light.
+- [Launch](Launch.csv) checks every scheduled departure time and nearby drone pairs at 10 Hz through the protected 3.2 s and 2.1 s sections. The first craft in each lane and all 16 lighters also receive [track probes](Paths.csv) through the parent mesh. The test follows the centre and eight corners for 0.40 s on drones and 2 s on lighters. Parent articulation is frozen at release. [Doors](Doors.csv) sweeps the envelope of each carrier shutter with inward rays at 1 m intervals. The current run reproduces these three tables exactly.
+- [Original](FirstStandoff.csv), [first correction](Standoff.csv) and [current standoff](flight/Standoff.csv) compare how far a vehicle must move outward to clear the carrier. Negative shift indicates free space along the test direction. Each probe projects the detailed vehicle vertices and a grid across its inboard box face onto the parent at 50 ms intervals for 0.25 s. The new channels leave all 24 blue probes without a backing hit in the sampled range. The [converter](flight/standoff.py) records a missing hit with a flag and empty distance fields. The [separate lifter study](../engineering/README.md#why-the-lighters-need-assistance) checks moving envelopes over time.
+- The [current lens survey](flight/Lens.csv) repeats the [earlier survey](Lens.csv) over all 120 exposure centres in shot 16 using a 160 × 67 ray grid. Only the carrier, doors and Gannets within 200 m of the camera are traced. Lighting, glare and more distant bodies are excluded.
+- The [current cast survey](flight/Sightlines.csv) repeats the [earlier test](Sightlines.csv) in shots 01 through 47 at 8 Hz, increased to 24 Hz for shots 34 and 37–39. Primary pairs compare Sounding and the three passenger districts with other unsplit large ship boxes. Debris, drones, gate structure, split hulls and images are excluded. Lighter pairs receive a separate check in shots 37–39. Counts include repeated times. Distances to intake are projected box clearances in km along the centre line. A negative value is possible while the optical image forms inside its emitter. Camera-box intrusions are fractions of the corresponding hull dimension.
 - [Return arc](ReturnArc.csv), [spread](Spread.csv) and [approach](Approach.csv) give a two-body example of the incoming branch. Coordinates are in km and seconds. The arc uses Edda-centred inertial axes. Approach subtracts the moving port position and velocity without rotating the axes. Add the local port origin once to stage a shot. The two transverse axes in the spread table are defined by the code. The sample paths represent particles with chosen arrival conditions. Their count does not estimate mass or number density.
 
 ## Reproduce from the project root
 
-The two-body scripts need only Python. The other checks use the generated design tables, the film's C++ dependencies and the workshop mesh cache. Preserve the old exhibits before running against a different cut.
+The orbital scripts need only Python. The ledger tests use the included design tables. The flight mesh checks require NumPy, the [C++ dependencies](../../BUILD.md), and meshes generated from the same source revision. A fresh build uses `workshop/meshes`. To inspect a frozen production cache instead, point `TARE_MESH_DIR` at that directory and skip the build step. Keep the cache unchanged while the probes run.
+
+```sh
+source environment.sh
+python3 -B design/review/assay.py --check
+python3 -B src/constraints.py --check
+make workshop/meshes/complete
+python3 -B design/review/flight/mesh.py --check
+python3 -B design/review/flight/gannet.py --check
+mkdir -p workshop/judge
+g++ -std=c++20 -Og -fopenmp -Isrc -Iworkshop/tools/usr/include design/review/sightlines.cpp -o workshop/judge/check -l:libembree4.so.4
+export TARE_QUICK_BVH=1
+workshop/judge/check launch > workshop/judge/Launch.csv
+workshop/judge/check paths > workshop/judge/Paths.csv
+workshop/judge/check doors > workshop/judge/Doors.csv
+workshop/judge/check offset > workshop/judge/offset.csv
+python3 -B design/review/flight/standoff.py --check < workshop/judge/offset.csv
+workshop/judge/check lens > workshop/judge/Lens.csv
+workshop/judge/check > workshop/judge/Sightlines.csv
+for name in Launch Paths Doors
+do
+    diff -u "design/review/$name.csv" "workshop/judge/$name.csv"
+done
+for name in Lens Sightlines
+do
+    diff -u "design/review/flight/$name.csv" "workshop/judge/$name.csv"
+done
+```
+
+The optional commands below rebuild the three orbital exhibits in place.
 
 ```sh
 python3 -B design/review/return_arc.py
 python3 -B design/review/fragments.py
-python3 -B design/review/assay.py
-python3 -B src/constraints.py --check
-source environment.sh
-mkdir -p workshop/judge
-g++ -std=c++20 -Og -fopenmp -Isrc -Iworkshop/tools/usr/include design/review/sightlines.cpp -o workshop/judge/check -l:libembree4.so.4
-workshop/judge/check launch > design/review/Launch.csv
-workshop/judge/check paths > design/review/Paths.csv
-workshop/judge/check doors > design/review/Doors.csv
-workshop/judge/check offset > design/review/Standoff.csv
-workshop/judge/check lens > design/review/Lens.csv
-workshop/judge/check > design/review/Sightlines.csv
 ```
 
-All three motion probes work on sampled paths. None attempts a continuous collision solution for the entire population. The orbital reconstruction omits perturbations, tides and further collisions. A plausible clast orbit, a reliable prediction and a safe escape corridor are three different claims.
+The motion probes use sampled paths. They cannot establish continuous clearance for the entire population. The orbital reconstruction omits perturbations, tides and further collisions. A plausible clast orbit, a reliable prediction and a safe escape corridor are three different claims.
