@@ -1,7 +1,7 @@
 id|room|family|weights|2026|2060|2120|2170|2240|2300|breach
 01|Main drive|Motion|3,10,11,10,10,9|Visiting vehicle reboost|Replaceable tug pallet|Pulsed fusion tow|Clustered magnetic bells|Regenerative induction keel|Separated thrust girders|Limit thrust and coast on other side
 02|Thrust saddle|Frame|2,4,5,5,4,4|Docking ring|Clamped thrust pad|Sacrificial isolation cone|Two cradle rails|Sliding impulse frame|Segmented shear bearings|Release a bent drive at its collar
-03|Trim jets|Motion|2,2,2,2,1,1|Small chemical jets|Metered boil-off|Dual cold loops|Swing-out trim clusters|Magnetic exhaust steering|Paired corner vanes|Lock roll until a tug can attach
+03|Trim jets|Motion|2,2,2,2,1,1|Small chemical jets|Metered boil-off|Dual cold loops|Swing-out trim clusters|Magnetic exhaust steering|Distributed vector control|Lock roll until a tug can attach
 04|Power conversion|Power|5,6,7,7,7,6|Sun-tracking arrays|Fission heat engine|Fusion power island|Direct recovery bank|Nested induction plant|Twin dry converter piles|Close interconnect and coast
 05|Fuel vault|Power|2,5,8,7,6,5|Service tanks|Cryogenic cassettes|Pellet canister train|Protected cold cylinders|Separate reserve cores|Inert convertible feed blocks|Drop the hot sector outboard
 06|Return manifold|Heat|2,3,3,4,4,4|Pumped fluid loop|Two-temperature coolant bus|Liquid-metal heat circuit|Collector behind each bell|Detachable dry couplers|Self-sealing return arteries|Isolate contaminated return

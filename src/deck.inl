@@ -127,7 +127,8 @@ inline void Build::flagship(int id){
             V pin=h+frame[2]*(18.23f*s);
             M b=orient(frame[2]*s);
             for(float a:{-1.f,1.f}){
-                V foot=base+Y*6.37f+frame[2]*s*5.66f+frame[0]*(4.71f*a);
+                V foot=base+Y*6.79f+frame[2]*s*5.66f+frame[0]*(4.71f*a);
+                foot.y=base.y+6.79f;
                 V knee=base+Y*11.3f+frame[2]*s*13.7f+beam[0]*(6.49f*a);
                 bar(foot,knee,2.62f,3.01f,INK,beam[1]);
                 bar(knee,pin,2.2f,1.68f,IRON,frame[0]);
@@ -736,9 +737,9 @@ inline void Build::flagship(int id){
         V c=p+o.axle*(7.f*size);
         M B=orient(o.axle,X);
         turn(p,B*size,48,{{-1.46f,9.91f,IRON},{.46f,9.92f,STEEL},
-             {1.79f,9.61f,TITANIUM},{2.64f,9.15f,INK},{2.98f,8.44f,INK},
-             {3.11f,8.12f,STEEL},{3.17f,7.71f,BLACK}});
-        ring(p+o.axle*(3.23f*size),8.11f*size,.39f*size,.27f*size,
+             {1.49f,9.61f,TITANIUM},{1.94f,9.15f,INK},{2.35f,8.44f,INK},
+             {2.44f,8.12f,STEEL},{2.58f,7.71f,BLACK}});
+        ring(p+o.axle*(2.68f*size),8.11f*size,.39f*size,.27f*size,
              COPPER,B,48);
         part=i;
         // Coated saddle over the indexing drive. The central waveguide

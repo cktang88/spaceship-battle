@@ -1,7 +1,7 @@
 hull,id,room,family,tonnes,payload_t,x_m,y_m,z_m,dx_m,dy_m,dz_m,roll,fit,response
 sound,01,Main drive,Motion,3035839.775,0.0,-2948.4,167.56,-482.08,1016.4,269.8,406.1,0,Four outboard bells and a recessed center drive transfer recoil to Edda.,Match the other bells to the weaker side.
 sound,02,Thrust saddle,Frame,1349262.122,0.0,-2948.4,167.56,0,1016.4,269.8,406.1,0,Floating shear bearings keep the field load off the two drone galleries.,Release the bent drive collar and revoke dry certification.
-sound,03,Trim jets,Motion,337315.531,0.0,-2948.4,167.56,482.08,1016.4,269.8,406.1,0,Opposing vanes along both fork tips correct roll without a mass jet.,Cancel docking while roll error persists.
+sound,03,Trim jets,Motion,337315.531,0.0,-2948.4,167.56,482.08,1016.4,269.8,406.1,0,Four buried vector couplers take lateral load and apply torque through the shoulders.,Cancel docking while roll error persists.
 sound,04,Power conversion,Power,2023893.184,0.0,-2948.4,-167.56,-482.08,1016.4,269.8,406.1,0,Twin induction piles supply 1.28 TW continuously at rated load.,Isolate one pile and ration the active screen.
 sound,05,Fuel vault,Power,1686577.653,0.0,-2948.4,-167.56,0,1016.4,269.8,406.1,0,Inert feed blocks ride on separate cold shelves behind each pile.,Quarantine a heated shelf inside the hull until recovery.
 sound,06,Return manifold,Heat,1349262.122,0.0,-2948.4,-167.56,482.08,1016.4,269.8,406.1,0,Each hot spar returns its working fluid through a self-sealing artery.,Close the affected tie and cut demand at its source.

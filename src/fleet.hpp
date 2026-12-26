@@ -4,6 +4,8 @@
 #include "gannet.inl"
 #include "bay.inl"
 #include "deck.inl"
+#include "custody.inl"
+#include "traction.inl"
 #include "gallery.inl"
 inline void Build::sounding(){
     // Continuous service keel. Outboard pressure casements keep a 48 m clear trench.

@@ -829,7 +829,7 @@ year,id,system,family,phase,tonnes,percent
 2240,36,Collision boundary,Frame,Severable axial ties,727007.299,2.9197
 2250,01,Main drive,Motion,Regenerative induction keel → Separated thrust girders  (17%),2018252.145,7.1316
 2250,02,Thrust saddle,Frame,Sliding impulse frame → Segmented shear bearings  (17%),820983.924,2.901
-2250,03,Trim jets,Motion,Magnetic exhaust steering → Paired corner vanes  (17%),205245.981,0.7253
+2250,03,Trim jets,Motion,Magnetic exhaust steering → Distributed vector control  (17%),205245.981,0.7253
 2250,04,Power conversion,Power,Nested induction plant → Twin dry converter piles  (17%),1402514.203,4.9559
 2250,05,Fuel vault,Power,Separate reserve cores → Inert convertible feed blocks  (17%),1197268.222,4.2306
 2250,06,Return manifold,Heat,Detachable dry couplers → Self-sealing return arteries  (17%),820983.923,2.901
@@ -865,7 +865,7 @@ year,id,system,family,phase,tonnes,percent
 2250,36,Collision boundary,Frame,Severable axial ties → Designed fracture planes  (17%),820983.923,2.901
 2260,01,Main drive,Motion,Regenerative induction keel → Separated thrust girders  (33%),2277924.574,6.9661
 2260,02,Thrust saddle,Frame,Sliding impulse frame → Segmented shear bearings  (33%),942589.479,2.8825
-2260,03,Trim jets,Motion,Magnetic exhaust steering → Paired corner vanes  (33%),235647.37,0.7206
+2260,03,Trim jets,Motion,Magnetic exhaust steering → Distributed vector control  (33%),235647.37,0.7206
 2260,04,Power conversion,Power,Nested induction plant → Twin dry converter piles  (33%),1570982.464,4.8042
 2260,05,Fuel vault,Power,Separate reserve cores → Inert convertible feed blocks  (33%),1335335.095,4.0836
 2260,06,Return manifold,Heat,Detachable dry couplers → Self-sealing return arteries  (33%),942589.479,2.8825
@@ -901,7 +901,7 @@ year,id,system,family,phase,tonnes,percent
 2260,36,Collision boundary,Frame,Severable axial ties → Designed fracture planes  (33%),942589.479,2.8825
 2270,01,Main drive,Motion,Regenerative induction keel → Separated thrust girders  (50%),2455782.313,6.8027
 2270,02,Thrust saddle,Frame,Sliding impulse frame → Segmented shear bearings  (50%),1034013.605,2.8643
-2270,03,Trim jets,Motion,Magnetic exhaust steering → Paired corner vanes  (50%),258503.401,0.7161
+2270,03,Trim jets,Motion,Magnetic exhaust steering → Distributed vector control  (50%),258503.401,0.7161
 2270,04,Power conversion,Power,Nested induction plant → Twin dry converter piles  (50%),1680272.109,4.6545
 2270,05,Fuel vault,Power,Separate reserve cores → Inert convertible feed blocks  (50%),1421768.708,3.9384
 2270,06,Return manifold,Heat,Detachable dry couplers → Self-sealing return arteries  (50%),1034013.605,2.8643
@@ -937,7 +937,7 @@ year,id,system,family,phase,tonnes,percent
 2270,36,Collision boundary,Frame,Severable axial ties → Designed fracture planes  (50%),1034013.605,2.8643
 2280,01,Main drive,Motion,Regenerative induction keel → Separated thrust girders  (67%),2643263.757,6.6414
 2280,02,Thrust saddle,Frame,Sliding impulse frame → Segmented shear bearings  (67%),1132827.325,2.8463
-2280,03,Trim jets,Motion,Magnetic exhaust steering → Paired corner vanes  (67%),283206.831,0.7116
+2280,03,Trim jets,Motion,Magnetic exhaust steering → Distributed vector control  (67%),283206.831,0.7116
 2280,04,Power conversion,Power,Nested induction plant → Twin dry converter piles  (67%),1793643.264,4.5066
 2280,05,Fuel vault,Power,Separate reserve cores → Inert convertible feed blocks  (67%),1510436.433,3.7951
 2280,06,Return manifold,Heat,Detachable dry couplers → Self-sealing return arteries  (67%),1132827.325,2.8463
@@ -973,7 +973,7 @@ year,id,system,family,phase,tonnes,percent
 2280,36,Collision boundary,Frame,Severable axial ties → Designed fracture planes  (67%),1132827.324,2.8463
 2290,01,Main drive,Motion,Regenerative induction keel → Separated thrust girders  (83%),2826163.819,6.482
 2290,02,Thrust saddle,Frame,Sliding impulse frame → Segmented shear bearings  (83%),1233235.121,2.8285
-2290,03,Trim jets,Motion,Magnetic exhaust steering → Paired corner vanes  (83%),308308.78,0.7071
+2290,03,Trim jets,Motion,Magnetic exhaust steering → Distributed vector control  (83%),308308.78,0.7071
 2290,04,Power conversion,Power,Nested induction plant → Twin dry converter piles  (83%),1901237.478,4.3606
 2290,05,Fuel vault,Power,Separate reserve cores → Inert convertible feed blocks  (83%),1592928.698,3.6535
 2290,06,Return manifold,Heat,Detachable dry couplers → Self-sealing return arteries  (83%),1233235.121,2.8285
@@ -1009,7 +1009,7 @@ year,id,system,family,phase,tonnes,percent
 2290,36,Collision boundary,Frame,Severable axial ties → Designed fracture planes  (83%),1233235.121,2.8285
 2300,01,Main drive,Motion,Separated thrust girders,3035839.775,6.2414
 2300,02,Thrust saddle,Frame,Segmented shear bearings,1349262.122,2.774
-2300,03,Trim jets,Motion,Paired corner vanes,337315.531,0.6935
+2300,03,Trim jets,Motion,Distributed vector control,337315.531,0.6935
 2300,04,Power conversion,Power,Twin dry converter piles,2023893.184,4.161
 2300,05,Fuel vault,Power,Inert convertible feed blocks,1686577.653,3.4675
 2300,06,Return manifold,Heat,Self-sealing return arteries,1349262.122,2.774

@@ -381,6 +381,8 @@ struct Build{
  void sounding();
  void hardpoints(int id);
  void corridors(int id);
+ void custody(int id);
+ void traction();
  void archive(int id);
  void support(int id);
  void civilian(int id);
@@ -402,11 +404,13 @@ struct Build{
     if(id==GATE||id==CRADLE)skin(id);
     formEdges();
     if(rich)fittings(id);
+    if(rich&&id>=JUDGE&&id<=RAZOR){stat();custody(id);}
     if(rich&&(id==SOUND||id==LIP)){stat();apron(id);}
     if(rich&&id==SOUND){stat();flagship(id);}
     if(rich&&id==NEEDLE){stat();gantry();}
     out.fit(bounds[id]);
     if(id==SOUND||id==JUDGE){hardpoints(id);corridors(id);}
+    if(rich&&id==SOUND){stat();traction();}
     return std::move(out);
  }
 };
