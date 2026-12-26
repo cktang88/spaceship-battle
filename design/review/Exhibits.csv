@@ -1,0 +1,130 @@
+case,measurement,value,unit,scope
+J02,Hull budgets closed,11,classes,Independent sum of fixed plus embarked tonnes per class
+J02,System histories closed,1044,allocations,Sum over all system types per epoch within one kilogram
+J01,Mass due,48000000,t,Three civil vessels
+J01,Mass released,640000,t,All lighters and interceptors
+J01,Surplus at exact match,0,t,Before trim tolerance or further losses
+J01,Other exact Rán load combinations,36,combinations,Working stock only. One row per mix. See Alternatives.csv
+J01,Smallest winning alternative by body count,24,bodies,All bodies are separate. A mass match alone does not prove admissibility
+J01,Closest Weir and Shoal group,32000,t still owed,5 Weirs and 19 Shoals
+J01,All Gannets alone,0.8,% of balance,Upper limit before any losses
+J02,Cost of one lighter left aboard,333.333333,ppm,A trim window above this would undermine the last release
+J02,Cost of one drone left aboard,1.25,ppm,Bonded payload status and weighed tolerance must be distinguished
+J06,Civil capacity,96000,people,Occupancy manifest
+J06,sound bay 13 for needle,6864,cells,"Illustrative cell (42, 12, 30) m, grid (24, 22, 13). Ignores aisles and support equipment"
+J06,sound bay 13 loaded,6400.0,bodies,Equal division between carriers for this test
+J06,judge bay 13 for razor,2805,cells,"Illustrative cell (34, 36, 19) m, grid (15, 17, 11). Ignores aisles and support equipment"
+J06,judge bay 13 loaded,2048.0,bodies,Equal division between carriers for this test
+J06,sound bay 25 for pod,40,cells,"Illustrative cell (179, 70, 70) m, grid (5, 2, 4). Ignores aisles and support equipment"
+J06,sound bay 25 loaded,16.0,bodies,Equal division between carriers for this test
+J06,"Arks, wet ward allowance",360.883731,m³/person,Gross volume of zone 26 only
+J06,Carrier density by bounding box,1.556412,kg/m³,Envelope includes the large empty spaces and the fork
+J06,Initial shared-slot separation,1.0149,m,"First draft, outward motion only, prior to revision"
+J06,Initial wave average,335.008375,departures/s,First draft schedule
+J06,"Given 24 mouths, one lane per mouth",530.429927,m/s minimum,One body length of clearance. A second lane changes this bound
+J08,Surface flux at idle temperature,151.492152,kW/m²,Emissivity 0.88. Thermal sink at 3 K
+J08,Radiating area at idle,1.3202,km²,Both faces count if exposed
+J08,Gross slat area,1.742481,km²,"48 slats, two faces, no obstruction correction"
+J08,Minimum view factor at idle,75.76555,%,"If these are the only emitters, uniform temperature"
+J08,Required temperature at twice idle rejection,1569.753392,K,"Same effective area and view factor, 3 K term ignored"
+J08,tender illustrative whole buffer,41.776833,TJ,"Adverse test only. Constant 140 J/kg/K, 500 K rise, entire zone active"
+J08,sound illustrative whole buffer,141.672523,TJ,"Adverse test only. Constant 140 J/kg/K, 500 K rise, entire zone active"
+J08,Upper Weir faces,0.227952,km²,"Ten projected top grilles only, before area blocked by structure"
+J09,Separation of star and planet centres,95.929381,degrees,Sky direction vectors as modeled
+J09,Apparent radius of Edda,23.678642,degrees,"Model radius 60,000 km"
+J09,Transverse miss of the infinite shadow cylinder,88600.70622,km,Also requires displacement to the terminator
+J09,Port on illuminated side,15433.40892,km,Along the stellar axis from the centre plane
+J09,Minimum distance to point-source shadow,89934.838931,km,"Terminator rim, frozen position, grazing the surface"
+J09,Shadow time at 840 m/s,29.740357,hours,"Straight path, fixed geometry, no braking"
+J09,Nearest full shadow,89974.245464,km,Chord 0.00376 at the outer stellar limb
+J09,Full-shadow time at 840 m/s,29.753388,hours,"Straight path, fixed geometry, no braking"
+J09,Star elevation above reference orbit,57.411464,degrees,Greater than the sum of the two apparent radii at fixed stellar direction
+J13,Height above local ring plane,43300.112612,km,Port is well above the local ring plane
+J10,Equivalent local Schwarzschild radius,674.730015,m,Counterfactual. The critical photon impact parameter is sqrt(27)/2 times this radius
+J10,Equivalent local mass,0.22847,solar masses,Counterfactual unmagnified Schwarzschild lens
+J10,Gate-centre distance,14.69966,km,Measured from the displaced intake in the production coordinates
+J10,Local gravitational acceleration estimate,140322356271.8844,m/s²,Counterfactual Newtonian scale at gate centre. Excludes full relativity
+J10,Outer edge of optical blend,13.83117,km,A rendering taper. Mechanical coupling is a different question
+J04,Ark 1 transverse miss,8.887052,km,Centre track to intake centre at equal X
+J04,Ark 1 gate clearance proxy,8.565305,km,"To nominal luminous radius. Ignores structure, inclinations and fields"
+J04,Ark 2 transverse miss,7.100662,km,Centre track to intake centre at equal X
+J04,Ark 2 gate clearance proxy,3.168047,km,"To nominal luminous radius. Ignores structure, inclinations and fields"
+J04,Ark 3 transverse miss,12.695149,km,Centre track to intake centre at equal X
+J04,Ark 3 gate clearance proxy,8.211378,km,"To nominal luminous radius. Ignores structure, inclinations and fields"
+J11,Minimum carrier kinetic increase,16.067904,PJ,"Port frame, if the editorial second is a local second"
+J11,Independent bus shortfall factor,448.323214,×,"Power alone over 28 s, no storage, no losses"
+J11,All pulse stores needed,7.939107,MJ/kg,If 100% of reservoir mass stores energy at perfect efficiency
+J11,Initial ark acceleration in the edit,39.361046,g,"Apparent acceleration, if local speeds equal editorial speeds"
+J11,Time stretch for one Earth gravity,6.273838,×,At constant spatial scale
+J12,Rán to Sirius,7.858591,light-years,"Euclidean distance, rounded simulated HYG coordinates"
+J12,Reply time from Sirius,15.717181,years,Light propagation in both directions with no processing delay
+J12,Rán to Tau Ceti,5.462272,light-years,"Euclidean distance, rounded simulated HYG coordinates"
+J12,Reply time from Tau Ceti,10.924544,years,Light propagation in both directions with no processing delay
+J12,Additional Rán daughter routes,0,routes,Seeding graph only. It has no schedule of live transfer rights
+J13,Time from withdrawal to crossing,23,days,Calendar subtraction
+J13,Time from shepherd failure to crossing,6,days,Calendar subtraction
+J13,Emergency ice replacement rate,92.592593,t/s,Assumes immediate access to raw feed and zero test time
+J13,Population aboard,1.091719,% of Rán,Population projected at reference epoch
+J06,sound zone 13 holds needle,384000.0,t per carrier,Cross-check flight stock against payload column
+J06,sound zone 25 holds pod,256000.0,t per carrier,Cross-check flight stock against payload column
+J06,judge zone 13 holds razor,106496.0,t per carrier,Cross-check flight stock against payload column
+J06,Double count if all rows were added,1065984,t,The three child rows are already on parent manifests
+J06,"Full register, loaded once",3093516000,t,Includes exchange anchor
+J02,Signed trim each way,48.0,t,One part per million of booked return
+J02,Excess after one retained Gannet at full trim,12.0,t,Intact keel. Occupancy is a separate test
+J02,Stored energy equivalent for 24 PJ,0.267036,kg,"A mass-equivalent bound, no propellant or erosion included"
+J03,Remaining quarantine time at latch,11.02,s,"Start at T+198.02, deadline after 120 s"
+J03,Gap before pilot if quarantine succeeded,1.98,s,Booked administrative closeout T+320
+J05,Wait between first cut and first blue launch,27.98,s,Includes transfer and trial repair
+J05,First Vane age at first planned intercept,18.53,s,For a one-use clock
+J12,Recoverable local gravity signal of ice at one km,3.203664,µm/s²,"If no other changing source, no obscuring field"
+J12,Hypothetical deflection over an hour,20.759743,m,"Constant acceleration approximation, relative free motion"
+J13,Time between earliest forecast and passage,17,s,Earliest forecast at T+349
+J13,Receiving berths if every emergency ward were empty,1376,places,"384 per carrier, 48 per Weir, 8 per Pharos"
+J13,Fraction movable to emergency wards,1.433333,%,"No allowance for combat losses, ward consumption or denied docking"
+J13,Minimum parallel transfer time,6680,s,"Each transfer unit takes 16 people and 40 seconds per collar, 12 collars per district"
+J13,Required production rate after test,137535.816619,t/s,"No cold proof duration, feed loss or transit"
+J13,Unbraked reach after test,115.92035,km,At initial 210 m/s and 0.7 m/s² across the track
+J13,Unbraked tow estimate,293.16,km,At constant 840 m/s without acceleration
+J13,Continuous coast for six days,108864.0,km,Makes the actual time of breakaway essential to the argument
+J13,Passenger metabolism,9.6,MW,"Illustrative 100 W per person, no inference on survival time"
+J13,Entrance debris threat,87.397859,GJ/t,"At the nominal port crossing, full relative kinetic energy per tonne"
+J13,Illustrative returning branch,23561944.901923,t,10 km visitor at 900 kg/m³. Return fraction 0.005% assumed
+J13,Average incident energy if uniform,148.635814,GJ/km²,"Hypothetical column, no prediction of local cover or losses"
+J08,Broad faces at best sampled instant,0.685917,km²,More area is needed. Only direct sky counted
+J08,Credited surfaces at worst sampled instant,1.450095,km²,"Adds hot narrow slat walls and aft grilles, omits secondary ironwork"
+J08,Worst sampled credited rejection,219.678034,GW,"Isothermal 1,320 K, gross to a 3 K sink, before external loads or Monte Carlo allowance"
+J08,Best mean of two broad-face samples,0.685004,km²,Four clock means
+J08,Lowest combined mean for parent alone,1.451274,km²,Before the sampling allowance
+J08,Parent alone with margin,1.44513,km²,Lowest clock mean minus three estimated standard errors
+J08,With attached shutters and lifters,1.437076,km²,"Seven clock means, same sampling allowance"
+J08,Allowable rejection with fittings,217.705691,GW,Hot walls and aft grilles included
+J08,Rejection after isolating the worst spar,177.492444,GW,Subtract most exposed spar plus three standard errors
+J08,No remaining outlet at 100 GW,458.0,GJ,4.2 s commitment and 38 GJ initial. Joint limit 420 GJ
+J08,No remaining outlet at 91 GW,420.2,GJ,4.2 s commitment and 38 GJ initial. Joint limit 420 GJ
+J08,No remaining outlet at 90 GW,416.0,GJ,4.2 s commitment and 38 GJ initial. Joint limit 420 GJ
+J08,Surviving outlet at 20 GW,426.4,GJ,Opens when 300 GJ is resident. 420 GJ threshold
+J08,Surviving outlet at 30 GW,410.6,GJ,Opens when 300 GJ is resident. 420 GJ threshold
+J08,Local uprating that would save joint,542.857143,t active,"At 70 kJ/kg usable storage per tonne of active material, before installation allowances"
+J11,needle launch expenditure,155.519992,TJ,"Kinetic energy in the launcher frame, neglecting recoil and losses"
+J11,needle later positive changes,427.094469,TJ,Sum of subsequent positive kinetic increments on sampled tracks
+J11,needle largest sampled speed,1738.470703,m/s,Common tracks only. Excludes shot-specific inserts
+J11,razor launch expenditure,84.000643,TJ,"Kinetic energy in the launcher frame, neglecting recoil and losses"
+J11,razor later positive changes,843.158376,TJ,Sum of subsequent positive kinetic increments on sampled tracks
+J11,razor largest sampled speed,3193.460205,m/s,Common tracks only. Excludes shot-specific inserts
+J11,Maximum main plant contribution in 28 s,35.84,TJ,Even with no other services or losses
+J11,Minimum photon thrust expenditure,9.353525,ZJ,"Lower bound at collinear velocities, ideal directed photons"
+J11,Rim acceleration from ark spin,0.22018,m/s²,Independent of the translated guide acceleration
+J07,Twice area at 0.85 rad,379.449889,m half-width,"Constant proportions, one linear square-root scale"
+J07,Free transverse margin at 0.85 rad,-64.306365,m per side,Positive clears only this one geometric constraint
+J07,Twice area at 0.5 rad,276.534179,m half-width,"Constant proportions, one linear square-root scale"
+J07,Free transverse margin at 0.5 rad,38.609346,m per side,Positive clears only this one geometric constraint
+J07,Foundry allowance after fitting all eight,-130954.355354,t left,Negative exceeds whole foundry. Equal mass need not imply equal volume
+J07,Foundry allowance after fitting six long heads,-37533.245043,t left,Negative exceeds whole foundry. Equal mass need not imply equal volume
+J07,Foundry allowance after fitting aft pair,575203.971095,t left,Negative exceeds whole foundry. Equal mass need not imply equal volume
+J07,Foundry allowance after fitting second power converter,-674631.062,t left,Negative exceeds whole foundry. Equal mass need not imply equal volume
+J07,Foundry allowance after fitting second pulse store,-674631.061,t left,Negative exceeds whole foundry. Equal mass need not imply equal volume
+J07,Doubled plant for 28 s,71.68,TJ,No house load or transmission losses
+J11,Ark bounding sphere,1.714315,km,Conservative rotation envelope
+J11,Combined local differential bound,0.391612,m/s²,Fictional local gradient and independent spin contribution summed
+J11,Allowance above bound,0.098721,m/s²,Assumed 0.05g ward limit

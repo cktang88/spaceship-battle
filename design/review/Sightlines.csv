@@ -1,0 +1,92 @@
+check,shot,when,value,actors
+primary_box_pairs,1,0,0,80 samples at 8 Hz
+primary_box_pairs,2,10,43104,72 samples at 8 Hz
+primary_box_pairs,3,19,16512,64 samples at 8 Hz
+primary_box_pairs,4,27,1440,80 samples at 8 Hz
+primary_box_pairs,5,37,25600,72 samples at 8 Hz
+primary_box_pairs,6,46,9472,64 samples at 8 Hz
+primary_box_pairs,7,54,0,80 samples at 8 Hz
+primary_box_pairs,8,64,0,64 samples at 8 Hz
+primary_box_pairs,9,72,0,64 samples at 8 Hz
+primary_box_pairs,10,80,0,56 samples at 8 Hz
+primary_box_pairs,11,87,0,48 samples at 8 Hz
+primary_box_pairs,12,93,0,56 samples at 8 Hz
+primary_box_pairs,13,100,48352,64 samples at 8 Hz
+primary_box_pairs,14,108,21312,64 samples at 8 Hz
+primary_box_pairs,15,116,4496,56 samples at 8 Hz
+primary_box_pairs,16,123,0,40 samples at 8 Hz
+primary_box_pairs,17,128,82304,56 samples at 8 Hz
+primary_box_pairs,18,135,69900,48 samples at 8 Hz
+primary_box_pairs,19,141,0,40 samples at 8 Hz
+primary_box_pairs,20,146,0,40 samples at 8 Hz
+primary_box_pairs,21,151,0,40 samples at 8 Hz
+primary_box_pairs,22,156,75064,56 samples at 8 Hz
+primary_box_pairs,23,163,0,40 samples at 8 Hz
+primary_box_pairs,24,168,0,48 samples at 8 Hz
+primary_box_pairs,25,174,68840,56 samples at 8 Hz
+primary_box_pairs,26,181,25095,64 samples at 8 Hz
+primary_box_pairs,27,189,0,56 samples at 8 Hz
+primary_box_pairs,28,196,0,64 samples at 8 Hz
+primary_box_pairs,29,204,0,64 samples at 8 Hz
+primary_box_pairs,30,212,52664,64 samples at 8 Hz
+primary_box_pairs,31,220,0,56 samples at 8 Hz
+primary_box_pairs,32,227,0,64 samples at 8 Hz
+primary_box_pairs,33,235,0,56 samples at 8 Hz
+primary_box_pairs,34,242,156028,192 samples at 24 Hz
+primary_box_pairs,35,250,2352,56 samples at 8 Hz
+primary_box_pairs,36,257,45928,64 samples at 8 Hz
+primary_box_pairs,37,265,3696,168 samples at 24 Hz
+pod_box_pairs,37,265,20160,168 samples at 24 Hz
+primary_box_pairs,38,272,3696,168 samples at 24 Hz
+pod_box_pairs,38,272,20160,168 samples at 24 Hz
+primary_box_pairs,39,279,3696,168 samples at 24 Hz
+pod_box_pairs,39,279,20160,168 samples at 24 Hz
+primary_box_pairs,40,286,3032,64 samples at 8 Hz
+primary_box_pairs,41,294,1232,56 samples at 8 Hz
+primary_box_pairs,42,301,0,64 samples at 8 Hz
+primary_box_pairs,43,309,0,64 samples at 8 Hz
+primary_box_pairs,44,317,720,48 samples at 8 Hz
+primary_box_pairs,45,323,180,72 samples at 8 Hz
+primary_box_pairs,46,332,237,88 samples at 8 Hz
+primary_box_pairs,47,343,0,72 samples at 8 Hz
+intake_to_carrier,30,219.938,19.1765,sound#0
+intake_to_carrier,34,249.979,15.0594,sound#0
+intake_to_carrier,35,256.938,14.2196,sound#0
+intake_to_carrier,36,264.938,13.1031,sound#0
+intake_to_carrier,37,271.979,12.0164,sound#0
+intake_to_carrier,38,278.979,11.0511,sound#0
+intake_to_carrier,39,285.979,10.1707,sound#0
+intake_to_carrier,40,293.938,8.4395,sound#0
+intake_to_carrier,41,300.938,5.41516,sound#0
+intake_to_carrier,42,308.562,-0.136026,sound#0
+intake_to_civil,30,219.938,23.1691,ark#0
+intake_to_civil,34,249.979,17.4083,ark#0
+intake_to_civil,35,256.938,16.1449,ark#0
+intake_to_civil,36,264.938,14.7436,ark#0
+intake_to_civil,37,271.979,13.5676,ark#0
+intake_to_civil,38,278.979,12.4667,ark#0
+intake_to_civil,39,285.979,11.4522,ark#0
+intake_to_civil,40,293.938,10.3803,ark#0
+intake_to_civil,41,300.938,9.51468,ark#0
+intake_to_civil,44,320.188,7.62798,ark#1
+intake_to_other,28,201.312,-0.160002,judge#0
+intake_to_other,29,204.062,1.82887,judge#0
+intake_to_other,30,219.938,3.42239,picket#8
+intake_to_other,31,226.938,6.79268,judge#3
+intake_to_other,32,234.938,6.75426,judge#3
+intake_to_other,33,241.938,6.7227,judge#3
+intake_to_other,34,249.979,4.86864,writ#352
+intake_to_other,35,256.938,6.66422,judge#3
+intake_to_other,36,264.938,3.9984,writ#352
+intake_to_other,37,271.979,6.62401,judge#3
+intake_to_other,38,278.979,6.61317,judge#3
+intake_to_other,39,285.979,6.60766,judge#3
+intake_to_other,40,289.812,6.60689,judge#3
+intake_to_other,41,294.062,6.60784,judge#3
+intake_to_other,44,317.062,6.64054,judge#3
+intake_to_screen,30,219.938,9.04053,tender#0
+intake_to_screen,31,225.438,7.06577,tender#0
+intake_to_screen,34,245.812,15.6955,tender#12
+intake_to_screen,35,255.062,24.8744,tender#16
+intake_to_screen,36,257.062,23.7955,tender#24
+intake_to_screen,40,292.188,25.429,tender#15

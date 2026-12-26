@@ -1,0 +1,40 @@
+quantity,value,unit
+Planet gravitational parameter,61591981.708999999,km³/s²
+Forecast after opening,354.000000000,s
+Elapsed since breakup,518400.000000000,s
+Initial radius in ring gap,119760.000000000,km
+Initial height in ring coordinates,-0.000000000,km
+Return radius,149399.999999777,km
+Return height above rings,43299.229276630,km
+Period,522804.285980545,s
+Remaining to next pericentre,4404.285980545,s
+Semimajor axis,752686.696078152,km
+Other node radius at apocentre,1385613.392156304,km
+Eccentricity,0.840889974,ratio
+Inclination to rings,20.576389861,degrees
+Least admissible inclination,16.847228590,degrees
+Speed after breakup,30.769476780,km/s
+Speed at port crossing,27.252431328,km/s
+Port frame relative speed,13.221033130,km/s
+Forward integration miss,0.000001720,m
+Initial position X,104228.938973419,km
+Initial position Y,-12344.964663655,km
+Initial position Z,57674.844845291,km
+Initial velocity X,11.214836690,km/s
+Initial velocity Y,-16.087118259,km/s
+Initial velocity Z,-23.710604494,km/s
+Port position at forecast X,28648.045115157,km
+Port position at forecast Y,55700.571027152,km
+Port position at forecast Z,135635.894579061,km
+Port velocity at forecast X,19.740938907,km/s
+Port velocity at forecast Y,-4.028936704,km/s
+Port velocity at forecast Z,-2.515007067,km/s
+Incoming relative velocity X,0.823703243,km/s
+Incoming relative velocity Y,-9.683489130,km/s
+Incoming relative velocity Z,-8.963663774,km/s
+Change for 1 m/s radial,5.088017147,km
+Cross-track change for 1 m/s radial,4.931446424,km
+Change for 1 m/s along orbit,15885.487574475,km
+Cross-track change for 1 m/s along orbit,11584.041478137,km
+Change for 1 m/s out of plane,4.012471544,km
+Cross-track change for 1 m/s out of plane,3.863674320,km
