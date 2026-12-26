@@ -439,7 +439,7 @@ inline void Stage::crossfire(){
            m.at(V(.31f-.601f*u,.049f,.212f)),56.19f+7.21f*u,7.1f-17.11f*ease,1.066f,m.r[1],.028f);
         Body h{TENDER,m};h.clock=t;h.thr=.498f;h.temp=.42f+1.1f*ramp(.214f,3.79f,a);
         snap(h,fracture,7871,V(-.058,.057,.134),.721f);
-        V outer=m.at(V(-.256,.079,.49390));
+        V outer=m.at(V(-.256,.079,.493898));
         V feed=m.at(V(-.52001,.00675,-.52904));
         float heat=env(a,.314f,3.544f,4.236f,.566f);
         lamp(outer+Y*.133f,FLAME*(heat*3.37f),.546f,true);
