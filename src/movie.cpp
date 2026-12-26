@@ -3,6 +3,7 @@
 #include "effects.inl"
 #include "blocking.inl"
 #include "direction.inl"
+#include "windows.inl"
 // Portable linear, shutter-sampled CPU movie pipeline. One copy of the geometry
 // cache covers a whole reel. Each primary ray sees a new shutter position.
 struct Options{
@@ -188,6 +189,8 @@ struct Engine{
         auto &cam=s.cam;
         int nx=(im.w+31)/32,ny=(im.h+15)/16;
         bool select=stage>1;
+        Projector project(cam,opt.packet&&!opt.plan&&!std::getenv("TARE_FULL_FRAME"));
+        project.build(s);
         #pragma omp parallel for schedule(dynamic,4)
         for(int tile=0;tile<nx*ny;tile++){
             int xb=32*(tile%nx),yb=16*(tile/nx);
@@ -209,11 +212,17 @@ struct Engine{
                         else rays[b]=cam.f;
                     }
                     if(!num)continue;
-                    tr.packet(valid,cam.p,rays,hits);
+                    int flags=project.at(x,y);
+                    if(flags&Projector::SOLIDS)tr.packet(valid,cam.p,rays,hits);
                     for(int b=0;b<8;b++)if(valid[b]){
                         int i=(y+(b>>2))*im.w+x+(b&3);
-                        V2 j=skyJitter(i,im.w,u0,v0);
-                        im.p[i]=s.pixel(rays[b],j.x,j.y,depth[i],hits[b],deferred?&aov[i]:nullptr);
+                        if(!(flags&30)&&hits[b].t>=9999999.f){
+                            im.p[i]=s.sky.view(rays[b],cam.px);
+                            depth[i]=1.e7f*dot(cam.f,rays[b]);
+                        }else{
+                            V2 light=skyJitter(i,im.w,u0,v0);
+                            im.p[i]=s.pixel(rays[b],light.x,light.y,depth[i],hits[b],deferred?&aov[i]:nullptr,flags);
+                        }
                     }
                 }
                 continue;
