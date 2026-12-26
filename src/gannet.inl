@@ -11,7 +11,6 @@ struct Yard {
     // Separate landing, tangent, bevel and closing return. A flat thrust
     // surface gets a real edge highlight at grazing incidence, even with
     // all specular textures disabled. Different coating IDs remain separate.
-    V p(float x,float y,float z){return V(x,y,z);}
     void quad(V a,V c,V d,V e,Paint f){b.face(a,c,d,e,f);}
     void pair(const Row& a,const Row& c,const vector<Paint>& f,bool close=false){
         int n=a.size();assert(c.size()==a.size());
@@ -21,26 +20,56 @@ struct Yard {
         }
     }
     static V find(V a,V c,V d,float u){return mix(mix(a,c,u),mix(c,d,u),u);}
+    // Weld neighbouring samples only along the changing curvature of a
+    // return. Adjacent facet columns still have independent normals.
+    void smooth(const vector<Row>& bank,const vector<Paint>& paint,bool closed=false){
+        int n=bank.front().size();
+        auto &mesh=b.m();
+        for(int j=0;j<(closed?n:n-1);j++){
+            int k=(j+1)%n;
+            int u=mesh.push(bank[0][j]),v=mesh.push(bank[0][k]);
+            for(size_t a=1;a<bank.size();a++){
+                int t=mesh.push(bank[a][j]),w=mesh.push(bank[a][k]);
+                mesh.quad(u,t,w,v,paint[std::min<int>(j,paint.size()-1)]);
+                u=t;v=w;
+            }
+        }
+    }
     void rounded(const vector<Row>& row,const vector<Paint>& paint,float bevel,bool closed=false){
-        Row prev=row.front();
-        int divisions=near?7:mid?3:1;
+        vector<Row> bank{row.front()};
+        int divisions=near?9:mid?4:1;
         for(size_t j=1;j<row.size();++j){
             auto &r=row[j];
-            if(!mid||j+1==row.size()){pair(prev,r,paint,closed); prev=r;continue;}
+            if(!mid||j+1==row.size()){bank.push_back(r);continue;}
             Row a=r,c=r;
             for(size_t k=0;k<r.size();++k){
                 V v=row[j-1][k]-r[k],w=row[j+1][k]-r[k];
-                a[k]+=v*std::min(.26f,bevel/std::max(.00001f,length(v)));
-                c[k]+=w*std::min(.26f,bevel/std::max(.00001f,length(w)));
+                a[k]+=v*std::min(.36f,bevel/std::max(.00001f,length(v)));
+                c[k]+=w*std::min(.36f,bevel/std::max(.00001f,length(w)));
             }
-            pair(prev,a,paint,closed);
-            prev=a;
+            bank.push_back(a);
             for(int i=1;i<=divisions;i++){
                 Row cur=r;
                 for(size_t k=0;k<cur.size();++k)cur[k]=find(a[k],r[k],c[k],float(i)/divisions);
-                pair(prev,cur,paint,closed);prev=cur;
+                bank.push_back(cur);
             }
         }
+        smooth(bank,paint,closed);
+    }
+    // Datum stamped on the aft coupon. Real dimensions are 286 mm
+    // for the serial and 414 x 164 mm for the survey pad.
+    void calibration(V o,V x,V normal,float s){
+        V n=unit(normal),u=unit(x),v=unit(cross(n,u));
+        if(v.z*s<0)v=-v;
+        auto at=[&](float x,float y){return o+x*u+y*v+.001f*n;};
+        Paint matt(FROST,.59f);
+        auto l=[&](float x0,float y0,float x1,float y1){stripe(at(x0,y0),at(x1,y1),.012f,.012f,n,matt);};
+        // K7 is a yard recovery class. Read from behind the foil.
+        l(.143f,.01f,-.143f,.01f);l(-.039f,.02f,.143f,.184f);l(.005f,.066f,-.143f,.183f);
+        l(.143f,.253f,.143f,.420f);l(.143f,.416f,-.143f,.30f);
+        stripe(at(0,.568f),at(0,.982f),.082f,.082f,n,Paint(ORANGE,.7f));
+        for(int i=0;i<2;i++)
+            stripe(at(.098f-.2f*i,.571f),at(.098f-.2f*i,.98f),.011f,.011f,n,INK);
     }
     void cap(Row r,Paint f){
         V c=O;
@@ -95,21 +124,35 @@ struct Yard {
         cap(tip,BLACK);
         Row lip=trim(a,-18.847,.956);
         Row inner=rim(s,-18.97,1.432,7.366,.396);
-        pair(a,lip,{STEEL,Paint(STEEL,.91),Paint(IRON,1.45),IRON,IRON,INK,IRON,IRON});
-        pair(lip,inner,{Paint(IRON,1.28),Paint(IRON,1.28),IRON,Paint(STEEL,.562),IRON,INK,IRON,IRON});
+        rounded({a,lip,inner},{Paint(IRON,1.42),Paint(IRON,1.33),IRON,
+                Paint(STEEL,.56),IRON,INK,IRON,IRON},.112f);
+        if(mid){
+            // Tangent edge around the top of the recess, against a 19 cm
+            // undercut. The measured faces remain clear below y=.51 m.
+            Row e0={{-18.792f,1.338f,0},{-18.792f,1.335f,3.55f*s},{-18.792f,1.309f,5.585f*s}};
+            Row e1={{-18.905f,1.293f,0},{-18.905f,1.288f,3.537f*s},{-18.905f,1.275f,5.55f*s}};
+            Row e2={{-18.932f,1.168f,0},{-18.932f,1.157f,3.511f*s},{-18.932f,1.139f,5.51f*s}};
+            for(auto row:{&e0,&e1,&e2})for(V &pt:*row)pt+=V(-.065f,.158f,0);
+            rounded({e0,e1,e2},{Paint(STEEL,1.05f)},.068f);
+            auto cut=e2;
+            for(auto &v:cut)v+=V(.211,-.056,0);
+            pair(e2,cut,{BLACK});
+            pair(cut,e0,{INK});
+            pair({e2[2],cut[2]}, {e1[2],e0[2]}, {IRON});
+        }
         Row seal=rim(s,-19,1.353,7.283,.376);
-        pair(inner,seal,{Paint(STEEL,1.11)});
+        rounded({inner,seal},{Paint(STEEL,.924f)},.043f);
         Row r1=rim(s,-18.916,1.267,7.244,.314);
         pair(seal,r1,{IRON});
         Row end=rim(s,-16.66,1.051,7.058,.179);
         pair(r1,end,{BLACK,BLACK,BLACK,INK,GRILLE,INK,BLACK,BLACK});
-        // One flat emissive aperture per half, measured from the fitted
-        // faces at run time. Black shoulder mask is 16 mm behind the face.
+        // Each working plane is measured from the fitted faces at run
+        // time. The rear dust collector is 786 mm inside the recess.
         Row back=end;
         for(auto &q:back)q.x+=.786f;
         pair(end,back,{SEAM});
         cap(back,SEAM);
-        // Three emissive landings bound the rectangle. Their run of BLUE
+        // Two emissive returns and guide edges bound the rectangle. Their run of BLUE
         // triangles gives the exact active field extent to the metrology
         // code. Within the plane the generated field can carry force over
         // empty space. Physical collimators are recessed *behind* the plane.
@@ -247,12 +290,17 @@ struct Yard {
         }
         // Align in the actual triangulated wing plane. Optical cross marks
         // locate the two thermal coupons for non-contact yard inspection.
-        V a=rows[2][3],r=rows[2][4],q=rows[3][3];
-        V n=unit(cross(r-a,q-a));
+        // A--C is the actual quad diagonal. Place the inks on A-C-D.
+        // The opposite skew triangle A-B-D is not part of the surface.
+        V a=rows[2][3],r=rows[2][4],q=rows[3][4];
+        V n=unit(cross(r-a,q-r));
         if(n.y<0)n=-n;
-        V k=unit(q-a),d=unit(cross(n,k));
-        V mark=a+(r-a)*.379f+(q-a)*.21f+n*.0031f;
-        crosshair(mark,k,d,.178f,.009f,Paint(FROST,.69f));
+        V k=unit(q-r),d=unit(cross(n,k));
+        V mark=a+(r-a)*.538f+(q-r)*.21f+n*.001f;
+        crosshair(mark,k,d,.225f,.013f,Paint(FROST,.69f));
+        V o=rows[1][3],x=rows[2][4]-rows[1][4],z=rows[1][4]-o;
+        V mil=unit(cross(x,z));if(mil.y<0)mil=-mil;
+        calibration(o+x*.16f+z*.30f,x,mil,s);
         if(!near)return;
         // Two separate drop hinges. No raised detail on the working carbon.
         for(int j=2;j<=5;j++){
@@ -271,8 +319,16 @@ struct Yard {
                     b.ring(p-y*.022f,.047,.006,.005,STEEL,R,30);
                 }
                 b.cyl(center+n*.035f,.032,.786,STEEL,R,28);
-                for(float t:{-1.f,1.f})
-                    b.ring(center+y*(.36f*t)+n*.035f,.056,.011,.058,INK,R,32);
+                for(float t:{-1.f,1.f}){
+                    V c=center+y*(.36f*t)+n*.035f;
+                    b.ring(c,.056,.011,.058,INK,R,32);
+                    b.ring(c+y*.032f*t,.052,.009,.007,TITANIUM,R,32);
+                    b.cyl(c+y*.038f*t,.035,.011,IRON,R,24);
+                    V post=c+y*.078f*t;
+                    b.rod(post-n*.13f,post+n*.012f,.052,INK,30);
+                    b.rod(post+n*.011f,post+n*.019f,.027,STEEL,22);
+                    b.rod(c,post,.034,GRILLE,18);
+                }
             }
         }
         for(int j=3;j<=5;j++){
