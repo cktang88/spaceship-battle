@@ -17,7 +17,10 @@ struct Sheet {
     }
     float knot(int j)const{
         float k=j*stripPitch;
-        float macro=.0078f*sinf(5.31f*k+seed)+.007f*sinf(11.46f*k+.15f*seed);
+        // Form the phase in double so FMA choices in different inlined
+        // callers cannot change the 8.4 kilometre profile by millimetres.
+        float macro=.0078f*float(sin(5.31*double(k)+seed))+
+                    .007f*float(sin(11.46*double(k)+.15*double(seed)));
         return x+length*(macro+.0051f*(2.f*cell(seed,j)-1));
     }
     float at(V p)const{
