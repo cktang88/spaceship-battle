@@ -52,7 +52,7 @@ This browser blocked direct file navigation by policy. I loaded the HTML into of
 
 ## Current flight hardware
 
-The installed steering pads, launch guides, heat routing and receiving stroke are included in the current [bench](../engineering/Bench.html). It reports [410 quantities](../engineering/results.csv), [173 trials](../engineering/alternatives.csv) and [45 checks](../engineering/checks.txt). The numerical bench test exercises all 17 presets and 14 controls and checks the plotted coordinates. This retest covers the underlying values. The browser observations above still apply only to the earlier build.
+The installed steering pads, launch guides, heat routing and receiving stroke are included in the archived [M30 bench](../engineering/Bench.html). It reports [410 quantities](../engineering/results.csv), [173 trials](../engineering/alternatives.csv) and [45 checks](../engineering/checks.txt). The numerical bench test exercises all 17 presets, 14 controls, eight braking cases and 28 refit combinations, and checks the plotted coordinates. The [M34 flight replay](Qualification.md) recalculates the same tests using the final aft housings. The browser observations above still apply only to the earlier build.
 
 The [independent ledger](Exhibits.csv) records 165 measurements and counterexamples. It includes [36 other exact mass combinations](Alternatives.csv). It re-adds the named survey surfaces and checks the current thrust, energy and receiver figures using the quantities in the engineering tables. The carrier trajectory is integrated separately. The full force allocation and geometric surveys remain inputs. To compare the tables and figures without replacing them, run these commands from the project root.
 

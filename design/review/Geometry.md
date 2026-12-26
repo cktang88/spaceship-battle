@@ -38,11 +38,11 @@ I checked a 120 × 20 × 40 test block, a 48-segment hoop and a capped half hoop
 
 ## Current geometry budget
 
-One copy of each principal model at highest detail. Instances share geometry. The [flight cache audit](flight/Meshes.csv) compares the triangle, part and moving-joint counts with the [glTF manifest](../models/Manifest.csv). Export can split vertices at optical seams, so vertex counts need not agree.
+One copy of each principal model at highest detail on the [M34 flight build](Qualification.md). Instances share geometry. The [flight cache audit](flight/Meshes.csv) compares the triangle, part and moving-joint counts with the [glTF manifest](../models/Manifest.csv). Export can split vertices at optical seams, so vertex counts need not agree. Sounding gained 138,441 triangles since M30, including two new aft directors on the original pivots.
 
 | Flight mesh | Key | Triangles | Parts | Moving |
 |---|---|---:|---:|---:|
-| Sounding | sound | 1,487,390 | 7 | 6 |
+| Sounding | sound | 1,625,831 | 7 | 6 |
 | Weir | tender | 321,264 | 2 | 1 |
 | Shoal | picket | 86,128 | 3 | 2 |
 | Gannet | needle | 115,164 | 1 | 0 |
@@ -54,9 +54,9 @@ One copy of each principal model at highest detail. Instances share geometry. Th
 | Vane | razor | 28,752 | 1 | 0 |
 | The Weighhouse | gate | 459,592 | 3 | 2 |
 | Ice cradle | dock | 428,196 | 1 | 0 |
-| **Twelve principal models** | | **3,804,930** | **34** | **22** |
+| **Twelve principal models** | | **3,943,371** | **34** | **22** |
 
-Across all 28 models and props, the coarse, medium and fine tiers contain 187,288, 678,945 and 4,320,190 triangles respectively. The flight Gannet occupies 2.67% of the fine total. It has 1,232 and 5,024 triangles in the other two tiers. The [audit](flight/mesh.py) verifies finite positions, valid indices and materials and the registered dimensions of all eleven hulls in each tier.
+Across all 28 models and props, the coarse, medium and fine tiers contain 187,288, 678,945 and 4,458,631 triangles respectively. The flight Gannet occupies 2.58% of the fine total. It has 1,232 and 5,024 triangles in the other two tiers. The [audit](flight/mesh.py) verifies finite positions, valid indices and materials and the registered dimensions of all eleven hulls in each tier.
 
 **One principal mesh still has a collapsed face.** The high-detail Assize has one such black triangle on the fixed part, index 202168 counting from zero. Two vertices coincide at (737.142, 1,327.151, 161.000) m after fitting. It covers no projected area. The other eleven principal assets have none. The four natural-body meshes retain collapsed triangles at their poles. This test does not establish that every component is closed, attached or pressure-tight.
 
@@ -97,7 +97,7 @@ The flight survey counts **264 openings** across the three tiers. Each tier has 
 - [Doors](Doors.csv) measured a minimum clearance of 1.210 m across 48 leaf sweeps sampled at 1 m intervals.
 - [Paths](Paths.csv) showed no carrier intersections along the centre and eight box corners of the 24 Assembly leaders, 64 Compact leaders and 16 lighters. These probes cover the first 0.4 seconds for drones and 2 seconds for lighters.
 - [Standoff](flight/Standoff.csv) gives a minimum sampled Pharos vertex clearance of **2.95 m**, or 2.30 m on the inboard face grid. The [first correction](Standoff.csv) gave 4.13 and 2.39 m respectively. The newer lighter has less clearance. The [moving envelope test](../engineering/README.md#why-the-lighters-need-assistance) supplies a separate 1.52 m lower bound through the first two seconds.
-- The same reverse rays found no backing in any of the 24 new Gannet channels within 490 m inward of a sample. The former 61.18 m vertex and 60.55 m grid figures were distances to the old hull. **A clear axial ray cannot establish lateral clearance.** The [feed calculation](../../research/constraints/Feed.md#why-the-sweep-clears) leaves 4.80 m along the blue taper and only 0.414 m between adjacent loaded columns. The [independent clipping test](../engineering/clearances.csv) finds no obstruction of the protected channels across the three detail levels.
+- The same reverse rays found no backing in any of the 24 new Gannet channels within 490 m inward of a sample. The former 61.18 m vertex and 60.55 m grid figures were distances to the old hull. **A clear axial ray cannot establish lateral clearance.** The [feed calculation](../../research/constraints/Feed.md#why-the-sweep-clears) leaves 4.80 m along the blue taper and only 0.414 m between adjacent loaded columns. The [M30 clipping table](../engineering/clearances.csv) and the [M34 repeat](flight/Qualification.csv) find no obstruction of the protected channels across the three detail levels.
 - [Lens](flight/Lens.csv) kept the lead Gannet’s centre clear in all 120 frames of shot 16. It occupied 8.75–9.99% of the 160 × 67 ray grid. The [earlier mesh](Lens.csv) occupied 11.46–12.56%.
 - [Cast](flight/Sightlines.csv) found no overlaps in 751,232 primary and 60,480 lighter comparisons in shots 01 through 47 at the sampled times.
 

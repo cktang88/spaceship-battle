@@ -94,7 +94,7 @@ if __name__ == '__main__':
     else:
         print('Historical control test with the earlier surface survey')
         assert check(.14,.50,power=217.71,pulse=84.63,bank=106.25)>106.25
-        print('Current installed inventory')
+        print('Installed inventory from',root/'engineering/results.csv')
         assert check(.14,.50)>figures['sound_bank']
         heat=check(.42,.50)
         assert isclose(heat,figures['installed_heat'],rel_tol=1.e-8)

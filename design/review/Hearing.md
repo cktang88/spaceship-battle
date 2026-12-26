@@ -1,6 +1,6 @@
 # TARE · The examiner’s hearing
 
-*Spoilers throughout. The first hearings record objections to the early cut. The [fifth hearing](#fifth-hearing--the-refit-that-would-have-worked) uses the current flight hardware, including the steering pads, thermal survey and receiving gate. Times use the departure clock through the last outgoing passenger frame. The cut to Sirius skips 6.5 seconds at the receiver.*
+*Spoilers throughout. The first hearings record objections to the early cut. The [fifth hearing](#fifth-hearing--the-refit-that-would-have-worked) records the M30 engineering survey, including the steering pads, thermal survey and receiving gate. The [M34 flight qualification](Qualification.md) revisits the objections on the final hardware. Times use the departure clock through the last outgoing passenger frame. The cut to Sirius skips 6.5 seconds at the receiver.*
 
 I started with the simplest objection. Sounding has an arsenal, spare reactors and a manufacturing deck. Why would an intelligent machine surrender a perfectly good ship? Once the design team answered, I tried to defeat each part of the answer separately.
 
@@ -193,7 +193,7 @@ The follow-up answers below are the production team's commitments under examinat
 
 **Examiner** — I doubled the face area of the aft pair. Why can't it fit?
 
-**Engineering reply** — The first measurement of the half-sweep was 268.31 m. On the [current bearing](../engineering/clearance.csv) it is **269.40 m** at ±0.85 rad. Doubling face area at constant proportions multiplies every length by √2. The result reaches 380.99 m, 65.84 m into the reserved service strip. Parts at different heights might pass each other. The objection here is access to the machinery. The same enlarged head at ±0.50 rad reaches **276.58 m**, leaving 38.57 m to the 315.14 m limit.
+**Engineering reply** — I measured **269.40 m** of half-sweep on the [M30 bearing](../engineering/clearance.csv) at ±0.85 rad. Doubling face area at constant proportions multiplies every length by √2. The result reaches 380.99 m, 65.84 m into the reserved service strip. Parts at different heights might pass each other. The objection here is access to the machinery. The same enlarged head at ±0.50 rad reaches **276.58 m**, leaving 38.57 m to the 315.14 m limit. The [M34 measurements](flight/Qualification.csv) give **351.90 m** and **240.84 m** for those two refits. The same objection and remedy survive the redesign.
 
 **Examiner** — Then I accept the narrower traverse. Take the mass from the foundry.
 
@@ -205,7 +205,7 @@ A purpose-built heavy platform is credible. It would still have to supply its ow
 
 **Examiner** — Count only surfaces that can see out.
 
-**Engineering reply** — The earlier pass gave 217.71 GW intact and 177.49 GW after a spar loss. **The present carrier survives that loss at idle.** On the [current surfaces](../engineering/areas.csv), the best of the four two-run means on the broad faces alone is 1.174 km². Average exposure is 67.32% against 75.76% needed for the 200 GW service load. The narrow hot walls and two aft grilles raise the lowest combined mean to 2.077 km². Subtract three estimated standard errors at each clock and the lowest result is 2.071 km². The [seven-clock survey with doors and lighters](../engineering/fitted.csv) reduces that to 2.065 km².
+**Engineering reply** — The earlier pass gave 217.71 GW intact and 177.49 GW after a spar loss. **The M30 carrier survives that loss at idle.** On the [M30 surfaces](../engineering/areas.csv), the best of the four two-run means on the broad faces alone is 1.174 km². Average exposure is 67.32% against 75.76% needed for the 200 GW service load. The narrow hot walls and two aft grilles raise the lowest combined mean to 2.077 km². Subtract three estimated standard errors at each clock and the lowest result is 2.071 km². The [seven-clock survey with doors and lighters](../engineering/fitted.csv) reduces that to 2.065 km².
 
 At 1,320 K and effective emissivity 0.88, this permits **312.82 GW**. Isolation of the most exposed spar leaves 258.98 GW. Subtract its upper contribution twice and 205.14 GW remains, just below the 206 GW standby allowance. All six roots running indefinitely would demand 323.10 GW. The picture shows a finite operation with storage.
 
@@ -258,7 +258,7 @@ The star sits 57.41° above the reference orbital plane. Its disk clears Edda th
 
 **Reply** — During coast the demanded torque already reaches 1.182 × 10¹⁵ N m with zero net forward force. The [drive allocation](../engineering/drive/README.md) needs four active shoulder pads and an offset spare in addition to the main and reserve rings. The planet’s quadratic recoil allowance is only 13.42 J. Work against the moving anchor matters more. The test charges 363.74 TJ for the moving reference on the common turn and 0.441 TJ for tides. A 250 m/s adverse change in reference speed would defeat the budget.
 
-The first invoice of 17.219 PJ and 84.63 TJ preceded this installation. On the current ship, route 19.020 PJ of positive work through a converter at 99.65% one-way efficiency and recover the same fraction of 1.350 PJ of braking. The net debit is **17.741 of 24 PJ**. The ship retains 6.259 PJ. Converter losses deposit 71.53 TJ and the six roots add 18.35 TJ. Without credit for surplus cooling, **89.88 of 106.25 TJ** is used. At 99.50% efficiency the required 120.68 TJ would exceed capacity.
+The first invoice of 17.219 PJ and 84.63 TJ preceded this installation. On M30, route 19.020 PJ of positive work through a converter at 99.65% one-way efficiency and recover the same fraction of 1.350 PJ of braking. The net debit is **17.741 of 24 PJ**. The ship retains 6.259 PJ. Converter losses deposit 71.53 TJ and the six roots add 18.35 TJ. Without credit for surplus cooling, **89.88 of 106.25 TJ** is used. At 99.50% efficiency the required 120.68 TJ would exceed capacity.
 
 The observed peak is 2.025 PW. Counting four lighter launch shoes at once with the continuous installed bound raises the test to 2.118 PW against 3 PW. The [four alternate dispatches](../engineering/drive/reserve.csv) isolate one steering pad and one cooling spar before the turn. The largest debits across these cases are 17.828 PJ, 90.45 TJ and 2.184 PW. Different failures set the maxima. Switching after an unexpected mid-turn fault remains untested.
 

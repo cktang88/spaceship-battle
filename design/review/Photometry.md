@@ -27,13 +27,13 @@ The indirect estimate has limits. The receiver sees five possible sky directions
 
 ## Could the same carrier actually shed its heat?
 
-**At cruising power, the new carrier has too much cooling if every circuit stays wide open.** The [rated area](../engineering/fitted.csv) is 2.06494 km² after accounting for obstruction and sampling error. At emissivity 0.88 and 1,320 K its capacity is **312.82 GW**. The service load plus the allowance for absorbed heat totals 206 GW. Running every face continuously at that rating would drain a hot store by 106.82 GJ each second. A sustained shot needs an answer for where the heat comes from.
+**At cruising power the carrier has too much cooling if every circuit stays wide open.** This sensitivity test uses the archived [M30 rated area](../engineering/fitted.csv) of 2.06494 km² after accounting for obstruction and sampling error. At emissivity 0.88 and 1,320 K its capacity is **312.82 GW**. The service load plus the allowance for absorbed heat totals 206 GW. Running every face continuously at that rating would drain a hot store by 106.82 GJ each second. The [M34 flight qualification](Qualification.md) repeats the thermal budget with the revised deck geometry.
 
 The [controller](../../src/blocking.inl) takes the exposed working faces from 1,320 to 1,338 K and back. Their [shader](../../src/radiometry.inl) gives approximately 759–962 cd/m². Direct Planck integration against the CIE observer gives 755–967 cd/m² for grey faces at the same temperatures. The RGB fit approximates this small visible tail. The renderer does not trace infrared photons or solve the temperature distribution.
 
-The earlier 917 K quiet setting failed for a different reason. On the old survey of 1.4371 km² it gave 50.6 GW at rest and 97.9 GW on average through the first 307 s. Even crediting the full surplus later would add 33.18 TJ to the then-estimated 84.63 TJ pulse, exceeding 106.25 TJ. At the current area and pulse, the same control curve would still require 118.56 TJ if no surplus is credited. This last calculation even grants full emissivity at 917 K.
+The earlier 917 K quiet setting failed for a different reason. On the old survey of 1.4371 km² it gave 50.6 GW at rest and 97.9 GW on average through the first 307 s. Even crediting the full surplus later would add 33.18 TJ to the then-estimated 84.63 TJ pulse, exceeding 106.25 TJ. At the M30 area and pulse, the same control curve would still require 118.56 TJ if no surplus is credited. This last calculation even grants full emissivity at 917 K.
 
-| Current test to the latch | Minimum capacity | Heat to store | Unused bank |
+| M30 test to the latch | Minimum capacity | Heat to store | Unused bank |
 |---|---:|---:|---:|
 | Fitted carrier | 312.82 GW | 89.88 TJ | 16.38 TJ |
 | Isolate the most exposed spar | 258.98 GW | 89.88 TJ | 16.38 TJ |
@@ -47,7 +47,7 @@ On the [forty-eight slats](../../src/fleet.hpp), each 10 × 29 face contains a 9
 
 Those visible working patches account for at most **0.74816 km²** of the surveyed planes before obstruction. Even granting them the entire outward hemisphere gives just 113.34 GW at 1,320 K. On that accounting, standby uses 65.85% of installed capacity. Depending on window exposure, the part behind the dark surfaces must operate at 46.45–65.85% of its rating. The fraction over the whole bank rises to 68.09% while charging at 213 GW. At 1,338 K it falls to 62.35% for the same 206 GW standby load. These fractions are a required heat-routing capability. The film does not animate a valve for every section.
 
-**Did we miss other glowing walls?** The [two independent exterior surveys](../engineering/first_hit.csv) include the full dry carrier at clock zero with shutters closed. They count sidewalls, return fittings and unrelated grilles along with the named windows. Direct exposure of the materials RADIATOR and FURNACE comes to 0.795 and 0.798 km². The material GRILLE contributes another 0.231 and 0.237 km², at a shader temperature 260 K lower. Treating all of them as grey emitters gives 134.94 and 135.92 GW at the starting temperature, or 142.74 and 143.77 GW at peak on the same geometry. They still leave room for concealed cooling. These are alternate estimates of part of the same outgoing light. Adding them to 312.82 GW would count some surfaces twice.
+**Did we miss other glowing walls?** The [two exterior runs on M34](../engineering/first_hit.csv) include the full dry carrier at clock zero with shutters closed. They count sidewalls, return fittings and unrelated grilles along with the named windows. Direct exposure of the materials RADIATOR and FURNACE comes to 0.795 and 0.797 km². The material GRILLE contributes another 0.2285 and 0.2348 km², at a shader temperature 260 K lower. Treating all of them as grey emitters gives 134.78 and 135.56 GW at the starting temperature, or 142.56 and 143.40 GW at peak on the same geometry. They still leave room for concealed cooling. These are alternate estimates of part of the same outgoing light. Adding them to the M34 rating of 312.69 GW would count some surfaces twice.
 
 ### Could a hot black panel look cold?
 
@@ -84,15 +84,17 @@ The filter example establishes a possible energy balance with demanding assumpti
 
 ## How much should the lamps illuminate?
 
-At unit activity, throttle one, phase zero and with the ignition limiter inactive, the actual [emitter function](../../src/shading.inl) gives the following values. To make the scale comparable I also calculated the illumination from a 1 m² circular patch at 10 m, parallel and centred over the receiver. Real lamp areas, directions and baffles vary.
+At unit activity, throttle one and phase zero, a [test fixture](photometry/bench.cpp) samples the [emitter function](../../src/shading.inl) at the local origin of each hull. To make the scale comparable I also calculated the illumination from a 1 m² circular patch at 10 m, parallel and centred over the receiver. Real lamp areas, directions and baffles vary.
 
 | Source | Luminance | Reference patch at 10 m |
 |---|---:|---:|
 | White work lamp | 14,961 cd/m² | 149 lx |
 | Cold marking | 12,120 cd/m² | 121 lx |
 | Compact red marking | 2,379 cd/m² | 24 lx |
-| Sounding blue throat | 30,415 cd/m² | 303 lx |
+| Sounding blue material at the origin | 30,415 cd/m² | 303 lx |
 | Assize warm throat | 4,066 cd/m² | 41 lx |
+
+On Sounding the [flight controller](motion/DriveLight.md) overrides the cold and blue materials aft of x = −4 km. Five stern outlets show pressure-dependent returns and six remain dark. The 30,415 cd/m² value describes the reference material only.
 
 A white marking can stand out against a sunlit wall while a tiny indicator has almost no effect on its neighbour. Moving the same patch out to 100 m cuts its illumination to roughly one hundredth. The renderer uses explicit spill sources for large resolved drive mouths, with occlusion at the lip. Some ignition, gate and fracture effects use unoccluded proxy sources. They can brighten parts that a fully resolved emitter would leave in shadow. The table tests emitter radiance, independent of those proxies.
 
