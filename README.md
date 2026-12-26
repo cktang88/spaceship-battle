@@ -4,7 +4,7 @@
 
 Three districts are leaving a ringed planet. A port can put them through to Sirius if it consumes an equal mass. The reserve was signed out three weeks ago.
 
-[**Download TARE · full film · 6:24**](https://media.githubusercontent.com/media/cktang88/spaceship-battle/main/movie/TARE.mp4)  ·  [Open the video folder](movie/)
+[**Download TARE · full film · 6:24**](https://media.githubusercontent.com/media/cktang88/spaceship-battle/main/movie/TARE.mp4)  ·  [Neutral cut · 6:24](https://media.githubusercontent.com/media/cktang88/spaceship-battle/main/movie/TARE-Neutral.mp4)  ·  [All videos](movie/)
 
 [**Play the launch · 19 s**](https://raw.githubusercontent.com/cktang88/spaceship-battle/main/movie/TARE-Launch.mp4)  ·  [**Watch from the beginning · 70 s**](https://raw.githubusercontent.com/cktang88/spaceship-battle/main/movie/TARE-Opening.mp4)  ·  [**Camera layout · 6:24**](https://raw.githubusercontent.com/cktang88/spaceship-battle/main/movie/TARE-Layout.mp4)
 
@@ -21,7 +21,7 @@ After downloading the project, open [Screening.html](movie/Screening.html) local
 | Edition | File | What to look for |
 |---|---|---|
 | Film | [TARE.mp4](https://media.githubusercontent.com/media/cktang88/spaceship-battle/main/movie/TARE.mp4) | The finished print treatment, with port records in the picture |
-| Neutral | `TARE-Neutral.mp4` | Hull detail, shadows and reflected light before creative grading. Port records are optional in the player. |
+| Neutral | [TARE-Neutral.mp4](https://media.githubusercontent.com/media/cktang88/spaceship-battle/main/movie/TARE-Neutral.mp4) | Hull detail, shadows and reflected light before creative grading. Port records are optional in the player. |
 | Layout | `TARE-Layout.mp4` | A silent 8 fps study of the formations, camera moves and cuts |
 
 If your browser downloads an MP4, open the saved file to play it. For a local copy with the full-resolution film, install [Git LFS](https://git-lfs.com/) and run `git lfs pull` in the checkout. The [two excerpts and camera layout](movie/) use regular Git.
