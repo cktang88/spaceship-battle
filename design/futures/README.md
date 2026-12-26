@@ -1,15 +1,15 @@
 # What still shapes the fleet?
 
-[Open the offline study](Futures.html) · [Ship register](../plans/fleet.csv) · [Every dated requirement](calendar.csv) · [Results](consequences.csv)
+[Open the offline study](Futures.html) · [Challenges to the alternatives](Hearing.md) · [Ship register](../plans/fleet.csv) · [Every dated requirement](calendar.csv) · [Results](consequences.csv)
 
 **If the yard never gets a general planner, who runs the ship?** In this trial a succession of specialized controllers still qualifies for local dispatch in 2090. The slower factory program moves mass production from 2080 to 2120. The laboratory takes a separate route through distributed fission. The first projected port slips to 2160, and Rán opens in 2254. The planned Assembly of 2250 now predates its own population. The first failure visible to the audience could be the absence of a flag on a hull. No human gun crew follows from this branch.
 
-The study asks which prerequisites make the film possible. The 26 selectable histories include the production chronology. Their 29 observation dates and 36 departments give **27,144 dated comparisons**. The viewer also combines two interventions, withdraws an additional qualification and can delay the yard and projection independently. Every cited finding has a stated limit. No record establishes a date for general intelligence, machine superintelligence, usable exotic stress, a remote horizon handle or a passenger fold.
+The study asks which prerequisites make the film possible. The 26 selectable histories include the production chronology. Their 29 observation dates and 36 departments give **27,144 dated comparisons**. The viewer also combines two interventions, withdraws up to two additional qualifications and can delay the yard and projection independently. Every cited finding has a stated limit. No record establishes a date for general intelligence, machine superintelligence, usable exotic stress, a remote horizon handle or a passenger fold.
 
 ## Four short experiments
 
 1. **Advance the takeoff.** Choose *Superintelligence by 2050* and inspect *Production at fleet scale*. The earliest two industrial inputs arrive in 2050 and 2060. Ten years of joint trials put the candidate at 2070. Independent factory acceptance still has a 2080 floor. Move that floor by changing the industrial qualification time. Faster planning earns no free temperature margin or earlier physical test.
-2. **Keep the fold and cut the Edda link.** Start with *Passage without traction*, then compare *Twentyfold storage and bus*, *Four exposed plasma jets* and *New hull for the jets*. The last design fits the specified local load, work and peak limits in an idealized experiment. It needs a new hull and an independent reaction system at the passenger terminal. The [steering judge](../review/Propulsion.md) describes exactly what it was allowed to assume.
+2. **Keep the fold and cut the Edda link.** Start with *Passage without traction*, then compare *Twentyfold storage and bus*, *Four exposed plasma jets* and *New hull for the jets*. The last design fits the specified local load, work and peak limits in an idealized experiment that starts at T+279 with the ship already turning. Handing control to the jets five seconds earlier [changes that conclusion](Hearing.md). It needs a new hull and an independent reaction system at the passenger terminal. The [steering judge](../review/Propulsion.md) describes exactly what it was allowed to assume.
 3. **Change the surface.** In *Bond mismatch persists*, choose 24 and compare the registered Gannet and Sounding in the exterior test. A 100 µm trial film on every modeled Gannet face at 3,000 kg/m³ consumes 21.37% of department 24. A 1 mm blanket exceeds twice the allocation. The same 100 µm treatment over Sounding’s entire modeled stock consumes about 5.43%. Those are deliberately heavy comparison treatments. Their optical visibility, structural attachment and damage tolerance require separate tests.
 4. **Save Weir and overheat the carrier.** Combine *Separate the damaged return* and *Another tenth of a percent*. With an independent relief outlet Weir retains 7 GJ locally. The installed carrier deposits about 110.40 TJ into a 106.25 TJ bank and exceeds its 9 TW transfer rating. A design can correct the first failure while creating another.
 
@@ -35,6 +35,8 @@ The years and durations are **scenario assumptions**, designed to put real tests
 
 [Omissions](omissions.csv) remove each of the 51 ordinary prerequisites in turn. The geographic baseline and simulated inhabited endpoints are not removals. The remaining 12 optional advances appear only when granted. The totals describe graph structure, including deliberate omissions of other possible technologies. No frequency is a reliability statistic.
 
+The [paired audit](interactions.csv) finds 11 combinations in 1,275 with additional losses beyond the two individual effects. In the viewer, open *Combine histories* and choose *Power sources*. Removing both stationary routes costs 22 additional qualifications, including projected seeding. The [industrial sweep](timing.csv) repeats four histories with zero to eighty years added to the yard program. A ten-year delay in acceptance preserves the accord. A twenty-year delay misses it.
+
 ## How the ship accounts close
 
 [The 36 rules](requirements.psv) attach directly to [department evidence](../../research/constraints/rooms.psv). Use the production phase, mass, protected volume and 2300 fit from the published [change ledger](../log/changes.csv) and [bay layout](../plans/bays.csv). The intermediate phase percentage interpolates design emphasis. It cannot qualify a later machine early. The displayed plan and side views project the [production geometry](../engineering/propulsion/projections.json). A protected volume can support outboard machinery. It is neither a new alternate mesh nor the position of every working surface.
@@ -50,6 +52,8 @@ The dated ion trial assigns every reference watt to the [Advanced NEXT 2B operat
 Use the whole 2300 **loaded** reference at 48.64 Mt for the decade comparison. The separate 28-second maneuver weighs the **dry** carrier at exit. Include additional expendable mass using the rocket equation and the measured 806.084 m/s scalar demand. The fixed-speed ion trial needs 1.174 Mt of feed and 979 PJ of electrical work. At 1.28 TW that takes 8.85 days even with no other loads. The path requires about 59.8 PW at peak. The [propulsion study](../engineering/propulsion/README.md) also allows continuously variable speed and distinguishes minimum total energy from minimum peak power.
 
 The live alternative uses the [four-jet solution](../review/propulsion.py) at 0.25 ms sampling. Values are 468.825010 PJ, 28.20390 PW and a rounded-up 598.111 GN at the most loaded shoulder. Dividing by 51,840 m² gives 11.54 MPa. Grant 2.5 times that active area and the load falls to 4.62 MPa at fixed lever arms, passing a fictional 5 MPa rating. The point-jet solution assumes instantaneous feed, new local outlets, unconstrained steering and unchanged inertia. A larger physical design still needs geometry, tank placement, heat handling, and a fresh flight solution. At 99% conversion and 1% retention of non-jet power the added heat alone is 47.36 TJ. Do not combine this entire replacement energy ledger with the old converter loss. Earlier services and the new propulsion path need a joint replay.
+
+The [handover experiment](Futures.html#takeover) gives the new hull a full charge and the earlier angular velocity for free. Four jets at the same fixed centres can still meet the 480 PJ energy screen from T+276. At T+273.98 even the [lower bound](Hearing.md) on variable speeds costs 480.125 PJ at 99% conversion, 0.083 PJ above the supply including the plant. Returning some of the 0.213 PJ of initial spin or changing the torque path could reopen this question. This budget comparison cannot veto all local drives.
 
 An alternative store and bus carry 480 PJ and 60 PW. The 100 GW dock circuit at 93% can add only 24.1056 PJ in 72 hours. The separate fast-charge invention delivers 2 TW at 99.9% for this trial. It would require a new dock supply. The station itself has a separate [passenger-stroke ledger](../engineering/README.md). Removing the Edda connection from that stroke leaves 84.22 m/s of unsupported station recoil. Keeping the original settlement calendar in this trial deliberately isolates traction. Historical transport in this branch would also need a different station reaction design.
 
@@ -79,17 +83,19 @@ A disabled or excessively delayed passenger service uses the off table. No recor
 
 ## Repeat the tests
 
-Run from the project root. The first two commands require Python 3.10 or newer and committed files. The next compares a separately written JavaScript model using Node 18 or newer. The last two use the [production environment](../../BUILD.md), Playwright plus Chromium for the interface and the restored HYG catalogue plus NumPy and SciPy for settlement.
+Run from the project root. The first three commands require Python 3.10 or newer and committed files. The next compares a separately written JavaScript model using Node 18 or newer. The last three use the [production environment](../../BUILD.md), Playwright plus Chromium for the interface, NumPy and SciPy for motion, and the restored HYG catalogue for settlement.
 
 ~~~sh
 python3 -B design/futures/history.py --check
 python3 -B design/futures/verify.py
+python3 -B design/futures/interactions.py --check
 python3 -B design/futures/pairs.py
 source environment.sh
 python3 -B design/futures/browser.py
+OPENBLAS_NUM_THREADS=1 python3 -B design/futures/shoulder.py --check
 python3 -B design/futures/population.py --check
 ~~~
 
-Regenerate the derived tables and viewer with `python3 -B design/futures/history.py`. After a change to the transport rules, first run `python3 -B design/futures/population.py`. Check the [input qualifications](gates.psv), [interventions](trials.psv), [substitutions](requirements.psv), [evaluation rules](history.py), [combination model](combine.js) and [page template](viewer.in). All scenario data are embedded in the generated page. The bundled fonts are optional. Reading publisher pages requires a connection.
+After changing transport rules run `python3 -B design/futures/population.py`. Changes to the motion or shoulder model require `python3 -B design/futures/shoulder.py`. Then regenerate the main tables and viewer with `python3 -B design/futures/history.py` and update the omission and timing sweeps with `python3 -B design/futures/interactions.py`. Check the [input qualifications](gates.psv), [interventions](trials.psv), [substitutions](requirements.psv), [evaluation rules](history.py), [combination model](combine.js) and [page template](viewer.in). All scenario data are embedded in the generated page. The bundled fonts are optional. Reading publisher pages requires a connection.
 
 HYG 4.2 is by David Nash and [Astronexus](https://www.astronexus.com/hyg). The site selection, regrouping, epoch transformation and derived star tables are shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The fictional political and population assumptions are described in the [project credits](../../research/Credits.md).

@@ -4,10 +4,11 @@ Requires Node 18+ for the independent JavaScript model.
 import itertools,json,subprocess
 import history as h
 
-def compose(left,right,drop,lag,yard):
+def compose(left,right,drop,lag,yard,second=''):
     cases=[h.tests[left],h.tests[right]]
     remove=set().union(*(s['remove'].split() for s in cases))
     if drop:remove.add(drop)
+    if second:remove.add(second)
     grant=set().union(*(s['grant'].split() for s in cases))
     delays={'project':lag,'yards':yard}
     for spec in cases:
@@ -31,6 +32,9 @@ def run():
     for lag in range(0,181,10):
         for yard in [0,30,80]:
             commands.append(['fission','sensor','',lag,yard])
+    extras={(row['first'],row['second']):row['additional'].split() for row in h.read(h.HERE/'interactions.csv')}
+    for a,b in [*extras,('stress','film'),('pressure','film'),('sight','reaction')]:
+        commands.append(['screen','screen',a,0,0,b])
     # Keep only the checked projection of the alternate run in memory.
     script=r"""
     const combine=require('./combine.js');
@@ -40,7 +44,7 @@ def run():
         return [v.dates,v.path,
             v.rows.map(r=>[r.rooms,r.unqualified_t,r.qualified,r.waiting,r.ports,r.ran,
                         r.sirius,r.delay,r.face_K,r.ion_accel,r.ion_area_m2,r.coupon_stress_MPa]),
-            v.end];
+            v.end,v.interaction];
     })))
     """
     proc=subprocess.run(['node','-e',script],cwd=h.HERE,
@@ -50,7 +54,8 @@ def run():
     for call,result in zip(commands,results):
         combo=compose(*call)
         day,source=h.resolve(combo)
-        dates,paths,rows,outcome=result
+        dates,paths,rows,outcome,interaction=result
+        assert interaction==(extras.get((call[2],call[-1]),[]) if len(call)==6 else None),call
         delay=h.delay_for(day)
         for g,v in day.items():
             assert dates.get(g,'')==h.pr(v),(call,g,v,dates.get(g))
@@ -69,6 +74,6 @@ def run():
                 assert abs(got-q[name])<max(1e-9,1e-8*abs(got)),(call,y,name,got,q[name])
         for name,value in (h.thermal_replay(day)|h.alternative(day)).items():
             assert abs(outcome[name]-value)<max(1e-8,abs(value)*1e-8),(call,name,outcome[name],value)
-    print('PASS',len(commands),'interactive cases against the Python model, including every ordered pair of trials, single omissions and delay floors.')
+    print('PASS',len(commands),'interactive cases against the Python model, including every ordered pair of trials, paired and single omissions and delay floors.')
 if __name__=='__main__':
     run()

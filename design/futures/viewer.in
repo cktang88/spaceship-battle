@@ -218,13 +218,14 @@ th,td{padding:8px 4px;font-size:12px}#effects table{table-layout:fixed}#effects 
 </div>
 </div>
 <details id="mix" style="border-top:0;border-bottom:1px solid var(--wire)">
-<summary>Combine histories or remove a qualification</summary>
+<summary>Combine histories or remove two qualifications</summary>
 <div class="gap">
 <div class="duet">
 <div class="gap">
 <div><label for="left" class="label">First intervention</label><br><select id="left"></select></div>
 <div><label for="right" class="label">Second intervention</label><br><select id="right"></select></div>
-<div><label for="exclude" class="label">One additional test to remove</label><br><select id="exclude"></select></div>
+<div><label for="exclude" class="label">First test to remove</label><br><select id="exclude"></select></div>
+<div><label for="second" class="label">Second test to remove</label><br><select id="second"></select></div>
 </div>
 <div class="gap">
 <p>Run the dependency rules again. A delayed technology can catch up behind a slower prerequisite. A faster engine carries no extra storage unless the trial grants it. Where the same delay occurs twice, apply the larger value once.</p>
@@ -233,7 +234,9 @@ th,td{padding:8px 4px;font-size:12px}#effects table{table-layout:fixed}#effects 
 <div class="pills"><button id="apply" class="active">Recalculate</button><button id="clean">Reset controls</button></div>
 <small id="mixInfo">The current history changes when you select Recalculate.</small>
 </div></div>
-<div class="pills"><span class="label">Try a pair</span><button data-duo="narrow fission">Specialist yards + fission</button><button data-duo="speed ion">Speed + current</button><button data-duo="sensor loss">Weir relief + carrier loss</button><button data-duo="free volume">No anchor + volume traction</button></div>
+<div class="pills"><span class="label">Try a pair</span><button data-duo="narrow fission">Specialist yards + fission</button><button data-duo="speed ion">Speed + current</button><button data-duo="sensor loss">Weir relief + carrier loss</button><button data-duo="free field">No anchor + volume traction</button></div>
+<div class="pills"><span class="label">Remove both</span><button data-omit="fusion fission">Power sources</button><button data-omit="planner narrow">Planning routes</button><button data-omit="stress film">Exotic stress + coating</button></div>
+<p class="caption">With the film chronology unchanged, remove any two tests to see what fails beyond their separate effects. <a href="Hearing.md">Review all 1,275 pairs</a></p>
 </div></details>
 <section aria-label="Scenario" style="padding-top:0">
 <div class="duet stage">
@@ -303,6 +306,19 @@ th,td{padding:8px 4px;font-size:12px}#effects table{table-layout:fixed}#effects 
 <div class="panel gap" id="ionTests"></div>
 <div class="panel gap" id="driveTests"></div>
 </div>
+<div id="takeover" class="duet">
+<div class="gap">
+<span class="label">Independent test / four shoulder jets</span>
+<h3>Who supplies the first turn?</h3>
+<p>Begin the dive at T+279 with the ship already rotating. Then move the jet handover earlier. Assume every prior acceleration and launch was paid for separately. Use the lighter dry inertia in every comparison.</p>
+<label for="turnStart">The jets take over at</label><br><select id="turnStart"></select>
+<div class="pills"><button data-turn="279">Dive</button><button data-turn="273.98">Last lift complete</button><button data-turn="272.78">Last lift begins</button></div>
+<div><label for="jetLoss">Conversion to directed exhaust &nbsp;<output id="jetOut"></output></label>
+<input id="jetLoss" type="range" min="9700" max="10000" value="9900" step="1"></div>
+<p class="caption">Grant a full 480 PJ store and the whole 1.28 TW plant until T+307. Fix four shoulder centres and 1.687 Mt of extra feed. No flywheel, recovered work, outside torque, earlier consumption or feed transit. Before T+273.98 this synthetic dry replay excludes launch loads and the departing lighters.</p>
+</div>
+<div id="turnCase" class="panel gap" aria-live="polite"></div>
+</div>
 <div class="duet" id="model">
 <div class="gap">
 <span class="label">Adjust an independent experiment</span>
@@ -346,7 +362,7 @@ th,td{padding:8px 4px;font-size:12px}#effects table{table-layout:fixed}#effects 
 <div class="pills"><button data-source="C01">Station</button><button data-source="C28">Fusion</button><button data-source="C82">Expansion</button><button data-source="C79">Warp</button><button data-source="C61">Automation</button></div>
 </div>
 <div class="gap"><h3>Repeat the comparison</h3><ul>
-<li><a href="README.md">Model and assumptions</a> · <a href="gates.psv">65 tests</a> · <a href="omissions.csv">Single omissions</a></li>
+<li><a href="README.md">Model and assumptions</a> · <a href="gates.psv">65 tests</a> · <a href="omissions.csv">Single omissions</a> · <a href="Hearing.md">Paired omissions and earlier steering</a></li>
 <li><a href="../engineering/Bench.html">Thermal bench</a> · <a href="../engineering/propulsion/Propulsion.html">Drive viewer</a> · <a href="../review/Propulsion.md">Independent jet review</a></li>
 <li><a href="../../research/constraints/README.md">Materials hearing</a> · <a href="../physics/Photometry.md">Visibility</a> · <a href="../../research/constraints/Feed.md">Drone feed</a></li>
 <li><a href="../review/Colonies.md">Settlement audit</a> · <a href="../Dispatch.md">Emergency rules</a> · <a href="../Story.md">The story</a></li>
@@ -391,6 +407,7 @@ function buildMenus(){
   el('trial').innerHTML=modes.map(g=>`<optgroup label="${html(g)}">${menu(Object.fromEntries(entries(DB.tests).filter(([_,r])=>r.group===g)),(_,r)=>r.title)}</optgroup>`).join('');
   for(const i of ['left','right'])el(i).innerHTML=el('trial').innerHTML;
   el('exclude').innerHTML='<option value="">Leave prerequisites in place</option>'+menu(DB.sensitivity,(k,r)=>r.name);
+  el('second').innerHTML=el('exclude').innerHTML;
   el('finishHull').innerHTML=menu(DB.coatings,(i,c)=>c[0]);
   el('department').innerHTML=rooms.map(i=>`<option value="${i}">${i} &nbsp; ${html(DB.rooms[i].room)}</option>`).join('');
   el('publication').innerHTML=menu(DB.sources,(i,r)=>i+' · '+r.title);
@@ -633,7 +650,7 @@ function engineering(){
   ${trow('Full charge, h','71.7',nfmt(end.full_h,1))}</tbody></table>
   <p>With all eleven stern ports and a feed momentum limit equivalent to the extra mass moving at 400 m/s, one generous model still needs <strong>over 550 PJ</strong> of directed exhaust to turn. <a href="../review/Propulsion.md">See the assumptions</a>.</p>
   <span class="label">${jet?'Granted in this trial':'Separate point-jet comparison'}</span>
-  <p>Let four independent exposed shoulder jets convert 99% of their input. That uses <strong>${nfmt(end.plasma_input_PJ,1)} PJ</strong> and <strong>${nfmt(end.plasma_peak_PW,1)} PW</strong>. Retaining 1% of the losses deposits ${nfmt(end.plasma_retained_TJ,1)} TJ before other loads.</p>
+  <p>Take over at T+279. Let four exposed shoulder jets convert 99% of their input. That uses <strong>${nfmt(end.plasma_input_PJ,1)} PJ</strong> and <strong>${nfmt(end.plasma_peak_PW,1)} PW</strong>. Retaining 1% of the losses deposits ${nfmt(end.plasma_retained_TJ,1)} TJ before other loads.</p>
   <div><div class="strip"><small>Local requirement</small><small>${nfmt(end.plasma_load_MPa,2)} of 5 MPa</small></div><div class="hLine"><i class="${end.plasma_load_MPa>5?'over':''}" style="width:${Math.min(100,20*end.plasma_load_MPa)}%"></i></div></div>
   <p class="caption">${nfmt(end.plasma_area_m2,0)} m² active per shoulder. The storage and thermal tests remain separate. No outward plume path exists through the buried production pads. Losing Edda also leaves ${nfmt(B.free_gate,2)} m/s of unsupported station recoil.</p>
   <div class="pills"><button data-trial="store">Store alone</button><button data-trial="jet">Four jets</button><button data-trial="wide">New hull</button></div>`;
@@ -718,6 +735,8 @@ on('matrix','keydown',e=>{
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
   if(d.duo){clearMix();[el('left').value,el('right').value]=d.duo.split(' ');applyMix()}
+  if(d.omit){clearMix();[el('exclude').value,el('second').value]=d.omit.split(' ');applyMix()}
+  if(d.turn){el('turnStart').value=d.turn;turnBudget()}
   if(d.film){el('micro').value=d.film;coating()}
   if(d.hull){el('finishHull').value=d.hull;coating()}
   if(d.trial){selectTrial(d.trial,false);if(!b.closest('#shortcuts'))el('top').scrollIntoView()}
@@ -735,8 +754,11 @@ on('relief','click',()=>{el('disposal').value=25;live()});
 function customReport(){
   if(trial!=='custom'){el('findings').innerHTML='';return}
   const extra=run.extra.length?`<p><strong>Requested changes that miss 2300</strong><br>${run.extra.map(g=>html(DB.gates[g].name)).join(' · ')}</p>`:'';
+  const joint=run.interaction===null?'':`<div class="checkField"><strong>${run.interaction.length} additional tests missed</strong>
+    <p>This counts missed qualifications at 2300 beyond the combined list from the two separate omissions.</p>
+    <div class="pills">${run.interaction.map(i=>`<button data-node="${i}">${html(DB.gates[i].name)}</button>`).join('')}</div></div>`;
   let lines=run.findings.slice(2).map(x=>`<li>${html(x)}</li>`).join('');
-  el('findings').innerHTML=extra+(lines?`<details><summary>Other consequences &nbsp; ${run.findings.length-2}</summary><ul>${lines}</ul></details>`:'');
+  el('findings').innerHTML=joint+extra+(lines?`<details><summary>Other consequences &nbsp; ${run.findings.length-2}</summary><ul>${lines}</ul></details>`:'');
 }
 function delayLabels(){
   el('projectValue').textContent=el('lagProject').value+' years';
@@ -747,17 +769,42 @@ function changedMix(){
   el('mixInfo').textContent='Edits pending. Select Recalculate to use them.';
 }
 function clearMix(){
-  el('left').value='screen';el('right').value='screen';el('exclude').value='';
+  el('left').value='screen';el('right').value='screen';el('exclude').value='';el('second').value='';
   el('lagProject').value='0';el('lagYard').value='0';changedMix();
 }
 function applyMix(){
-  const res=combine(DB,el('left').value,el('right').value,el('exclude').value,+el('lagProject').value,+el('lagYard').value);
+  const res=combine(DB,el('left').value,el('right').value,el('exclude').value,+el('lagProject').value,+el('lagYard').value,el('second').value);
   DB.tests.custom=res.spec;DB.runs.custom=res;
   if(!el('trial').querySelector('option[value="custom"]'))el('trial').add(new Option('Combined assumptions','custom'));
   selectTrial('custom',false);
   el('mixInfo').textContent='Recalculated. The same combination is now in the history selector.';
   el('caseNotes').scrollIntoView({block:'start'});
 }
+function turnBudget(){
+  const row=DB.turns[el('turnStart').selectedIndex],eta=+el('jetLoss').value/10000;
+  el('jetOut').textContent=(100*eta).toFixed(2)+'%';
+  const floor=row.minimum_directed_PJ/eta,candidate=row.fixed_input_PJ*.99/eta,capacity=row.store_plus_plant_PJ;
+  const short=floor>capacity,pass=candidate<=capacity;
+  const note=short?'Even the lower bound exceeds the supply by '+nfmt(floor-capacity,4)+' PJ.':
+    pass?'The equal translation split and minimum squared-force trim fit the energy supply.':
+    'This allocation requests too much. The lower bound leaves room to try better steering or a different speed profile.';
+  const spin=short&&floor-capacity<=row.initial_spin_PJ?
+    ' The initial spin alone contains more energy than this gap. A machine that could recover it needs a new calculation.':'';
+  el('turnCase').innerHTML=`<span class="label">Handover at T+${nfmt(row.first_s,2)} s</span>
+    <h3 class="${pass?'status':'late'}">${short?'Insufficient in this model':pass?'A schedule fits':'No verdict on better schedules'}</h3>
+    <p>${note}${spin}</p>
+    ${thead('Input energy','PJ','Share')}
+    ${trow('Available',nfmt(capacity,3),'100%')}
+    ${trow('Lower bound',nfmt(floor,3),nfmt(100*floor/capacity,3)+'%')}
+    ${trow('Fixed speed',nfmt(candidate,3),nfmt(100*candidate/capacity,3)+'%')}</tbody></table>
+    <p>Initial spin contains <strong>${nfmt(row.initial_spin_PJ,4)} PJ</strong>. The candidate uses ${nfmt(row.fixed_speed_km_s,3)} km/s exhaust. Peak demand on the bus is about ${nfmt(row.fixed_total_peak_PW/eta,2)} PW. On the busiest enlarged jet face, directed flux reaches ${nfmt(row.fixed_peak_GW_m2,2)} GW/m².</p>
+    <p class="caption">This separate test can reject an energy budget. A real ship must also clear the exhaust, handle heat, release its carried mass, transmit the load and meet the terminal. <a href="Hearing.md">Derivation and objections</a> · <a href="shoulder.csv">All handovers</a></p>`;
+}
+el('turnStart').innerHTML=DB.turns.map(r=>`<option value="${r.first_s}">T+${nfmt(r.first_s,2)} s</option>`).join('');
+el('turnStart').value='273.98';
+on('jetLoss','input',turnBudget);
+on('turnStart','change',turnBudget);
+turnBudget();
 function coating(){
   const hull=el('finishHull').value,microns=+el('micro').value,density=+el('rho').value;
   const [name,mass,surface,hits,err,thermal,lamps]=DB.coatings[hull];
@@ -772,7 +819,7 @@ function coating(){
     <p><strong>${display(hits)}</strong> of isotropic exposure, with a sampling error of ${display(err)}. Of the measured first hits, ${nfmt(thermal,2)}% reach a thermal slot and ${nfmt(lamps,3)}% reach a light material. These classes describe orientation-averaged encounters. They cannot predict brightness or literal area fractions.</p>
     <p class="caption">The exposure estimate weights the first face seen from every direction. Internal and concealed surfaces can have a large area and a small optical signature.</p>`;
 }
-for(const id of ['lagProject','lagYard','left','right','exclude'])on(id,'input',changedMix);
+for(const id of ['lagProject','lagYard','left','right','exclude','second'])on(id,'input',changedMix);
 on('apply','click',applyMix);on('clean','click',clearMix);
 for(const id of ['finishHull','micro','rho'])on(id,'input',coating);
 on('finishHull','change',coating);

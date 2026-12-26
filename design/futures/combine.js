@@ -1,15 +1,16 @@
 /* Independent interactive model for combined cases.
  * The core quantities are checked against history.py over all preset pairs.
- * Inputs are approved trial keys, an optional removed gate, a projection
+ * Inputs are approved trial keys, up to two removed gates, a projection
  * delay floor in decades and an independent industrial-acceptance delay.
  */
-function combine(DB,left='screen',right='screen',omit='',projectionDelay=0,yardDelay=0) {
+function combine(DB,left='screen',right='screen',omit='',projectionDelay=0,yardDelay=0,second='') {
   const words=s=>s.split(' ').filter(Boolean);
   const tests=[DB.tests[left],DB.tests[right]];
   const G=DB.gates,N=Object.keys(G),R=Object.keys(DB.rooms).sort();
   const base=DB.runs.screen,B=DB.bench;
   const remove=new Set(tests.flatMap(t=>words(t.remove)));
   if(omit) remove.add(omit);
+  if(second) remove.add(second);
   const grant=new Set(tests.flatMap(t=>words(t.grant)));
   const delay={project:projectionDelay,yards:yardDelay};
   for(const spec of tests){
@@ -115,11 +116,11 @@ function combine(DB,left='screen',right='screen',omit='',projectionDelay=0,yardD
   const present=N.filter(g=>G[g].kind!=='variant'||grant.has(g));
   const dates=Object.fromEntries(present.map(g=>[g,year(g)]));
   const path=Object.fromEntries(present.map(g=>[g,route[g]]));
-  const focus=omit||(projectionDelay?'project':yardDelay?'yards':right!=='screen'?tests[1].focus:tests[0].focus);
+  const focus=omit||second||(projectionDelay?'project':yardDelay?'yards':right!=='screen'?tests[1].focus:tests[0].focus);
   const extra=N.filter(g=>grant.has(g)&&!at(g));
   const title='Combined assumptions';
   const names=[...new Set(tests.filter(t=>t!==DB.tests.screen).map(t=>t.title))];
-  if(omit)names.push('Remove '+G[omit].name);
+  for(const item of new Set([omit,second].filter(Boolean)))names.push('Remove '+G[item].name);
   if(projectionDelay)names.push('Projection delay ≥ '+projectionDelay+' y');
   if(yardDelay)names.push('Yard delay ≥ '+yardDelay+' y');
   const selected=R.find(i=>words(DB.rooms[i].gates).includes(focus)||words(G[focus].extra).includes(i));
@@ -128,6 +129,13 @@ function combine(DB,left='screen',right='screen',omit='',projectionDelay=0,yardD
     grant:[...grant].join(' '),focus,room:selected||tests[0].room,
     question:'Can the same fleet still meet the deadline?',
     change:names.join(' · ')||'No changes to the production chronology.'};
-  return {dates,path,rows,end,spec,findings,extra};
+  // Compare joint failure against single omissions, only when nothing
+  // else changes. A baseline delay is also an intervention.
+  let interaction=null;
+  if(omit&&second&&omit!==second&&left==='screen'&&right==='screen'&&!projectionDelay&&!yardDelay){
+    const ordinary=new Set([omit,second,...words(DB.sensitivity[omit].missing),...words(DB.sensitivity[second].missing)]);
+    interaction=N.filter(g=>d0(g)<=2300&&!at(g)&&!ordinary.has(g));
+  }
+  return {dates,path,rows,end,spec,findings,extra,interaction};
 }
 if(typeof module!=='undefined'&&module.exports)module.exports=combine;

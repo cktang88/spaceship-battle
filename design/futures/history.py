@@ -368,7 +368,8 @@ def data(a,b,c,h):
     coatings={x['hull']:[ship[x['hull']]['name'],*[float(x[k]) for k in
                ('skin_kg','stock_m2','exposure_m2','combined_se_m2','thermal_slots_pct','visible_lights_pct')]]
                for x in read(ENG/'skin_budget.csv')}
-    return dict(transport=transport_rows,coatings=coatings,years=YEARS,gates=gate,tests=tests,runs=gains,rooms=conditions,sources=sources,
+    turns=[{k:float(v) for k,v in r.items()} for r in read(HERE/'shoulder.csv')]
+    return dict(turns=turns,transport=transport_rows,coatings=coatings,years=YEARS,gates=gate,tests=tests,runs=gains,rooms=conditions,sources=sources,
                 epochs=era,guide=questions(),sensitivity={r['gate']:r for r in h},
                 bench=values,shape=contour)
 
