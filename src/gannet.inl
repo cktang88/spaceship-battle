@@ -113,6 +113,40 @@ struct Skin {
 // Three staggered rows of swept ceramic petals allow circumferential
 // expansion independently of the field ring and the pylon skin.
 inline void gannet::Skin::petals(V p,M R,float a){
+    // Scalloped refractory liner inside the bell. The vane returns bury
+    // in the casting and stop before the narrow luminous field gap.
+    int count=a>36?24:18;
+    for(int i=0;i<count;i++){
+        auto liner=[&](float u,float v){
+            float t=TAU*(i+.72f*(v-.5f))/count+.085f*u;
+            float x=mix(-.044f,.202f,u)+.012f*(v-.5f);
+            float r=.941f-.16f*(x+.071f)-.3694f*std::max(x+.021f,0.f)
+                    -.3566f*std::max(x-.064f,0.f)-.114f*std::max(x-.178f,0.f);
+            r-=.008f+.012f*arc(u)+.006f*v;
+            return p+R*V(x,r*cosf(t),r*sinf(t))*a;
+        };
+        panel(6,4,liner,-1,Paint(IRON,.81f),STEEL,.18f,.059f*a);
+    }
+    // The return electrode sits inside two concentric insulating cuts.
+    // Short radial webs brace the shield. None crosses the annular gap.
+    b.turn(p,R,64,{{.112f*a,.128f*a,BLACK},{.074f*a,.147f*a,IRON},
+        {.063f*a,.141f*a,STEEL},{.063f*a,.119f*a,INK},
+        {.067f*a,.108f*a,BLACK},{.085f*a,.102f*a,SEAM}});
+    b.turn(p,R,72,{{.317f*a,.284f*a,BLACK},{.256f*a,.282f*a,IRON},
+        {.244f*a,.301f*a,STEEL},{.243f*a,.312f*a,INK},
+        {.25f*a,.326f*a,BLACK},{.283f*a,.336f*a,IRON},
+        {.285f*a,.361f*a,INK},{.266f*a,.377f*a,STEEL},
+        {.265f*a,.386f*a,IRON},{.28f*a,.407f*a,BLACK},
+        {.31f*a,.412f*a,SEAM}});
+    for(int j=0;j<12;j++){
+        auto web=[&](float u,float v){
+            float t=TAU*(j+.5f)/12+.117f*u+(.133f-.07f*u)*(v-.5f);
+            float r=.39f+.231f*u;
+            float x=.307f-.12f*(r-.298f)-.012f-.027f*sq(1-u);
+            return p+R*V(x,r*cosf(t),r*sinf(t))*a;
+        };
+        panel(5,2,web,1,Paint(IRON,.91f),STEEL,.16f,.048f*a);
+    }
     for(int k=0;k<3;k++){
         float offset=TAU*k/3-.69f;
         for(int row=0;row<3;row++){
@@ -280,9 +314,14 @@ inline void gannet::Skin::trunk(float s){
 inline void gannet::Skin::wing(float s){
     auto section=[&](float x,float a,float gap){
         float t=(x+524-knee(x+489,10))/35;
-        float u=(knee(x+489,10)-knee(x+150,43))/339,v=knee(x+150,43)/245;
-        float z=355-43*t-120*u-103*v,h=8+15*t+20*u-11*v;
-        float y=-19+9*t+19*u-3*v,w=11+36*t+55*u-35*v;
+        float u=(knee(x+489,10)-knee(x+150,43))/339;
+        float v=(knee(x+150,43)-knee(x-95,36))/245;
+        float q=(knee(x-95,36)-knee(x-263,17))/168;
+        float end=knee(x-263,17)/59;
+        float z=355-43*t-120*u-103*v-46*q-35*end;
+        float y=-19+9*t+19*u-3*v-10*q+9*end;
+        float w=11+36*t+55*u-35*v-45*q-14*end;
+        float h=8+15*t+20*u-11*v-14*q-10*end;
         float r=std::min(w+8.6f+gap,365.71f-z);
         return V(x,y+(h+9+gap)*shoulder(cosf(a)),s*(z+r*sinf(a)));
     };
@@ -293,14 +332,15 @@ inline void gannet::Skin::wing(float s){
     };
     auto run=[&](float u,float a){return -451.f+u*294.f+10*(a-1)-3.2f*sinf(5*a);};
     auto spar=[&](float u,float v){
+        u*=112.f/96;
         float p=lin(.15625f,.65625f,u),lo=cut(p,-1),hi=cut(p,1);
         float a=v<.5f?mix(-1.01f,lo,2*v):v<.625f?mix(lo,hi,8*v-4):mix(hi,2.61f,(v-.625f)/.375f);
         float x0=-516.56f+4*sq(a-.36f);
         float x=u<.15625f?mix(x0,run(0,a),u/.15625f):u<.65625f?run(p,a):
-                mix(run(1,a),91.f-6*sq(a),(u-.65625f)/.34375f);
+                mix(run(1,a),322.f-1.4f*sq(a),(u-.65625f)*(96.f/49));
         return section(x,a,0);
     };
-    panel(96,64,spar,s,Paint(IRON,.84f),Paint(COPPER,.69f),.38f,5.31f,{15,63,32,40});
+    panel(112,64,spar,s,Paint(IRON,.84f),Paint(COPPER,.69f),.38f,5.31f,{15,63,32,40});
     auto slot=[&](float u,float v){
         float a=mix(cut(u,-1.2f),cut(u,1.2f),v);
         return section(run(u,a),a,-3.43f);
@@ -337,6 +377,38 @@ inline void gannet::Skin::wing(float s){
 // The optical apertures keep the original boresights. The cheeks extend
 // past the panes as glare stops. Nothing passes across their clear area.
 inline void gannet::Skin::prow(float s){
+    // A flared return from the rounded sight jamb to the curved skin.
+    // The dark optical stop has a burnished compression land at its lip.
+    auto reveal=[&](V center,M R,float h,float w,float reach,float spread){
+        auto &m=b.m();
+        int prev=-1;
+        auto loop=[&](float x,float dy,float dz,int color){
+            float a=.5f*h+dy,c=.5f*w+dz,r=.16f*h+.72f*dy;
+            int k=m.p.size();
+            for(int j=0;j<4;j++)for(int i=0;i<=8;i++){
+                float t=.5f*PI*(j+i*.125f);
+                float y=(j==1||j==2?r-a:a-r)+r*cosf(t);
+                float z=(j>1?r-c:c-r)+r*sinf(t);
+                m.push(center+R*V(x,y,z));
+            }
+            if(prev>=0)for(int j=0;j<36;j++){
+                int q=(j+1)%36;
+                m.quad(prev+j,prev+q,k+q,k+j,color);
+            }
+            prev=k;
+        };
+        loop(-1.7f,-.43f,-.43f,BLACK);
+        loop(-.48f,-.19f,-.19f,BLACK);
+        loop(-.19f,.14f,.14f,STEEL);
+        loop(-.19f,.61f,.61f,STEEL);
+        loop(-.52f,1.09f,1.34f,INK);
+        loop(-1.23f,1.79f,2.31f,IRON);
+        loop(-1.81f,2.09f,spread*.48f,INK);
+        loop(-1.96f,2.42f,spread*.62f,TITANIUM);
+        loop(-2.56f,3.22f,spread*.78f,IRON);
+        loop(-3.17f,4.16f,spread,IRON);
+        loop(-reach,5.66f,spread+1.25f,INK);
+    };
     auto visor=[&](float x,float t,float gap){
         float u=lin(48,320,x),v=lin(320,511,x);
         float h=57-26*u-19*v+1.71f*ramp(435,474,x),w=83-36*u-29*v;
@@ -359,6 +431,7 @@ inline void gannet::Skin::prow(float s){
     M nose=orient(V(29.f/191,0,s));
     V window(409,14.6f,s*(47-89*29.f/191));
     b.port(window+nose[0]*3.15f,nose,13.3f,44,4.3f,TITANIUM,GLASS,1);
+    reveal(window+nose[0]*3.15f,nose,13.3f,44,9,7.2f);
 
     auto cheek=[&](float x,float a){
         float u=lin(-214,25,x),v=lin(25,211,x);
@@ -380,6 +453,7 @@ inline void gannet::Skin::prow(float s){
     M sight=orient(V(92.f/186,0,s));
     V q(112,25,s*(207-87*92.f/186));
     b.port(q+sight[0]*4.f,sight,11.45f,81,5.7f,STEEL,SEAM,1);
+    reveal(q+sight[0]*4.f,sight,11.45f,81,11,12.61f);
     for(int j=0;j<3;j++)
         b.block(q+sight*V(3,0,(j-1)*26),V(2.25,9.8,3.4),INK,sight);
 
