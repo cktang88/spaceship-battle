@@ -45,7 +45,7 @@ struct Lighting{
     float now=0,px=0;
     int quality=1;
     V sunA,sunB;
-    bool archive=false;
+    bool archive=false,share=std::getenv("TARE_REUSE")!=nullptr;
     void setSun(){
         sunA=sky.starRadius()*unit(cross(sky.sun,X));
         sunB=cross(sky.sun,sunA);
@@ -181,7 +181,7 @@ struct Lighting{
                     float side=(.5f-std::abs(fract(angle)-.5f))*radius*(TAU/32.f);
                     float end=(.5f-std::abs(fract((radius-.253f)/.039f)-.5f))*.039f;
                     float gap=std::min(side,end);
-                    float seed=cell(int(floorf(angle))+16,band);
+                    float seed=cell((int(floorf(angle))+16)&31,band);
                     float tile=(.69f+.55f*seed)*(.24f+.76f*ramp(.00047f,.00274f+.33f*t,gap));
                     float oxide=ramp(.366f,.26f,radius)*(.76f+.23f*seed);
                     base*=mix(ONE,V(tile)*(ONE-oxide*V(.045f,.167f,.337f)),gate);
@@ -243,8 +243,15 @@ struct Lighting{
         V indirect(0);
         bool glossy=quality>=2&&dot(ng,ri)>.008f&&
                     (rough<.37f||maxi(fview)>.22f);
+        // One random hemisphere direction can represent the footprint
+        // of a persistent surface over the shutter. Require a matching
+        // body, paint, geometric normal and depth. Glossy paths and all
+        // direct source tests remain distinct for each primary ray.
+        uint32_t key=1+uint32_t(m)+uint32_t(obj.h)*64u+uint32_t(obj.number)*4096u;
+        if(glossy)key|=0x80000000u;
+        bool reuse=share && gather && m<COLD && gather->align(key,ng,hit.t,px);
         float visible=1.f;
-        if(!sky.arrival){
+        if(!sky.arrival&&(!reuse||glossy)){
             const auto &patch=archive?july:yard;
             {
                 // Convolution over the actual planetary disk and four
@@ -276,7 +283,7 @@ struct Lighting{
         }
         indirect+=visible*diffuse;
         float localRange=std::clamp(span*it.scale*.47f,.005f,4.5f);
-        if(quality>0&&maxi(rho)>.0012f&&m<COLD){
+        if(!reuse&&quality>0&&maxi(rho)>.0012f&&m<COLD){
             V tangent=unit(cross(n,std::abs(n.y)>.9f?Z:Y));
             V bitangent=cross(n,tangent);
             V wi=n*sqrtf(1-a0)+(sn*tangent+cs*bitangent)*sqrtf(a0);
@@ -296,8 +303,9 @@ struct Lighting{
             indirect=(rho*indirect+skySpec*visible)/norm;
             rho=norm;
         }
+        if(reuse)indirect=gather->energy/float(gather->samples);
         if(!gather||m>=COLD||maxi(rho)<=.0001f||
-           !gather->record(indirect,rho,ng,hit.t))s+=indirect*rho;
+           !gather->record(indirect,rho,ng,hit.t,key))s+=indirect*rho;
         if(glossy){
             Hit h;h.t=localRange*1.56f;
             if(tr.trace(pos,ri,h,bias)){

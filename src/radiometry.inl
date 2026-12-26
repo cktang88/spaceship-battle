@@ -106,8 +106,14 @@ struct Gather {
     V guide=O;   // guide normal and camera range for edge stops
     float t=0;
     int samples=0;
-    bool record(V e,V r,V n,float distance){
-        if(!samples){guide=n;t=distance;}
+    uint32_t key=0;
+    bool align(uint32_t surface,V n,float range,float px)const{
+        return samples && key==surface && dot(n,guide)>.995f &&
+            std::abs(range-t)<std::max(5.e-6f,3.f*t*px);
+    }
+    bool record(V e,V r,V n,float distance,uint32_t surface){
+        if(!samples){guide=n;t=distance;key=surface;}
+        if(key!=surface)key=0;
         if(dot(n,guide)<.6f||std::abs(distance-t)>.04f*t)return false;
         energy+=e;rho+=r;samples++;return true;
     }

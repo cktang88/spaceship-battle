@@ -68,6 +68,7 @@ struct Trace{
  map<int,vector<Solid>> geo;
  vector<Instance> items;
  vector<Body> bodies;
+ bool optimize=std::getenv("TARE_BVH")!=nullptr;
  Trace(int n=4){
     dev=rtcNewDevice(("threads="+to_string(n)).c_str());if(!dev)throw runtime_error("Embree initialization failed");
     rtcSetDeviceErrorFunction(dev,err,nullptr);
@@ -84,7 +85,8 @@ struct Trace{
     if(split)partialHull(obj,split,bounds[h]);
     for(Mesh &m:obj.parts){
         RTCScene s=rtcNewScene(dev);
-        rtcSetSceneBuildQuality(s,RTC_BUILD_QUALITY_MEDIUM);
+        rtcSetSceneBuildQuality(s,optimize && detail>0 && m.t.size()>1500 ?
+            RTC_BUILD_QUALITY_HIGH:RTC_BUILD_QUALITY_MEDIUM);
         rtcSetSceneFlags(s,RTC_SCENE_FLAG_ROBUST);
         RTCGeometry t=rtcNewGeometry(dev,RTC_GEOMETRY_TYPE_TRIANGLE);
         static_assert(sizeof(V)==12&&sizeof(Tri)==12);
@@ -100,7 +102,7 @@ struct Trace{
  void begin(){
     if(scene)rtcReleaseScene(scene);
     scene=rtcNewScene(dev);
-    rtcSetSceneFlags(scene,RTC_SCENE_FLAG_ROBUST);rtcSetSceneBuildQuality(scene,RTC_BUILD_QUALITY_LOW);
+    rtcSetSceneFlags(scene,RTC_SCENE_FLAG_ROBUST);rtcSetSceneBuildQuality(scene,optimize?RTC_BUILD_QUALITY_MEDIUM:RTC_BUILD_QUALITY_LOW);
     items.clear();bodies.clear();
  }
  void add(Body obj,int detail=2){
