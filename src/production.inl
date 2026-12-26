@@ -1,0 +1,248 @@
+#pragma once
+#include "trace.hpp"
+#include "sortie.hpp"
+#include "shading.inl"
+#include "develop.inl"
+#include "gravity.inl"
+#include "plasma.inl"
+struct Shot{
+    int id;float start,end;string name;
+};
+inline vector<Shot> edit(bool prologue=false){
+    ifstream f("design/Edit.psv");string line;getline(f,line);
+    vector<Shot> all;
+    while(getline(f,line)){
+        if(line.size()<3)continue;
+        auto a=split(line);
+        float t=stof(a[0]);
+        if(all.size())all.back().end=t;
+        if(a[1]=="END")break;
+        all.push_back({stoi(a[1]),t,0,a[3]});
+    }
+    if(all.size()!=48)throw runtime_error("Invalid edit");
+    if(prologue){
+        ifstream front("design/Opening.psv");getline(front,line);
+        while(getline(front,line)){
+            if(line.size()<3)continue;
+            auto e=split(line);
+            int n=stoi(e[1]);
+            all.push_back({n,stof(e[0]),stof(e[0])+8.f,e[3]});
+        }
+        if(all.size()!=51)throw runtime_error("Invalid preface");
+    }
+    return all;
+}
+inline M flight(float pitch,float yaw,float roll=0){return ry(yaw*DEG)*rz(pitch*DEG)*rx(roll*DEG);}
+inline V path(V a,V b,V c,V d,float t){
+    return cube(1-t)*a+3.f*t*sq(1-t)*b+3.f*t*t*(1-t)*c+cube(t)*d;
+}
+struct Stage {
+    Sky &sky;Textures &tex;Trace &tr;Bending &bending;
+    Camera cam;
+    Lighting lit;
+    int id;float t,a,u,span;
+    int quality;
+    bool wire=false;
+    V2 jitter=V2(0);
+    vector<Body> cast;
+    Spray spray;
+    vector<Singularity> wells;
+    vector<Distortion> shifts;
+    vector<Skin> shields;
+    vector<Plasma> gas;
+    V captionPos=O;
+    float bounce=0;
+    Stage(Sky &s,Textures &x,Trace &r,Bending &b,int w,int h,const Shot &shot,float at,int q):
+      sky(s),tex(x),tr(r),bending(b),lit{s,x,r},id(shot.id),t(at),a(at-shot.start),u(a/(shot.end-shot.start)),span(shot.end-shot.start),quality(q){
+        tr.begin();cam.W=w;cam.H=h;lit.quality=q;lit.now=t;
+        cast.reserve(2600);spray.trails.reserve(12500);
+        sky.center=unit(V(-.185,-.373,-.906))*2.49f;
+        sky.rock=unit(V(-.429,.077,-.88));sky.other=unit(V(.913,-.072,-.389));
+        sky.clock=t;sky.sun=unit(V(.685,.39,-.741));sky.solar=V(1.48f,1.29f,1.103f);
+        sky.starlight=.123f;sky.giant=1;sky.arrival=false;sky.day=.74f;
+        sky.band=rz(.38f)*rx(-.057f)*ry(.307f);sky.spin=ry(PI+.31f+t*.000142f)*rz(.2f)*rx(.16f);
+    }
+    void camera(V p,V aim,float fov,float roll=0,float exposure=1,V up=Y,float noiseLevel=.021f){
+        // The target moves in angular units, not arbitrary pixels.
+        cam.lens(p,aim,fov,roll,up);cam.exposure=exposure;
+        if(noiseLevel>.0001){
+            float x=noise(t*2.37f)*.32f+noise(t*11.4f)*.16f+.075f*noise(t*33.1f)-.277f;
+            float y=noise(875.3f+t*2.03f)*.34f+noise(t*13.4f+201)*.16f+.07f*noise(t*37.1f)-.286f;
+            cam.lens(p,aim+(cam.r*x+cam.u*y)*(DEG*noiseLevel*length(p-aim)),fov,roll+noiseLevel*.44f*x,up);
+        }
+    }
+    Body& ship(int h,V pos,M r=I,float throttle=1,float scale=1,int number=0){
+        Body b{h,{pos,r},scale};b.clock=t;b.thr=throttle;b.number=number;
+        cast.push_back(b);return cast.back();
+    }
+    void lamp(V p,V val,float radius,bool shadow=true){
+        if(maxi(val)>.003f&&radius>.00012f)lit.sources.push_back({p,val,radius,shadow});
+    }
+    void flash(V p,V hue,float size,float power){
+        if(power<.0001f)return;
+        spray.point(p,hue*power*90.f,size*.13f);
+        spray.point(p,hue*power*5.f,size*.32f);
+        spray.point(p,hue*power*.39f,size*.95f);
+        spray.point(p,hue*power*.029f,size*2.38f);
+    }
+    void nudge(float at,float strength){
+        float diff=a-at;
+        if(diff<0)return;
+        float b=strength*expf(-diff*4.65f);
+        cam.f=unit(cam.f+DEG*b*(cam.r*sinf(diff*51)+cam.u*sinf(diff*39)*.46f));
+        cam.u=unit(cross(cam.r,cam.f));cam.r=cross(cam.f,cam.u);
+    }
+    void finish();
+    V shadeBehind(V o,V d,float u,float v)const{
+        Hit h;
+        if(tr.trace(o,d,h))return lit.shade(o,d,h,u,v);
+        return sky.view(d,cam.px);
+    }
+    V pixel(V dir,float u,float v,float &dist,Hit h)const{
+        bool solid=h.t<9999999.f;
+        V original=dir,add(0),col;
+        if(!shifts.empty()){
+            for(auto &x:shifts)x.apply(cam.p,dir,h.t,add,cam.px);
+            if(length2(dir-original)>1.e-14f){h.t=1e7f;solid=tr.trace(cam.p,dir,h);}
+        }
+        bool bent=false;
+        for(auto &hole:wells){
+            if(!hole.sees(cam.p,dir,h.t))continue;
+            auto trace=[&](V o,V d,float x,float y){return shadeBehind(o,d,x,y);};
+            col=hole.trace(lit,bending,cam.p,dir,h.t,trace,u,v);
+            bent=true;break;
+        }
+        if(!bent)col=solid?lit.shade(cam.p,dir,h,u,v):sky.view(dir,cam.px);
+        for(auto &f:shields)f.composite(cam.p,dir,h.t,col,cam.px);
+        for(auto &p:gas)p.mixInto(cam.p,dir,h.t,col);
+        dist=h.t*dot(cam.f,original);
+        return col+add;
+    }
+    void rockfall(V center,V velocity,int count,float radius,int key,float scale=1);
+    void chips(V p,V push,V v,float age,float amount,int seed,int count=122,float pull=0);
+    void blast(V p,V normal,V vel,float age,float scale,int seed,bool large=true);
+    void seam(V a,V b,V up,V color,float w,float age,float on,int seed,int type=0);
+    void burstRing(V p,V normal,float size,float age,V color,int seed,float level=1);
+    void snap(Body b,float age,int seed,V tide,float factor=1);
+    void bubbles(V p,V extent,M axes,V impact,float age,float power,float base=.1);
+    void aperture(V p,float size,float at,float light=1);
+    void assembly();
+    void inspection();
+    void crossfire();
+    void intake();
+    void exchange();
+    void receipt();
+    void action();
+    void afterimage();
+    void evacuation(int selected=-1);
+    Pose lifter(float time,int j)const;
+    V drop(float time)const;
+    V throat(float time)const;
+    V cutmark(float time)const;
+    V running(float time,int side=1)const;
+    void intakeField(float gain=1);
+    void haul(bool hull);
+    void rubble(float scale=1);
+    void smallcraft(V pos,V dir,int side,float roll,float thrust,int number,float gain=1);
+    void crossing(int n,float weight=1);
+    void conflict(int n,float weight=1);
+    // Reference positions shared by the camera plot, the actors and effects.
+    V anchor=V(38,1,-4);
+    V cradle=V(-25,-8.7,6);
+    V mouth=V(27,-7.8f,.2f);
+    V train(float time,int j=0)const;
+    Pose carrier(float time)const;
+    Pose court(float time,int j=0)const;
+    Pose donor(float time)const;
+    void arks(float strength=0);
+    void station(float level=0);
+    void captain(float power=1);
+    void blockade(int count=4);
+    void wings(int side=0,float extent=1,int seed=737);
+    void duel(int count,float ferocity=1);
+    void streams(int count,int blue=1,int variant=0);
+    void spear(float gain=1);
+    void preface();
+    void fallingArc(float weight=1);
+    void lockArms(float weight=1);
+    void clockRaid(float age);
+    void iceShutter();
+    void leadLine();
+    void fitMotion(int i,int side,V &pos,V &dir,float &thrust,float &roll,Release b)const;
+    void drift(int n,float radius,float power=1,int seed=24);
+    void lightdrive(Body &body,float pixels);
+};
+inline void Stage::finish(){
+    lit.px=cam.px;
+    for(auto &b:cast){
+        auto &pos=b.pose.p;
+        float radius=maxi(bounds[b.h])*b.size;
+        V p=pos-cam.p;
+        float t=dot(p,cam.f),dist=length(p);
+        // Preserve near off-screen casters. A lens may show a ship that is
+        // outside the unperturbed frustum, so the acceptance cone is enlarged.
+        float ext=!wells.empty()?1.75f:1.13f;
+        float margin=radius*1.55f+.019f*dist;
+        if(dist>radius*2.65f&&
+           (t<-margin||std::abs(dot(p,cam.r))>margin+ext*t*cam.tanHalf||std::abs(dot(p,cam.u))>margin+ext*t*cam.tanHalf/cam.aspect)){
+            if(b.h>=SHARD||radius<.1f||dist>37.f)continue;
+        }
+        float screen=radius/(std::max(.001f,dist)*cam.px);
+        if(screen<.31f&&b.h!=NEEDLE&&b.h!=RAZOR)continue;
+        int lod=screen>145?2:screen>38?1:0;
+        if(b.split)lod=screen>260?1:0;
+        if(b.h==SHARD||b.h==HAIL||b.h==SLIVER)lod=screen>48?2:0;
+        if(quality<0)lod=0;
+        if(b.h<=GATE&&b.split==0)lightdrive(b,screen);
+        if(screen<1.31f&&(b.h==NEEDLE||b.h==RAZOR))continue;
+        tr.add(b,lod);
+    }
+    tr.end();
+}
+inline void Stage::lightdrive(Body &b,float pixels){
+    if(b.h==GATE||b.thr<.004f||b.light<.005f)return;
+    V d=b.pose.r[0];float power=b.thr;float heat=b.light;
+    float len=bounds[b.h].x*b.size;
+    bool red=b.h>=JUDGE&&b.h<=RAZOR;
+    bool shuttle=b.h==ARK||b.h==POD;
+    bool small=b.h==NEEDLE||b.h==RAZOR;
+    V hue=red?FLAME:shuttle?BRASS:ICE;
+    float edge=sat(dot(unit(b.pose.p-cam.p),d));
+    float flick=.92f+.069f*noise(t*11.2f+b.number*.126f);
+    auto jet=[&](float x,float y,float z,float rad,float weight){
+        V p=b.at(bounds[b.h]*V(x,y,z));float w=rad*len;
+        float power=b.thr;
+        if(b.h==SOUND&&t>278&&t<287){
+            float start=z==0?282.78f:279.24f+(z<0?.81f:0)+(y<-.08f?1.612f:0.f);
+            power=(.049f+ramp(start,start+.61f,t)*(.47f+.622f*::ramp(start,285.36f,t)));
+            w*=.87f;
+        }
+        float l=len*power*(small?.52f:.116f)*weight;
+        float h=heat*power*(.077f+.87f*sq(edge))*flick;
+        if(small)h=heat*(.45f+1.31f*edge)*flick*power;
+        spray.line(p,p-d*l,hue*h*1.63f,w,.02f,.81f);
+        spray.line(p,p-d*l*1.48f,hue*h*.186f,w*1.65f,.01f,.83f);
+        if(pixels>20.f) spray.line(p,p-d*l*.53f,mix(hue,ONE,.56f)*h*3.1f,w*.43f,.03f,.6f);
+        if(small||pixels<54.f)spray.point(p-d*w*.17f,hue*h*(small?21.f:6.f),w*.91f);
+        if(pixels>160&&weight>=.94f&&power>.38f)
+            lamp(p-d*w*.85f,hue*power*.53f,w*2.7f,false);
+    };
+    if(small){jet(-.45f,0,0,.137f,1);return;}
+    if(pixels<37){jet(-.465f,0,0,.061f,.88f);return;}
+    switch(b.h){
+    case SOUND:
+        for(float j:{-1.f,1.f})for(float s:{-1.f,1.f})jet(-.492f,-.078f+j*.126f,.308f*s,.023f,1);
+        jet(-.492f,-.075f,0,.032f,1.21f);break;
+    case ARK:
+        jet(-.508,0,0,.052f,1);
+        for(int j=0;j<8;j++)jet(-.495f,.257f*cosf(j*.25f*PI),.257f*sinf(j*.25f*PI),.025f,.47f);
+        break;
+    case POD:
+        for(float y:{-1.f,1.f})for(float z:{-1.f,1.f})jet(-.499f,y*.228f,z*.34f,.044f,.6f);break;
+    case TENDER:case PICKET:
+        jet(-.495,0,0,.043f,1);for(float j:{-1.f,1.f})jet(-.471f,0,j*.311f,.031f,.75f);break;
+    case JUDGE:case WRIT:case THORN:
+        jet(-.477f,0,0,.04f,.7f);break;
+    default:break;
+    }
+}

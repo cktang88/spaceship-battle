@@ -1,0 +1,212 @@
+#pragma once
+inline void Stage::rockfall(V o,V velocity,int count,float radius,int key,float scale){
+    Seed g(key);
+    for(int i=0;i<count;i++){
+        V n=g.vec();float h=g.u();
+        V loc=o+radius*n*V(1,.175f,1)+velocity*(.83f+.3f*g.u())*a;
+        float sz=(.08f+2.1f*h*h*h*h)*scale;
+        if(i%4==0||h>.67f){
+            V axis=g.dir();
+            ship(i%6?SHARD:HAIL,loc,rot(axis,t*(.07f+g.u()*.17f)/(.15f+sz)),0,sz);
+        }else spray.point(loc,BRASS*(1.3f*g.u()),.0032f*scale);
+    }
+}
+inline void Stage::chips(V p,V push,V v,float age,float amount,int seed,int count,float pull){
+    if(age<0||age>18)return;
+    Seed g(seed);
+    V center=p+age*v;
+    M m=orient(push);
+    for(int j=0;j<count;j++){
+        float az=g.u()*TAU,cone=g.range(.21,1.39);
+        float width=g.u(),speed=g.range(.14f,1.1f);
+        V axis=m*V(cosf(cone),sinf(cone)*cosf(az),sinf(cone)*sinf(az));
+        V impulse=axis*speed*amount*(.47f+2.65f*width*width);
+        float s=std::max(0.f,age-g.u()*.23f);
+        float drag=.78f+.22f*g.u();
+        V pt=center+impulse*(s*drag)+g.vec()*.029f*amount;
+        float fall=1;
+        if(pull>0){
+            float to=s*pull*g.range(.817f,1.318f);
+            V toHole=mouth-pt;
+            V f=unit(cross(Y,toHole));
+            pt+=toHole*sat(sq(to))+f*sinf(PI*sat(to))*.81f*amount;
+            fall=1-ramp(.79f,1.f,to);
+            impulse+=2*pull*to*toHole;
+        }
+        float px=amount*(.0009f+.0074f*sq(g.u()));
+        float out=ramp(4.8f,.34f,s);
+        float energy=out*(.16f+cube(g.u())*13.f)*fall;
+        V hue=mix(V(.89,.091,.019),V(1,.776,.441),sq(g.u())*out);
+        V vel=(v+impulse);
+        float dev=g.range(.006f,.096f);
+        V ax=g.dir();
+        if(j%6==0){
+            if(s>.032f&&fall>.01f){
+                auto &b=ship(j%12==0?SHARD:SLIVER,pt,rot(ax,s*g.range(-3,3)),0,
+                    amount*(.084f+.47f*cube(width))*fall);
+                b.temp=out;b.light=out;
+            }else g.u();
+        }
+        spray.line(pt,pt-vel*dev,hue*energy,px,.087,.91f);
+    }
+}
+inline void Stage::burstRing(V p,V normal,float size,float age,V color,int seed,float level){
+    if(age<0.f||age>8.f)return;
+    Seed g(seed);
+    M m=orient(unit(normal));
+    float alpha=level*expf(-2.1f*age);
+    if(alpha<.0002f)return;
+    for(int i=0;i<68;i++){
+        float start=g.u()*TAU,off=.26f*g.u();
+        float d=size*(age*2.78f+.038f)*(.82f+off);
+        float s=g.range(.016f,.44f);
+        spray.shell(p+m[0]*size*g.s()*.011f,normal,d,color*(alpha*g.range(.13,1.54)),size*(.0047f+off*.019f),3,start,start+s);
+    }
+}
+inline void Stage::blast(V p,V normal,V vel,float age,float scale,int seed,bool large){
+    if(age<-.17f||age>12.f)return;
+    float pop=env(age,-.12f,.148f,.04f,.35f);
+    float burst=age<0?0:expf(-1.79f*age);
+    V c=p+vel*age;
+    if(age<4.7){
+        float rad=scale*(.16f+1.23f*sqrtf(std::max(.0f,age)));
+        float e=pop*19+burst*9.4f;
+        V flame=mix(FLAME,V(1,.827,.612),pop);
+        lamp(c+normal*scale*.34f,flame*e,scale*1.843f,large);
+        flash(c,flame,scale*(.47f+.56f*pop),pop*5.35f+burst*.273f);
+        if(age>0){
+            gas.push_back({c+normal*rad*.16f,rad,age,FLAME,large?4.7f:2.9f,seed});
+            if(large){
+                Seed g(seed+14);
+                for(int j=0;j<6;j++){
+                    V dir=g.dir()+normal*.54f;
+                    V point=c+dir*rad*.54f;
+                    float w=g.range(.13,.44);
+                    gas.push_back({point,rad*w,age*1.31f,BRASS,4.18f,seed+32*j});
+                }
+            }
+        }
+        if(large)burstRing(c,normal,scale,age,BRASS,seed,.86f);
+    }
+    if(age>0)chips(p,normal,vel,age,scale,seed,large?317:61);
+}
+inline void Stage::seam(V a,V b,V up,V color,float w,float age,float on,int seed,int type){
+    if(on<=.0001f||length2(a-b)<1e-8f)return;
+    V d=b-a;M frame=orient(d,up); Seed rng(seed);
+    V n=frame[2],v=frame[1];
+    if(type==0){
+        // Thin impulse, bright at the moving focus. Only a short fraction is live.
+        float tip=lin(.0,.83,fract(age));
+        float tail=lin(.18f,1,fract(age));
+        V s=mix(a,b,tail),f=mix(a,b,tip);
+        spray.line(f,s,color*(on*15.f),w,.085f);
+        spray.line(f,s,color*(on*1.2f),w*2.76f,.085f);
+        spray.point(f,color*((1-tip)*on*3.47f),w*2.25f);
+        return;
+    }
+    int strands=type==1?6:13;
+    for(int i=0;i<strands;i++){
+        float seed1=rng.range(.1,630.f);
+        float spread=type==1?.079f:.029f;
+        float wave=rng.range(1.3f,3.5f),drift=rng.s();
+        float e=i==0?2.4f:rng.range(.054f,.55f);
+        int num=type==1?48:41;
+        V last=a;
+        for(int j=1;j<=num;j++){
+            float f=float(j)/num;
+            float envelope=sinf(f*PI)*spread*length(d);
+            float phase=f*wave*TAU+age*1.673f+seed1;
+            V delta=v*(sinf(phase)*.33f+.35f*drift)+n*(.24f*cosf(phase)+.83f*(noise(seed1+f*9+age*1.37f)-.5f));
+            if(type==2)delta+=v*(.63f*rng.s())+n*(.34f*rng.s());
+            V pt=a+d*f+delta*envelope*(i?.8f:.13f);
+            float width=w*(i?.5f:1.f);
+            float power=on*e*(.65f+.72f*noise(32*f+age*4));
+            spray.line(last,pt,color*power,width,.96f,.81f);
+            if(!i)spray.line(last,pt,color*(power*.164f),width*3.16f);
+            last=pt;
+        }
+    }
+}
+inline void Stage::snap(Body b,float age,int seed,V tide,float factor){
+    if(age<0){cast.push_back(b);return;}
+    Seed r(seed);
+    float l=bounds[b.h].x*b.size;
+    float c[]={-.421f,-.22f,-.028f,.168f,.395f};
+    float t=std::max(.0f,age);
+    for(int i=0;i<5;i++){
+        Body o=b;o.split=i+1;
+        V local=X*(l*c[i]);
+        float h=i-2.f;
+        V twist=r.dir();float m=r.range(.11,.43);
+        float e=age*factor;
+        V pull=tide*(.26f*h*sq(e)*(.53f+.4f*r.u()))+V(0,h*.002,0);
+        V vel=l*(b.pose.r*V(.027f*h, r.s()*.048f,r.s()*.059f));
+        V drift=b.pose.r*local+vel*e+pull;
+        o.pose.r=rot(twist,m*e)*b.pose.r;
+        o.pose.p+=drift-o.pose.r*local;
+        o.temp=1.09f*expf(-.16f*t);
+        o.light=expf(-t*(i==0?.27f:.75f));
+        o.thr*=i==0?1:0;
+        cast.push_back(o);
+    }
+}
+inline void Stage::bubbles(V p,V extent,M axes,V impact,float age,float power,float base){
+    V local=unit((transpose(axes)*impact)/extent);
+    shields.push_back({p,extent,axes,local,age,power,base});
+    V spot=p+axes*(local*extent);
+    float flare=env(age,-.105f,.13f,.04f,.48f);
+    if(flare>.0001f){
+        flash(spot,V(.691f,.797f,1),extent.y*.28f,power*3.1f*flare);
+        lamp(spot,ICE*flare*3.f,extent.y*.77f);
+    }
+    if(age<0||age>5.9f)return;
+    // Return flow along a curved tangent as the hole is closed.
+    Seed r(17329);
+    M basis=orient(local);
+    for(int j=0;j<256;j++){
+        float phi=r.u()*TAU;
+        V dv=basis[1]*cosf(phi)+basis[2]*sinf(phi);
+        float offset=r.u()*.55f;
+        float s=std::max(0.f,age-offset);
+        float omega=r.range(.31f,.91f);
+        float arc=omega*(.12f+2.2f*s*expf(-.71f*s))*ramp(5.37f,2.13f,s);
+        auto pos=[&](float f){return p+axes*(extent*(local*cosf(f)+dv*sinf(f)));};
+        float energy=env(age,offset,.08f,2.94f,1.7f);
+        V c=mix(ICE,MILK,r.u())*(energy*power*r.range(.27f,2.36f));
+        spray.line(pos(arc),pos(arc-.072f*r.s()),c,extent.y*.0024f,.01f);
+    }
+}
+inline void Stage::aperture(V p,float size,float at,float light){
+    if(size<.0001f)return;
+    Singularity hole{p,size,unit(V(-.336f+.048f*sinf(.36f*t),1,.16f)),light,at*2.56f};
+    wells.push_back(hole);
+    lamp(p,BRASS*light*1.73f,2.1f*size,false);
+    // Infall in thin, clumpy streams. The disk itself is ray-traced in gravity.inl.
+    Seed r(2648);
+    M b=orient(hole.axis);
+    for(int j=0;j<1176;j++){
+        float drift=r.range(.05,.34);
+        float q=fract(r.u()+drift*at);
+        float a=r.u()*TAU+1.13f*j+q*(2.61f+q*4.64f);
+        float radius=size*(1.15f+sq(1-q)*3.23f);
+        V n=b[1]*cosf(a)+b[2]*sinf(a);
+        V next=b[2]*cosf(a)-b[1]*sinf(a);
+        V c=p+n*radius+b[0]*r.s()*(.026f+.102f*q)*size;
+        float e=ramp(0,.25f,q)*ramp(1,.84f,q)*sq(r.u())*light;
+        spray.line(c,c+(next-n*.1f)*size*(.01f+r.u()*.122f),mix(FLAME,BRASS,q)*e*.77f,size*r.range(.001,.0042),.07);
+    }
+}
+inline void Stage::drift(int n,float radius,float power,int seed){
+    Seed g(seed);
+    // Fixed volume in inertial space. Leave a hole around an observation platform.
+    V o=cam.p+cam.f*(radius*.47f);
+    for(int j=0;j<n;j++){
+        V k=g.vec();
+        V p=radius*(k+V(.032,.009,0)*a);
+        float r=.000031f+.00039f*cube(g.u());
+        V q=o+p;
+        float depth=dot(q-cam.p,cam.f);
+        float v=power*sq(g.u())*(.091f+.84f*sq(noise(t*1.08f+91*j)))*ramp(.05f,.34f,depth/radius);
+        spray.point(q,mix(ICE,BRASS,g.u())*v,r*radius);
+    }
+}
