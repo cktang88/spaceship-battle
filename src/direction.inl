@@ -221,7 +221,7 @@ inline void Stage::inspection(){
         h.temp=.43f*light;
         float e=env(a,1.577f,1.074f,6.34f,2.14f);
         for(float s:{-1.f,1.f}){
-            V origin=b.at(V(s*.52f,.111f,-.385f));
+            V origin=b.at(s<0?V(-.52001,.00675,-.52904):V(.51998,.11098,-.385));
             V pos=p+V(.262f+s*.981f,.451f,.337f);
             seam(origin,pos,X,ICE,.0128f,t,e*.91f,44+int(s),1);
             flash(origin,ICE,.24f,.32f*e);
@@ -436,10 +436,11 @@ inline void Stage::crossfire(){
            m.at(V(.31f-.601f*u,.049f,.212f)),56.19f+7.21f*u,7.1f-17.11f*ease,1.066f,m.r[1],.028f);
         Body h{TENDER,m};h.clock=t;h.thr=.498f;h.temp=.42f+1.1f*ramp(.214f,3.79f,a);
         snap(h,fracture,7871,V(-.058,.057,.134),.721f);
-        V outer=m.at(V(-.256,.079,.411));
+        V outer=m.at(V(-.256,.079,.49390));
+        V feed=m.at(V(-.52001,.00675,-.52904));
         float heat=env(a,.314f,3.544f,4.236f,.566f);
         lamp(outer+Y*.133f,FLAME*(heat*3.37f),.546f,false);
-        seam(train(t)+V(.76,.37,.46),outer,X,ICE,.016f,a,.721f*heat*ramp(2.941f,2.71f,a),78,1);
+        seam(train(t)+V(.76,.37,.46),feed,X,ICE,.016f,a,.721f*heat*ramp(2.941f,2.71f,a),78,1);
         blast(outer,Y,O,fracture,.374f,156);
         blast(m.at(V(.842,.02,.307)),unit(Z-X),V(.13,.053,.063),fracture-.714f,.229f,7142,false);
         blast(m.at(V(-.82,-.113,-.05)),-Y,V(-.062,-.08,-.02),fracture-1.473f,.18f,9178,false);
@@ -517,8 +518,8 @@ inline void Stage::intake(){
         auto &escort=ship(TENDER,q,flight(2.f+27.66f*ease,8+24*u,-32-107.f*ease),.48f+ease*.761f,1,993);
         escort.temp=.826f-.57f*ease;
         Pose z=cast[0].pose;
-        V a1=z.at(V(.31,.121,.497));
-        V a2=q+V(-.161,-.12,.457);
+        V a1=z.at(V(-.52001,.00675,-.52904));
+        V a2=escort.at(V(-.161,-.24586,.30160));
         float w=1-ramp(1.51f,4.051f,a);
         seam(a1,a2,X,ICE,.012f,t,w*.63f,751,1);
         V point=z.at(V(.53,.06,.49));
