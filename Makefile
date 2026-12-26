@@ -7,7 +7,7 @@ all: $(BIN)/tare
 prep:
 	mkdir -p $(BIN) workshop/drafts workshop/meshes workshop/tests
 	bash src/bootstrap.sh
-$(BIN)/model: src/model.cpp src/noise.hpp src/core.hpp src/build.hpp src/fleet.hpp src/skin.hpp
+$(BIN)/model: src/model.cpp src/noise.hpp src/core.hpp src/build.hpp src/fleet.hpp src/skin.hpp src/gannet.inl
 	$(CXX) $(CXXFLAGS) $(CPPFLAGS) $< -o $@
 workshop/meshes/complete: $(BIN)/model
 	mkdir -p workshop/meshes

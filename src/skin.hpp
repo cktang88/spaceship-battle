@@ -147,7 +147,9 @@ inline void Build::skin(int id){
                     }
                 }else if(choice==2){
                     int count=std::min(16,3+int(sx/(.21f*e)));
-                    grille(ctr,V(sx*.84f,e*.093f,sz*.83f),orient,count,color.m);
+                    V dims(sx*.84f,e*.093f,sz*.83f);
+                    if(id==NEEDLE&&N.y>.9f&&ctr.x<-380)gannetVent(ctr,dims,orient,count,color.m);
+                    else grille(ctr,dims,orient,count,color.m);
                 }else if(choice==3||choice==4){
                     V v=ctr+U*(sx*.19f);
                     cover(v,V(sx*.38f,e*.078f,sz*.84f),pick(IRON),orient);

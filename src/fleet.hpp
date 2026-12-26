@@ -1,6 +1,7 @@
 #pragma once
 #include "build.hpp"
 #include "skin.hpp"
+#include "gannet.inl"
 inline void Build::sounding(){
     // Continuous service keel. Outboard pressure casements keep a 48 m clear trench.
     loft(O,{{-481,0,0,48,92},{-399,0,0,56,101},{-196,0,0,53,79},{88,0,0,41,69},{233,3,0,39,64},{287,7,0,27,60}},IRON);
@@ -168,7 +169,8 @@ inline void Build::support(int id){
             loft(O,{{-524,-19,355*s,8,11},{-489,-10,312*s,23,47},{-150,9,192*s,43,102},{95,6,89*s,32,67},{263,-4,43*s,18,22}},IRON);
             loft(O,{{-493,18,218*s,28,49},{-214,22,209*s,34,54},{25,19,171*s,26,36},{211,32,89*s,13,26}},BONE);
             plate(V(-245,52,213*s),277,52,12,I,BLACK,3);
-            box(V(-345,61,213*s),V(16,7,44),ORANGE);
+            if(rich)block(V(-345,61,213*s),V(16,7,44),ORANGE);
+            else box(V(-345,61,213*s),V(16,7,44),ORANGE);
             engine(V(-504,13,219*s),31,BLUE,I,12);
             block(V(84,-49,87*s),V(399,18,33),IRON);
             box(V(245,-43,104*s),V(38,6,5),COLD);
@@ -758,20 +760,7 @@ inline void Build::fittings(int id){
                 box(V(x+21*k-21,51,182*s),V(4,9,8),k?INK:ORANGE);
         }
     }
-    if(id==NEEDLE)for(float s:{-1.f,1.f}){
-        // Two independent drives. An exposed ceramic fuel line runs along
-        // the outboard face and turns down through the wing root.
-        pipe({V(-457,27,253*s),V(-399,55,266*s),V(-221,55,267*s),
-            V(-174,29,242*s)},4.2f,STEEL,8);
-        for(int i=0;i<4;i++){
-            V c(-384+49*i,48,263*s);
-            cover(c,V(11,26,20),i==2?ORANGE:IRON,I);
-        }
-        V p(-262,24,267*s);
-        box(p,V(152,12,7),INK);
-        for(int k=0;k<5;k++)
-            box(p+V(-55+27*k,0,3.7f*s),V(18,4,3),k==0?QUIET:GLASS);
-    }
+    if(id==NEEDLE)gannetFittings();
     if(id==POD)for(float s:{-1.f,1.f}){
         M side(s*Z,Y,-X*s);
         // Split thermal shutters protect the two bar repeaters. The strips
