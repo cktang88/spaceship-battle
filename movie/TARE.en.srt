@@ -19,7 +19,7 @@ The debris front arrives in six minutes.
 4
 00:00:24,958 --> 00:00:33,417
 PORT AUDIT • CIVIL ICE
-Sen declared 48,000,000 t
+Sen’s inventory 48,000,000 t
 In the berth 0 t
 
 5
@@ -98,10 +98,10 @@ LOW FLIGHT
 Cut the steering lines.
 
 18
-00:03:19,875 --> 00:03:24,833
+00:03:19,333 --> 00:03:24,833
 QUARANTINE FLEET
-Both steering lines severed.
-The intake is within their reach.
+Both steering lines cut.
+They can reach the intake.
 
 19
 00:03:42,167 --> 00:03:47,833
@@ -127,8 +127,8 @@ DEBRIS FRONT • UNDER TWO MINUTES
 23
 00:04:41,792 --> 00:04:48,458
 SOUNDING • PILOT EBB
-Get every mind off this ship.
-Leave the approach running.
+I can give them the ship.
+Every mind leaves on a lighter.
 
 24
 00:04:57,292 --> 00:05:02,750
@@ -139,8 +139,8 @@ Empty weight 48,000,000 t
 25
 00:05:12,083 --> 00:05:17,167
 QUARANTINE FLEET
-Cut the keel before it registers.
-Forty-nine tonnes will do.
+Cut away 49 tonnes.
+The scale will reject it.
 
 26
 00:05:33,750 --> 00:05:40,375
@@ -167,7 +167,7 @@ Both signed by Iria Sen.
 30
 00:06:07,875 --> 00:06:12,417
 RÁN • SOUTH ARC
-One beacon still transmitting.
+One lighter’s beacon is still on.
 
 31
 00:06:16,542 --> 00:06:23,458
