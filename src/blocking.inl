@@ -378,7 +378,7 @@ inline void Stage::fitMotion(int n,int side,V &loc,V &aim,float &thrust,float &r
     aim=unit((p1-p0)*sq(1-u)+(p2-p1)*2.f*u*(1-u)+(center-p2)*sq(u));
     float f=ramp(.48f,1.f,s);
     loc+=drift*f*((.317f+.834f*phi)*f);
-    roll=parent.r[1].z+.046f*b.coast+up*(.87f+.274f*phi)*u+f*sinf(t*1.2f+n)-lead(age);
+    roll=parent.r[1].z+.046f*b.coast+up*(.87f+.274f*phi)*u+f*float(std::sin(double(t)*1.2+double(n)))-lead(age);
     if(age2<.53f){
         // Continue the incoming angular velocity through the first instant
         // of independent flight, then transfer to the crossing attitude.
