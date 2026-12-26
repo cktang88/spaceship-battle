@@ -1,0 +1,66 @@
+key|name|earliest|years|needs|kind|evidence|qualification
+station|Station and visiting craft|2026|0||reference|C01 C02|Treat 110 kW as an allowance shared with visiting craft. The original eight ISS arrays delivered 75–90 kW.
+collar|Common service collar|2030|4|station|engineering|C41 C42|Take power, fluid and data across the same repeatedly cycled joint. Mating a bolt pattern alone fails.
+test|Independent acceptance lab|2040|10|collar|institution|C34 C61|Break a shared service and check whether the verifier also depends on it. Keep an independent stop.
+planner|General yard planner|2040|10|collar|invention|C43 C60 C61|Let an unsupervised maintenance planner detect when it has left the tested envelope. This is the assumed AGI event.
+sprint|Machine design race|2050|10|planner test|invention|C19 C46 C61|Compress design search to months. Keep serial joining, inspection and fatigue trials.
+narrow|Specialist toolchain|2080|40|test|engineering|C43 C46 C47|Use constrained factory cells and slower remote approvals if the general planner never qualifies.
+autonomy|Certified local dispatch|2060|10|sprint/narrow|engineering|C43 C60 C61|Delegate bounded service actions with delayed reports. A signed early order still controls the objective.
+depot|Exportable propellant|2060|20|test|engineering|C30 C59|Close the water recovery, storage and transfer ledger after chill-down losses. Credit only net delivered feed.
+ice|Water as local shielding|2060|0|depot|engineering|C10 C11 C30|Map both the full vault and the depleted vault. Leave permanent barriers at occupied cells.
+fast|Industrial breakthrough in one decade|2050|10|planner test|variant|C19 C46 C61|Grant the yard industrial superintelligence within ten years of its first general planner. Parallelize candidate selection. Keep depot construction, quality assurance and factory acceptance dates.
+ore|Machine industrial takeoff|2070|20|sprint|invention|C19 C46 C59|Assume superhuman industrial planning and a real increase in accepted feedstock per year. This is the ASI event.
+batch|Slow modular industry|2110|30|narrow depot|engineering|C19 C48 C59|Several less capable yards produce standard modules with longer transport and proof queues.
+yards|Production at fleet scale|2080|10|ore/batch/fast depot|engineering|C19 C46 C49|Demonstrate a repeatable supply of tested parts across remote yards. Assume shared ore transport, cooling and acceptance capacity first fit the 2080 cycle.
+packet|Uncrewed survey flight|2080|10|autonomy depot|invention|C89 C90|Survive a 0.06 c cruise. A flyby alone delivers no stationary receiver. Braking needs its own demonstration.
+fusion|Net fusion electric output|2090|10|yards|invention|C27 C28 C29|Supply a loaded bus after conversion, auxiliary and fueling demands. Target gain does not pass this test.
+fission|Distributed reactor yards|2120|40|depot test|engineering|C27 C93|Assume independent non-fusion sites can pool sufficient power. This slower route supplies a yard, not an equivalent ship plant.
+laboratory|Powered ring laboratory|2090|0|fusion/fission|engineering|C27 C28 C84|Show the instrument can be powered continuously. No impulse, transport or negative stress follows from that fact.
+stress|Exotic stress source|2100|10|laboratory|invention|C77 C78 C79|Postulate controllable stress-energy outside established materials. Ordinary tensile strength cannot open a shortcut.
+pair|Paired laboratory exchange|2110|10|stress test|invention|C67 C77 C79|Close both scales, energy, timing and impulse on one gram. Keep independent records of null trials.
+project|Receiver from a pulse|2120|10|pair|invention|C21 C77 C80 C89|Let an empty endpoint form without a delivered receiver. Failing this test leaves a paired bench or a braked probe.
+metabolic|Short cold transfer|2120|20|autonomy|invention|C50 C52 C53 C55|Verify a temporary reduction in patient demand with independent circulation. No perpetual suspension is assumed.
+seed|Qualified port seed|2130|10|project yards autonomy|invention|C19 C43 C74|Launch enough fabricators and materials to bootstrap a receiving yard. A return optical signal still takes years.
+pressure|Occupied service|2140|10|seed metabolic|invention|C50 C52 C53 C55|Maintain pressure, circulation and timing through a gradient and after reconnection. Freight alone authorizes no passengers.
+fabric|Low-mass port membrane|2150|10|pressure|invention|C16 C18 C40|Restore a deployed membrane after thermal cycling. Its strength and shape must survive joining and repair.
+ceramic|Buried services|2160|10|yards|engineering|C03 C04 C16 C17|Route routine inspection under the face. Keep working gaps only where exposure has a demonstrated function.
+sacrificial|Replaceable field lenses|2160|0|pair ceramic|invention|C32 C38 C77|Limit overload to a sealed, replaceable lens. Account for all of the residue at the next weighing.
+pump|Segmented recovery lines|2160|20|yards|engineering|C35 C36 C53|Stop flow and isolate the ruptured branch without closing both redundant routes at their last shared valve.
+sight|Independent baselines|2170|20|autonomy test|engineering|C65 C66 C67 C71|Certify clock transfer, flexure and optics against an external reference. Abort on obstructed sightlines.
+shop|Qualified repair cell|2170|20|yards|engineering|C46 C47 C48|Prove joining and acceptance on noncritical replacements before trusting the printer with structural parts.
+pulse|Segmented energy stores|2170|20|yards test|invention|C31 C32 C34 C38|Qualify peak current, total stored energy and safe disposal separately. A bus rating carries no lifetime guarantee.
+patch|Resealable field coverage|2170|10|sacrificial pump|invention|C08 C35 C38|Use another sector to cover a gap. Record the heat still in flight. Closing a hole in a field repairs no metal.
+film|Matched coating|2170|10|ceramic|engineering|C04 C06 C82 C91 C92|Reduce thermal mismatch on stationary supports. Demonstrate actual adhesion with gradients and damage before use.
+lift|Individually carried loads|2180|10|pair sight pulse|invention|C25 C66 C68|Prescribe an individually addressable, approximately uniform acceleration rather than changing only the body’s contact point.
+swarm|Synchronized moving feed|2180|0|lift autonomy|invention|C25 C26 C43 C44|Accelerate vehicles on staggered trajectories inside the hull before the first exit. Check every feed after a power loss.
+horizon|Remote horizon handle|2190|10|lift pair|invention|C75 C76 C79|Couple to a distant natural horizon through port infrastructure. Reject the same shadow made by a local stellar mass.
+spine|Regenerative backbone|2200|20|pulse pump|engineering|C31 C33 C37 C84|Route ordered braking work into a separate store before it thermalizes. No credit for recovering heat already at sink temperature.
+reaction|Momentum transfer to Edda|2200|20|lift|invention|C20 C25 C68 C80|Let a prepared anchor and field carry opposite force and torque. The planet is a reaction partner, not a free energy source.
+witness|Recoverable machine witness|2210|20|autonomy sight|institution|C58 C63 C64 C74|Separate an archive from its ship and have another party actually read it. A second copy on the same wreck fails.
+shear|Paired gradient bearings|2220|30|lift sight|invention|C25 C67 C71|Constrain actuation by the relative orientations of two trusted moving references. Stop on loss of the common observation.
+highT|Hot radiator circuit|2180|20|pump ceramic|engineering|C02 C12 C13 C83 C93|Qualify the hot bank, its attachments and a distinct return for cold devices. A hot bank cannot passively accept colder heat.
+loan|Coverage between hulls|2230|30|spine patch|invention|C35 C36 C38 C94|Route work and waste to a donor with measurable headroom. An open return can absorb heat only until the local limit.
+manifest|Indivisible passage|2240|20|pressure witness|institution|C64 C67 C74|Make three districts a single registered movement. Without that rule test smaller, earlier passages separately.
+steering|Distributed steering|2240|20|reaction spine sight|invention|C17 C25 C39|Qualify independent push and pull near both shoulders while preserving access to the launch channels.
+mobile|Mobile parts certification|2250|20|shop spine|engineering|C19 C47 C48 C49|Return tested parts to the line during a campaign. Credit no brand-new structural piece during a seconds-long incident.
+ran|Rán and Sirius inhabited|2224|0|pressure|settlement|C74 C80|Require both inhabited endpoints in the transport rerun. The model sign-off date is set by their actual opening years.
+district|Independent dispatch office|2250|10|manifest ran|institution|C61 C64 C74|Assume an independent rescue registry is available to organize a district. A second office also needs an inhabited Rán.
+accord|Protected civil reserve|2260|10|district|institution|C34 C61 C64|Require a civil balance and an independent receipt. The single-signature distress exception permits the emergency draw.
+clock|Disposable clock witness|2270|20|sight mobile|engineering|C65 C67 C80|Allow an expendable reference only after checking two-way calibration. Its clock cannot restore a lost line of sight.
+districts|Standard pressure districts|2280|20|accord fabric metabolic|institution|C41 C42 C50 C53|Prove separation with all services attached and after release at the certified sixteen-million-tonne mass.
+fatigue|Long-cycle coupon|2280|30|film shop|engineering|C03 C04 C06 C91 C92|Accept a continuous optical topcoat on quiet surfaces after cycle tests. Keep a real break at excessive joint travel.
+thin|Short-cycle facing|2220|20|film shop|variant|C03 C06 C08 C92|Allow the same bond and optics to be proven 60 years earlier. Real joints remain free and damaged structure still requires testing.
+seal|Continuous fairing|2170|0|fatigue/thin|engineering|C04 C06 C91 C92|Either accepted fatigue program permits the quiet facing. Earlier qualification does not remove real joints or certify the underlying structure.
+migrate|Moving field patches|2290|20|loan clock|invention|C08 C35 C36|Move field coverage without losing heat, mass or authority records. A repaired optical finish alone does not provide cover.
+watch|Unoccupied combat stations|2290|20|clock witness autonomy|institution|C43 C60 C61 C63|Leave countermand and civil context onboard. Emergency respiration remains available only in protected wards.
+fare|Carrier as structural fare|2300|10|districts watch steering swarm|institution|C17 C44 C45 C64|Release every occupied vehicle and present a single 48 Mt dry body. Trim and occupancy are independent conditions.
+dual|Advance dual control|2270|10|accord|variant|C34 C61 C64|Withdraw the one-signature distress exception and require both parties before release. Assume the independent custodian refuses. A genuinely stranded ship now has to wait.
+parallel|Independent emergency return|2280|20|loan sight mobile|variant|C35 C36 C49 C53|Certify a local warning circuit and a disjoint 25 GW outlet. It opens immediately at the last strike, downstream from the broken common junction.
+dense|Twentyfold beam current|2190|20|yards test|variant|C20 C23 C24|Raise transmitted mass per grid area by 20 at fixed exhaust speed and efficiency. Qualify erosion and neutralization separately.
+rapid|Twentyfold exhaust speed|2190|20|yards test|variant|C20 C23 C24|Raise speed per particle by 20. At unchanged particle flux this requires 400 times the directed power density.
+vault|High-density pulse stores|2250|40|pulse spine|variant|C31 C32 C34|Multiply the pulse reservoir and switch ratings each by 20 without increasing their mass. The charger is separate.
+charger|External fast charge|2270|20|vault|variant|C31 C33 C84|Let the dock deliver 2 TW at 99.9 percent onboard charging efficiency. This is an additional infrastructure investment.
+plasma|Distributed plasma jets|2290|20|vault spine|variant|C20 C21 C23 C26|Imagine four independent reaction jets at the measured shoulder lever arms with instant feed, new tanks, clear sectors and 99 percent conversion.
+spread|Wider shoulder mounts|2300|10|plasma|variant|C16 C17 C26 C39|Give each alternate jet 2.5 times the active shoulder area at 5 MPa. This demands a new external hull and inertia test.
+volume|Volume traction|2260|20|steering|variant|C17 C25 C68|Apply 99 percent of centre acceleration equally to the mass itself in a registered field. The remaining one percent still enters through local attachments.
+loss|Loss at the interface|2300|10|steering|variant|C34 C35 C84|Raise each one-way loss from 0.35 to 0.45 percent. Keep the same motion, area, cooling and braking recovery.
