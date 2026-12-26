@@ -108,9 +108,16 @@ struct Lighting{
                 // The machine coasts with a nearly dark channel. The field
                 // itself is invisible. Its load does not imply visible flux.
                 float strip=std::abs(local.y+.00036f);
-                gain*=(.08f+.92f*ramp(.033f,.47f,obj.thr))*
-                      (.09f+.91f*ramp(.00085f,.00059f,strip));
-                return V(71.f,94.f,117.f)*gain;
+                // The 7 mm return is optically bright even in coast.
+                // A low pilot current keeps the optical reference alive.
+                // Increase the resolved tooth signal without making the
+                // entire mouth a luminous surface.
+                float running=ramp(.033f,.47f,obj.thr);
+                float normal=(.08f+.92f*running)*obj.thr;
+                float pilot=.036f*ramp(0,.033f,obj.thr)*(1-running);
+                float phaseGain=gain/std::max(1.e-5f,obj.thr);
+                float shape=.09f+.91f*ramp(.00085f,.00059f,strip);
+                return V(71.f,94.f,117.f)*(normal+pilot)*phaseGain*shape;
             }
         }
         if(obj.h==WRIT&&local.x<-.76f&&(m==AMBER||m==EMBER)){
@@ -177,6 +184,12 @@ struct Lighting{
             // Cooled SiC and carbon faces, protected by a low-gloss overcoat.
             // The polished drive edges do not reflect as bare chrome.
             if(m==BLUE){base=V(.034f,.046f,.058f);rough=.351f;metal=0;}
+            if(local.x<-.016f&&local.x>-.0189f&&std::abs(local.y+.00036f)<.00125f&&
+               std::abs(local.z)<.0072f&&(m==STEEL||m==IRON||m==GRILLE||m==INK)){
+                // Refractory erosion lands expose the tougher bond coat
+                // where the channel narrows. Conserve the dark backing.
+                base*=V(1.12f,1.2f,1.31f);rough=.342f;
+            }
             if(m==STEEL||m==IRON||m==INK||m==BLACK){
                 float t=1000.f*local.x;
                 float aft=ramp(-12.f,-18.f,t);
@@ -205,6 +218,9 @@ struct Lighting{
         if(m<COLD&&m!=GLASS&&m!=STONE&&m!=FROST&&m!=SEAM){
             if(obj.h<=RAZOR || obj.h==LIP || obj.h==EYE || obj.h==PACK){
                 topcoat(local,dx,-dot(ng,d),it,obj,m,base,n,rough);
+                if(obj.h==NEEDLE&&dx<.00022f&&FoldOptics::skin(m)){
+                    it.geo->folds.apply(hit.prim,hit.bary,it.pose.r,dx,n,rough);
+                }
             }else{
                 // The stationary frame is assembled in orbit. Its exposed
                 // replaceable tiles are distinct from mobile vehicle skins.

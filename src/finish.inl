@@ -83,6 +83,26 @@ inline void topcoat(V local,float pixel,float cosine,const Instance &it,const Bo
             deriv+=lay.slope*V(.00021f,.00111f,.00113f)*scan;
         }
     }
+    if(obj.h==NEEDLE&&footprint<.29f&&!working){
+        // A sealed skin with a shallow, satin lapping pass. Material
+        // transport follows the long axis. On-board patch repairs bond
+        // flush to it. Their heat-affected band has a broader lobe and
+        // fractionally less neutral reflectance. No panel grid or seams.
+        float k=ramp(.29f,.041f,footprint);
+        V s=V(p.x+.16f*p.z,p.y-.53f*p.z,p.z+.013f*p.x);
+        FilmField lap(s*V(.44f,1.81f,2.16f)+org);
+        FilmField back(xform*(p*V(1.74f,3.42f,3.96f)+V(.084f,.132f,.113f)*lap.value)+org);
+        FilmField fine(s*V(6.31f,15.17f,17.61f)+org);
+        float grain=ramp(.083f,.017f,footprint);
+        float ribbon=lap.value+.36f*back.value;
+        float heal=ramp(.251f,.345f,ribbon);
+        float edge=ramp(.085f,.018f,std::abs(ribbon-.327f));
+        float mottled=.83f*lap.value+.97f*back.value+grain*1.36f*fine.value;
+        band+=k*mottled;
+        base*=ONE+k*(heal*V(.076f,.044f,.013f)-edge*V(.044f,.038f,.025f));
+        rough+=k*(.126f*mottled+.053f*heal-.031f*edge);
+        deriv+=k*(back.slope*V(.0016f,.0033f,.0037f)+grain*fine.slope*.0062f);
+    }
     base*=1.f+variation*band;
     base*=ONE+V(.015f,-.003f,-.026f)*mixRatio;
     rough=std::clamp(rough+(working?.111f:.068f)*band,.22f,.89f);
