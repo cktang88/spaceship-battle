@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1016">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>TARE • Camera blocking</title>
+<style>$STYLE</style>
+</head>
+<body>
+<svg width="0" height="0" class="bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-mark" viewBox="0 0 40 40"><ellipse cx="20" cy="20" rx="12" ry="17" transform="rotate(29 20 20)"/><path d="M14 32q9 3 17-10Q38 7 26 5M2 26l36-12M12 28l16-16"/><circle cx="20" cy="20" r="3" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-index" viewBox="0 0 24 24"><path d="M3 4h7v6H3zm11 0h7v6h-7zM3 14h7v6H3zm11 0h7v6h-7z"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9.5a3 3 0 1 1 4 2.83c-1 .34-1 .62-1 1.7M12 17v-.25"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></symbol>
+<symbol id="i-orbit" viewBox="0 0 24 24"><ellipse rx="11" ry="4.5" cx="12" cy="12" transform="rotate(-27 12 12)"/><circle cx="12" cy="12" r="6.5"/></symbol>
+<symbol id="i-plan" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 12h16M12 4v16"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></symbol>
+<symbol id="i-lens" viewBox="0 0 24 24"><path d="M2 6h13v12H2zm14 4 6-3v10l-6-3z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="i-fleet" viewBox="0 0 24 24"><path d="M3 12 8 9v6zm9-6 8-4v8zm0 12 8-4v8z"/></symbol>
+<symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1.7"/></symbol>
+<symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 6h9m4 0h5M3 12h3m4 0h11M3 18h11m4 0h3"/><circle cx="14" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-cue" viewBox="0 0 24 24"><path d="M3 5v14m4-7 6-6 6 6-6 6z"/></symbol>
+<symbol id="i-first" viewBox="0 0 24 24"><path d="M3.5 5v14"/><path d="M5 12l7-6v12zm8 0 7-6v12z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 5v14M18 5 8 12l10 7z"/></symbol>
+<symbol id="i-frame" viewBox="0 0 24 24"><path d="M6 12h13m-8-5-5 5 5 5M4 5v14"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.5 21 12 6 20.5z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="M4 11V8a2 2 0 0 1 2-2h13m-4-4 4 4-4 4M20 13v3a2 2 0 0 1-2 2H5m4 4-4-4 4-4"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5 21 21"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M5 19 19 5M5 12v7h7m0-14h7v7"/></symbol>
+</svg>
+<header id="mast">
+    <div class="brand"><svg><use href="#i-mark"/></svg><h1>TARE</h1><h2>Camera blocking</h2></div>
+    <nav>
+        <button id="index"><svg><use href="#i-index"/></svg>Shots <span>51</span></button>
+        <button id="help" title="Controls and field key (?)" aria-label="Controls and field key"><svg><use href="#i-help"/></svg><span>Guide</span></button>
+        <button id="full" title="Fullscreen" aria-label="Fullscreen"><svg><use href="#i-expand"/></svg></button>
+    </nav>
+</header>
+<main id="block" aria-label="Director’s 3D view">
+    <div id="stage">
+        <canvas id="plot" tabindex="0" aria-label="3D blocking map. Drag to orbit, shift and drag to pan, scroll to zoom. Keyboard controls in Guide."></canvas>
+        <div id="black" hidden><strong>TARE</strong><span>End title &nbsp; / &nbsp; hold to black</span></div>
+        <output id="readout" hidden></output>
+    </div>
+    <div class="tools">
+        <div class="tabs" role="group" aria-label="Main view">
+            <button id="orbit" aria-pressed="true" title="Orbit (O)"><svg><use href="#i-orbit"/></svg>Orbit</button>
+            <button id="plan" aria-pressed="false" title="Top view (T)"><svg><use href="#i-plan"/></svg>Top</button>
+            <button id="lens" aria-pressed="false" title="Through the lens (L)"><svg><use href="#i-lens"/></svg>Lens</button>
+        </div>
+        <div id="mapTools">
+            <button id="field" aria-pressed="false" title="Fit the full field (F)">Field</button>
+            <button id="home" title="Reset view (R)" aria-label="Reset view"><svg><use href="#i-dot"/></svg></button>
+            <button id="options" aria-expanded="false" aria-controls="layers" title="Layers" aria-label="Layers"><svg><use href="#i-tune"/></svg></button>
+        </div>
+        <div class="tabs" id="lensTools" role="group" aria-label="Viewfinder shading" hidden>
+            <button id="lit" aria-pressed="true" title="Staged light (K)"><svg><use href="#i-sun"/></svg>Lit</button>
+            <button id="fleet" aria-pressed="false" title="Fleet colours (K)"><svg><use href="#i-fleet"/></svg>Fleet</button>
+        </div>
+        <div id="layers" hidden>
+            <h3>Map layers</h3>
+            <label><input type="checkbox" id="showCamera" checked>Camera &amp; frame</label>
+            <label><input type="checkbox" id="showRoutes" checked>Paths &amp; links</label>
+            <label><input type="checkbox" id="showTags" checked>Labels</label>
+            <label><input type="checkbox" id="showGrid" checked>Reference plane</label>
+            <button id="trackSubject" title="Follow the main subject (D)">Follow subject</button>
+        </div>
+    </div>
+    <section id="trackInfo" aria-label="Selected contact" hidden>
+        <div><i></i><strong id="trackName"></strong>
+            <button id="release" aria-label="Release contact" title="Release contact (D)"><svg><use href="#i-close"/></svg></button>
+        </div>
+        <div id="readings"><span>Range</span><b id="trackRange"></b><span>Speed</span><b id="trackSpeed"></b></div>
+        <p id="trackDrift"></p>
+    </section>
+    <div id="zooms">
+        <button id="zin" title="Zoom in (+)" aria-label="Zoom in"><svg><use href="#i-plus"/></svg></button>
+        <button id="zout" title="Zoom out (−)" aria-label="Zoom out"><svg><use href="#i-minus"/></svg></button>
+    </div>
+    <footer id="key">
+        <span class="ally">Rán</span><span class="opp">Compact</span><span class="civil">Civil</span><span class="rig">Camera</span>
+        <button id="keyHelp" title="Map key and controls" aria-label="Map key and controls">?</button>
+    </footer>
+    <output id="coords"></output>
+</main>
+<aside id="rail" aria-label="Shot information">
+    <section class="heading">
+        <div class="chapter"><strong id="slate"></strong><span id="chapter"></span><span id="duration"></span></div>
+        <h2 id="name"></h2>
+    </section>
+    <section id="finder">
+        <div class="eyebrow"><h3 id="smallTitle">Viewfinder</h3><span id="gate">2.39 ∶ 1</span>
+            <button id="lightSwitch" aria-label="Staged light in viewfinder" aria-pressed="true"><svg><use href="#i-sun"/></svg><span>Lit</span></button>
+        </div>
+        <button id="swap" title="Swap viewfinder and map (L)" aria-label="Swap viewfinder and map">
+            <canvas id="inset"></canvas>
+            <svg><use href="#i-swap"/></svg>
+        </button>
+    </section>
+    <section id="camera">
+        <p id="move"></p>
+        <dl class="values">
+            <div title="Equivalent focal length on a 36 mm wide gate"><dt>Lens</dt><dd id="mm"></dd></div>
+            <div title="Horizontal field of view"><dt>H. FOV</dt><dd id="fov"></dd></div>
+            <div title="Camera roll relative to the shot’s reference up vector"><dt>Roll</dt><dd id="roll"></dd></div>
+            <div title="Total camera path length in this shot"><dt>Move</dt><dd id="travel"></dd></div>
+        </dl>
+    </section>
+    <section id="drama">
+        <div class="eyebrow"><h3 id="subject"></h3><span id="eventTime"></span></div>
+        <p id="note"></p>
+        <button id="cue" title="Jump to the cue in this shot (C)"><svg><use href="#i-cue"/></svg><span></span><svg><use href="#i-arrow"/></svg></button>
+    </section>
+</aside>
+<div id="deck" role="region" aria-label="Edit and transport">
+    <section class="row">
+        <div id="buttons">
+            <button id="begin" title="From prologue (Home)" aria-label="From prologue"><svg><use href="#i-first"/></svg><span>P1</span></button>
+            <button id="prev" title="Previous shot (Shift + Left)" aria-label="Previous shot"><svg><use href="#i-prev"/></svg></button>
+            <button id="back" title="Previous frame (Left)" aria-label="Previous frame"><svg><use href="#i-frame"/></svg></button>
+            <button id="play" title="Play (Space)" aria-label="Play"><svg><use href="#i-play"/></svg></button>
+            <button id="nextFrame" title="Next frame (Right)" aria-label="Next frame"><svg class="flip"><use href="#i-frame"/></svg></button>
+            <button id="next" title="Next shot (Shift + Right)" aria-label="Next shot"><svg class="flip"><use href="#i-prev"/></svg></button>
+        </div>
+        <output id="time" title="Screen time in minutes, seconds and frames at 24 fps"><b id="tc">00:00:00</b> <span>/ 06:24:00</span><small id="tinyClock"></small></output>
+        <div id="within">
+            <label id="inside" for="shotRange"></label>
+            <button id="backSmall" title="Previous frame" aria-label="Previous frame"><svg><use href="#i-frame"/></svg></button>
+            <div id="closeRange"><i id="mark"></i><input id="shotRange" aria-label="Frame in current shot" type="range" min="0" max="191" value="0"></div>
+            <button id="forwardSmall" title="Next frame" aria-label="Next frame"><svg class="flip"><use href="#i-frame"/></svg></button>
+            <output id="local">00:00</output>
+        </div>
+        <div id="tweaks">
+            <button id="loop" title="Loop this shot (I)" aria-label="Loop this shot" aria-pressed="false"><svg><use href="#i-loop"/></svg></button>
+            <select id="rate" aria-label="Playback speed">
+                <option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option>
+            </select>
+        </div>
+        <div id="place"><span id="system"></span><output id="clock"></output></div>
+    </section>
+    <div id="timeline">
+        <div id="chapters"></div>
+        <div id="takes"></div>
+        <input id="cut" type="range" aria-label="Frame in entire film" min="0" max="9215" value="0">
+        <div id="head"></div>
+        <output id="hover" hidden></output>
+    </div>
+</div>
+<dialog id="library" aria-labelledby="libTitle">
+    <header><h2 id="libTitle">Shot index</h2>
+        <label class="search"><svg><use href="#i-search"/></svg><input id="query" type="search" autocomplete="off" spellcheck="false" placeholder="Search shots, ships, actions…" aria-label="Search shots, ships and actions"></label>
+        <button id="closeList" aria-label="Close shot index" title="Close"><svg><use href="#i-close"/></svg></button></header>
+    <div id="cards"></div>
+    <footer><span id="found"></span><span id="study"></span></footer>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+    <header><h2 id="guideTitle">How to read the blocking</h2><button id="closeGuide" aria-label="Close guide" title="Close"><svg><use href="#i-close"/></svg></button></header>
+    <article>
+        <p>The cut runs for 6 minutes 24 seconds at 24 frames per second. It opens here on shot 22 for the two flight paths. Use the first transport button to return to the prologue.</p>
+        <h3>Three views</h3>
+        <p><b>Orbit</b> looks across the plane. Drag to rotate, scroll to zoom and Shift-drag to move. On touchscreens, pinch or move two fingers. <b>Top</b> looks down from +Y, with the convoy heading right. <b>Lens</b> swaps the map with the actual camera for this frame.</p>
+        <p><b>Field</b> pulls back from the subject to fit the camera path and fixed landmarks. The distant gate is omitted from close maps so it cannot hide the action. The crosshair resets a shot. Click a ship to centre it. A cut restores the next shot’s framing. The slider beside the transport controls moves within one take. The strip below scrubs the entire film.</p>
+        <h3>Viewfinder light</h3>
+        <p><b>Lit</b> previews the star, Edda and its rings, nearby flashes, drive ignition and radiator heat. <b>Fleet</b> shows the same composition in the map colours. Press K to switch without moving the camera. In the expanded view, the star angle is measured from the optical axis. Zero means looking into the light. EXP shows the exposure multiplier.</p>
+        <h3>Follow a contact</h3>
+        <p>Select a label or centre mark, or press D for this shot’s subject. Range is measured from the lens. Speed uses the local clock. Left and right measure the percentage of the frame width travelled per second of playback. Up and down use the frame height. A diamond marks the projected centre, even when another hull hides it. A short arrow shows screen direction. Press D again to release.</p>
+        <h3>Map key</h3>
+        <div class="legend"><span class="ally">Rán Assembly</span><span class="opp">Solar Compact</span><span class="civil">Districts &amp; lighters</span><span class="rig">Camera &amp; frame</span><span class="well">Gravity field</span><span class="props">Station &amp; props</span></div>
+        <p>The mint pyramid shows the horizontal field of view and roll. Its far rectangle is drawn at a convenient distance for each scene. The dotted optical axis points to its centre. Lens values assume a 36 mm wide gate. Move is the length of the full camera track.</p>
+        <p>Solid flight paths show the past, dashes the remainder. The short solid links connect tow eyes, projectors, shield donors and loaded hulls. Small dots mark sampled drones. The two long curves in Crossfire are the centres of the decoy and attack flights. Fine drops to the local grid show height. Hollow crosses mark fixed positions, even in close shots where the landmark itself is off set.</p>
+        <h3>Space and time</h3>
+        <p>Each shot uses the film’s frame-centre camera. +X is the direction of passage, +Y the local normal. P2 is centred on the shepherd. Shot 46 uses the Sirius receiver. The station clock starts at the reserve inspection. Shot 16 plays a 64 fps capture at 24 fps.</p>
+        <p>This staging model uses reduced film meshes and interpolates sampled motion. Small craft and screens are representative selections. Shields and gravity wells are schematic. Lighting is approximate. The film adds cast shadows, reflections, finer weapon effects and debris.</p>
+        <h3>Keyboard</h3>
+        <dl class="keys">
+            <dt>Space</dt><dd>Play or pause</dd>
+            <dt>← &nbsp; →</dt><dd>Step one frame</dd>
+            <dt>Shift + ← &nbsp; →</dt><dd>Previous or next shot</dd>
+            <dt>Home &nbsp; End</dt><dd>First or last frame</dd>
+            <dt>O &nbsp; T &nbsp; L</dt><dd>Orbit, top or lens view</dd>
+            <dt>K</dt><dd>Staged light or fleet colours</dd>
+            <dt>D</dt><dd>Follow subject or release contact</dd>
+            <dt>F &nbsp; R &nbsp; + &nbsp; −</dt><dd>Field, reset, zoom</dd>
+            <dt>C &nbsp; I</dt><dd>Jump to cue, loop shot</dd>
+            <dt>G &nbsp; ? &nbsp; Esc</dt><dd>Shot index, guide, close</dd>
+        </dl>
+        <details><summary>Offline software &amp; type licences</summary><pre id="legal"></pre></details>
+    </article>
+</dialog>
+<noscript>Open this file in a browser with JavaScript enabled to use the 3D blocking.</noscript>
+<script type="application/json" id="archive">$DATA</script>
+<script>$CODE</script>
+</body>
+</html>
