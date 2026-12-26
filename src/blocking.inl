@@ -37,8 +37,16 @@ inline Pose Stage::court(float time,int j)const{
     return {p,r};
 }
 inline Pose Stage::donor(float time)const{
-    return {train(time)+V(1.76+.43*sinf(.05*time),1.34+.37*cosf(.072f*time),2.47+.38*sinf(.085f*time)),
+    float dt=std::max(0.f,time-weir::release);
+    time=std::min(time,weir::release);
+    Pose p{train(time)+V(1.76+.43*sinf(.05*time),1.34+.37*cosf(.072f*time),2.47+.38*sinf(.085f*time)),
         flight(-3+3.8f*sinf(.037f*time),-6+2.21f*sin(.043f*time),-14.f+8.f*cosf(.027f*time))};
+    if(dt>0){
+        p.p+=dt*V(.208f+.43f*.05f*cosf(.05f*time),
+                 -.37f*.072f*sinf(.072f*time),.38f*.085f*cosf(.085f*time));
+        p.r=weir::turn(dt)*p.r;
+    }
+    return p;
 }
 inline V Stage::throat(float time)const{
     Pose c=court(time);

@@ -182,8 +182,15 @@ inline void Stage::snap(Body b,float age,int seed,V tide,float factor){
             // of metres. Integrate smoothstep to the release velocity in
             // 0.32 s, then coast. Subtract the uniform-keel mass average.
             float u=sat(t/.32f),coast=.32f*(cube(u)-.5f*sq(sq(u)))+std::max(0.f,t-.32f);
+            // Keep each centre's original translation and tangential
+            // velocity. Only the material around that centre keeps turning.
+            // The five centroids follow from the nominal cut stations.
+            constexpr float centres[]={-.413f,-.220f,-.028f,.1705f,.3915f};
+            V pivot=X*(centres[i]*l);
             V delta=X*(.000530f*(h-.099f)*coast);
-            o.pose.p+=b.pose.r*delta;
+            M initial=transpose(weir::turn(t))*b.pose.r;
+            o.pose.p+=initial*delta+cross(weir::omega(),initial*pivot)*t+
+                      (initial-b.pose.r)*pivot;
         }else{
             o.pose.r=rot(twist,m*e)*b.pose.r;
             o.pose.p+=drift-o.pose.r*local;

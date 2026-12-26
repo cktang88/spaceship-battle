@@ -36,6 +36,22 @@ inline M flight(float pitch,float yaw,float roll=0){return ry(yaw*DEG)*rz(pitch*
 inline V path(V a,V b,V c,V d,float t){
     return cube(1-t)*a+3.f*t*sq(1-t)*b+3.f*t*t*(1-t)*c+cube(t)*d;
 }
+// First Weir.  Differentiate Ry(yaw) Rz(pitch) Rx(roll) at the instant
+// control is lost.  The three rates have different world-space axes.
+namespace weir {
+constexpr float release=185.12f;
+inline V omega(){
+    float t=release;
+    M y=ry((-6+2.21f*sinf(.043f*t))*DEG);
+    M yz=y*rz((-3+3.8f*sinf(.037f*t))*DEG);
+    return DEG*(Y*(2.21f*.043f*cosf(.043f*t))+
+            y[2]*(3.8f*.037f*cosf(.037f*t))-
+            yz[0]*(8.f*.027f*sinf(.027f*t)));
+}
+inline M turn(float dt){
+    V w=omega(); return rot(unit(w),length(w)*dt);
+}
+}
 struct Stage {
     Sky &sky;Textures &tex;Trace &tr;Bending &bending;
     Camera cam;

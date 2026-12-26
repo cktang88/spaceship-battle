@@ -433,7 +433,7 @@ inline void Stage::crossfire(){
         break;}
     case 26:{
         Pose m=donor(t);
-        float fracture=a-4.12f;
+        float fracture=t-weir::release;
         V p=m.p;
         camera(m.at(V(1.77f-2.53f*u,1.06f-.28f*u,1.303f+1.68f*ease)),
            m.at(V(.31f-.601f*u,.049f,.212f)),56.19f+7.21f*u,7.1f-17.11f*ease,1.066f,m.r[1],.028f);
