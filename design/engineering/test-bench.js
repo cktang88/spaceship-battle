@@ -45,13 +45,29 @@ assert.equal(get("shadowPlot").innerHTML.includes(measured.sep.toFixed(2)+"°"),
 assert.equal(html.includes(measured.dark.toLocaleString("en-US",{maximumFractionDigits:0})+" km"),true);
 assert.equal(html.includes(measured.shadow_time.toFixed(2)+" hours"),true);
 assert.match(get("heatVerdict").textContent, /185\.12/);
-assert.equal(get("bill").textContent, "17.22 PJ");
-assert.equal(get("hot").textContent, "84.63 TJ");
+assert.equal(get("bill").textContent, measured.debit.toFixed(2)+" PJ");
+assert.equal(get("hot").textContent, measured.installed_heat.toFixed(2)+" TJ");
+const model=JSON.parse(get("data").textContent);
+assert.equal(model.points.length,15);
+assert.equal(model.dispatch.length,5);
+assert.ok(Math.abs(Math.max(...model.points.map(pair=>pair[1]))-measured.peak)<1e-6);
+for(const [i,[status,cycle,transport,rate]] of model.dispatch.entries()){
+    get("pad").value=i;get("pad").input();
+    const F=measured.gross+cycle+transport, B=measured.regen+cycle;
+    const charge=F/.9965-B*.9965;
+    const heat=(charge-F+B)*1000+measured.cover;
+    assert.equal(get("bill").textContent,charge.toFixed(2)+" PJ");
+    assert.equal(get("hot").textContent,heat.toFixed(2)+" TJ");
+    assert.equal(get("padO").textContent,status);
+    assert.ok(get("turnPlot").innerHTML.includes(rate.toFixed(3)+" PW"));
+    assert.equal(get("powerVerdict").fail,false);
+}
+get("pad").value=0;get("pad").input();
 assert.equal(get("wet").textContent, "0.0399 g");
 assert.equal(get("rim").textContent, "171 m");
 const checks = [
     ["heatVerdict", [true, false, false, false]],
-    ["powerVerdict", [false, true, true]],
+    ["powerVerdict", [false, true, true, false, true]],
     ["gateVerdict", [false, true, true, true]],
     ["refitVerdict", [false, true, false, true]]
 ];

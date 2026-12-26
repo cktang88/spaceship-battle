@@ -110,19 +110,22 @@ noscript{display:block;padding:18px;color:var(--warm)}
 <section id="turn">
 <span class="tag">02 / Shots 39–42 • Sounding</span>
 <h2>What stops the carrier first?</h2>
-<p>Both the 24 PJ store and the 106.25 TJ usable heat bank have to last until the dry latch. Lost braking work stays aboard as heat. One damaged spar can leave the ship unable to discharge its ordinary service load.</p>
+<p>The carrier has 24 PJ in storage and room for 106.25 TJ of heat. Losing a braking return leaves that work aboard as heat. A failed steering pad shifts the load to a spare 830 m aft. Losing one cooling spar still leaves enough capacity for ordinary service.</p>
 <div class="grid">
 <div class="figure">
 <dl><div><dt>Pulse debit</dt><dd id="bill"></dd></div><div><dt>Left</dt><dd id="left"></dd></div><div><dt>Heat</dt><dd id="hot"></dd></div></dl>
 <svg id="turnPlot" viewBox="0 0 540 300" role="img" aria-label="Turn power over time and current heat budget"></svg>
-<p>Power follows the fitted attitude and translation. The heat total also covers launch, service and the earlier shield duty. The analytic burn ceiling and the sampled peak are separate tests.</p>
+<div class="legend"><span>Body motion</span><span>Film drive samples</span></div>
+<p>The line follows translation and rotation. Dots include steering, reference transport and bearing drives on the intact ship. The dashed line bounds the selected configuration, including four overlapping launch shoes. The heat total also covers drone launches, service and the earlier shield duty.</p>
 </div>
 <div class="controls">
 <label for="loss">Loss on each pass <output id="lossO"></output></label><input id="loss" type="range" min="0" max="1" step=".01" value=".35">
 <label for="recovery">Braking work returned <output id="recoveryO"></output></label><input id="recovery" type="range" min="90" max="100" step=".1" value="100">
-<label class="check"><input id="spar" type="checkbox">Isolate one spar at the opening</label>
+<label for="pad">Steering <output id="padO"></output></label><input id="pad" type="range" min="0" max="4" step="1" value="0">
+<label for="spar">Cooling spars lost <output id="sparO"></output></label><input id="spar" type="range" min="0" max="4" step="1" value="0">
 <div class="preset">
-<button data-set="loss=.35,recovery=100,spar=0">Film</button><button data-set="loss=.5,recovery=100,spar=0">0.5% loss</button><button data-set="loss=.35,recovery=95,spar=0">Lose 5% of return</button></div>
+<button data-set="loss=.35,recovery=100,spar=0,pad=0">Film</button><button data-set="loss=.5,recovery=100,spar=0,pad=0">0.5% loss</button><button data-set="loss=.35,recovery=95,spar=0,pad=0">Lose 5% of return</button>
+<button data-set="loss=.35,recovery=100,spar=1,pad=1">Lose a pad and a spar</button><button data-set="loss=.35,recovery=100,spar=4,pad=0">Lose all four spars</button></div>
 <div class="verdict" id="powerVerdict" role="status"></div>
 </div>
 </div>
@@ -239,22 +242,31 @@ function heat(){
 
 function turn(){
  const eta=1-num("loss")/100, recovery=num("recovery")/100;
- const over=Math.max(0,model.idle-(yes("spar")?m.damaged:m.cool))*.307;
- const charge=m.gross/eta-m.regen*eta*recovery;
- const heat=1000*(charge-m.gross+m.regen)+m.cover+over;
- const ratio=.9965/eta, peak=m.peak*ratio;
+ const [status,cycle,reference,bound]=model.dispatch[num("pad")];
+ const cooling=Math.max(0,m.cool-num("spar")*(m.cool-m.damaged));
+ const over=Math.max(0,model.idle-cooling)*.307;
+ const gross=m.gross+cycle+reference, back=m.regen+cycle;
+ const charge=gross/eta-back*eta*recovery;
+ const heat=1000*(charge-gross+back)+m.cover+over;
+ const ratio=.9965/eta, limit=bound*ratio;
+ const instant=1000*limit*(1-eta);
  const X=t=>43+450*(t-260)/47,Y=p=>171-134*p/3;
  set("lossO",fmt(num("loss"),2)+"%");set("recoveryO",fmt(100*recovery,1)+"%");
+ set("padO",status);set("sparO",num("spar")+" of 4");
  set("bill",fmt(charge,2)+" PJ");set("left",fmt(24-charge,2)+" PJ");set("hot",fmt(heat,2)+" TJ");
- let g=label(43,17,"Pulse / PW")+label(493,17,"sampled peak "+fmt(peak,3)+" PW","end","cold");
+ let g=label(43,17,"Pulse / PW")+label(493,17,"upper bound "+fmt(limit,3)+" PW","end","cold");
  for(let i=0;i<4;i++)g+=l(43,Y(i),493,Y(i),i===3?warm:line)+label(33,Y(i)+4,i,"end");
  for(const t of [260,270,280,290,300,307])g+=label(X(t),201,t,"middle");
  g+=label(535,201,"s","end")+path(model.chart.map(([t,p])=>[X(t),Y(p*ratio)]),cold,2.6);
+ g+=l(43,Y(limit),493,Y(limit),dim,"5 5");
+ for(const [t,p] of model.points)g+=circle(X(t),Y(p*ratio),3.1,warm,warm);
  g+=meter(228,"Thermal bank",heat,m.sound_bank,"TJ",2);
  by("turnPlot").innerHTML=g;
- const pass=charge<=24&&peak<=3&&heat<=m.sound_bank;
- let f=heat>m.sound_bank?"The thermal bank overflows. ":pass?"Both stores last to latch. ":"The pulse exceeds its rating. ";
- verdict("powerVerdict",pass,f+fmt(Math.abs(m.sound_bank-heat),2)+" TJ "+(heat>m.sound_bank?"in excess.":"in reserve.")+(yes("spar")?" The failed spar adds "+fmt(over,2)+" TJ.":""));
+ const pass=gross/eta<=24&&limit<=3&&heat<=m.sound_bank&&instant<=9;
+ let f=heat>m.sound_bank?"The thermal bank overflows. ":instant>9?"The 9 TW transfer limit is no longer assured. ":pass?"Both stores last to latch. ":"The pulse exceeds its rating. ";
+ const margin=cooling-model.idle;
+ const note=margin>=0?"Idle cooling margin "+fmt(margin,1)+" GW.":"Idle deficit adds "+fmt(over,2)+" TJ.";
+ verdict("powerVerdict",pass,f+fmt(Math.abs(m.sound_bank-heat),2)+" TJ "+(heat>m.sound_bank?"in excess. ":"in reserve. ")+note+(recovery<1?" The exact time of any lost return is unknown.":""));
 }
 function berths(){
  const r=num("radius"), grad=num("gradient")*1e-6, spin=num("spin");
