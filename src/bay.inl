@@ -240,12 +240,20 @@ inline void Build::apron(int id){
                 auto point=[&](float u,float v,float offset){
                     float g=std::abs(u);
                     float fold=ramp(.71f,1.f,g);
-                    float wrap=powf(g,7.f);
+                    float wrap=powf(g,9.f);
                     float course=upper?v*1.48f:v*.97f;
                     float w=upper?266.f-v*19.f:267.f+v*2.4f;
                     float z0=upper?1256.f:1200.6f;
                     float inset=(upper?11.5f:8.f)*g*g+wrap*(upper?41.f:22.f);
+                    // One wide plane over the cassette row, eased into the
+                    // lower leading edge. A narrow return is the only change
+                    // in depth above the runners. The seam is a lift point.
                     float z=z0-inset-(upper?172.f:-92.f)*(1.f-cosf(course));
+                    if(upper){
+                        z-=12.f*sq(sinf(2.38f*v));
+                        z-=ramp(.61f,.928f,g)*(29.f-15.f*v);
+                        z+=7.2f*ramp(.76f,.92f,v);
+                    }
                     float y=upper?229.2f-24.6f*fold:187.f+6.f*fold;
                     y+=sign*(upper?(100.f-27.f*wrap):(97.f+6.f*wrap))*sinf(course);
                     V n(atanf(4.f*wrap)*u,sinf(course),cosf(course));
@@ -287,8 +295,23 @@ inline void Build::apron(int id){
                 // coating. A floating skin bridges the ten separate cartridges.
                 // The thermal gap and arresting back are completely internal.
                 patch(-1.f,1.f,0,1.03f,-.78f,0,46,upper?15:10,INK);
-                patch(-1.f,1.f,0,1.0f,.65f,0,76,upper?31:23,
-                      upper?Paint(BONE,.94f+.05f*rnd(pair+5)):Paint(TITANIUM,.876f));
+                if(upper){
+                    // The two shadowed side returns expose the lifting sled,
+                    // the optical index and the lip, leaving the cover flush.
+                    patch(-.946f,.946f,.083f,.936f,.65f,0,72,28,
+                          Paint(STEEL,.86f+.115f*rnd(pair+5)));
+                    patch(-.991f,.991f,.008f,.061f,.38f,0,68,3,Paint(IRON,.88f));
+                    patch(-.965f,.965f,.962f,1.f,.49f,0,68,3,Paint(IRON,.78f));
+                    for(float d:{-1.f,1.f}){
+                        patch(.964f*d,.999f*d,.073f,.946f,.52f,0,3,28,Paint(IRON,1.08f));
+                        for(float v:{.12f,.46f,.805f}){
+                            patch(.934f*d,.978f*d,v,v+.044f,1.27f,0,5,2,Paint(INK,1.15f));
+                            patch(.949f*d,.974f*d,v+.013f,v+.023f,1.51f,0,3,2,Paint(TITANIUM,.86f));
+                        }
+                        patch(.688f*d,.769f*d,.117f,.135f,1.01f,0,5,2,Paint(INK,1.12f));
+                        patch(.722f*d,.760f*d,.145f,.153f,1.01f,0,4,1,Paint(TITANIUM,.90f));
+                    }
+                }else patch(-1.f,1.f,0,1.0f,.65f,0,76,23,Paint(IRON,1.15f));
                 // Rolled coupling under the blade edge. The underside and
                 // the mounting carrier are visible through the slot.
                 int old=-1;
