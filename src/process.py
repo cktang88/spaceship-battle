@@ -7,7 +7,7 @@ python3 -B src/process.py --conform --audio workshop/mix/stereo.wav
 """
 import argparse,csv,datetime,fcntl,hashlib,json,os,re,shutil,subprocess,sys,time
 from pathlib import Path
-import reels
+import reels, release
 from layout import timeline
 
 SHOTS=timeline()
@@ -85,7 +85,7 @@ def job(a,out,seq,script,build,verify=False):
          'crf':a.crf,'monitor_crf':a.monitor_crf,'preset':a.preset}
     if record.exists():
         stats=load(record)
-        if key==stats['recipe']:
+        if key==stats['recipe'] and set(stats['output'])=={'readback',*OUTPUT_NAMES}:
             for k,f in stats['output'].items():
                 path=out/f['file']
                 if not path.exists() or path.stat().st_size!=f['bytes']:break
@@ -162,7 +162,11 @@ def chapters(p):
             print(f'[CHAPTER]\nTIMEBASE=1/1000\nSTART={a}\nEND={b}\ntitle={title}',file=out)
 def conform(a):
     assert not a.limit and not a.stem and not a.only and not a.status
-    assert roundtrip(a,True)[0]==N
+    count=roundtrip(a,True)[0]
+    if count!=N:raise RuntimeError(f'Checked only {count} of {N} frames')
+    release.verify_titles(a.titles)
+    starts=[s[2] for s in sequences()]
+    marks=[(s['in'],CHAPTERS[n]) for n,s in SHOTS.items() if n in CHAPTERS]
     history=[load(a.dir/(stem+'.json')) for stem,*_ in sequences()]
     audio=probe(a.audio)['streams'][0]
     assert audio['codec_name']=='pcm_s24le' and int(audio['sample_rate'])==48000
@@ -182,7 +186,7 @@ def conform(a):
         clean=k=='neutral'
         inp=['ffmpeg','-nostdin','-y','-v','warning','-threads','1','-f','concat','-safe','0',
              '-i',str(listing),'-i',str(a.audio),'-i',str(a.dir/'chapters.txt')]
-        if clean:inp+=['-i',str(MOVIE/'TARE.en.srt')]
+        if clean:inp+=['-i',str(release.SIDECAR)]
         options=['-map','0:v:0','-map','1:a:0','-map_chapters','2','-map_metadata','-1',
                  '-c:v','copy','-c:a','aac','-ar','48000','-b:a','320k',
                  '-metadata:s:a:0','title=Original score and contact signals',
@@ -193,15 +197,19 @@ def conform(a):
             options+=['-map','3:s:0','-c:s','mov_text','-metadata:s:s:0','language=eng',
                       '-metadata:s:s:0','handler_name=Port records','-disposition:s:0','0']
         subprocess.run(inp+options+['-movflags','+faststart',str(scratch)],check=True)
+        if clean:release.opt_in(scratch)
         info=validate(scratch,N)
         assert len(info['chapters'])==len(CHAPTERS)
         stream=next(r for r in info['streams'] if r['codec_type']=='audio')
         assert int(stream['sample_rate'])==48000 and stream['channels']==2 and abs(float(stream['duration'])-384)<.001
         assert len([r for r in info['streams'] if r['codec_type']=='subtitle'])==int(clean)
-        outputs[k]={'file':str(path),'bytes':scratch.stat().st_size,'sha256':digest(scratch)}
+        stats=release.validate(scratch,info,clean,N,starts,marks)
+        outputs[k]={'file':str(path),'bytes':scratch.stat().st_size,'sha256':digest(scratch),**stats}
         print(outputs[k],flush=True)
+    if len({m['audio_stream'] for m in outputs.values()})!=1:raise RuntimeError('Audio differs')
     for name in OUTPUT_NAMES.values():os.replace(a.dir/(name+'.mp4'),MOVIE/(name+'.mp4'))
-    atomic(a.dir/'release.json',{'movies':outputs,'audio':digest(a.audio),'created':now()})
+    atomic(a.dir/'release.json',{'movies':outputs,'audio':digest(a.audio),'created':now(),
+           'text':digest('design/Print.psv'),'subtitles':digest(release.SIDECAR)})
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--dir',type=Path,default=Path('workshop/processed'))

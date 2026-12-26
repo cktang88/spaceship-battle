@@ -129,7 +129,7 @@ def preview(r,picture,layer):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--out',default=Path('workshop/type'),type=Path)
-    p.add_argument('--srt',default=Path('movie/TARE.en.srt'),type=Path)
+    p.add_argument('--srt',default=Path('movie/subtitles/Port-records.en.srt'),type=Path)
     p.add_argument('--study',nargs='*',type=Path,help='Still directories, newest versions first')
     p.add_argument('--only',type=str,default='')
     a=p.parse_args()

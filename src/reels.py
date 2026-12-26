@@ -5,6 +5,7 @@ A stopped worker can be restarted on its command line. Leases end on process exi
 import argparse,csv,sys,os,json,subprocess,datetime,time,fcntl,hashlib,math,re
 from pathlib import Path
 from layout import timeline
+if not __debug__:raise RuntimeError("Keep Python assertions on for camera and print verification")
 root=Path('workshop/reels')
 root.mkdir(parents=True,exist_ok=True)
 shots=timeline()
