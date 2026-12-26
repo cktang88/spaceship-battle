@@ -1,5 +1,7 @@
 # TARE · Neutral camera review
 
+*Historical camera evidence from B13–B17. The three bright rings, the 101° pursuit shutter and the Gannet details described here belong to those tests. The [current craft](Geometry.md) flies with two recessed slots. The [later camera review](NeutralCut.md) covers the replacement silhouette and pursuit framing. See the [new line of sight](flight/Lens.csv) for a geometric retest across shot 16.*
+
 **The new light holds up. The B17 retest clears the breakup in 26.** The most important photographic detail in the new deck and engine shots is the small shadow between a fitting and its support. In B16 the Weir lost those fittings in one frame. They are now visible through the flash.
 
 This review records the B13 midpoint survey of all 50 picture shots, the revised B14 and B15 angles, eight B16 probes and the four B16 motion samples. The neutral plates use camera exposure and the monitor response in [develop.inl](../../src/develop.inl). The raw PFM measurements precede both. No display grade, additional bloom, grain or simulated lens defects were applied for this review.
