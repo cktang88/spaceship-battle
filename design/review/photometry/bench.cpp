@@ -109,6 +109,19 @@ void fixtures() {
         cout<<"fixture "<<m<<" unit activity, phase zero, cd/m² "<<L
             <<" 1 m² sample at 10 m, lx "<<L/(100.+1./pi64)<<'\n';
     }
+    // The field rectangle is largely empty. Use the centre of a real
+    // 7 mm vertical land in cell 36 of the high-detail starboard slot.
+    // That point is x = −16.66 m, z = .5 + 36 × 6.25 / 72 + .0145 m.
+    // The low and high pursuit throttles are .033 and .129.
+    Body g{NEEDLE,{O,I}};
+    V slot(-.01666f,-.00036f,.0036395f);
+    g.clock=-475.f*slot.y/5.f;
+    for(float thr:{0.f,.033f,.129f,.47f,1.f}){
+        g.thr=thr;
+        double L=unitY*luma(light.radiator(g,BLUE,slot));
+        cout<<"Gannet at central guide, phase zero, throttle "<<thr<<" Y cd/m² "<<L
+            <<" 1 m² sample at 10 m, lx "<<L/(100.+1./pi64)<<'\n';
+    }
 }
 int main(int argc, char **argv){
     cout<<std::fixed<<setprecision(6);
@@ -121,6 +134,7 @@ int main(int argc, char **argv){
         cout<<"K "<<k<<" Y cd/m² "<<unitY*luma(incandescence(k))<<'\n';
     cout<<"Log code 1 "<<negative::decode(1)<<" half code cd/m² at unity exposure "<<unitY*negative::decode(1)/2<<'\n';
     fixtures();
+    if(argc>1&&string(argv[1])=="--fixtures")return 0;
     Test t;
     t.checkSkies(argc>1?string(argv[1]):"");
 }
