@@ -42,6 +42,15 @@ def settings(x,n):
     if n==48:opt.update({'spp':1,'quality':0})
     return opt
 def utc():return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
+def codec(output,width=1920,height=804):
+    # Give x264 the three full-range planes untouched, flag identity matrix
+    # on the bitstream. FFmpeg decodes these directly as gbrp10le.
+    return ['ffmpeg','-nostdin','-hide_banner','-loglevel','error','-y','-filter_threads','1',
+        '-f','rawvideo','-pix_fmt','yuv444p10le','-r','24','-s',f'{width}x{height}','-color_range','pc','-i','-','-an',
+        '-pix_fmt','yuv444p10le','-c:v','libx264','-qp','0','-preset','veryfast','-threads','1',
+        '-colorspace','rgb','-color_range','pc','-color_primaries','bt709','-g','24',
+        '-x264-params','colorprim=bt709:colormatrix=GBR:chroma-qp-offset=-2',
+        '-metadata','comment=TARElog1 RGB. Use src/negative.hpp to develop.', '-movflags','+faststart',str(output)]
 def work(args,x,n,a,z):
     name=stem(n,a)
     tmp=root/(name+f'.writing-{os.getpid()}')
@@ -52,14 +61,7 @@ def work(args,x,n,a,z):
     print(md,flush=True)
     start=time.monotonic()
     stream=[exe,'--w','1920','--cpu',str(args.cpus),'--shot',str(n),'--first',str(a),'--n',str(z),'--quality',str(opt['quality']),'--spp',str(opt['spp']),'--adaptive',str(opt['tol']),'--angle',str(opt['angle']),'--csv',str(tmp)+'.csv','--log10']
-    # Give x264 the three full-range planes untouched, flag identity matrix
-    # on the bitstream. FFmpeg decodes these directly as gbrp10le.
-    encode=['ffmpeg','-nostdin','-hide_banner','-loglevel','error','-y','-filter_threads','1',
-        '-f','rawvideo','-pix_fmt','yuv444p10le','-r','24','-s','1920x804','-i','-','-an',
-        '-pix_fmt','yuv444p10le','-c:v','libx264','-crf','8','-preset','veryfast','-threads','1',
-        '-colorspace','rgb','-color_range','pc','-color_primaries','bt709','-g','24',
-        '-x264-params','colorprim=bt709:colormatrix=GBR:chroma-qp-offset=-2',
-        '-metadata','comment=TARElog1 RGB. Use src/negative.hpp to develop.', '-movflags','+faststart',str(tmp)+'.mp4']
+    encode=codec(str(tmp)+'.mp4')
     with target(name,'log').open('wb') as log:
         log.write((json.dumps(md)+'\n').encode())
         log.flush()
