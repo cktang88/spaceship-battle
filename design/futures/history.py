@@ -361,7 +361,14 @@ def data(a,b,c,h):
     use='installed_gross installed_brake fitted_low missing sound_bank cover analytic limit left hot fake_g hole free_gate gate_cost trim remain debit rate_threshold threshold'.split()
     values={k:bench[k] for k in use}
     contour=json.loads((ENG/'propulsion/projections.json').read_text(encoding='utf-8'))['sound'][:2]
-    return dict(years=YEARS,gates=gate,tests=tests,runs=gains,rooms=conditions,sources=sources,
+    transport_rows={lag:[[int(v[k]) for k in ('ports','underway','offworld','ran','sirius')]+
+                         [int(v[k]) if v[k] else 0 for k in ('ran_open','sirius_open')]
+                         for v in (transport[lag,y] for y in YEARS)]
+                    for lag in ('off',*(str(x) for x in range(0,180,10)))}
+    coatings={x['hull']:[ship[x['hull']]['name'],*[float(x[k]) for k in
+               ('skin_kg','stock_m2','exposure_m2','combined_se_m2','thermal_slots_pct','visible_lights_pct')]]
+               for x in read(ENG/'skin_budget.csv')}
+    return dict(transport=transport_rows,coatings=coatings,years=YEARS,gates=gate,tests=tests,runs=gains,rooms=conditions,sources=sources,
                 epochs=era,guide=questions(),sensitivity={r['gate']:r for r in h},
                 bench=values,shape=contour)
 
@@ -376,7 +383,10 @@ def outputs(with_page=True):
         source=(HERE/'viewer.in').read_text(encoding='utf-8')
         if source.count('/*FUTURES_DATA*/')!=1:
             raise ValueError('Viewer template missing data binding')
-        result['Futures.html']=source.replace('/*FUTURES_DATA*/',js)
+        if source.count('/*COMBINE*/')!=1:
+            raise ValueError('Missing interactive model')
+        result['Futures.html']=source.replace('/*FUTURES_DATA*/',js).replace(
+            '/*COMBINE*/',(HERE/'combine.js').read_text(encoding='utf-8'))
     return result
 
 def main():
