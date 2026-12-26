@@ -57,9 +57,21 @@ struct Lighting{
         bool hot=obj.h>=JUDGE&&obj.h<=RAZOR;
         float gain=obj.light;
         if(m==COLD||m==LAMP||m==RED)gain*=.0682f;
-        if(m==BLUE)gain*=.067f;
+        if(m==BLUE)gain*=obj.h==SOUND?.028f:.064f;
         if(m==EMBER)gain*=.076f;
-        if(m==AMBER)gain*=obj.h==POD?.172f:.063f;
+        if(m==AMBER){
+            gain*=obj.h==POD?.154f:.046f;
+            if(obj.h==POD||obj.h==ARK){
+                // Serrated ceramic cells inside a transparent amber sleeve.
+                // The joins run across a strip and around a hoop.
+                float sector=atan2f(local.z,local.y)/TAU;
+                float u=sector*(obj.h==ARK?92.f:43.f);
+                if(obj.h==POD&&std::abs(local.x)<.019f)u=local.x*278.f;
+                float cell=fract(u+.03f);
+                gain*=(.39f+.53f*ramp(.02f,.19f,cell)*ramp(.99f,.76f,cell))
+                      *(.62f+.49f*noise(floorf(u+.03f)*4.55f+71.f));
+            }
+        }
         if(obj.h==ARK&&m==AMBER)gain*=.63f;
         if(obj.h==GATE)gain*=m==ARC?.021f:.22f;
         if(hot&&m==EMBER)gain*=.126f+.41f*std::max(.0f,obj.act-1.f);
@@ -116,6 +128,17 @@ struct Lighting{
         float rough=f.rough,metal=f.metal;
         bool hot=obj.h>=JUDGE&&obj.h<=RAZOR;
         V emiss=radiator(obj,m,local);
+        if(m==AMBER&&(obj.h==ARK||obj.h==POD)){
+            // The luminous strips also return the local daylight. Mask
+            // the narrow seams where adjacent lengths meet.
+            base*=.37f;
+            if(obj.h==POD&&std::abs(local.x)<.019f&&an.z>.825f){
+                float div=std::abs(fract(local.x*278.f)-.5f);
+                float part=ramp(.436f,.5f,div);
+                base=mix(base,tex.paint[IRON],part);
+                emiss*=1.f-.97f*part;
+            }
+        }
         if(m<COLD&&m!=GLASS&&m!=STONE&&m!=FROST&&m!=SEAM){
             float size=std::clamp(span*.056f,.035f,.48f);
             if(obj.h==GATE)size=.927f;

@@ -764,7 +764,7 @@ inline void Stage::clockRaid(float age){
         seam(eye,eye+V(2.07f,1.4f,-9.43f),Y,BRASS,.0041f,t,.49f*link,189,1);
     }
     V tail=mix(returning,anchor,1-ramp(.917f,.04f,split));
-    seam(tail,anchor,Y,BRASS,.014f,t,.466f*ramp(.91f,0,split),355,1);
+    seam(tail,anchor,Y,BRASS,id==24?.0047f:.0085f,t,.466f*ramp(.91f,0,split),355,1);
     if(id==23){
         // The lower wing tips into the blind side of the flying clock.
         V start=p+V(-1.318f,-2.628f,1.13f);
