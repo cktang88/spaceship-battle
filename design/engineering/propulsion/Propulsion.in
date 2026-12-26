@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>TARE — Could a rocket make the turn?</title>
+<style>
+:root{color-scheme:dark;--paper:#10151a;--well:#0b1015;--fog:#9daeb7;--iron:#354148;--ink:#e7ebec;--ice:#91d6ea;--copper:#ffad7c;--mono:"IBM Plex Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(100% - 44px,1164px);margin:auto;padding-bottom:90px}
+header,nav,.row,.buttonbar,.measure{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}
+header{padding:25px 0;border-bottom:1px solid var(--iron);justify-content:space-between}
+header b{font-size:20px;letter-spacing:.48em}nav{margin-left:auto}
+a{color:var(--ice);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:white}
+section{padding:54px 0 36px;border-bottom:1px solid var(--iron);scroll-margin-top:20px}
+h1,h2,h3,p{margin:0 0 15px}h1,h2{font-weight:480;letter-spacing:-.042em;line-height:1.13}h1{font-size:clamp(32px,5.2vw,60px)}h2{font-size:clamp(27px,4vw,40px)}
+h3{font-weight:550;font-size:19px}p{max-width:75ch;color:#c6d0d6}
+.tag,small,label,output,.note,nav,button,select,dt,summary{font:13px/1.5 var(--mono)}
+.tag{color:var(--copper);letter-spacing:.13em;margin-bottom:15px;text-transform:uppercase}small,.note,dt{color:var(--fog)}
+.plates,.grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(242px,1fr);gap:28px;margin-top:26px;align-items:start}
+.grid{grid-template-columns:minmax(218px,1fr) minmax(0,1.85fr);gap:46px}
+.panel{background:var(--well);border:1px solid var(--iron)}
+svg{display:block;width:100%;height:auto;font:13px var(--mono);font-feature-settings:"tnum"}
+svg text{fill:var(--fog)}svg path,svg line,svg ellipse,svg rect{vector-effect:non-scaling-stroke}
+.pin{position:relative}
+.controls{padding:16px 20px}
+button,select{border:1px solid #4b5861;background:transparent;color:inherit;padding:7px 11px;border-radius:3px;cursor:pointer;max-width:100%}
+option{background:var(--paper);color:var(--ink)}
+button:hover,button[aria-pressed=true]{background:#22323b;border-color:var(--ice);color:var(--ice)}
+:focus-visible{outline:2px solid var(--copper);outline-offset:4px}
+.buttonbar{gap:8px;margin-bottom:20px}
+.row>*{flex:1;min-width:1px}.row>button{flex:0 0 88px}
+input[type=range]{width:100%;accent-color:var(--ice);cursor:pointer;display:block;margin:10px 0 14px}
+label{display:block;margin-bottom:12px;color:var(--fog)}
+label select{display:block;width:100%;margin:6px 0 15px}
+output{color:var(--ice);float:right}
+label:after{content:'';clear:both;display:block}
+dl{margin:0 0 26px;display:grid;grid-template-columns:1fr auto;align-items:baseline}
+dt,dd{padding:9px 0;border-bottom:1px solid var(--iron);margin:0}
+dd{text-align:right;font:15px/1.3 var(--mono)}
+.warn{color:var(--copper)}.ok{color:var(--ice)}
+.measure{gap:2px;justify-content:space-between;border-top:1px solid var(--iron);padding:12px 0;align-items:baseline}
+.measure b{font:16px var(--mono)}.measure .note{width:100%}
+.track{height:4px;width:100%;background:#25333d;position:relative;margin-top:8px}
+.track i{display:block;background:currentColor;height:100%}
+.track:after{content:"";position:absolute;left:50%;top:-3px;height:10px;width:1px;background:#eff2f4}
+.note{display:block;margin:10px 0}.foot{margin-top:26px}
+.token{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 6px 0 16px}.token:first-child{margin-left:0}
+.tools{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+#scaleView{touch-action:pan-y}#scaleView:focus{outline-offset:-2px}
+summary{cursor:pointer;color:var(--ice);padding:12px 0}
+details{border-top:1px solid var(--iron);margin-top:22px}
+table{border-collapse:collapse;width:100%;font:13px/1.5 var(--mono)}th,td{padding:11px 10px;border-bottom:1px solid var(--iron);text-align:right}
+th{color:var(--fog);font-weight:400;vertical-align:bottom}
+td:first-child,th:first-child{text-align:left}
+.scroll{overflow:auto}footer{padding:26px 0}
+@media(max-width:830px){.plates,.grid{grid-template-columns:1fr;gap:18px}.plates aside,.grid aside{width:100%}.plates dl{margin-bottom:14px}section{padding:36px 0 25px}main{width:min(100% - 26px,720px)}nav{width:100%;margin:0}.controls{padding:12px 14px}header{padding:15px 0}header small{font-size:11px}td,th{padding:9px}.tag{letter-spacing:.09em}}
+@media(max-width:480px){.tools{grid-template-columns:1fr}.buttonbar{gap:5px}button{font-size:12px;padding:7px}dd{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>TARE</b><small>ENGINEERING &nbsp; / &nbsp; RÁN &nbsp; 2300</small><nav><a href="#turn">Turn</a><a href="#jet">Alternatives</a><a href="#fleet">Fleet scale</a><a href="#growth">2026–2300</a></nav></header>
+<section id="turn">
+<div class="tag">01 &nbsp; / &nbsp; The last 28 seconds</div>
+<h1>Could a rocket make the turn?</h1>
+<p>Sounding has to put 48 million tonnes on the exchange line. Watch the required force swing across the bow. Change the steering limit to see when forward thrust alone would leave the carrier off course.</p>
+<div class="plates">
+<div>
+<div class="panel">
+<svg id="diagram" role="img" aria-label="Projected forces over the turn with a plan view of the five embedded steering frames" viewBox="0 0 726 390"></svg>
+<div class="controls">
+<div class="row"><button id="play" type="button">Play</button><div><label>Ship time <output id="timeOutput"></output>
+<input aria-label="Elapsed dive time" id="time" type="range" min="0" max="256" step="1" value="0"></label></div></div>
+<label>Aim from the bow <output id="coneOutput"></output><input id="cone" aria-label="Allowed half-angle" type="range" min="0" max="16" value="2" step="1"></label>
+</div></div>
+<span class="note">The arrow shows force on the ship, opposite the exhaust. The angle combines both transverse axes. The five rectangles are the actual footprint of the four active field stations and the offset spare, seen from above.</span>
+</div>
+<aside>
+<h3>Where the load goes</h3>
+<dl id="course"></dl>
+<p id="aimMessage"></p>
+<div class="panel"><svg id="engine" viewBox="0 0 324 176" role="img" aria-label="Aft elevation of the eleven measured ports"></svg></div>
+<span class="note"><span class="token" style="background:var(--ice)"></span>5 main openings <span class="token" style="background:var(--copper)"></span>6 reserve</span>
+</aside></div>
+<details><summary>What changes when the hull turns as well?</summary>
+<p>Pointing a force in the right direction does not locate the point where it acts. Steering through the eleven stern positions creates large moments about the centre. A <a href="../../review/Propulsion.md">separate angular momentum test</a> also allows moving propellant inside the ship. For one vault of extra mass, a co-rotating initial load and an internal relative momentum budget equivalent to moving the whole load at 400 m/s, that version needs at least 560 PJ.</p>
+<p>The film puts a reversible field at each shoulder. It would need a second body to exchange momentum with and energy for the change in relative motion. This is a fictional property of the Edda installation. It has no demonstrated counterpart in physics. The <a href="../drive/README.md">mechanical analysis</a> tests all four single-station outage schedules.</p>
+</details>
+</section>
+<section id="jet">
+<div class="tag">02 &nbsp; / &nbsp; Competing drive</div>
+<h2>Give the opposing design every advantage</h2>
+<p>Let the rocket vary jet speed and throttle freely. Choose which cost it minimizes. Give it extra propellant and adjust the store, pulse circuit, conversion losses and cooling. These are lower bounds for translation on the same path.</p>
+<div class="buttonbar" id="presets"><button data-preset="0">As built</button><button data-preset="1">20× switch &amp; store</button><button data-preset="2">Favour the jet</button><button data-preset="3">Large tanker</button></div>
+<div class="grid">
+<div>
+<label>Power schedule<select id="schedule"><option value="work">Least work</option><option value="peak">Lowest peak</option></select></label>
+<label>Extra mass <output id="vaultOut"></output><input id="vault" type="range" min="-100" max="200" step="1" value="0" aria-label="Logarithm of propellant vaults"></label>
+<label>Store and pulse circuit <output id="storeOut"></output><input id="store" type="range" min="1" max="40" value="1"></label>
+<label>Conversion <select id="eff"><option value="0.667048333">66.7% · scaled ion example</option><option value="0.95">95%</option><option value="0.99" selected>99%</option><option value="0.9965">99.65%</option><option value="0.9999">99.99%</option><option value="1">Perfect</option></select></label>
+<label>Waste retained on board <output id="holdOut"></output><input id="hold" type="range" min="0" max="100" step=".1" value="100"></label>
+<label>Heat capacity available <output id="bankOut"></output><input id="bank" type="range" min="1" max="100" value="100"></label>
+<label>Allowed local power <output id="localOut"></output><input id="local" type="range" min="1" max="24" value="1"></label>
+<span class="note">One vault adds 1.68658 Mt. The carrier still arrives at 48 Mt. All slide settings are speculative. Local power is per active square metre.</span>
+</div>
+<div>
+<h3 id="limitsTitle"></h3>
+<div id="limits"></div>
+<p class="note">The white tick is the allowed value. The scale below it is linear. The upper half compresses excess demand. Heat retention and conversion losses are independent assumptions.</p>
+<p id="headline"></p>
+<p id="jetText"></p>
+</div>
+</div>
+<details><summary>Fixed exhaust speeds including a 20× ion engine</summary>
+<div class="scroll"><table id="jets"><thead><tr><th>Operating point</th><th>Jet speed<br>km/s</th><th>Extra mass<br>Mt</th><th>Jet work<br>PJ</th><th>Peak jet<br>PW</th><th>Active grid<br>km²</th></tr></thead><tbody></tbody></table></div>
+<span class="note">The first two rows use chemical and nuclear heat, so jet work is a kinetic equivalent. Grid areas refer to full ideal area, independent of the 90% allowance. A 20× current-density improvement packs the same thrust into a smaller area. At fixed power, increasing exhaust speed reduces thrust.</span>
+</details>
+</section>
+<section id="fleet">
+<div class="tag">03 &nbsp; / &nbsp; Orthographic plates</div>
+<h2>What does 38 metres look like?</h2>
+<p>Choose two subjects and compare them at the same scale. Each contour comes from an orthographic ray pass through the production mesh. The ruler follows the scale. Zoom keeps the two centres on separate lines.</p>
+<div class="tools"><label>Upper hull<select id="shipA"></select></label><label>Lower hull<select id="shipB"></select></label></div>
+<div class="plates" style="margin-top:0">
+<div>
+<div class="panel">
+<svg id="scaleView" viewBox="0 0 726 464" role="img" aria-label="Two ship silhouettes drawn at the same physical scale"></svg>
+<div class="controls">
+<div class="buttonbar" id="view"><button data-cam="0">Side</button><button data-cam="1">Plan</button><button data-cam="2">Bow</button></div>
+<label>Magnification <output id="zoomOut"></output><input aria-label="Projection magnification" type="range" min="0" max="360" value="0" step="1" id="zoom"></label>
+<div class="buttonbar"><button id="fit">Fit both</button><button id="smallFit">Fit smaller hull</button></div>
+</div></div></div>
+<aside id="shipInfo"></aside>
+</div>
+<small>Length, beam and height are the fitted design envelopes, shown in that order. Loaded tonnages are for the arrival at Rán. Each outline has about 960 samples along its largest projected span. Zooming magnifies those samples. Small apertures can disappear.</small>
+</section>
+<section id="growth">
+<div class="tag">04 &nbsp; / &nbsp; Discovery paths</div>
+<h2>What does a better ion grid buy?</h2>
+<p>Hold the 2B test speed and thrust per watt fixed. Let every reference vessel devote its entire installed electric output to propulsion. See how a fictional increase in current density changes the required area, and what it leaves unchanged.</p>
+<div class="plates">
+<div class="panel">
+<svg id="plot" viewBox="0 0 726 324" role="img" aria-label="Grid area required in square metres by year under four growth assumptions"></svg>
+<div class="controls">
+<label>Reference year <output id="yearOut"></output><input aria-label="Reference epoch" type="range" id="year" min="0" max="28" value="28" step="1"></label>
+<label>Beam current per square metre<select id="rate"><option>No improvement</option><option selected>20× by 2300</option><option>400× by 2300</option><option>Double every decade</option></select></label>
+</div></div>
+<aside><h3 id="date"></h3>
+<dl id="growthStats"></dl>
+<span class="note">Each point uses its own decade’s recorded mass and plant. The last point uses the full 48.64 Mt carrier. The final-turn model above uses the 48 Mt post-launch mass.</span>
+</aside></div>
+<p class="foot">The chart covers about eight orders of magnitude. The doubling case reaches a factor of 177 million by 2300. It exposes the limit of simple extrapolation. The implied beam intensities would themselves need new materials, feeding systems and cooling.</p>
+</section>
+<footer><p>Measured origins and invented departures are identified in the <a href="Sources.md">research notes</a>. Review the <a href="README.md">derivation</a>, <a href="../drive/README.md">station forces</a> and <a href="../../review/Propulsion.md">independent challenge</a>.</p>
+<small>TARE &nbsp; · &nbsp; Engineering study for an original film &nbsp; · &nbsp; All times are relative to the port audit</small></footer>
+</main>
+<script>
+'use strict';
+const data=/* DATA */;
+const $=id=>document.getElementById(id), n=id=>Number($(id).value),
+N=(v,k=1)=>v.toLocaleString('en-US',{maximumFractionDigits:k}), fixed=(v,k=1)=>v.toLocaleString('en-US',{minimumFractionDigits:k,maximumFractionDigits:k}),
+fmt=(v,k=3)=>v!==0&&Math.abs(v)<.001?v.toExponential(2):v.toLocaleString('en-US',{maximumSignificantDigits:k}),
+write=(id,v)=>$(id).textContent=v, html=(id,v)=>$(id).innerHTML=v,
+metrics=entries=>entries.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join(''),
+m=data.test, rad=Math.PI/180,ice='#91d6ea',rust='#ffad7c',chalk='#e7ebec',grid='#31414a',
+text=(x,y,t,c='#9daeb7',a='start',size=13)=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c};font-size:${size}px">${t}</text>`,
+line=(x,y,x2,y2,c=grid,w=1,extra='')=>`<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${extra}/>`,
+curve=(points,c=ice,w=2,fill='none')=>`<path d="M${points.map(q=>q.join(',')).join('L')}" stroke="${c}" stroke-width="${w}" fill="${fill}"/>`,
+shape=(key,plane,x,y,scale,color,stroke='none')=>{
+    const [q,d]=data.contours[key][plane];
+    return `<path d="${d}" transform="translate(${x} ${y}) scale(${q*scale})" fill-rule="evenodd" fill="${color}" stroke="${stroke}" stroke-width=".65"/>`;
+};
+const E=data.course, coneColors=[ice,rust];
+function disk(){
+    let s=shape('sound',2,162,85,.109,'#24343d','#667781');
+    for(const [i,[x,y,z,ry,rz]] of data.mounts.entries()){
+        const c=i<6?rust:ice;
+        s+=`<ellipse cx="${162-z*.109}" cy="${85-y*.109}" rx="${rz*.109}" ry="${ry*.109}" stroke="${c}" fill="${c}" fill-opacity=".15"/>`;
+    }
+    // Contours as seen looking forward are the same shadow, reflected
+    // horizontally. Labels and datum use this reflected elevation.
+    html('engine',`<g transform="translate(324 0) scale(-1 1)">${s}</g>`+text(12,20,'STERN   /   2,620 m'));
+}
+function turn(){
+    const i=n('time'),j=n('cone'),[time,acc,angle,ax,across]=E[i],[aim,miss,short]=data.steering[j];
+    const scale=.064,x=363,y=160,good=angle<=aim,colour=good?ice:rust;
+    let a=text(20,29,'DRY LOAD    /    48 Mt')+text(706,29,'BOW  →',chalk,'end');
+    const polar=(theta,length)=>[x+length*Math.cos(theta*rad),y-length*Math.sin(theta*rad)];
+    a+=curve([[x,y],...Array.from({length:121},(_,k)=>polar((k/60-1)*aim,111)),[x,y]],'#385561',1,'#13242d');
+    a+=line(59,y,674,y,grid,1,'stroke-dasharray="4 5"');
+    a+=shape('sound',1,x,y,scale,'#283740','#627887');
+    for(const [j,[u,v,w,l,h,d]] of data.frames.entries()){
+        a+=`<rect x="${x+(u-l/2)*scale}" y="${y+(w-d/2)*scale}" width="${l*scale}" height="${d*scale}" fill="${j==4?rust:ice}" opacity=".85"/>`;
+    }
+    const tip=polar(angle,117),u=angle*rad;
+    a+=line(x,y,...tip,colour,2.5);
+    a+=curve([polar(angle,105).map((v,j)=>v+[6*Math.sin(u),6*Math.cos(u)][j]),tip,polar(angle,105).map((v,j)=>v-[6*Math.sin(u),6*Math.cos(u)][j])],colour,2);
+    a+=text(20,266,'AXIAL AND COMBINED TRANSVERSE FORCE','#879da8','start',12);
+    a+=text(706,266,fixed(angle,1)+'°',colour,'end',18);
+    const l=k=>41+k*(644/256),v=deg=>362-deg*.67;
+    a+=line(41,v(0),685,v(0))+line(41,v(90),685,v(90));
+    a+=text(32,v(90)+4,'90°',undefined,'end',12)+text(32,366,'0°',undefined,'end',12);
+    if(aim<=110)a+=line(41,v(aim),685,v(aim),ice,1,'stroke-dasharray="3 3"');
+    for(let k=1;k<E.length;k++)a+=line(l(k-1),v(E[k-1][2]),l(k),v(E[k][2]),E[k][2]>aim?rust:ice,2.25);
+    a+=line(l(i),282,l(i),365,chalk)+text(41,382,'T + 279 s')+text(685,382,'T + 307 s',undefined,'end');
+    a+=`<circle cx="${l(i)}" cy="${v(angle)}" r="4" fill="${chalk}"/>`;
+    html('diagram',a);
+    write('coneOutput',aim+'°');write('timeOutput','T + '+fixed(time,2)+' s');
+    html('course',metrics([['Acceleration',fixed(acc,2)+' m/s²'],['Along bow',fixed(ax,1)+' GN'],['Transverse',fixed(across,1)+' GN'],['Required angle',fixed(angle,2)+'°'],['Outside cone',fixed(miss,2)+' s'],['Peak shortfall',fixed(short,1)+' GN']]));
+    $('aimMessage').className=good?'ok':'warn';
+    write('aimMessage',(good?'The resultant is inside the cone.':'The resultant is outside the cone.')+(miss>0?' Steering alone misses '+N(miss)+' of the 28 seconds.':' Rotation, plume clearance and mount pressure still need checking.'));
+}
+let timer=0;
+function stop(){if(timer)clearInterval(timer);timer=0;write('play','Play')}
+$('play').onclick=()=>{
+    if(timer){stop();return}
+    if(n('time')>=256)$('time').value=0;
+    write('play','Pause');
+    timer=setInterval(()=>{$('time').value=n('time')+1;turn();if(n('time')>=256)stop()},28000/256)
+};
+$('time').oninput=()=>{stop();turn()};$('cone').oninput=turn;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+function measure(name,cost,cap,unit){
+    const fraction=cost/cap,pass=fraction<=1;
+    return `<div class="measure"><span>${name}</span><b class="${pass?'ok':'warn'}">${fmt(cost,4)} / ${fmt(cap,4)} ${unit}</b><div class="track ${pass?'ok':'warn'}"><i style="width:${pass?fraction*50:100-50/fraction}%"></i></div><small>${pass?'Inside limit':fmt(fraction)+'× the allowance'}</small></div>`;
+}
+const settings=['vault','store','eff','hold','bank','local'];
+function jet(){
+    const x=Math.pow(10,n('vault')/100),added=m.added_kg*x,M=m.dry_kg;
+    const dq=1/M-1/(M+added),D=m.integral_dv,eta=n('eff'),h=n('hold')*.01;
+    const ratio=(1/M-1/(M+m.added_kg))/dq;
+    const minimum=D*D/(2*dq)/1e15,flat=m.jet_VAULT_minimum_peak_W*ratio/1e15;
+    const save=$('schedule').value==='work',work=save?minimum:flat*28,peak=save?minimum*m.peak_acceleration/D:flat;
+    const loss=work*(1/eta-1),budget=m.jet_VAULT_heat_budget/1e12*n('bank')*.01;
+    const localPower=peak*1e6/(m.active_five_m2*.9),store=n('store');
+    write('vaultOut',fmt(added/1e9,4)+' Mt');
+    write('storeOut',store+'×');write('holdOut',n('hold')+'%');
+    write('bankOut',n('bank')+'%');write('localOut',n('local')*5+' GW/m²');
+    let states=[['Stored energy',work/eta,24*store,'PJ'],['Electrical peak',peak/eta,3*store,'PW'],['Retained heat',loss*1000*h,budget,'TJ'],['Jet power per area',localPower,n('local')*5,'GW/m²']];
+    const count=states.filter(r=>r[1]>r[2]).length;
+    write('limitsTitle',count?count+' of 4 limits exceeded':'Inside these four limits');
+    html('limits',states.map(r=>measure(...r)).join(''));
+    write('headline','Start at '+fmt((M+added)/1e9,5)+' Mt. The directed jet alone uses '+fmt(work,4)+' PJ and peaks at '+fmt(peak,4)+' PW.');
+    write('jetText',(count?'Each failed limit would require another change. ':'A serious competing proposal still needs a hull. ')+'No allowance here for storing '+fmt(added/1e9,4)+' Mt of added propellant, managing torque, keeping exhaust clear or sustaining the required contact pressure.');
+}
+for(const id of settings.concat(['schedule']))$(id).oninput=()=>{for(const b of document.querySelectorAll('[data-preset]'))b.setAttribute('aria-pressed','false');jet()};
+function preset(b){
+    const values=[[0,1,.99,100,100,1],[0,20,.99,100,100,1],[0,20,.99,1,100,12],[175,1,1,0,100,1]][b.dataset.preset];
+    settings.forEach((id,i)=>$(id).value=values[i]);
+    $('schedule').value='work';jet();
+    for(const other of document.querySelectorAll('[data-preset]'))other.setAttribute('aria-pressed',String(b===other));
+}
+for(const b of document.querySelectorAll('[data-preset]'))b.onclick=()=>preset(b);
+document.querySelector('#jets tbody').innerHTML=data.jets.map(r=>`<tr><td>${r.engine.replaceAll(/(\d+)x /g,'$1× ')}</td>${['v_km_s','prop_Mt','jet_PJ','jet_PW','min_active_km2'].map(k=>`<td>${r[k]?fmt(+r[k],4):'—'}</td>`).join('')}</tr>`).join('');
+let view=0;
+const projection=(o,v)=>[[o.length,o.height],[o.length,o.beam],[o.beam,o.height]][v],
+vessel=id=>data.fleet.find(r=>r.key===$(id).value),
+fitted=ship=>Math.min(656/projection(ship,view)[0],143/projection(ship,view)[1]);
+function buttonState(items,active){
+    items.forEach((el,j)=>el.setAttribute('aria-pressed',String(j==active)));
+}
+function scale(){
+    const ships=[vessel('shipA'),vessel('shipB')],zoom=10**(n('zoom')/100);
+    const factor=Math.min(...ships.map(fitted))*zoom;
+    write('zoomOut',fmt(zoom)+'×');
+    let a='';
+    for(let i=0;i<2;i++){
+        const ship=ships[i],colour=i?rust:ice,y=i*206+110;
+        a+=`<clipPath id="clip${i}"><rect x="12" y="${y-78}" height="156" width="702"/></clipPath>`;
+        for(let j=0;j<9;j++)a+=line(43+j*80,y-75,43+j*80,y+75,'#1d2831');
+        a+=line(12,y,714,y,grid,1,'stroke-dasharray="4 4"');
+        const [w,h]=projection(ship,view);
+        a+=text(20,y-86,ship.name.toUpperCase(),colour,'start',16);
+        a+=text(705,y-86,fmt(w,5)+' × '+fmt(h,5)+' m',chalk,'end',14);
+        a+=`<g clip-path="url(#clip${i})">${shape(ship.key,view,363,y,factor,colour)}</g>`;
+        if(factor>fitted(ship)*1.02)a+=text(705,y+91,'cropped',rust,'end');
+        if(factor*Math.max(w,h)<1)a+=text(363,y+39,'less than one diagram unit',colour,'middle',14);
+    }
+    let unit=10**Math.floor(Math.log10(180/factor));
+    if(unit*factor<35)unit*=5;else if(unit*factor<89)unit*=2;
+    const bar=unit*factor;
+    a+=line(25,430,25+bar,430,chalk,2)+line(25,422,25,438,chalk)+line(25+bar,422,25+bar,438,chalk)+text(38+bar,435,fmt(unit)+' m',chalk)+text(704,435,'SAME SCALE',undefined,'end');
+    html('scaleView',a);
+    html('shipInfo',ships.map((o,i)=>`<h3 class="${i?'warn':'ok'}">${o.name}</h3><p>${o.flag} · ${o.role}</p><dl>${metrics([['Envelope, m',[o.length,o.beam,o.height].map(v=>N(v)).join(' × ')],['Loaded mass',N(o.tonnes)+' t'],['In theatre',N(o.units)]])}</dl>`).join('')
+      +`<p>One ${ships[0].name} has ${fmt(ships[0].tonnes/ships[1].tonnes,4)}× the loaded mass of a single ${ships[1].name}.</p>`);
+    buttonState(document.querySelectorAll('[data-cam]'),view);
+}
+for(const id of ['shipA','shipB']){
+    $(id).innerHTML=data.fleet.map(o=>`<option value="${o.key}">${o.name} · ${o.role}</option>`).join('');
+    $(id).oninput=()=>{$('zoom').value=0;scale()};
+}
+$('shipB').value='needle';
+for(const b of document.querySelectorAll('[data-cam]'))b.onclick=()=>{view=+b.dataset.cam;$('zoom').value=0;scale()};
+$('zoom').oninput=scale;$('fit').onclick=()=>{$('zoom').value=0;scale()};
+$('smallFit').onclick=()=>{
+    const values=[fitted(vessel('shipA')),fitted(vessel('shipB'))];
+    $('zoom').value=Math.floor(100*Math.log10(Math.max(...values)/Math.min(...values)));
+    scale();
+};
+function growth(){
+    const index=n('year'),choice=$('rate').selectedIndex;
+    const [year,density,mw,F,A,days,load]=data.history[index*4+choice];
+    const x=year=>64+622*(year-2026)/274,y=a=>275-26*(Math.log10(a)+2);
+    let a=text(18,25,'ACTIVE GRID   /   m²   ·   LOG SCALE');
+    for(let p=-2;p<=7;++p){
+        const k=y(10**p);
+        a+=line(64,k,686,k,grid)+text(54,k+4,['.01','.1','1','10','100','1k','10k','100k','1M','10M'][p+2],undefined,'end');
+    }
+    for(const year of [2026,2100,2200,2300])a+=text(x(year),304,year,undefined,'middle');
+    a+=line(x(year),36,x(year),275,chalk,1,'stroke-dasharray="4 5"');
+    for(const j of [0,1,2,3,choice])a+=curve(data.history.filter((q,i)=>i%4===j).map(q=>[x(q[0]),y(q[4])]),j===choice?ice:'#5f747e',j===choice?2.5:1);
+    a+=`<circle cx="${x(year)}" cy="${y(A)}" r="5" fill="${rust}"/>`;
+    html('plot',a); write('yearOut',year);
+    write('date',year+' reference ship');
+    html('growthStats',metrics([['Grid multiplier',fmt(density,4)+'×'],['Plant output',fmt(mw,4)+' MW'],['Plant per mass',fmt(load,4)+' W/kg'],['Thrust',fmt(F,4)+' N'],['Grid area',fmt(A,4)+' m²'],['806 m/s at fixed mass',fmt(days,4)+' days']]));
+}
+$('year').oninput=growth;$('rate').oninput=growth;
+turn();disk();preset(document.querySelector('[data-preset]'));scale();growth();
+</script>
+</body></html>
