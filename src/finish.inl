@@ -66,7 +66,7 @@ inline void topcoat(V local,float pixel,float cosine,const Instance &it,const Bo
         // The projected alignment is carried with the rotating mount.
         V along=V(p.x-.162f*p.z+.31f*p.y,p.y+.19f*p.z,p.z-.024f*p.x);
         FilmField mid(along*V(.023f,.097f,.095f)+org);
-        float blend=mid.value*transfer;
+        float blend=mid.value*transfer*(pale?.56f:1.f);
         rough+=.074f*blend;
         deriv+=mid.slope*V(.00035f,.00163f,.00151f)*transfer;
         band+=1.63f*blend;
@@ -76,8 +76,8 @@ inline void topcoat(V local,float pixel,float cosine,const Instance &it,const Bo
         if(footprint<2.8f){
             float scan=ramp(2.8f,.38f,footprint);
             V fine=along*V(.081f,.463f,.392f)+org;
-            FilmField lay(fine+V(11.78f,8.23f,-2.124f)*mid.value);
-            float mottled=scan*lay.value;
+            FilmField lay(fine+V(1.78f,1.23f,-.614f)*mid.value);
+            float mottled=scan*lay.value*(pale?.56f:1.f);
             band+=.94f*mottled;
             rough+=.083f*mottled;
             deriv+=lay.slope*V(.00021f,.00111f,.00113f)*scan;
