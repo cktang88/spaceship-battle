@@ -49,18 +49,20 @@ A white marking can stand out against a sunlit wall while a tiny indicator has a
 
 ## Can an ordinary paint chip create light?
 
+The revised flight palette uses material codes inherited from the shipyard models. STEEL and TITANIUM now identify grey and pale dielectric finishes. The external boundary sets the visible reflection even when the hidden structure is metallic. Only copper and gold contacts use partial conductor coverage. The dominant [outer coat](../../src/finish.inl) is continuous in three dimensions. It has small filtered variations in pigment and finish. The visible index and thermal emissivity are independent inputs. The values below were remeasured after that change.
+
 The white-furnace test surrounds the surface with unit radiance from every direction. A passive surface should return at most one in every channel. I integrated the actual [BRDF](../../src/radiometry.inl) using 8,192 cosine-weighted incident samples for the diffuse term and 8,192 GGX half vectors for the glossy term. The table gives the largest channel. At a viewing cosine of 0.01 the eye is about 0.57° above the plane.
 
 | Surface | Face on | Cosine 0.2 | Cosine 0.01 |
 |---|---:|---:|---:|
-| Steel coating | 0.325 | 0.427 | 0.556 |
-| Titanium coating | 0.432 | 0.534 | 0.664 |
+| Medium ceramic (STEEL) | 0.231 | 0.362 | 0.482 |
+| Pale ceramic (TITANIUM) | 0.395 | 0.558 | 0.704 |
 | Glass | 0.042 | 0.353 | 0.756 |
-| White paint | 0.766 | 0.855 | 0.941 |
-| Bright polished white, before limit | 0.942 | 1.219 | 1.503 |
-| Same sample, after limit | 0.383 | 0.667 | 0.958 |
+| White coating | 0.751 | 0.848 | 0.940 |
+| Bright polished white, before limit | 0.942 | 1.220 | 1.506 |
+| Same sample, after limit | 0.379 | 0.665 | 0.958 |
 
-All ten unmodified material presets tested stayed under one. A stress case with diffuse reflectance 0.94 and roughness 0.188 failed. The specular lobe grew at a grazing view while much of the diffuse return remained. The [new limit](../../src/radiometry.inl) scales the pigment channels together on white, bone, frost and stone. It leaves the standard white unchanged. An independent [sweep](photometry/grazing.py) of 24 roughnesses and nine viewing angles left at least 0.0067 of diffuse reflectance below its estimated limit. This is an empirical bound on the tested coating model.
+All ten unmodified material presets tested stayed under one. A stress case with diffuse reflectance 0.94 and roughness 0.188 failed. The specular lobe grew at a grazing view while much of the diffuse return remained. The [new limit](../../src/radiometry.inl) scales the pigment channels together on white, bone, frost and stone. It leaves the standard white unchanged. An independent [sweep](photometry/grazing.py) of 24 roughnesses and nine viewing angles left at least 0.0066 of diffuse reflectance below its estimated limit. This is an empirical bound on the tested coating model.
 
 ## Can the same star size work at Sirius?
 

@@ -56,6 +56,21 @@ inline V2 jitterAt(int k,int n){
     if(n==8)return array<V2,8>{V2(.5625,.3125),V2(.4375,.6875),V2(.8125,.5625),V2(.3125,.1875),V2(.1875,.8125),V2(.0625,.4375),V2(.6875,.9375),V2(.9375,.0625)}[k];
     return fract(V2(.5f)+V2(.7548777f,.5698402f)*float(k));
 }
+// Digitally shift a stratified light sample pair in each aligned 8x8 pixel
+// neighbourhood. The joint xor mixes both indices with the next higher bit.
+// A separate offset per shutter instant samples the stellar disk even where
+// secondary diffuse lighting can be shared on the same moving surface.
+inline V2 skyJitter(int i,int w,float u,float v){
+    int x=i%w,y=i/w;
+    unsigned a=x&7,b=y&7;
+    uint t=(a^(a>>1)^(b>>1))&7u;
+    uint s=(b^(b>>1)^(a>>1))&7u;
+    auto flip=[](uint x){return ((x&1u)<<2)|(x&2u)|(x>>2);};
+    uint seed=h32((x>>3)+0xaeda754bu*(y>>3));
+    float p=(flip(t)^(seed&7u))+rnd(i+42157);
+    float q=(flip(s)^((seed>>3)&7u))+rnd(i+235);
+    return fract(V2(u,v)+V2(p,q)*.125f);
+}
 struct Engine{
     Trace tr;Sky sky;Textures tex;Bending bend;
     Options opt;
@@ -173,7 +188,8 @@ struct Engine{
                     tr.packet(valid,cam.p,rays,hits);
                     for(int b=0;b<8;b++)if(valid[b]){
                         int i=(y+(b>>2))*im.w+x+(b&3);
-                        im.p[i]=s.pixel(rays[b],fract(rnd(i)+u0),fract(rnd(i+33975)+v0),depth[i],hits[b],deferred?&aov[i]:nullptr);
+                        V2 j=skyJitter(i,im.w,u0,v0);
+                        im.p[i]=s.pixel(rays[b],j.x,j.y,depth[i],hits[b],deferred?&aov[i]:nullptr);
                     }
                 }
                 continue;
@@ -185,7 +201,8 @@ struct Engine{
                 Hit h;
                 bool solid=tr.trace(cam.p,dir,h);
                 if(!opt.plan){
-                    im.p[k]=s.pixel(dir,fract(rnd(k)+u0),fract(rnd(k+33975)+v0),depth[k],h,deferred?&aov[k]:nullptr);
+                    V2 j=skyJitter(k,im.w,u0,v0);
+                    im.p[k]=s.pixel(dir,j.x,j.y,depth[k],h,deferred?&aov[k]:nullptr);
                 }else {
                     V q=V(.003,.005,.007);
                     if(solid){
