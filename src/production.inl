@@ -93,9 +93,9 @@ struct Stage {
         cam.u=unit(cross(cam.r,cam.f));cam.r=cross(cam.f,cam.u);
     }
     void finish();
-    V shadeBehind(V o,V d,float u,float v)const{
+    V shadeBehind(V o,V d,float u,float v,Gather *g=nullptr)const{
         Hit h;
-        if(tr.trace(o,d,h))return lit.shade(o,d,h,u,v);
+        if(tr.trace(o,d,h))return lit.shade(o,d,h,u,v,g);
         return sky.view(d,cam.px);
     }
     V pixel(V dir,float u,float v,float &dist,Hit h,Gather *gather=nullptr)const{
@@ -105,16 +105,19 @@ struct Stage {
             for(auto &x:shifts)x.apply(cam.p,dir,h.t,add,cam.px);
             if(length2(dir-original)>1.e-14f){h.t=1e7f;solid=tr.trace(cam.p,dir,h);}
         }
+        V prior=gather?gather->rho:O;
         bool bent=false;
         for(auto &hole:wells){
             if(!hole.sees(cam.p,dir,h.t))continue;
-            auto trace=[&](V o,V d,float x,float y){return shadeBehind(o,d,x,y);};
+            auto trace=[&](V o,V d,float x,float y){return shadeBehind(o,d,x,y,gather);};
             col=hole.trace(lit,bending,cam.p,dir,h.t,trace,u,v);
             bent=true;break;
         }
         if(!bent)col=solid?lit.shade(cam.p,dir,h,u,v,gather):sky.view(dir,cam.px);
         for(auto &f:shields)f.composite(cam.p,dir,h.t,col,cam.px);
-        for(auto &p:gas)p.mixInto(cam.p,dir,h.t,col);
+        float through=1;
+        for(auto &p:gas)p.mixInto(cam.p,dir,h.t,col,through);
+        if(gather&&through<1)gather->rho=mix(prior,gather->rho,through);
         dist=h.t*dot(cam.f,original);
         return col+add;
     }

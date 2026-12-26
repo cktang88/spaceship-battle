@@ -141,7 +141,7 @@ struct Engine{
     }
     void pass(Stage &s,Image &im,vector<float>& depth,int sample,int count,int stage){
         s.finish();
-        const bool deferred=!aov.empty()&&s.gas.empty();
+        const bool deferred=!aov.empty();
         V2 j=jitterAt(sample,count);
         float u0=fract(.1f+sample*.754877667f),v0=fract(.33f+sample*.5698403f);
         auto &cam=s.cam;

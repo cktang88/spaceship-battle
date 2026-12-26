@@ -59,7 +59,7 @@ struct Plasma {
     int seed;
     // Thin expanding photosphere with a receding, optically thick core. Larger
     // bits have their own physical transforms and are traced separately.
-    void mixInto(V o,V d,float depth,V &color)const{
+    void mixInto(V o,V d,float depth,V &color,float &through)const{
         V s=center-o;
         float z=dot(s,d);
         if(z<0||z>depth+radius)return;
@@ -88,6 +88,7 @@ struct Plasma {
         float opacity=sat((shell*.61f+core*.7f+expo*.18f)*gas*visible*ramp(1,.47,r));
         V dust=V(.012f,.011f,.009f)*expo+.004f;
         color=mix(color,dust,opacity)+emission*brightness;
+        through*=1-opacity;
     }
 };
 struct Streak{
