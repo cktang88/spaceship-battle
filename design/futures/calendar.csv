@@ -1,0 +1,1397 @@
+trial,gate,year,baseline,shift,inputs,last_input
+screen,station,2026,2026,0,,
+screen,collar,2030,2030,0,station,2026
+screen,test,2040,2040,0,collar,2030
+screen,planner,2040,2040,0,collar,2030
+screen,sprint,2050,2050,0,planner test,2040
+screen,narrow,2080,2080,0,test,2040
+screen,autonomy,2060,2060,0,sprint,2050
+screen,depot,2060,2060,0,test,2040
+screen,ice,2060,2060,0,depot,2060
+screen,ore,2070,2070,0,sprint,2050
+screen,batch,2110,2110,0,narrow depot,2080
+screen,yards,2080,2080,0,ore depot,2070
+screen,packet,2080,2080,0,autonomy depot,2060
+screen,fusion,2090,2090,0,yards,2080
+screen,fission,2120,2120,0,depot test,2060
+screen,laboratory,2090,2090,0,fusion,2090
+screen,stress,2100,2100,0,laboratory,2090
+screen,pair,2110,2110,0,stress test,2100
+screen,project,2120,2120,0,pair,2110
+screen,metabolic,2120,2120,0,autonomy,2060
+screen,seed,2130,2130,0,project yards autonomy,2120
+screen,pressure,2140,2140,0,seed metabolic,2130
+screen,fabric,2150,2150,0,pressure,2140
+screen,ceramic,2160,2160,0,yards,2080
+screen,sacrificial,2160,2160,0,pair ceramic,2160
+screen,pump,2160,2160,0,yards,2080
+screen,sight,2170,2170,0,autonomy test,2060
+screen,shop,2170,2170,0,yards,2080
+screen,pulse,2170,2170,0,yards test,2080
+screen,patch,2170,2170,0,sacrificial pump,2160
+screen,film,2170,2170,0,ceramic,2160
+screen,lift,2180,2180,0,pair sight pulse,2170
+screen,swarm,2180,2180,0,lift autonomy,2180
+screen,horizon,2190,2190,0,lift pair,2180
+screen,spine,2200,2200,0,pulse pump,2170
+screen,reaction,2200,2200,0,lift,2180
+screen,witness,2210,2210,0,autonomy sight,2170
+screen,shear,2220,2220,0,lift sight,2180
+screen,highT,2180,2180,0,pump ceramic,2160
+screen,loan,2230,2230,0,spine patch,2200
+screen,manifest,2240,2240,0,pressure witness,2210
+screen,steering,2240,2240,0,reaction spine sight,2200
+screen,mobile,2250,2250,0,shop spine,2200
+screen,ran,2224,2224,0,pressure,2140
+screen,district,2250,2250,0,manifest ran,2240
+screen,accord,2260,2260,0,district,2250
+screen,clock,2270,2270,0,sight mobile,2250
+screen,districts,2280,2280,0,accord fabric metabolic,2260
+screen,fatigue,2280,2280,0,film shop,2170
+screen,seal,2280,2280,0,fatigue,2280
+screen,migrate,2290,2290,0,loan clock,2270
+screen,watch,2290,2290,0,clock witness autonomy,2270
+screen,fare,2300,2300,0,districts watch steering swarm,2290
+takeoff,station,2026,2026,0,,
+takeoff,collar,2030,2030,0,station,2026
+takeoff,test,2040,2040,0,collar,2030
+takeoff,planner,2040,2040,0,collar,2030
+takeoff,sprint,2050,2050,0,planner test,2040
+takeoff,narrow,2080,2080,0,test,2040
+takeoff,autonomy,2060,2060,0,sprint,2050
+takeoff,depot,2060,2060,0,test,2040
+takeoff,ice,2060,2060,0,depot,2060
+takeoff,fast,2050,,,planner test,2040
+takeoff,ore,2070,2070,0,sprint,2050
+takeoff,batch,2110,2110,0,narrow depot,2080
+takeoff,yards,2080,2080,0,fast depot,2060
+takeoff,packet,2080,2080,0,autonomy depot,2060
+takeoff,fusion,2090,2090,0,yards,2080
+takeoff,fission,2120,2120,0,depot test,2060
+takeoff,laboratory,2090,2090,0,fusion,2090
+takeoff,stress,2100,2100,0,laboratory,2090
+takeoff,pair,2110,2110,0,stress test,2100
+takeoff,project,2120,2120,0,pair,2110
+takeoff,metabolic,2120,2120,0,autonomy,2060
+takeoff,seed,2130,2130,0,project yards autonomy,2120
+takeoff,pressure,2140,2140,0,seed metabolic,2130
+takeoff,fabric,2150,2150,0,pressure,2140
+takeoff,ceramic,2160,2160,0,yards,2080
+takeoff,sacrificial,2160,2160,0,pair ceramic,2160
+takeoff,pump,2160,2160,0,yards,2080
+takeoff,sight,2170,2170,0,autonomy test,2060
+takeoff,shop,2170,2170,0,yards,2080
+takeoff,pulse,2170,2170,0,yards test,2080
+takeoff,patch,2170,2170,0,sacrificial pump,2160
+takeoff,film,2170,2170,0,ceramic,2160
+takeoff,lift,2180,2180,0,pair sight pulse,2170
+takeoff,swarm,2180,2180,0,lift autonomy,2180
+takeoff,horizon,2190,2190,0,lift pair,2180
+takeoff,spine,2200,2200,0,pulse pump,2170
+takeoff,reaction,2200,2200,0,lift,2180
+takeoff,witness,2210,2210,0,autonomy sight,2170
+takeoff,shear,2220,2220,0,lift sight,2180
+takeoff,highT,2180,2180,0,pump ceramic,2160
+takeoff,loan,2230,2230,0,spine patch,2200
+takeoff,manifest,2240,2240,0,pressure witness,2210
+takeoff,steering,2240,2240,0,reaction spine sight,2200
+takeoff,mobile,2250,2250,0,shop spine,2200
+takeoff,ran,2224,2224,0,pressure,2140
+takeoff,district,2250,2250,0,manifest ran,2240
+takeoff,accord,2260,2260,0,district,2250
+takeoff,clock,2270,2270,0,sight mobile,2250
+takeoff,districts,2280,2280,0,accord fabric metabolic,2260
+takeoff,fatigue,2280,2280,0,film shop,2170
+takeoff,seal,2280,2280,0,fatigue,2280
+takeoff,migrate,2290,2290,0,loan clock,2270
+takeoff,watch,2290,2290,0,clock witness autonomy,2270
+takeoff,fare,2300,2300,0,districts watch steering swarm,2290
+narrow,station,2026,2026,0,,
+narrow,collar,2030,2030,0,station,2026
+narrow,test,2040,2040,0,collar,2030
+narrow,planner,,2040,,collar,2030
+narrow,sprint,,2050,,planner test,
+narrow,narrow,2080,2080,0,test,2040
+narrow,autonomy,2090,2060,30,narrow,2080
+narrow,depot,2060,2060,0,test,2040
+narrow,ice,2060,2060,0,depot,2060
+narrow,ore,,2070,,sprint,
+narrow,batch,2110,2110,0,narrow depot,2080
+narrow,yards,2120,2080,40,batch depot,2110
+narrow,packet,2100,2080,20,autonomy depot,2090
+narrow,fusion,2130,2090,40,yards,2120
+narrow,fission,2120,2120,0,depot test,2060
+narrow,laboratory,2120,2090,30,fission,2120
+narrow,stress,2130,2100,30,laboratory,2120
+narrow,pair,2140,2110,30,stress test,2130
+narrow,project,2150,2120,30,pair,2140
+narrow,metabolic,2120,2120,0,autonomy,2090
+narrow,seed,2160,2130,30,project yards autonomy,2150
+narrow,pressure,2170,2140,30,seed metabolic,2160
+narrow,fabric,2180,2150,30,pressure,2170
+narrow,ceramic,2160,2160,0,yards,2120
+narrow,sacrificial,2160,2160,0,pair ceramic,2160
+narrow,pump,2160,2160,0,yards,2120
+narrow,sight,2170,2170,0,autonomy test,2090
+narrow,shop,2170,2170,0,yards,2120
+narrow,pulse,2170,2170,0,yards test,2120
+narrow,patch,2170,2170,0,sacrificial pump,2160
+narrow,film,2170,2170,0,ceramic,2160
+narrow,lift,2180,2180,0,pair sight pulse,2170
+narrow,swarm,2180,2180,0,lift autonomy,2180
+narrow,horizon,2190,2190,0,lift pair,2180
+narrow,spine,2200,2200,0,pulse pump,2170
+narrow,reaction,2200,2200,0,lift,2180
+narrow,witness,2210,2210,0,autonomy sight,2170
+narrow,shear,2220,2220,0,lift sight,2180
+narrow,highT,2180,2180,0,pump ceramic,2160
+narrow,loan,2230,2230,0,spine patch,2200
+narrow,manifest,2240,2240,0,pressure witness,2210
+narrow,steering,2240,2240,0,reaction spine sight,2200
+narrow,mobile,2250,2250,0,shop spine,2200
+narrow,ran,2254,2224,30,pressure,2170
+narrow,district,2264,2250,14,manifest ran,2254
+narrow,accord,2274,2260,14,district,2264
+narrow,clock,2270,2270,0,sight mobile,2250
+narrow,districts,2294,2280,14,accord fabric metabolic,2274
+narrow,fatigue,2280,2280,0,film shop,2170
+narrow,seal,2280,2280,0,fatigue,2280
+narrow,migrate,2290,2290,0,loan clock,2270
+narrow,watch,2290,2290,0,clock witness autonomy,2270
+narrow,fare,2304,2300,4,districts watch steering swarm,2294
+fission,station,2026,2026,0,,
+fission,collar,2030,2030,0,station,2026
+fission,test,2040,2040,0,collar,2030
+fission,planner,2040,2040,0,collar,2030
+fission,sprint,2050,2050,0,planner test,2040
+fission,narrow,2080,2080,0,test,2040
+fission,autonomy,2060,2060,0,sprint,2050
+fission,depot,2060,2060,0,test,2040
+fission,ice,2060,2060,0,depot,2060
+fission,ore,2070,2070,0,sprint,2050
+fission,batch,2110,2110,0,narrow depot,2080
+fission,yards,2080,2080,0,ore depot,2070
+fission,packet,2080,2080,0,autonomy depot,2060
+fission,fusion,,2090,,yards,2080
+fission,fission,2120,2120,0,depot test,2060
+fission,laboratory,2120,2090,30,fission,2120
+fission,stress,2130,2100,30,laboratory,2120
+fission,pair,2140,2110,30,stress test,2130
+fission,project,2150,2120,30,pair,2140
+fission,metabolic,2120,2120,0,autonomy,2060
+fission,seed,2160,2130,30,project yards autonomy,2150
+fission,pressure,2170,2140,30,seed metabolic,2160
+fission,fabric,2180,2150,30,pressure,2170
+fission,ceramic,2160,2160,0,yards,2080
+fission,sacrificial,2160,2160,0,pair ceramic,2160
+fission,pump,2160,2160,0,yards,2080
+fission,sight,2170,2170,0,autonomy test,2060
+fission,shop,2170,2170,0,yards,2080
+fission,pulse,2170,2170,0,yards test,2080
+fission,patch,2170,2170,0,sacrificial pump,2160
+fission,film,2170,2170,0,ceramic,2160
+fission,lift,2180,2180,0,pair sight pulse,2170
+fission,swarm,2180,2180,0,lift autonomy,2180
+fission,horizon,2190,2190,0,lift pair,2180
+fission,spine,2200,2200,0,pulse pump,2170
+fission,reaction,2200,2200,0,lift,2180
+fission,witness,2210,2210,0,autonomy sight,2170
+fission,shear,2220,2220,0,lift sight,2180
+fission,highT,2180,2180,0,pump ceramic,2160
+fission,loan,2230,2230,0,spine patch,2200
+fission,manifest,2240,2240,0,pressure witness,2210
+fission,steering,2240,2240,0,reaction spine sight,2200
+fission,mobile,2250,2250,0,shop spine,2200
+fission,ran,2254,2224,30,pressure,2170
+fission,district,2264,2250,14,manifest ran,2254
+fission,accord,2274,2260,14,district,2264
+fission,clock,2270,2270,0,sight mobile,2250
+fission,districts,2294,2280,14,accord fabric metabolic,2274
+fission,fatigue,2280,2280,0,film shop,2170
+fission,seal,2280,2280,0,fatigue,2280
+fission,migrate,2290,2290,0,loan clock,2270
+fission,watch,2290,2290,0,clock witness autonomy,2270
+fission,fare,2304,2300,4,districts watch steering swarm,2294
+lag,station,2026,2026,0,,
+lag,collar,2030,2030,0,station,2026
+lag,test,2040,2040,0,collar,2030
+lag,planner,2040,2040,0,collar,2030
+lag,sprint,2050,2050,0,planner test,2040
+lag,narrow,2080,2080,0,test,2040
+lag,autonomy,2060,2060,0,sprint,2050
+lag,depot,2060,2060,0,test,2040
+lag,ice,2060,2060,0,depot,2060
+lag,ore,2070,2070,0,sprint,2050
+lag,batch,2110,2110,0,narrow depot,2080
+lag,yards,2080,2080,0,ore depot,2070
+lag,packet,2080,2080,0,autonomy depot,2060
+lag,fusion,2090,2090,0,yards,2080
+lag,fission,2120,2120,0,depot test,2060
+lag,laboratory,2090,2090,0,fusion,2090
+lag,stress,2100,2100,0,laboratory,2090
+lag,pair,2110,2110,0,stress test,2100
+lag,project,2130,2120,10,pair,2110
+lag,metabolic,2120,2120,0,autonomy,2060
+lag,seed,2140,2130,10,project yards autonomy,2130
+lag,pressure,2150,2140,10,seed metabolic,2140
+lag,fabric,2160,2150,10,pressure,2150
+lag,ceramic,2160,2160,0,yards,2080
+lag,sacrificial,2160,2160,0,pair ceramic,2160
+lag,pump,2160,2160,0,yards,2080
+lag,sight,2170,2170,0,autonomy test,2060
+lag,shop,2170,2170,0,yards,2080
+lag,pulse,2170,2170,0,yards test,2080
+lag,patch,2170,2170,0,sacrificial pump,2160
+lag,film,2170,2170,0,ceramic,2160
+lag,lift,2180,2180,0,pair sight pulse,2170
+lag,swarm,2180,2180,0,lift autonomy,2180
+lag,horizon,2190,2190,0,lift pair,2180
+lag,spine,2200,2200,0,pulse pump,2170
+lag,reaction,2200,2200,0,lift,2180
+lag,witness,2210,2210,0,autonomy sight,2170
+lag,shear,2220,2220,0,lift sight,2180
+lag,highT,2180,2180,0,pump ceramic,2160
+lag,loan,2230,2230,0,spine patch,2200
+lag,manifest,2240,2240,0,pressure witness,2210
+lag,steering,2240,2240,0,reaction spine sight,2200
+lag,mobile,2250,2250,0,shop spine,2200
+lag,ran,2234,2224,10,pressure,2150
+lag,district,2250,2250,0,manifest ran,2240
+lag,accord,2260,2260,0,district,2250
+lag,clock,2270,2270,0,sight mobile,2250
+lag,districts,2280,2280,0,accord fabric metabolic,2260
+lag,fatigue,2280,2280,0,film shop,2170
+lag,seal,2280,2280,0,fatigue,2280
+lag,migrate,2290,2290,0,loan clock,2270
+lag,watch,2290,2290,0,clock witness autonomy,2270
+lag,fare,2300,2300,0,districts watch steering swarm,2290
+late,station,2026,2026,0,,
+late,collar,2030,2030,0,station,2026
+late,test,2040,2040,0,collar,2030
+late,planner,2040,2040,0,collar,2030
+late,sprint,2050,2050,0,planner test,2040
+late,narrow,2080,2080,0,test,2040
+late,autonomy,2060,2060,0,sprint,2050
+late,depot,2060,2060,0,test,2040
+late,ice,2060,2060,0,depot,2060
+late,ore,2070,2070,0,sprint,2050
+late,batch,2110,2110,0,narrow depot,2080
+late,yards,2080,2080,0,ore depot,2070
+late,packet,2080,2080,0,autonomy depot,2060
+late,fusion,2090,2090,0,yards,2080
+late,fission,2120,2120,0,depot test,2060
+late,laboratory,2090,2090,0,fusion,2090
+late,stress,2100,2100,0,laboratory,2090
+late,pair,2110,2110,0,stress test,2100
+late,project,2200,2120,80,pair,2110
+late,metabolic,2120,2120,0,autonomy,2060
+late,seed,2210,2130,80,project yards autonomy,2200
+late,pressure,2220,2140,80,seed metabolic,2210
+late,fabric,2230,2150,80,pressure,2220
+late,ceramic,2160,2160,0,yards,2080
+late,sacrificial,2160,2160,0,pair ceramic,2160
+late,pump,2160,2160,0,yards,2080
+late,sight,2170,2170,0,autonomy test,2060
+late,shop,2170,2170,0,yards,2080
+late,pulse,2170,2170,0,yards test,2080
+late,patch,2170,2170,0,sacrificial pump,2160
+late,film,2170,2170,0,ceramic,2160
+late,lift,2180,2180,0,pair sight pulse,2170
+late,swarm,2180,2180,0,lift autonomy,2180
+late,horizon,2190,2190,0,lift pair,2180
+late,spine,2200,2200,0,pulse pump,2170
+late,reaction,2200,2200,0,lift,2180
+late,witness,2210,2210,0,autonomy sight,2170
+late,shear,2220,2220,0,lift sight,2180
+late,highT,2180,2180,0,pump ceramic,2160
+late,loan,2230,2230,0,spine patch,2200
+late,manifest,2240,2240,0,pressure witness,2220
+late,steering,2240,2240,0,reaction spine sight,2200
+late,mobile,2250,2250,0,shop spine,2200
+late,ran,,2224,,pressure,2220
+late,district,,2250,,manifest ran,
+late,accord,,2260,,district,
+late,clock,2270,2270,0,sight mobile,2250
+late,districts,,2280,,accord fabric metabolic,
+late,fatigue,2280,2280,0,film shop,2170
+late,seal,2280,2280,0,fatigue,2280
+late,migrate,2290,2290,0,loan clock,2270
+late,watch,2290,2290,0,clock witness autonomy,2270
+late,fare,,2300,,districts watch steering swarm,
+paired,station,2026,2026,0,,
+paired,collar,2030,2030,0,station,2026
+paired,test,2040,2040,0,collar,2030
+paired,planner,2040,2040,0,collar,2030
+paired,sprint,2050,2050,0,planner test,2040
+paired,narrow,2080,2080,0,test,2040
+paired,autonomy,2060,2060,0,sprint,2050
+paired,depot,2060,2060,0,test,2040
+paired,ice,2060,2060,0,depot,2060
+paired,ore,2070,2070,0,sprint,2050
+paired,batch,2110,2110,0,narrow depot,2080
+paired,yards,2080,2080,0,ore depot,2070
+paired,packet,2080,2080,0,autonomy depot,2060
+paired,fusion,2090,2090,0,yards,2080
+paired,fission,2120,2120,0,depot test,2060
+paired,laboratory,2090,2090,0,fusion,2090
+paired,stress,2100,2100,0,laboratory,2090
+paired,pair,2110,2110,0,stress test,2100
+paired,project,,2120,,pair,2110
+paired,metabolic,2120,2120,0,autonomy,2060
+paired,seed,,2130,,project yards autonomy,
+paired,pressure,,2140,,seed metabolic,
+paired,fabric,,2150,,pressure,
+paired,ceramic,2160,2160,0,yards,2080
+paired,sacrificial,2160,2160,0,pair ceramic,2160
+paired,pump,2160,2160,0,yards,2080
+paired,sight,2170,2170,0,autonomy test,2060
+paired,shop,2170,2170,0,yards,2080
+paired,pulse,2170,2170,0,yards test,2080
+paired,patch,2170,2170,0,sacrificial pump,2160
+paired,film,2170,2170,0,ceramic,2160
+paired,lift,2180,2180,0,pair sight pulse,2170
+paired,swarm,2180,2180,0,lift autonomy,2180
+paired,horizon,2190,2190,0,lift pair,2180
+paired,spine,2200,2200,0,pulse pump,2170
+paired,reaction,2200,2200,0,lift,2180
+paired,witness,2210,2210,0,autonomy sight,2170
+paired,shear,2220,2220,0,lift sight,2180
+paired,highT,2180,2180,0,pump ceramic,2160
+paired,loan,2230,2230,0,spine patch,2200
+paired,manifest,,2240,,pressure witness,
+paired,steering,2240,2240,0,reaction spine sight,2200
+paired,mobile,2250,2250,0,shop spine,2200
+paired,ran,,2224,,pressure,
+paired,district,,2250,,manifest ran,
+paired,accord,,2260,,district,
+paired,clock,2270,2270,0,sight mobile,2250
+paired,districts,,2280,,accord fabric metabolic,
+paired,fatigue,2280,2280,0,film shop,2170
+paired,seal,2280,2280,0,fatigue,2280
+paired,migrate,2290,2290,0,loan clock,2270
+paired,watch,2290,2290,0,clock witness autonomy,2270
+paired,fare,,2300,,districts watch steering swarm,
+absent,station,2026,2026,0,,
+absent,collar,2030,2030,0,station,2026
+absent,test,2040,2040,0,collar,2030
+absent,planner,2040,2040,0,collar,2030
+absent,sprint,2050,2050,0,planner test,2040
+absent,narrow,2080,2080,0,test,2040
+absent,autonomy,2060,2060,0,sprint,2050
+absent,depot,2060,2060,0,test,2040
+absent,ice,2060,2060,0,depot,2060
+absent,ore,2070,2070,0,sprint,2050
+absent,batch,2110,2110,0,narrow depot,2080
+absent,yards,2080,2080,0,ore depot,2070
+absent,packet,2080,2080,0,autonomy depot,2060
+absent,fusion,2090,2090,0,yards,2080
+absent,fission,2120,2120,0,depot test,2060
+absent,laboratory,2090,2090,0,fusion,2090
+absent,stress,,2100,,laboratory,2090
+absent,pair,,2110,,stress test,
+absent,project,,2120,,pair,
+absent,metabolic,2120,2120,0,autonomy,2060
+absent,seed,,2130,,project yards autonomy,
+absent,pressure,,2140,,seed metabolic,
+absent,fabric,,2150,,pressure,
+absent,ceramic,2160,2160,0,yards,2080
+absent,sacrificial,,2160,,pair ceramic,
+absent,pump,2160,2160,0,yards,2080
+absent,sight,2170,2170,0,autonomy test,2060
+absent,shop,2170,2170,0,yards,2080
+absent,pulse,2170,2170,0,yards test,2080
+absent,patch,,2170,,sacrificial pump,
+absent,film,2170,2170,0,ceramic,2160
+absent,lift,,2180,,pair sight pulse,
+absent,swarm,,2180,,lift autonomy,
+absent,horizon,,2190,,lift pair,
+absent,spine,2200,2200,0,pulse pump,2170
+absent,reaction,,2200,,lift,
+absent,witness,2210,2210,0,autonomy sight,2170
+absent,shear,,2220,,lift sight,
+absent,highT,2180,2180,0,pump ceramic,2160
+absent,loan,,2230,,spine patch,
+absent,manifest,,2240,,pressure witness,
+absent,steering,,2240,,reaction spine sight,
+absent,mobile,2250,2250,0,shop spine,2200
+absent,ran,,2224,,pressure,
+absent,district,,2250,,manifest ran,
+absent,accord,,2260,,district,
+absent,clock,2270,2270,0,sight mobile,2250
+absent,districts,,2280,,accord fabric metabolic,
+absent,fatigue,2280,2280,0,film shop,2170
+absent,seal,2280,2280,0,fatigue,2280
+absent,migrate,,2290,,loan clock,
+absent,watch,2290,2290,0,clock witness autonomy,2270
+absent,fare,,2300,,districts watch steering swarm,
+ward,station,2026,2026,0,,
+ward,collar,2030,2030,0,station,2026
+ward,test,2040,2040,0,collar,2030
+ward,planner,2040,2040,0,collar,2030
+ward,sprint,2050,2050,0,planner test,2040
+ward,narrow,2080,2080,0,test,2040
+ward,autonomy,2060,2060,0,sprint,2050
+ward,depot,2060,2060,0,test,2040
+ward,ice,2060,2060,0,depot,2060
+ward,ore,2070,2070,0,sprint,2050
+ward,batch,2110,2110,0,narrow depot,2080
+ward,yards,2080,2080,0,ore depot,2070
+ward,packet,2080,2080,0,autonomy depot,2060
+ward,fusion,2090,2090,0,yards,2080
+ward,fission,2120,2120,0,depot test,2060
+ward,laboratory,2090,2090,0,fusion,2090
+ward,stress,2100,2100,0,laboratory,2090
+ward,pair,2110,2110,0,stress test,2100
+ward,project,2120,2120,0,pair,2110
+ward,metabolic,,2120,,autonomy,2060
+ward,seed,2130,2130,0,project yards autonomy,2120
+ward,pressure,,2140,,seed metabolic,
+ward,fabric,,2150,,pressure,
+ward,ceramic,2160,2160,0,yards,2080
+ward,sacrificial,2160,2160,0,pair ceramic,2160
+ward,pump,2160,2160,0,yards,2080
+ward,sight,2170,2170,0,autonomy test,2060
+ward,shop,2170,2170,0,yards,2080
+ward,pulse,2170,2170,0,yards test,2080
+ward,patch,2170,2170,0,sacrificial pump,2160
+ward,film,2170,2170,0,ceramic,2160
+ward,lift,2180,2180,0,pair sight pulse,2170
+ward,swarm,2180,2180,0,lift autonomy,2180
+ward,horizon,2190,2190,0,lift pair,2180
+ward,spine,2200,2200,0,pulse pump,2170
+ward,reaction,2200,2200,0,lift,2180
+ward,witness,2210,2210,0,autonomy sight,2170
+ward,shear,2220,2220,0,lift sight,2180
+ward,highT,2180,2180,0,pump ceramic,2160
+ward,loan,2230,2230,0,spine patch,2200
+ward,manifest,,2240,,pressure witness,
+ward,steering,2240,2240,0,reaction spine sight,2200
+ward,mobile,2250,2250,0,shop spine,2200
+ward,ran,,2224,,pressure,
+ward,district,,2250,,manifest ran,
+ward,accord,,2260,,district,
+ward,clock,2270,2270,0,sight mobile,2250
+ward,districts,,2280,,accord fabric metabolic,
+ward,fatigue,2280,2280,0,film shop,2170
+ward,seal,2280,2280,0,fatigue,2280
+ward,migrate,2290,2290,0,loan clock,2270
+ward,watch,2290,2290,0,clock witness autonomy,2270
+ward,fare,,2300,,districts watch steering swarm,
+free,station,2026,2026,0,,
+free,collar,2030,2030,0,station,2026
+free,test,2040,2040,0,collar,2030
+free,planner,2040,2040,0,collar,2030
+free,sprint,2050,2050,0,planner test,2040
+free,narrow,2080,2080,0,test,2040
+free,autonomy,2060,2060,0,sprint,2050
+free,depot,2060,2060,0,test,2040
+free,ice,2060,2060,0,depot,2060
+free,ore,2070,2070,0,sprint,2050
+free,batch,2110,2110,0,narrow depot,2080
+free,yards,2080,2080,0,ore depot,2070
+free,packet,2080,2080,0,autonomy depot,2060
+free,fusion,2090,2090,0,yards,2080
+free,fission,2120,2120,0,depot test,2060
+free,laboratory,2090,2090,0,fusion,2090
+free,stress,2100,2100,0,laboratory,2090
+free,pair,2110,2110,0,stress test,2100
+free,project,2120,2120,0,pair,2110
+free,metabolic,2120,2120,0,autonomy,2060
+free,seed,2130,2130,0,project yards autonomy,2120
+free,pressure,2140,2140,0,seed metabolic,2130
+free,fabric,2150,2150,0,pressure,2140
+free,ceramic,2160,2160,0,yards,2080
+free,sacrificial,2160,2160,0,pair ceramic,2160
+free,pump,2160,2160,0,yards,2080
+free,sight,2170,2170,0,autonomy test,2060
+free,shop,2170,2170,0,yards,2080
+free,pulse,2170,2170,0,yards test,2080
+free,patch,2170,2170,0,sacrificial pump,2160
+free,film,2170,2170,0,ceramic,2160
+free,lift,2180,2180,0,pair sight pulse,2170
+free,swarm,2180,2180,0,lift autonomy,2180
+free,horizon,2190,2190,0,lift pair,2180
+free,spine,2200,2200,0,pulse pump,2170
+free,reaction,,2200,,lift,2180
+free,witness,2210,2210,0,autonomy sight,2170
+free,shear,2220,2220,0,lift sight,2180
+free,highT,2180,2180,0,pump ceramic,2160
+free,loan,2230,2230,0,spine patch,2200
+free,manifest,2240,2240,0,pressure witness,2210
+free,steering,,2240,,reaction spine sight,
+free,mobile,2250,2250,0,shop spine,2200
+free,ran,2224,2224,0,pressure,2140
+free,district,2250,2250,0,manifest ran,2240
+free,accord,2260,2260,0,district,2250
+free,clock,2270,2270,0,sight mobile,2250
+free,districts,2280,2280,0,accord fabric metabolic,2260
+free,fatigue,2280,2280,0,film shop,2170
+free,seal,2280,2280,0,fatigue,2280
+free,migrate,2290,2290,0,loan clock,2270
+free,watch,2290,2290,0,clock witness autonomy,2270
+free,fare,,2300,,districts watch steering swarm,
+ion,station,2026,2026,0,,
+ion,collar,2030,2030,0,station,2026
+ion,test,2040,2040,0,collar,2030
+ion,planner,2040,2040,0,collar,2030
+ion,sprint,2050,2050,0,planner test,2040
+ion,narrow,2080,2080,0,test,2040
+ion,autonomy,2060,2060,0,sprint,2050
+ion,depot,2060,2060,0,test,2040
+ion,ice,2060,2060,0,depot,2060
+ion,ore,2070,2070,0,sprint,2050
+ion,batch,2110,2110,0,narrow depot,2080
+ion,yards,2080,2080,0,ore depot,2070
+ion,packet,2080,2080,0,autonomy depot,2060
+ion,fusion,2090,2090,0,yards,2080
+ion,fission,2120,2120,0,depot test,2060
+ion,laboratory,2090,2090,0,fusion,2090
+ion,stress,2100,2100,0,laboratory,2090
+ion,pair,2110,2110,0,stress test,2100
+ion,project,2120,2120,0,pair,2110
+ion,metabolic,2120,2120,0,autonomy,2060
+ion,seed,2130,2130,0,project yards autonomy,2120
+ion,pressure,2140,2140,0,seed metabolic,2130
+ion,fabric,2150,2150,0,pressure,2140
+ion,ceramic,2160,2160,0,yards,2080
+ion,sacrificial,2160,2160,0,pair ceramic,2160
+ion,pump,2160,2160,0,yards,2080
+ion,sight,2170,2170,0,autonomy test,2060
+ion,shop,2170,2170,0,yards,2080
+ion,pulse,2170,2170,0,yards test,2080
+ion,patch,2170,2170,0,sacrificial pump,2160
+ion,film,2170,2170,0,ceramic,2160
+ion,lift,2180,2180,0,pair sight pulse,2170
+ion,swarm,2180,2180,0,lift autonomy,2180
+ion,horizon,2190,2190,0,lift pair,2180
+ion,spine,2200,2200,0,pulse pump,2170
+ion,reaction,,2200,,lift,2180
+ion,witness,2210,2210,0,autonomy sight,2170
+ion,shear,2220,2220,0,lift sight,2180
+ion,highT,2180,2180,0,pump ceramic,2160
+ion,loan,2230,2230,0,spine patch,2200
+ion,manifest,2240,2240,0,pressure witness,2210
+ion,steering,,2240,,reaction spine sight,
+ion,mobile,2250,2250,0,shop spine,2200
+ion,ran,2224,2224,0,pressure,2140
+ion,district,2250,2250,0,manifest ran,2240
+ion,accord,2260,2260,0,district,2250
+ion,clock,2270,2270,0,sight mobile,2250
+ion,districts,2280,2280,0,accord fabric metabolic,2260
+ion,fatigue,2280,2280,0,film shop,2170
+ion,seal,2280,2280,0,fatigue,2280
+ion,migrate,2290,2290,0,loan clock,2270
+ion,watch,2290,2290,0,clock witness autonomy,2270
+ion,fare,,2300,,districts watch steering swarm,
+ion,dense,2190,,,yards test,2080
+speed,station,2026,2026,0,,
+speed,collar,2030,2030,0,station,2026
+speed,test,2040,2040,0,collar,2030
+speed,planner,2040,2040,0,collar,2030
+speed,sprint,2050,2050,0,planner test,2040
+speed,narrow,2080,2080,0,test,2040
+speed,autonomy,2060,2060,0,sprint,2050
+speed,depot,2060,2060,0,test,2040
+speed,ice,2060,2060,0,depot,2060
+speed,ore,2070,2070,0,sprint,2050
+speed,batch,2110,2110,0,narrow depot,2080
+speed,yards,2080,2080,0,ore depot,2070
+speed,packet,2080,2080,0,autonomy depot,2060
+speed,fusion,2090,2090,0,yards,2080
+speed,fission,2120,2120,0,depot test,2060
+speed,laboratory,2090,2090,0,fusion,2090
+speed,stress,2100,2100,0,laboratory,2090
+speed,pair,2110,2110,0,stress test,2100
+speed,project,2120,2120,0,pair,2110
+speed,metabolic,2120,2120,0,autonomy,2060
+speed,seed,2130,2130,0,project yards autonomy,2120
+speed,pressure,2140,2140,0,seed metabolic,2130
+speed,fabric,2150,2150,0,pressure,2140
+speed,ceramic,2160,2160,0,yards,2080
+speed,sacrificial,2160,2160,0,pair ceramic,2160
+speed,pump,2160,2160,0,yards,2080
+speed,sight,2170,2170,0,autonomy test,2060
+speed,shop,2170,2170,0,yards,2080
+speed,pulse,2170,2170,0,yards test,2080
+speed,patch,2170,2170,0,sacrificial pump,2160
+speed,film,2170,2170,0,ceramic,2160
+speed,lift,2180,2180,0,pair sight pulse,2170
+speed,swarm,2180,2180,0,lift autonomy,2180
+speed,horizon,2190,2190,0,lift pair,2180
+speed,spine,2200,2200,0,pulse pump,2170
+speed,reaction,,2200,,lift,2180
+speed,witness,2210,2210,0,autonomy sight,2170
+speed,shear,2220,2220,0,lift sight,2180
+speed,highT,2180,2180,0,pump ceramic,2160
+speed,loan,2230,2230,0,spine patch,2200
+speed,manifest,2240,2240,0,pressure witness,2210
+speed,steering,,2240,,reaction spine sight,
+speed,mobile,2250,2250,0,shop spine,2200
+speed,ran,2224,2224,0,pressure,2140
+speed,district,2250,2250,0,manifest ran,2240
+speed,accord,2260,2260,0,district,2250
+speed,clock,2270,2270,0,sight mobile,2250
+speed,districts,2280,2280,0,accord fabric metabolic,2260
+speed,fatigue,2280,2280,0,film shop,2170
+speed,seal,2280,2280,0,fatigue,2280
+speed,migrate,2290,2290,0,loan clock,2270
+speed,watch,2290,2290,0,clock witness autonomy,2270
+speed,fare,,2300,,districts watch steering swarm,
+speed,rapid,2190,,,yards test,2080
+double,station,2026,2026,0,,
+double,collar,2030,2030,0,station,2026
+double,test,2040,2040,0,collar,2030
+double,planner,2040,2040,0,collar,2030
+double,sprint,2050,2050,0,planner test,2040
+double,narrow,2080,2080,0,test,2040
+double,autonomy,2060,2060,0,sprint,2050
+double,depot,2060,2060,0,test,2040
+double,ice,2060,2060,0,depot,2060
+double,ore,2070,2070,0,sprint,2050
+double,batch,2110,2110,0,narrow depot,2080
+double,yards,2080,2080,0,ore depot,2070
+double,packet,2080,2080,0,autonomy depot,2060
+double,fusion,2090,2090,0,yards,2080
+double,fission,2120,2120,0,depot test,2060
+double,laboratory,2090,2090,0,fusion,2090
+double,stress,2100,2100,0,laboratory,2090
+double,pair,2110,2110,0,stress test,2100
+double,project,2120,2120,0,pair,2110
+double,metabolic,2120,2120,0,autonomy,2060
+double,seed,2130,2130,0,project yards autonomy,2120
+double,pressure,2140,2140,0,seed metabolic,2130
+double,fabric,2150,2150,0,pressure,2140
+double,ceramic,2160,2160,0,yards,2080
+double,sacrificial,2160,2160,0,pair ceramic,2160
+double,pump,2160,2160,0,yards,2080
+double,sight,2170,2170,0,autonomy test,2060
+double,shop,2170,2170,0,yards,2080
+double,pulse,2170,2170,0,yards test,2080
+double,patch,2170,2170,0,sacrificial pump,2160
+double,film,2170,2170,0,ceramic,2160
+double,lift,2180,2180,0,pair sight pulse,2170
+double,swarm,2180,2180,0,lift autonomy,2180
+double,horizon,2190,2190,0,lift pair,2180
+double,spine,2200,2200,0,pulse pump,2170
+double,reaction,,2200,,lift,2180
+double,witness,2210,2210,0,autonomy sight,2170
+double,shear,2220,2220,0,lift sight,2180
+double,highT,2180,2180,0,pump ceramic,2160
+double,loan,2230,2230,0,spine patch,2200
+double,manifest,2240,2240,0,pressure witness,2210
+double,steering,,2240,,reaction spine sight,
+double,mobile,2250,2250,0,shop spine,2200
+double,ran,2224,2224,0,pressure,2140
+double,district,2250,2250,0,manifest ran,2240
+double,accord,2260,2260,0,district,2250
+double,clock,2270,2270,0,sight mobile,2250
+double,districts,2280,2280,0,accord fabric metabolic,2260
+double,fatigue,2280,2280,0,film shop,2170
+double,seal,2280,2280,0,fatigue,2280
+double,migrate,2290,2290,0,loan clock,2270
+double,watch,2290,2290,0,clock witness autonomy,2270
+double,fare,,2300,,districts watch steering swarm,
+double,dense,2190,,,yards test,2080
+double,rapid,2190,,,yards test,2080
+store,station,2026,2026,0,,
+store,collar,2030,2030,0,station,2026
+store,test,2040,2040,0,collar,2030
+store,planner,2040,2040,0,collar,2030
+store,sprint,2050,2050,0,planner test,2040
+store,narrow,2080,2080,0,test,2040
+store,autonomy,2060,2060,0,sprint,2050
+store,depot,2060,2060,0,test,2040
+store,ice,2060,2060,0,depot,2060
+store,ore,2070,2070,0,sprint,2050
+store,batch,2110,2110,0,narrow depot,2080
+store,yards,2080,2080,0,ore depot,2070
+store,packet,2080,2080,0,autonomy depot,2060
+store,fusion,2090,2090,0,yards,2080
+store,fission,2120,2120,0,depot test,2060
+store,laboratory,2090,2090,0,fusion,2090
+store,stress,2100,2100,0,laboratory,2090
+store,pair,2110,2110,0,stress test,2100
+store,project,2120,2120,0,pair,2110
+store,metabolic,2120,2120,0,autonomy,2060
+store,seed,2130,2130,0,project yards autonomy,2120
+store,pressure,2140,2140,0,seed metabolic,2130
+store,fabric,2150,2150,0,pressure,2140
+store,ceramic,2160,2160,0,yards,2080
+store,sacrificial,2160,2160,0,pair ceramic,2160
+store,pump,2160,2160,0,yards,2080
+store,sight,2170,2170,0,autonomy test,2060
+store,shop,2170,2170,0,yards,2080
+store,pulse,2170,2170,0,yards test,2080
+store,patch,2170,2170,0,sacrificial pump,2160
+store,film,2170,2170,0,ceramic,2160
+store,lift,2180,2180,0,pair sight pulse,2170
+store,swarm,2180,2180,0,lift autonomy,2180
+store,horizon,2190,2190,0,lift pair,2180
+store,spine,2200,2200,0,pulse pump,2170
+store,reaction,,2200,,lift,2180
+store,witness,2210,2210,0,autonomy sight,2170
+store,shear,2220,2220,0,lift sight,2180
+store,highT,2180,2180,0,pump ceramic,2160
+store,loan,2230,2230,0,spine patch,2200
+store,manifest,2240,2240,0,pressure witness,2210
+store,steering,,2240,,reaction spine sight,
+store,mobile,2250,2250,0,shop spine,2200
+store,ran,2224,2224,0,pressure,2140
+store,district,2250,2250,0,manifest ran,2240
+store,accord,2260,2260,0,district,2250
+store,clock,2270,2270,0,sight mobile,2250
+store,districts,2280,2280,0,accord fabric metabolic,2260
+store,fatigue,2280,2280,0,film shop,2170
+store,seal,2280,2280,0,fatigue,2280
+store,migrate,2290,2290,0,loan clock,2270
+store,watch,2290,2290,0,clock witness autonomy,2270
+store,fare,,2300,,districts watch steering swarm,
+store,vault,2250,,,pulse spine,2200
+jet,station,2026,2026,0,,
+jet,collar,2030,2030,0,station,2026
+jet,test,2040,2040,0,collar,2030
+jet,planner,2040,2040,0,collar,2030
+jet,sprint,2050,2050,0,planner test,2040
+jet,narrow,2080,2080,0,test,2040
+jet,autonomy,2060,2060,0,sprint,2050
+jet,depot,2060,2060,0,test,2040
+jet,ice,2060,2060,0,depot,2060
+jet,ore,2070,2070,0,sprint,2050
+jet,batch,2110,2110,0,narrow depot,2080
+jet,yards,2080,2080,0,ore depot,2070
+jet,packet,2080,2080,0,autonomy depot,2060
+jet,fusion,2090,2090,0,yards,2080
+jet,fission,2120,2120,0,depot test,2060
+jet,laboratory,2090,2090,0,fusion,2090
+jet,stress,2100,2100,0,laboratory,2090
+jet,pair,2110,2110,0,stress test,2100
+jet,project,2120,2120,0,pair,2110
+jet,metabolic,2120,2120,0,autonomy,2060
+jet,seed,2130,2130,0,project yards autonomy,2120
+jet,pressure,2140,2140,0,seed metabolic,2130
+jet,fabric,2150,2150,0,pressure,2140
+jet,ceramic,2160,2160,0,yards,2080
+jet,sacrificial,2160,2160,0,pair ceramic,2160
+jet,pump,2160,2160,0,yards,2080
+jet,sight,2170,2170,0,autonomy test,2060
+jet,shop,2170,2170,0,yards,2080
+jet,pulse,2170,2170,0,yards test,2080
+jet,patch,2170,2170,0,sacrificial pump,2160
+jet,film,2170,2170,0,ceramic,2160
+jet,lift,2180,2180,0,pair sight pulse,2170
+jet,swarm,2180,2180,0,lift autonomy,2180
+jet,horizon,2190,2190,0,lift pair,2180
+jet,spine,2200,2200,0,pulse pump,2170
+jet,reaction,,2200,,lift,2180
+jet,witness,2210,2210,0,autonomy sight,2170
+jet,shear,2220,2220,0,lift sight,2180
+jet,highT,2180,2180,0,pump ceramic,2160
+jet,loan,2230,2230,0,spine patch,2200
+jet,manifest,2240,2240,0,pressure witness,2210
+jet,steering,,2240,,reaction spine sight,
+jet,mobile,2250,2250,0,shop spine,2200
+jet,ran,2224,2224,0,pressure,2140
+jet,district,2250,2250,0,manifest ran,2240
+jet,accord,2260,2260,0,district,2250
+jet,clock,2270,2270,0,sight mobile,2250
+jet,districts,2280,2280,0,accord fabric metabolic,2260
+jet,fatigue,2280,2280,0,film shop,2170
+jet,seal,2280,2280,0,fatigue,2280
+jet,migrate,2290,2290,0,loan clock,2270
+jet,watch,2290,2290,0,clock witness autonomy,2270
+jet,fare,,2300,,districts watch steering swarm,
+jet,vault,2250,,,pulse spine,2200
+jet,charger,2270,,,vault,2250
+jet,plasma,2290,,,vault spine,2250
+wide,station,2026,2026,0,,
+wide,collar,2030,2030,0,station,2026
+wide,test,2040,2040,0,collar,2030
+wide,planner,2040,2040,0,collar,2030
+wide,sprint,2050,2050,0,planner test,2040
+wide,narrow,2080,2080,0,test,2040
+wide,autonomy,2060,2060,0,sprint,2050
+wide,depot,2060,2060,0,test,2040
+wide,ice,2060,2060,0,depot,2060
+wide,ore,2070,2070,0,sprint,2050
+wide,batch,2110,2110,0,narrow depot,2080
+wide,yards,2080,2080,0,ore depot,2070
+wide,packet,2080,2080,0,autonomy depot,2060
+wide,fusion,2090,2090,0,yards,2080
+wide,fission,2120,2120,0,depot test,2060
+wide,laboratory,2090,2090,0,fusion,2090
+wide,stress,2100,2100,0,laboratory,2090
+wide,pair,2110,2110,0,stress test,2100
+wide,project,2120,2120,0,pair,2110
+wide,metabolic,2120,2120,0,autonomy,2060
+wide,seed,2130,2130,0,project yards autonomy,2120
+wide,pressure,2140,2140,0,seed metabolic,2130
+wide,fabric,2150,2150,0,pressure,2140
+wide,ceramic,2160,2160,0,yards,2080
+wide,sacrificial,2160,2160,0,pair ceramic,2160
+wide,pump,2160,2160,0,yards,2080
+wide,sight,2170,2170,0,autonomy test,2060
+wide,shop,2170,2170,0,yards,2080
+wide,pulse,2170,2170,0,yards test,2080
+wide,patch,2170,2170,0,sacrificial pump,2160
+wide,film,2170,2170,0,ceramic,2160
+wide,lift,2180,2180,0,pair sight pulse,2170
+wide,swarm,2180,2180,0,lift autonomy,2180
+wide,horizon,2190,2190,0,lift pair,2180
+wide,spine,2200,2200,0,pulse pump,2170
+wide,reaction,,2200,,lift,2180
+wide,witness,2210,2210,0,autonomy sight,2170
+wide,shear,2220,2220,0,lift sight,2180
+wide,highT,2180,2180,0,pump ceramic,2160
+wide,loan,2230,2230,0,spine patch,2200
+wide,manifest,2240,2240,0,pressure witness,2210
+wide,steering,,2240,,reaction spine sight,
+wide,mobile,2250,2250,0,shop spine,2200
+wide,ran,2224,2224,0,pressure,2140
+wide,district,2250,2250,0,manifest ran,2240
+wide,accord,2260,2260,0,district,2250
+wide,clock,2270,2270,0,sight mobile,2250
+wide,districts,2280,2280,0,accord fabric metabolic,2260
+wide,fatigue,2280,2280,0,film shop,2170
+wide,seal,2280,2280,0,fatigue,2280
+wide,migrate,2290,2290,0,loan clock,2270
+wide,watch,2290,2290,0,clock witness autonomy,2270
+wide,fare,,2300,,districts watch steering swarm,
+wide,vault,2250,,,pulse spine,2200
+wide,charger,2270,,,vault,2250
+wide,plasma,2290,,,vault spine,2250
+wide,spread,2300,,,plasma,2290
+field,station,2026,2026,0,,
+field,collar,2030,2030,0,station,2026
+field,test,2040,2040,0,collar,2030
+field,planner,2040,2040,0,collar,2030
+field,sprint,2050,2050,0,planner test,2040
+field,narrow,2080,2080,0,test,2040
+field,autonomy,2060,2060,0,sprint,2050
+field,depot,2060,2060,0,test,2040
+field,ice,2060,2060,0,depot,2060
+field,ore,2070,2070,0,sprint,2050
+field,batch,2110,2110,0,narrow depot,2080
+field,yards,2080,2080,0,ore depot,2070
+field,packet,2080,2080,0,autonomy depot,2060
+field,fusion,2090,2090,0,yards,2080
+field,fission,2120,2120,0,depot test,2060
+field,laboratory,2090,2090,0,fusion,2090
+field,stress,2100,2100,0,laboratory,2090
+field,pair,2110,2110,0,stress test,2100
+field,project,2120,2120,0,pair,2110
+field,metabolic,2120,2120,0,autonomy,2060
+field,seed,2130,2130,0,project yards autonomy,2120
+field,pressure,2140,2140,0,seed metabolic,2130
+field,fabric,2150,2150,0,pressure,2140
+field,ceramic,2160,2160,0,yards,2080
+field,sacrificial,2160,2160,0,pair ceramic,2160
+field,pump,2160,2160,0,yards,2080
+field,sight,2170,2170,0,autonomy test,2060
+field,shop,2170,2170,0,yards,2080
+field,pulse,2170,2170,0,yards test,2080
+field,patch,2170,2170,0,sacrificial pump,2160
+field,film,2170,2170,0,ceramic,2160
+field,lift,2180,2180,0,pair sight pulse,2170
+field,swarm,2180,2180,0,lift autonomy,2180
+field,horizon,2190,2190,0,lift pair,2180
+field,spine,2200,2200,0,pulse pump,2170
+field,reaction,2200,2200,0,lift,2180
+field,witness,2210,2210,0,autonomy sight,2170
+field,shear,2220,2220,0,lift sight,2180
+field,highT,2180,2180,0,pump ceramic,2160
+field,loan,2230,2230,0,spine patch,2200
+field,manifest,2240,2240,0,pressure witness,2210
+field,steering,2240,2240,0,reaction spine sight,2200
+field,mobile,2250,2250,0,shop spine,2200
+field,ran,2224,2224,0,pressure,2140
+field,district,2250,2250,0,manifest ran,2240
+field,accord,2260,2260,0,district,2250
+field,clock,2270,2270,0,sight mobile,2250
+field,districts,2280,2280,0,accord fabric metabolic,2260
+field,fatigue,2280,2280,0,film shop,2170
+field,seal,2280,2280,0,fatigue,2280
+field,migrate,2290,2290,0,loan clock,2270
+field,watch,2290,2290,0,clock witness autonomy,2270
+field,fare,2300,2300,0,districts watch steering swarm,2290
+field,volume,2260,,,steering,2240
+mismatch,station,2026,2026,0,,
+mismatch,collar,2030,2030,0,station,2026
+mismatch,test,2040,2040,0,collar,2030
+mismatch,planner,2040,2040,0,collar,2030
+mismatch,sprint,2050,2050,0,planner test,2040
+mismatch,narrow,2080,2080,0,test,2040
+mismatch,autonomy,2060,2060,0,sprint,2050
+mismatch,depot,2060,2060,0,test,2040
+mismatch,ice,2060,2060,0,depot,2060
+mismatch,ore,2070,2070,0,sprint,2050
+mismatch,batch,2110,2110,0,narrow depot,2080
+mismatch,yards,2080,2080,0,ore depot,2070
+mismatch,packet,2080,2080,0,autonomy depot,2060
+mismatch,fusion,2090,2090,0,yards,2080
+mismatch,fission,2120,2120,0,depot test,2060
+mismatch,laboratory,2090,2090,0,fusion,2090
+mismatch,stress,2100,2100,0,laboratory,2090
+mismatch,pair,2110,2110,0,stress test,2100
+mismatch,project,2120,2120,0,pair,2110
+mismatch,metabolic,2120,2120,0,autonomy,2060
+mismatch,seed,2130,2130,0,project yards autonomy,2120
+mismatch,pressure,2140,2140,0,seed metabolic,2130
+mismatch,fabric,2150,2150,0,pressure,2140
+mismatch,ceramic,2160,2160,0,yards,2080
+mismatch,sacrificial,2160,2160,0,pair ceramic,2160
+mismatch,pump,2160,2160,0,yards,2080
+mismatch,sight,2170,2170,0,autonomy test,2060
+mismatch,shop,2170,2170,0,yards,2080
+mismatch,pulse,2170,2170,0,yards test,2080
+mismatch,patch,2170,2170,0,sacrificial pump,2160
+mismatch,film,,2170,,ceramic,2160
+mismatch,lift,2180,2180,0,pair sight pulse,2170
+mismatch,swarm,2180,2180,0,lift autonomy,2180
+mismatch,horizon,2190,2190,0,lift pair,2180
+mismatch,spine,2200,2200,0,pulse pump,2170
+mismatch,reaction,2200,2200,0,lift,2180
+mismatch,witness,2210,2210,0,autonomy sight,2170
+mismatch,shear,2220,2220,0,lift sight,2180
+mismatch,highT,2180,2180,0,pump ceramic,2160
+mismatch,loan,2230,2230,0,spine patch,2200
+mismatch,manifest,2240,2240,0,pressure witness,2210
+mismatch,steering,2240,2240,0,reaction spine sight,2200
+mismatch,mobile,2250,2250,0,shop spine,2200
+mismatch,ran,2224,2224,0,pressure,2140
+mismatch,district,2250,2250,0,manifest ran,2240
+mismatch,accord,2260,2260,0,district,2250
+mismatch,clock,2270,2270,0,sight mobile,2250
+mismatch,districts,2280,2280,0,accord fabric metabolic,2260
+mismatch,fatigue,,2280,,film shop,
+mismatch,seal,,2280,,fatigue/thin,
+mismatch,migrate,2290,2290,0,loan clock,2270
+mismatch,watch,2290,2290,0,clock witness autonomy,2270
+mismatch,fare,2300,2300,0,districts watch steering swarm,2290
+early,station,2026,2026,0,,
+early,collar,2030,2030,0,station,2026
+early,test,2040,2040,0,collar,2030
+early,planner,2040,2040,0,collar,2030
+early,sprint,2050,2050,0,planner test,2040
+early,narrow,2080,2080,0,test,2040
+early,autonomy,2060,2060,0,sprint,2050
+early,depot,2060,2060,0,test,2040
+early,ice,2060,2060,0,depot,2060
+early,ore,2070,2070,0,sprint,2050
+early,batch,2110,2110,0,narrow depot,2080
+early,yards,2080,2080,0,ore depot,2070
+early,packet,2080,2080,0,autonomy depot,2060
+early,fusion,2090,2090,0,yards,2080
+early,fission,2120,2120,0,depot test,2060
+early,laboratory,2090,2090,0,fusion,2090
+early,stress,2100,2100,0,laboratory,2090
+early,pair,2110,2110,0,stress test,2100
+early,project,2120,2120,0,pair,2110
+early,metabolic,2120,2120,0,autonomy,2060
+early,seed,2130,2130,0,project yards autonomy,2120
+early,pressure,2140,2140,0,seed metabolic,2130
+early,fabric,2150,2150,0,pressure,2140
+early,ceramic,2160,2160,0,yards,2080
+early,sacrificial,2160,2160,0,pair ceramic,2160
+early,pump,2160,2160,0,yards,2080
+early,sight,2170,2170,0,autonomy test,2060
+early,shop,2170,2170,0,yards,2080
+early,pulse,2170,2170,0,yards test,2080
+early,patch,2170,2170,0,sacrificial pump,2160
+early,film,2170,2170,0,ceramic,2160
+early,lift,2180,2180,0,pair sight pulse,2170
+early,swarm,2180,2180,0,lift autonomy,2180
+early,horizon,2190,2190,0,lift pair,2180
+early,spine,2200,2200,0,pulse pump,2170
+early,reaction,2200,2200,0,lift,2180
+early,witness,2210,2210,0,autonomy sight,2170
+early,shear,2220,2220,0,lift sight,2180
+early,highT,2180,2180,0,pump ceramic,2160
+early,loan,2230,2230,0,spine patch,2200
+early,manifest,2240,2240,0,pressure witness,2210
+early,steering,2240,2240,0,reaction spine sight,2200
+early,mobile,2250,2250,0,shop spine,2200
+early,ran,2224,2224,0,pressure,2140
+early,district,2250,2250,0,manifest ran,2240
+early,accord,2260,2260,0,district,2250
+early,clock,2270,2270,0,sight mobile,2250
+early,districts,2280,2280,0,accord fabric metabolic,2260
+early,fatigue,2280,2280,0,film shop,2170
+early,thin,2220,,,film shop,2170
+early,seal,2220,2280,-60,thin,2220
+early,migrate,2290,2290,0,loan clock,2270
+early,watch,2290,2290,0,clock witness autonomy,2270
+early,fare,2300,2300,0,districts watch steering swarm,2290
+cool,station,2026,2026,0,,
+cool,collar,2030,2030,0,station,2026
+cool,test,2040,2040,0,collar,2030
+cool,planner,2040,2040,0,collar,2030
+cool,sprint,2050,2050,0,planner test,2040
+cool,narrow,2080,2080,0,test,2040
+cool,autonomy,2060,2060,0,sprint,2050
+cool,depot,2060,2060,0,test,2040
+cool,ice,2060,2060,0,depot,2060
+cool,ore,2070,2070,0,sprint,2050
+cool,batch,2110,2110,0,narrow depot,2080
+cool,yards,2080,2080,0,ore depot,2070
+cool,packet,2080,2080,0,autonomy depot,2060
+cool,fusion,2090,2090,0,yards,2080
+cool,fission,2120,2120,0,depot test,2060
+cool,laboratory,2090,2090,0,fusion,2090
+cool,stress,2100,2100,0,laboratory,2090
+cool,pair,2110,2110,0,stress test,2100
+cool,project,2120,2120,0,pair,2110
+cool,metabolic,2120,2120,0,autonomy,2060
+cool,seed,2130,2130,0,project yards autonomy,2120
+cool,pressure,2140,2140,0,seed metabolic,2130
+cool,fabric,2150,2150,0,pressure,2140
+cool,ceramic,2160,2160,0,yards,2080
+cool,sacrificial,2160,2160,0,pair ceramic,2160
+cool,pump,2160,2160,0,yards,2080
+cool,sight,2170,2170,0,autonomy test,2060
+cool,shop,2170,2170,0,yards,2080
+cool,pulse,2170,2170,0,yards test,2080
+cool,patch,2170,2170,0,sacrificial pump,2160
+cool,film,2170,2170,0,ceramic,2160
+cool,lift,2180,2180,0,pair sight pulse,2170
+cool,swarm,2180,2180,0,lift autonomy,2180
+cool,horizon,2190,2190,0,lift pair,2180
+cool,spine,2200,2200,0,pulse pump,2170
+cool,reaction,2200,2200,0,lift,2180
+cool,witness,2210,2210,0,autonomy sight,2170
+cool,shear,2220,2220,0,lift sight,2180
+cool,highT,,2180,,pump ceramic,2160
+cool,loan,2230,2230,0,spine patch,2200
+cool,manifest,2240,2240,0,pressure witness,2210
+cool,steering,2240,2240,0,reaction spine sight,2200
+cool,mobile,2250,2250,0,shop spine,2200
+cool,ran,2224,2224,0,pressure,2140
+cool,district,2250,2250,0,manifest ran,2240
+cool,accord,2260,2260,0,district,2250
+cool,clock,2270,2270,0,sight mobile,2250
+cool,districts,2280,2280,0,accord fabric metabolic,2260
+cool,fatigue,2280,2280,0,film shop,2170
+cool,seal,2280,2280,0,fatigue,2280
+cool,migrate,2290,2290,0,loan clock,2270
+cool,watch,2290,2290,0,clock witness autonomy,2270
+cool,fare,2300,2300,0,districts watch steering swarm,2290
+loss,station,2026,2026,0,,
+loss,collar,2030,2030,0,station,2026
+loss,test,2040,2040,0,collar,2030
+loss,planner,2040,2040,0,collar,2030
+loss,sprint,2050,2050,0,planner test,2040
+loss,narrow,2080,2080,0,test,2040
+loss,autonomy,2060,2060,0,sprint,2050
+loss,depot,2060,2060,0,test,2040
+loss,ice,2060,2060,0,depot,2060
+loss,ore,2070,2070,0,sprint,2050
+loss,batch,2110,2110,0,narrow depot,2080
+loss,yards,2080,2080,0,ore depot,2070
+loss,packet,2080,2080,0,autonomy depot,2060
+loss,fusion,2090,2090,0,yards,2080
+loss,fission,2120,2120,0,depot test,2060
+loss,laboratory,2090,2090,0,fusion,2090
+loss,stress,2100,2100,0,laboratory,2090
+loss,pair,2110,2110,0,stress test,2100
+loss,project,2120,2120,0,pair,2110
+loss,metabolic,2120,2120,0,autonomy,2060
+loss,seed,2130,2130,0,project yards autonomy,2120
+loss,pressure,2140,2140,0,seed metabolic,2130
+loss,fabric,2150,2150,0,pressure,2140
+loss,ceramic,2160,2160,0,yards,2080
+loss,sacrificial,2160,2160,0,pair ceramic,2160
+loss,pump,2160,2160,0,yards,2080
+loss,sight,2170,2170,0,autonomy test,2060
+loss,shop,2170,2170,0,yards,2080
+loss,pulse,2170,2170,0,yards test,2080
+loss,patch,2170,2170,0,sacrificial pump,2160
+loss,film,2170,2170,0,ceramic,2160
+loss,lift,2180,2180,0,pair sight pulse,2170
+loss,swarm,2180,2180,0,lift autonomy,2180
+loss,horizon,2190,2190,0,lift pair,2180
+loss,spine,2200,2200,0,pulse pump,2170
+loss,reaction,2200,2200,0,lift,2180
+loss,witness,2210,2210,0,autonomy sight,2170
+loss,shear,2220,2220,0,lift sight,2180
+loss,highT,2180,2180,0,pump ceramic,2160
+loss,loan,2230,2230,0,spine patch,2200
+loss,manifest,2240,2240,0,pressure witness,2210
+loss,steering,2240,2240,0,reaction spine sight,2200
+loss,mobile,2250,2250,0,shop spine,2200
+loss,ran,2224,2224,0,pressure,2140
+loss,district,2250,2250,0,manifest ran,2240
+loss,accord,2260,2260,0,district,2250
+loss,clock,2270,2270,0,sight mobile,2250
+loss,districts,2280,2280,0,accord fabric metabolic,2260
+loss,fatigue,2280,2280,0,film shop,2170
+loss,seal,2280,2280,0,fatigue,2280
+loss,migrate,2290,2290,0,loan clock,2270
+loss,watch,2290,2290,0,clock witness autonomy,2270
+loss,fare,2300,2300,0,districts watch steering swarm,2290
+loss,loss,2300,,,steering,2240
+uncertain,station,2026,2026,0,,
+uncertain,collar,2030,2030,0,station,2026
+uncertain,test,2040,2040,0,collar,2030
+uncertain,planner,2040,2040,0,collar,2030
+uncertain,sprint,2050,2050,0,planner test,2040
+uncertain,narrow,2080,2080,0,test,2040
+uncertain,autonomy,2060,2060,0,sprint,2050
+uncertain,depot,2060,2060,0,test,2040
+uncertain,ice,2060,2060,0,depot,2060
+uncertain,ore,2070,2070,0,sprint,2050
+uncertain,batch,2110,2110,0,narrow depot,2080
+uncertain,yards,2080,2080,0,ore depot,2070
+uncertain,packet,2080,2080,0,autonomy depot,2060
+uncertain,fusion,2090,2090,0,yards,2080
+uncertain,fission,2120,2120,0,depot test,2060
+uncertain,laboratory,2090,2090,0,fusion,2090
+uncertain,stress,2100,2100,0,laboratory,2090
+uncertain,pair,2110,2110,0,stress test,2100
+uncertain,project,2120,2120,0,pair,2110
+uncertain,metabolic,2120,2120,0,autonomy,2060
+uncertain,seed,2130,2130,0,project yards autonomy,2120
+uncertain,pressure,2140,2140,0,seed metabolic,2130
+uncertain,fabric,2150,2150,0,pressure,2140
+uncertain,ceramic,2160,2160,0,yards,2080
+uncertain,sacrificial,2160,2160,0,pair ceramic,2160
+uncertain,pump,2160,2160,0,yards,2080
+uncertain,sight,,2170,,autonomy test,2060
+uncertain,shop,2170,2170,0,yards,2080
+uncertain,pulse,2170,2170,0,yards test,2080
+uncertain,patch,2170,2170,0,sacrificial pump,2160
+uncertain,film,2170,2170,0,ceramic,2160
+uncertain,lift,,2180,,pair sight pulse,
+uncertain,swarm,,2180,,lift autonomy,
+uncertain,horizon,,2190,,lift pair,
+uncertain,spine,2200,2200,0,pulse pump,2170
+uncertain,reaction,,2200,,lift,
+uncertain,witness,,2210,,autonomy sight,
+uncertain,shear,,2220,,lift sight,
+uncertain,highT,2180,2180,0,pump ceramic,2160
+uncertain,loan,2230,2230,0,spine patch,2200
+uncertain,manifest,,2240,,pressure witness,
+uncertain,steering,,2240,,reaction spine sight,
+uncertain,mobile,2250,2250,0,shop spine,2200
+uncertain,ran,2224,2224,0,pressure,2140
+uncertain,district,,2250,,manifest ran,
+uncertain,accord,,2260,,district,
+uncertain,clock,,2270,,sight mobile,
+uncertain,districts,,2280,,accord fabric metabolic,
+uncertain,fatigue,2280,2280,0,film shop,2170
+uncertain,seal,2280,2280,0,fatigue,2280
+uncertain,migrate,,2290,,loan clock,
+uncertain,watch,,2290,,clock witness autonomy,
+uncertain,fare,,2300,,districts watch steering swarm,
+disk,station,2026,2026,0,,
+disk,collar,2030,2030,0,station,2026
+disk,test,2040,2040,0,collar,2030
+disk,planner,2040,2040,0,collar,2030
+disk,sprint,2050,2050,0,planner test,2040
+disk,narrow,2080,2080,0,test,2040
+disk,autonomy,2060,2060,0,sprint,2050
+disk,depot,2060,2060,0,test,2040
+disk,ice,2060,2060,0,depot,2060
+disk,ore,2070,2070,0,sprint,2050
+disk,batch,2110,2110,0,narrow depot,2080
+disk,yards,2080,2080,0,ore depot,2070
+disk,packet,2080,2080,0,autonomy depot,2060
+disk,fusion,2090,2090,0,yards,2080
+disk,fission,2120,2120,0,depot test,2060
+disk,laboratory,2090,2090,0,fusion,2090
+disk,stress,2100,2100,0,laboratory,2090
+disk,pair,2110,2110,0,stress test,2100
+disk,project,2120,2120,0,pair,2110
+disk,metabolic,2120,2120,0,autonomy,2060
+disk,seed,2130,2130,0,project yards autonomy,2120
+disk,pressure,2140,2140,0,seed metabolic,2130
+disk,fabric,2150,2150,0,pressure,2140
+disk,ceramic,2160,2160,0,yards,2080
+disk,sacrificial,2160,2160,0,pair ceramic,2160
+disk,pump,2160,2160,0,yards,2080
+disk,sight,2170,2170,0,autonomy test,2060
+disk,shop,2170,2170,0,yards,2080
+disk,pulse,2170,2170,0,yards test,2080
+disk,patch,2170,2170,0,sacrificial pump,2160
+disk,film,2170,2170,0,ceramic,2160
+disk,lift,2180,2180,0,pair sight pulse,2170
+disk,swarm,2180,2180,0,lift autonomy,2180
+disk,horizon,,2190,,lift pair,2180
+disk,spine,2200,2200,0,pulse pump,2170
+disk,reaction,2200,2200,0,lift,2180
+disk,witness,2210,2210,0,autonomy sight,2170
+disk,shear,2220,2220,0,lift sight,2180
+disk,highT,2180,2180,0,pump ceramic,2160
+disk,loan,2230,2230,0,spine patch,2200
+disk,manifest,2240,2240,0,pressure witness,2210
+disk,steering,2240,2240,0,reaction spine sight,2200
+disk,mobile,2250,2250,0,shop spine,2200
+disk,ran,2224,2224,0,pressure,2140
+disk,district,2250,2250,0,manifest ran,2240
+disk,accord,2260,2260,0,district,2250
+disk,clock,2270,2270,0,sight mobile,2250
+disk,districts,2280,2280,0,accord fabric metabolic,2260
+disk,fatigue,2280,2280,0,film shop,2170
+disk,seal,2280,2280,0,fatigue,2280
+disk,migrate,2290,2290,0,loan clock,2270
+disk,watch,2290,2290,0,clock witness autonomy,2270
+disk,fare,2300,2300,0,districts watch steering swarm,2290
+isolate,station,2026,2026,0,,
+isolate,collar,2030,2030,0,station,2026
+isolate,test,2040,2040,0,collar,2030
+isolate,planner,2040,2040,0,collar,2030
+isolate,sprint,2050,2050,0,planner test,2040
+isolate,narrow,2080,2080,0,test,2040
+isolate,autonomy,2060,2060,0,sprint,2050
+isolate,depot,2060,2060,0,test,2040
+isolate,ice,2060,2060,0,depot,2060
+isolate,ore,2070,2070,0,sprint,2050
+isolate,batch,2110,2110,0,narrow depot,2080
+isolate,yards,2080,2080,0,ore depot,2070
+isolate,packet,2080,2080,0,autonomy depot,2060
+isolate,fusion,2090,2090,0,yards,2080
+isolate,fission,2120,2120,0,depot test,2060
+isolate,laboratory,2090,2090,0,fusion,2090
+isolate,stress,2100,2100,0,laboratory,2090
+isolate,pair,2110,2110,0,stress test,2100
+isolate,project,2120,2120,0,pair,2110
+isolate,metabolic,2120,2120,0,autonomy,2060
+isolate,seed,2130,2130,0,project yards autonomy,2120
+isolate,pressure,2140,2140,0,seed metabolic,2130
+isolate,fabric,2150,2150,0,pressure,2140
+isolate,ceramic,2160,2160,0,yards,2080
+isolate,sacrificial,2160,2160,0,pair ceramic,2160
+isolate,pump,2160,2160,0,yards,2080
+isolate,sight,2170,2170,0,autonomy test,2060
+isolate,shop,2170,2170,0,yards,2080
+isolate,pulse,2170,2170,0,yards test,2080
+isolate,patch,2170,2170,0,sacrificial pump,2160
+isolate,film,2170,2170,0,ceramic,2160
+isolate,lift,2180,2180,0,pair sight pulse,2170
+isolate,swarm,2180,2180,0,lift autonomy,2180
+isolate,horizon,2190,2190,0,lift pair,2180
+isolate,spine,2200,2200,0,pulse pump,2170
+isolate,reaction,2200,2200,0,lift,2180
+isolate,witness,2210,2210,0,autonomy sight,2170
+isolate,shear,2220,2220,0,lift sight,2180
+isolate,highT,2180,2180,0,pump ceramic,2160
+isolate,loan,,2230,,spine patch,2200
+isolate,manifest,2240,2240,0,pressure witness,2210
+isolate,steering,2240,2240,0,reaction spine sight,2200
+isolate,mobile,2250,2250,0,shop spine,2200
+isolate,ran,2224,2224,0,pressure,2140
+isolate,district,2250,2250,0,manifest ran,2240
+isolate,accord,2260,2260,0,district,2250
+isolate,clock,2270,2270,0,sight mobile,2250
+isolate,districts,2280,2280,0,accord fabric metabolic,2260
+isolate,fatigue,2280,2280,0,film shop,2170
+isolate,seal,2280,2280,0,fatigue,2280
+isolate,migrate,,2290,,loan clock,
+isolate,watch,2290,2290,0,clock witness autonomy,2270
+isolate,fare,2300,2300,0,districts watch steering swarm,2290
+sensor,station,2026,2026,0,,
+sensor,collar,2030,2030,0,station,2026
+sensor,test,2040,2040,0,collar,2030
+sensor,planner,2040,2040,0,collar,2030
+sensor,sprint,2050,2050,0,planner test,2040
+sensor,narrow,2080,2080,0,test,2040
+sensor,autonomy,2060,2060,0,sprint,2050
+sensor,depot,2060,2060,0,test,2040
+sensor,ice,2060,2060,0,depot,2060
+sensor,ore,2070,2070,0,sprint,2050
+sensor,batch,2110,2110,0,narrow depot,2080
+sensor,yards,2080,2080,0,ore depot,2070
+sensor,packet,2080,2080,0,autonomy depot,2060
+sensor,fusion,2090,2090,0,yards,2080
+sensor,fission,2120,2120,0,depot test,2060
+sensor,laboratory,2090,2090,0,fusion,2090
+sensor,stress,2100,2100,0,laboratory,2090
+sensor,pair,2110,2110,0,stress test,2100
+sensor,project,2120,2120,0,pair,2110
+sensor,metabolic,2120,2120,0,autonomy,2060
+sensor,seed,2130,2130,0,project yards autonomy,2120
+sensor,pressure,2140,2140,0,seed metabolic,2130
+sensor,fabric,2150,2150,0,pressure,2140
+sensor,ceramic,2160,2160,0,yards,2080
+sensor,sacrificial,2160,2160,0,pair ceramic,2160
+sensor,pump,2160,2160,0,yards,2080
+sensor,sight,2170,2170,0,autonomy test,2060
+sensor,shop,2170,2170,0,yards,2080
+sensor,pulse,2170,2170,0,yards test,2080
+sensor,patch,2170,2170,0,sacrificial pump,2160
+sensor,film,2170,2170,0,ceramic,2160
+sensor,lift,2180,2180,0,pair sight pulse,2170
+sensor,swarm,2180,2180,0,lift autonomy,2180
+sensor,horizon,2190,2190,0,lift pair,2180
+sensor,spine,2200,2200,0,pulse pump,2170
+sensor,reaction,2200,2200,0,lift,2180
+sensor,witness,2210,2210,0,autonomy sight,2170
+sensor,shear,2220,2220,0,lift sight,2180
+sensor,highT,2180,2180,0,pump ceramic,2160
+sensor,loan,2230,2230,0,spine patch,2200
+sensor,manifest,2240,2240,0,pressure witness,2210
+sensor,steering,2240,2240,0,reaction spine sight,2200
+sensor,mobile,2250,2250,0,shop spine,2200
+sensor,ran,2224,2224,0,pressure,2140
+sensor,district,2250,2250,0,manifest ran,2240
+sensor,accord,2260,2260,0,district,2250
+sensor,clock,2270,2270,0,sight mobile,2250
+sensor,districts,2280,2280,0,accord fabric metabolic,2260
+sensor,fatigue,2280,2280,0,film shop,2170
+sensor,seal,2280,2280,0,fatigue,2280
+sensor,migrate,2290,2290,0,loan clock,2270
+sensor,watch,2290,2290,0,clock witness autonomy,2270
+sensor,fare,2300,2300,0,districts watch steering swarm,2290
+sensor,parallel,2280,,,loan sight mobile,2250
+seal,station,2026,2026,0,,
+seal,collar,2030,2030,0,station,2026
+seal,test,2040,2040,0,collar,2030
+seal,planner,2040,2040,0,collar,2030
+seal,sprint,2050,2050,0,planner test,2040
+seal,narrow,2080,2080,0,test,2040
+seal,autonomy,2060,2060,0,sprint,2050
+seal,depot,2060,2060,0,test,2040
+seal,ice,2060,2060,0,depot,2060
+seal,ore,2070,2070,0,sprint,2050
+seal,batch,2110,2110,0,narrow depot,2080
+seal,yards,2080,2080,0,ore depot,2070
+seal,packet,2080,2080,0,autonomy depot,2060
+seal,fusion,2090,2090,0,yards,2080
+seal,fission,2120,2120,0,depot test,2060
+seal,laboratory,2090,2090,0,fusion,2090
+seal,stress,2100,2100,0,laboratory,2090
+seal,pair,2110,2110,0,stress test,2100
+seal,project,2120,2120,0,pair,2110
+seal,metabolic,2120,2120,0,autonomy,2060
+seal,seed,2130,2130,0,project yards autonomy,2120
+seal,pressure,2140,2140,0,seed metabolic,2130
+seal,fabric,2150,2150,0,pressure,2140
+seal,ceramic,2160,2160,0,yards,2080
+seal,sacrificial,2160,2160,0,pair ceramic,2160
+seal,pump,2160,2160,0,yards,2080
+seal,sight,2170,2170,0,autonomy test,2060
+seal,shop,2170,2170,0,yards,2080
+seal,pulse,2170,2170,0,yards test,2080
+seal,patch,2170,2170,0,sacrificial pump,2160
+seal,film,2170,2170,0,ceramic,2160
+seal,lift,2180,2180,0,pair sight pulse,2170
+seal,swarm,2180,2180,0,lift autonomy,2180
+seal,horizon,2190,2190,0,lift pair,2180
+seal,spine,2200,2200,0,pulse pump,2170
+seal,reaction,2200,2200,0,lift,2180
+seal,witness,2210,2210,0,autonomy sight,2170
+seal,shear,2220,2220,0,lift sight,2180
+seal,highT,2180,2180,0,pump ceramic,2160
+seal,loan,2230,2230,0,spine patch,2200
+seal,manifest,2240,2240,0,pressure witness,2210
+seal,steering,2240,2240,0,reaction spine sight,2200
+seal,mobile,2250,2250,0,shop spine,2200
+seal,ran,2224,2224,0,pressure,2140
+seal,district,2250,2250,0,manifest ran,2240
+seal,accord,2260,2260,0,district,2250
+seal,clock,2270,2270,0,sight mobile,2250
+seal,districts,2280,2280,0,accord fabric metabolic,2260
+seal,fatigue,2280,2280,0,film shop,2170
+seal,seal,2280,2280,0,fatigue,2280
+seal,migrate,2290,2290,0,loan clock,2270
+seal,watch,2290,2290,0,clock witness autonomy,2270
+seal,fare,2300,2300,0,districts watch steering swarm,2290
+seal,dual,2270,,,accord,2260
