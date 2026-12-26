@@ -11,7 +11,7 @@ inline void Stage::rockfall(V o,V velocity,int count,float radius,int key,float 
         }else spray.point(loc,BRASS*(1.3f*g.u()),.0032f*scale);
     }
 }
-inline void Stage::chips(V p,V push,V v,float age,float amount,int seed,int count,float pull){
+inline void Stage::chips(V p,V push,V v,float age,float amount,int seed,int count,float pull,float fragmentScale){
     if(age<0||age>18)return;
     Seed g(seed);
     V center=p+age*v;
@@ -43,7 +43,7 @@ inline void Stage::chips(V p,V push,V v,float age,float amount,int seed,int coun
         if(j%6==0){
             if(s>.032f&&fall>.01f){
                 auto &b=ship(j%12==0?SHARD:SLIVER,pt,rot(ax,s*g.range(-3,3)),0,
-                    amount*(.084f+.47f*cube(width))*fall);
+                    amount*(.084f+.47f*cube(width))*fall*fragmentScale);
                 b.temp=out;b.light=out;
             }else g.u();
         }
@@ -73,9 +73,13 @@ inline void Stage::vent(Body host,V site,V normal,float age,float scale,int seed
         if(it->h==host.h&&it->split==piece){host=*it;break;}
     V axis=unit(host.pose.r*normal);
     V p=host.at(site)+axis*(scale*.003f);
-    blast(p,axis,O,age,scale,seed,large,true);
+    // On Weir, an opening return sheds chips of the joint. Keep
+    // the cone of luminous droplets independent of the size of the
+    // solids. At equal density this bounds their mass to one part
+    // in a thousand of the larger battle wreckage at equal scale.
+    blast(p,axis,O,age,scale,seed,large,true,host.h==TENDER?.1f:1.f);
 }
-inline void Stage::blast(V p,V normal,V vel,float age,float scale,int seed,bool large,bool attached){
+inline void Stage::blast(V p,V normal,V vel,float age,float scale,int seed,bool large,bool attached,float fragmentScale){
     if(age<-.17f||age>12.f)return;
     float pop=env(age,-.12f,.148f,.04f,.35f);
     float burst=age<0?0:expf(-1.79f*age);
@@ -123,7 +127,7 @@ inline void Stage::blast(V p,V normal,V vel,float age,float scale,int seed,bool 
         }
         if(large&&!attached)burstRing(c,normal,scale,age,BRASS,seed,.214f);
     }
-    if(age>0)chips(p,normal,vel,age,scale,seed,large?317:61);
+    if(age>0)chips(p,normal,vel,age,scale,seed,large?317:61,0,fragmentScale);
 }
 inline void Stage::seam(V a,V b,V up,V color,float w,float age,float on,int seed,int type){
     if(on<=.0001f||length2(a-b)<1e-8f)return;
@@ -175,7 +179,10 @@ inline void Stage::snap(Body b,float age,int seed,V tide,float factor){
         V twist=r.dir();float m=r.range(.11,.43);
         float e=age*factor;
         V pull=tide*(.26f*h*sq(e)*(.53f+.4f*r.u()))+V(0,h*.002f*ramp(0,.14f,t),0);
-        V vel=l*(b.pose.r*V(.027f*h, r.s()*.048f,r.s()*.059f));
+        // Preserve the flight negative's sample order on compilers
+        // which evaluate constructor arguments from left to right.
+        float kickZ=r.s(),kickY=r.s();
+        V vel=l*(b.pose.r*V(.027f*h,kickY*.048f,kickZ*.059f));
         V drift=b.pose.r*local+vel*e+pull;
         if(b.h==TENDER){
             // A failed shoulder does not throw megatonne sections hundreds
@@ -199,6 +206,7 @@ inline void Stage::snap(Body b,float age,int seed,V tide,float factor){
                mix(b.temp,1.09f,ramp(0,.31f,t))*expf(-.16f*t);
         o.light=expf(-t*(i==0?.27f:.75f));
         o.thr*=i==0?1:0;
+        if(b.h==WRIT)o.thr*=expf(-7.6f*t);
         cast.push_back(o);
     }
 }

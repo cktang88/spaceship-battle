@@ -142,8 +142,8 @@ struct Stage {
         return col+add;
     }
     void rockfall(V center,V velocity,int count,float radius,int key,float scale=1);
-    void chips(V p,V push,V v,float age,float amount,int seed,int count=122,float pull=0);
-    void blast(V p,V normal,V vel,float age,float scale,int seed,bool large=true,bool attached=false);
+    void chips(V p,V push,V v,float age,float amount,int seed,int count=122,float pull=0,float fragmentScale=1);
+    void blast(V p,V normal,V vel,float age,float scale,int seed,bool large=true,bool attached=false,float fragmentScale=1);
     void vent(Body host,V site,V normal,float age,float scale,int seed,bool large=false);
     void seam(V a,V b,V up,V color,float w,float age,float on,int seed,int type=0);
     void burstRing(V p,V normal,float size,float age,V color,int seed,float level=1);
@@ -264,6 +264,13 @@ inline void Stage::lightdrive(Body &b,float pixels){
             gain*=.074f;beam=.51f+.77f*power;
         }
         if(b.h>=JUDGE&&b.h<=THORN)gain*=.286f;
+        if(b.h==WRIT){
+            // The sixteen 34 m steering mouths transfer transverse load.
+            // Hot material escaping the two larger axial throats can be
+            // observed briefly until the field trips on isolation.
+            if(bell.radius<.05f)continue;
+            gain*=.21f;beam=.51f+.94f*power;
+        }
         if(b.h==PICKET||b.h==TENDER){
             // Transverse stations vector without a visible plume. The same
             // pair can carry load without adding two lamps to the stern.

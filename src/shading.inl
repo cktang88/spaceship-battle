@@ -113,6 +113,13 @@ struct Lighting{
                 return V(71.f,94.f,117.f)*gain;
             }
         }
+        if(obj.h==WRIT&&local.x<-.76f&&(m==AMBER||m==EMBER)){
+            // Only the narrow annulus of the trim references leaks
+            // visible light. The converter faces are recessed ceramic.
+            bool trim=std::abs(local.y)>.14f;
+            gain*=m==EMBER?(trim?.0031f:.072f):(trim?.0082f:.11f);
+            if(m==AMBER)gain*=.24f+.76f*obj.thr;
+        }
         if(m==AMBER&&obj.h==POD)gain*=.15f+env(fract(obj.clock*.31f),.1f,.026f,.19f,.1f)+env(fract(obj.clock*.31f),.32f,.025f,.43f,.13f);
         if(m==AMBER&&obj.h==ARK)gain*=.44f+.24f*sq(sinf(obj.clock*.54f));
         if(m==ARC&&obj.h==GATE)gain*=obj.act;
@@ -162,6 +169,9 @@ struct Lighting{
         }
         if(obj.h==SOUND&&local.x<-4.f&&(m==COLD||m==BLUE)){
             base=V(.0097f,.0147f,.018f);rough=.39f;metal=0;
+        }
+        if(obj.h==WRIT&&local.x<-.76f&&(m==EMBER||m==AMBER)){
+            base=V(.0161f,.0105f,.0086f);rough=.431f;metal=0;
         }
         if(obj.h==NEEDLE){
             // Cooled SiC and carbon faces, protected by a low-gloss overcoat.
