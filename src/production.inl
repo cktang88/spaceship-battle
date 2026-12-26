@@ -239,6 +239,13 @@ inline void Stage::lightdrive(Body &b,float pixels){
         float beam=drone?3.4f+8.2f*power:2.1f+4.55f*power;
         float gain=power*b.light*resolved*flick;
         if(b.h>=JUDGE&&b.h<=THORN)gain*=.286f;
+        if(b.h==PICKET||b.h==TENDER){
+            // Transverse stations vector without a visible plume. The same
+            // pair can carry load without adding two lamps to the stern.
+            if(std::abs(bell.lip.z)>.062f)continue;
+            gain*=.096f;
+            beam=1.01f+1.73f*power;
+        }
         if(bell.halfZ>0){
             // The two cassettes present long dark throats. The diffuse
             // secondary emission follows the slit instead of a round jet.

@@ -52,7 +52,25 @@ struct Lighting{
         sunB=cross(sky.sun,sunA);
         archive=length2(sky.center)<5;
     }
-    V radiator(const Body& obj,int m,V local)const{
+    // A field exit need not glow across its effective area. On the two
+    // Rán escorts only a narrow alignment return emits visible light.
+    // The other two throats are normally cold. Distinct from the Pharos
+    // beacons and the exposed charge ring on the carrier.
+    static V escortReturn(const Body &b,V q,float pixel){
+        bool heavy=b.h==TENDER;
+        if(std::abs(q.z)>.062f)return O;
+        float yc=heavy?-.052f:-.02287f;
+        float ry=heavy?.12042f:.05502f,rz=heavy?.11344f:.04155f;
+        float w=std::max(.019f,pixel/ry);
+        float horizontal=std::abs(q.y-yc)/ry;
+        float height=.057f;
+        float stripe=ramp(height+w,abs(height-w),horizontal)*std::min(1.f,height/w);
+        float edge=ramp(.555f+w,.403f-w,std::abs(q.z)/rz);
+        return V(.197f,.293f,.362f)*b.thr*b.light*(stripe*edge*.62f);
+    }
+    V radiator(const Body& obj,int m,V local,float footprint=0)const{
+        if((obj.h==TENDER||obj.h==PICKET)&&local.x<-.409f*bounds[obj.h].x&&
+           (m==COLD||m==BLUE))return escortReturn(obj,local,footprint);
         if(m==FURNACE||m==RADIATOR||m==GRILLE)return hotFace(obj,m,local,now);
         if(m<COLD)return O;
         bool hot=obj.h>=JUDGE&&obj.h<=RAZOR;
@@ -136,7 +154,11 @@ struct Lighting{
         int m=color.m;const auto &f=finishes[m];
         V base=tex.paint[m]*color.v();
         float rough=f.rough,metal=f.metal;
-        V emiss=radiator(obj,m,local);
+        V emiss=radiator(obj,m,local,dx);
+        if((obj.h==TENDER||obj.h==PICKET)&&local.x<-.409f*bounds[obj.h].x&&
+           (m==COLD||m==BLUE)){
+            base=V(.0104f,.0136f,.0173f);rough=.461f;metal=0;
+        }
         if(obj.h==NEEDLE){
             // Cooled SiC and carbon faces, protected by a low-gloss overcoat.
             // The polished drive edges do not reflect as bare chrome.
