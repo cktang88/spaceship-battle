@@ -67,8 +67,9 @@ inline void Stage::station(float level){
     auto &g=ship(GATE,anchor,I,0);
     g.act=.052f+level*5.33f;
     g.light=.673f+.362f*level;
-    // 24 cassettes of six overlapping optical baffles. A hull that flew
-    // around them while unseated would merely be on the far side at Rán.
+    // The six planes of each of 24 cassettes park ahead of the rotating
+    // rim. Flying around the baffles before the exchange would leave a
+    // vessel on the other side of the station, still in the Rán system.
     constexpr float pitch=1.944f;
     for(int k=0;k<24;k++){
         M base=rx(k*TAU/24.f);
@@ -76,7 +77,7 @@ inline void Stage::station(float level){
         for(int i=0;i<6;i++){
             float moved=ramp(start+i*.088f,322.81f+i*.056f,t);
             float r=mix((i+.5f)*pitch,12.73f,moved);
-            V center=anchor+base*V((i-2.5f)*.167f,r,0);
+            V center=anchor+base*V(-2.70f+(i-2.5f)*.167f,r,0);
             auto &x=ship(SLAT0+i,center,base,0,1,k*6+i);
             x.light=.29f+.469f*moved;
         }
@@ -120,7 +121,7 @@ inline Pose Stage::lifter(float time,int i)const{
     float d=9.f*(1-expf(-a/9.f));
     // The outboard port row defers its climb until the carrier's roll
     // has taken the broad underside out of its return path.
-    float recovery=.137f+.028f*n-(side<0?.043f*std::max(0,n-3):0.f);
+    float recovery=.137f+.028f*n-(side<0?.043f*std::max(0,n-3):0.f)-(i==15?.07f:0.f);
     V e=c.at(slot)+V(.19f,0,-.002f)*a+off*d+V(-.006f+.0018f*n,.0029f,.0036f*side)*(a-d)
         +V(-.21f-.014f*n,recovery,.183f*side)*(a-d);
     return {e,c.r*flight(31*ramp(.4,5.3,a),side*-66*ramp(1.35,9.67,a),side*22*sinf(a*.19f))};
