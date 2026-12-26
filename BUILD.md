@@ -103,7 +103,7 @@ The section MP4s carry private log RGB with a full-range identity matrix. Openin
 
 ## Research archive
 
-The four inputs used in `make ready` are sufficient for the picture and stellar catalogue. To restore all sixteen original reference files, run the full archive job and verify it offline.
+The four inputs used in `make ready` are sufficient for the picture and stellar catalogue. To restore all twenty-two original reference files, run the full archive job and verify it offline.
 
 ```sh
 python3 -B src/restore.py
