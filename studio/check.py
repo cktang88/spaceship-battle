@@ -4,11 +4,11 @@ import json, csv, struct, math, base64, zlib
 from pathlib import Path
 import numpy as np
 from embed import packet, surface_arrays
-from models import ROOT, MODELS, SHIPS, parts, material, corners
+from models import ROOT, MODELS, SHIPS, parts, material, corners, alignment_texture
 
 HERE=ROOT/'studio'
 T={5126:'<f4',5123:'<u2',5125:'<u4',5121:'u1'}
-D={'VEC3':3,'VEC4':4,'SCALAR':1}
+D={'VEC2':2,'VEC3':3,'VEC4':4,'SCALAR':1}
 def decode(blob):
     tag,version,size,n,typ=struct.unpack_from('<4sIII4s',blob)
     assert (tag,version,size,typ)==(b'glTF',2,len(blob),b'JSON')
@@ -50,6 +50,14 @@ def inspect(buf,key,lod):
     extras=meta['asset']['extras']
     assert extras['classKey']==key and extras['sourceLOD']==lod
     assert extras['units']=='metres'
+    escort=key in ('tender','picket')
+    if escort:
+        assert len(meta['images'])==len(meta['textures'])==1
+        tex=meta['images'][meta['textures'][0]['source']]
+        view=meta['bufferViews'][tex['bufferView']]
+        start=28+struct.unpack_from('<I',buf,12)[0]+view['byteOffset']
+        assert buf[start:start+view['byteLength']]==alignment_texture(key)
+        assert meta['samplers'][0]['wrapS']==meta['samplers'][0]['wrapT']==33071
     original=list(parts(key,lod))
     optical=list(corners(key,lod))
     assert len(optical)==len(original)
@@ -73,16 +81,32 @@ def inspect(buf,key,lod):
         turned,reference=optical[j]
         curved=np.zeros(len(tri),dtype=bool);curved[turned]=True
         visited=set();seen=0
+        aft=np.zeros(len(tri),bool)
+        if escort:
+            lamps=np.isin(paint[:,0],(18,19))
+            aft[lamps]=xyz[tri[lamps,0],0]<-.409*extras['referenceEnvelope_m'][0]
         for pr in primitives:
             mat=meta['materials'][pr['material']]
-            slot=mat['extras']['filmMaterial'];expected,boost=material(slot,key)
+            slot=mat['extras']['filmMaterial']
+            returning=mat['extras'].get('alignmentReturn',False)
+            expected,boost=material(slot,key,returning)
             smooth="NORMAL" in pr["attributes"]
-            assert (slot,smooth) not in visited and mat==expected
-            visited.add((slot,smooth))
+            assert (slot,smooth,returning) not in visited and mat==expected
+            visited.add((slot,smooth,returning))
             idx=attr(pr['indices']).reshape(-1,3)
             coords=attr(pr['attributes']['POSITION'])+pivot[None]
             color=attr(pr['attributes']['COLOR_0'])
-            mask=(paint[:,0]==slot)&(curved==smooth)
+            assert ('TEXCOORD_0' in pr['attributes'])==returning
+            if returning:
+                assert slot in (18,19)
+                assert np.all(coords[:,0]<-.409*extras['referenceEnvelope_m'][0])
+                yc,ry,rz=(-52,120.42,113.44) if key=='tender' else (-22.87,55.02,41.55)
+                uv=attr(pr['attributes']['TEXCOORD_0']).astype(float)-.5
+                assert np.max(np.abs(uv[:,0]*4*rz-coords[:,2]))<.0001
+                assert np.max(np.abs(uv[:,1]*4*ry+yc-coords[:,1]))<.0001
+                assert mat['emissiveTexture']=={'index':0}
+                assert np.allclose(mat['emissiveFactor'],np.array([.197,.293,.362])*.62*.12)
+            mask=(paint[:,0]==slot)&(curved==smooth)&(aft==returning)
             match=tri[mask]
             assert idx.shape==match.shape
             if smooth:
@@ -100,7 +124,8 @@ def inspect(buf,key,lod):
             target=np.clip(np.rint(paint[mask,1]*(255/(32768*boost))),0,255)
             assert np.array_equal(rgb[:,:,0],np.broadcast_to(target[:,None],idx.shape))
             ntri+=len(idx)
-        assert visited=={(s,flag) for flag in (False,True) for s in np.unique(paint[curved==flag,0])}
+        assert visited=={(s,flag,h) for h in (False,True) for flag in (False,True)
+                         for s in np.unique(paint[(curved==flag)&(aft==h),0])}
         assert seen==len(turned)
     envelope=np.asarray(extras['referenceEnvelope_m'])
     assert np.allclose(high-low,envelope,atol=.005,rtol=1.e-6)

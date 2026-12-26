@@ -1,13 +1,13 @@
 file,class,role,bytes,vertices,triangles,parts,joints,primitives,smooth_triangles,glass_triangles
-sound.glb,Sounding,Escort carrier,49671392,1431773,1487390,7,6,159,851393,27640
-tender.glb,Weir,Screen cruiser,9238128,298636,321264,2,1,33,193090,3520
-picket.glb,Shoal,Picket,2511496,83165,86128,3,2,44,52895,3000
+sound.glb,Sounding,Escort carrier,54059756,1555493,1625831,7,6,145,973560,27736
+tender.glb,Weir,Screen cruiser,9254052,298636,321264,2,1,35,193090,3520
+picket.glb,Shoal,Picket,2527460,83165,86128,3,2,46,52895,3000
 needle.glb,Gannet,Interceptor,3334384,127190,115164,1,0,19,48130,8
 pod.glb,Pharos,Return lighter,2959668,97794,95636,1,0,22,64020,1168
 ark.glb,Cradle,Evacuation spindle,2419252,82318,94696,4,3,50,46312,420
-judge.glb,Assize,Custody ship,9334752,299320,342338,5,4,88,214490,14832
-writ.glb,Writ,Line frigate,4707580,146929,175060,3,2,55,126165,640
-thorn.glb,Harrow,Interdictor,4680404,145680,170714,3,2,55,126172,640
-razor.glb,Vane,Pursuit drone,724644,20824,28752,1,0,24,23000,96
+judge.glb,Assize,Custody ship,9334584,299314,342338,5,4,88,214490,14832
+writ.glb,Writ,Line frigate,4708076,146947,175060,3,2,55,126165,640
+thorn.glb,Harrow,Interdictor,4680236,145674,170714,3,2,55,126172,640
+razor.glb,Vane,Pursuit drone,723944,20799,28752,1,0,24,23000,96
 gate.glb,The Weighhouse,Exchange anchor,10231688,371783,459592,3,2,52,52154,0
 dock.glb,Ice cradle,Reserve berth,9415260,343348,428196,1,0,21,63584,0

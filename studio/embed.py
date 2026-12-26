@@ -30,7 +30,7 @@ def packet(blob,restore=False):
         view=meta['bufferViews'][vi]
         offset=28+size+view['byteOffset']
         dtype=np.dtype({5126:'<u4',5125:'<u4',5123:'<u2'}[a['componentType']])
-        dim={'VEC3':3,'SCALAR':1,'VEC4':4}[a['type']]
+        dim={'VEC2':2,'VEC3':3,'SCALAR':1,'VEC4':4}[a['type']]
         n=a['count']
         stride=dtype.itemsize*dim
         assert n*stride==view['byteLength'] and not view.get('byteStride')

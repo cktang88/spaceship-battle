@@ -10,7 +10,7 @@ export function restoreGLB(bytes){
     for(const a of info.accessors){
         if(a.componentType===5121)continue
         const T=a.componentType===5123?Uint16Array:Uint32Array
-        const cols=a.type==='VEC3'?3:a.type==='VEC4'?4:1
+        const cols=a.type==='VEC2'?2:a.type==='VEC3'?3:a.type==='VEC4'?4:1
         const view=info.bufferViews[a.bufferView]
         const start=28+n+view.byteOffset, span=T.BYTES_PER_ELEMENT*cols
         const size=a.count*span, end=start+size

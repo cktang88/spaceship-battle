@@ -29,7 +29,7 @@ def records(path,strings=('id',)):
 METRIC={'sound','tender','picket','needle','pod'}
 # First field is the associated service allocation in Cutaway.
 LABELS={
- 'sound': [(1,'Outboard drive',[-4155.58,100.316,814.76]),(22,'Field bearing',[-1710,472,0]),
+ 'sound': [(1,'Outboard drive',[-4155.58,100.316,814.76]),(22,'Aft bearing',[-1710,472,0]),
            (15,'Launch gates',[-1186.584,-74.872,1251]),(7,'Heat vanes',[-2350,569,176])],
  'tender':[(7,'Heat wing',[-481,172,409]),(22,'Bearing',[-599.095,171.22,0]),
            (23,'Field return',[-520.01,6.75,529.04]),(6,'Vent',[-256,79,493.9]),

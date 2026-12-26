@@ -6,7 +6,7 @@ Reuse the production NormalMap before splitting materials. Hard surfaces stay
 indexed and flat. Curved triangles also split at normal discontinuities, so a
 beveled edge shares shading with its neighbours but a corner stays sharp.
 """
-import csv, json, math, os, struct, subprocess
+import csv, io, json, math, os, struct, subprocess
 import numpy as np
 from pathlib import Path
 from collections import Counter
@@ -107,7 +107,43 @@ def inspection_light(key,j,emission):
     elif key=='gate':gain*=.20 if j==25 else .22
     return [e*gain for e in emission]
 
-def material(j,key):
+# Project the weak return of src/shading.inl::escortReturn in YZ, in metres.
+# Keep the textures embedded so the downloaded GLBs work in ordinary viewers.
+ALIGNMENT={'tender':(-52.,120.42,113.44),'picket':(-22.87,55.02,41.55)}
+RETURN_LEVEL=.12
+RETURN_EMISSION=[v*.62*RETURN_LEVEL for v in (.197,.293,.362)]
+
+def alignment_mask(key,xyz,tri,paint):
+    aft=np.zeros(len(tri),dtype=bool)
+    if key in ALIGNMENT:
+        selected=(paint[:,0]==18)|(paint[:,0]==19)
+        x=xyz[tri[selected],0]
+        edge=-.409*int(FLEET[key]['length'])
+        aft[selected]=(x<edge).all(axis=1)
+        assert np.array_equal(aft[selected],(x<edge).any(axis=1)), 'Triangle straddles the drive cutoff'
+    return aft
+
+def alignment_uv(key,points):
+    yc,ry,rz=ALIGNMENT[key]
+    return np.column_stack((.5+points[:,2]/(4*rz),.5+(points[:,1]-yc)/(4*ry)))
+
+def alignment_texture(key,res=512):
+    from PIL import Image
+    # Sample the small-footprint branch of the renderer at texel centres.
+    def fade(a,b,x):
+        u=np.clip((x-a)/(b-a),0.,1.)
+        return u*u*(3.-2.*u)
+    p=np.abs(((np.arange(res)+.5)/res-.5)*4.)
+    w=.019
+    sy=fade(.057+w,.057-w,p)
+    sz=fade(.555+w,.403-w,p)*(p*ALIGNMENT[key][2]<=62.)
+    gain=sy[:,None]*sz[None,:]
+    srgb=np.where(gain<.0031308,12.92*gain,1.055*gain**(1/2.4)-.055)
+    raw=io.BytesIO()
+    Image.fromarray(np.rint(srgb*255).astype(np.uint8)).convert('RGB').save(raw,format='PNG')
+    return raw.getvalue()
+
+def material(j,key,aft=False):
     packed=(FILES/'finishes.bin').read_bytes()
     assert len(packed)==24*len(NAMES)
     code,metal,rough,*emission=struct.unpack_from('<I5f',packed,24*j)
@@ -121,6 +157,9 @@ def material(j,key):
             rgb=[a*b for a,b in zip(rgb,[1.19,1.043,.886])]
             rough-=.046
     if j==22 and key in ('ark','pod'):rgb=[v*.37 for v in rgb]
+    if aft:
+        assert key in ALIGNMENT and j in (18,19)
+        rgb=[.0104,.0136,.0173];rough=.461;metal=0.
     boost=min(1.52,1/max(rgb))
     base=[min(1,v*boost) for v in rgb]
     working=inspection_light(key,j,emission)
@@ -128,6 +167,12 @@ def material(j,key):
         baseColorFactor=base+[1.0],metallicFactor=metal,roughnessFactor=rough),
         extras=dict(filmMaterial=j,source=optical,linearEmission=emission,
                     inspectionEmission=working))
+    if aft:
+        working=RETURN_EMISSION
+        mat['name']='Recessed alignment return · '+NAMES[j]
+        mat['extras'].update(inspectionEmission=working,alignmentReturn=True,
+                             throttle=RETURN_LEVEL,aperture_m=list(ALIGNMENT[key]))
+        mat['emissiveTexture']={'index':0}
     peak=max(working)
     if peak>0:
         mat['emissiveFactor']=[e/max(1.,peak) for e in working]
@@ -172,13 +217,25 @@ class Writer:
         self.g['accessors'].append(accessor)
         return i
 
-    def primitive(self, points, triangles, palette, slot, mask, normals=None):
-        if slot not in self.mat:
-            m,boost=material(slot,self.ship['key'])
-            self.mat[slot]=len(self.g['materials']),boost
+    def texture(self):
+        if 'images' in self.g:return
+        raw=alignment_texture(self.ship['key'])
+        self.data.extend(b'\0'*(-len(self.data)%4))
+        view=dict(buffer=0,byteOffset=len(self.data),byteLength=len(raw))
+        self.g['images']=[dict(mimeType='image/png',bufferView=len(self.g['bufferViews']))]
+        self.g['bufferViews'].append(view)
+        self.g['samplers']=[dict(magFilter=9729,minFilter=9987,wrapS=33071,wrapT=33071)]
+        self.g['textures']=[dict(sampler=0,source=0)]
+        self.data.extend(raw)
+
+    def primitive(self, points, triangles, palette, slot, mask, aft, pivot, normals=None):
+        if (slot,aft) not in self.mat:
+            if aft:self.texture()
+            m,boost=material(slot,self.ship['key'],aft)
+            self.mat[slot,aft]=len(self.g['materials']),boost
             self.g['materials'].append(m)
             if m.get('extensions'):self.g['extensionsUsed']=['KHR_materials_emissive_strength']
-        m,boost=self.mat[slot]
+        m,boost=self.mat[slot,aft]
         raw=(triangles[mask].astype('int64')<<16) + palette[mask,1:2]
         if normals is None:
             tags,ids=np.unique(raw.reshape(-1),return_inverse=True)
@@ -200,6 +257,7 @@ class Writer:
         verts=points[tags>>16]
         tint=np.clip(np.rint((tags&65535)*(255/(32768.*boost))),0,255)
         attrs={'POSITION':self.add('f',3,verts,34962,bounds=True)}
+        if aft:attrs['TEXCOORD_0']=self.add('f',2,alignment_uv(self.ship['key'],verts+pivot),34962)
         if normals is not None:attrs['NORMAL']=self.add('f',3,normals,34962)
         colors=np.full((len(verts),4),255,dtype=np.uint8)
         colors[:,:3]=tint[:,None]
@@ -214,12 +272,15 @@ class Writer:
         rel=points-pivot
         smooth=np.zeros(len(tri),dtype=bool);smooth[turned]=True
         prim=[]
+        aligned=alignment_mask(self.ship['key'],points,tri,paint)
         for s in np.unique(paint[:,0]):
-            use=(paint[:,0]==s)
-            hard=use&~smooth
-            if hard.any():prim.append(self.primitive(rel,tri,paint,int(s),hard))
-            bend=use&smooth
-            if bend.any():prim.append(self.primitive(rel,tri,paint,int(s),bend,normals[use[turned]]))
+            selected=paint[:,0]==s
+            for aft in (False,True) if aligned[selected].any() else (False,):
+                use=selected&(aligned==aft)
+                hard=use&~smooth
+                if hard.any():prim.append(self.primitive(rel,tri,paint,int(s),hard,aft,pivot))
+                bend=use&smooth
+                if bend.any():prim.append(self.primitive(rel,tri,paint,int(s),bend,aft,pivot,normals[use[turned]]))
         self.stats.update(glass_triangles=int(np.count_nonzero(paint[:,0]==13)))
         node={'name':name,'translation':pivot.tolist(),'mesh':len(self.g['meshes']),'extras':dict(
             drive=drive,axis=axis,angularRate=speed,phase=float(pivot[0])*.0006 if drive==3 else 0.0)}
