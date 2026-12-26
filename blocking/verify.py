@@ -154,6 +154,7 @@ def tracks(d):
     meshes={}
     staged=Counter()
     largest=[]
+    offsets=Counter()
     # Independent projection of small, near-camera hero props. A transposed
     # camera basis or missing frame-centre offset can move one off screen.
     intended={16:(3,1837),18:(3,0),20:(3,0),47:(4,15)}
@@ -209,10 +210,32 @@ def tracks(d):
                     up=dot(2*(q*r-s*w),1-2*(q*q+s*s),2*(r*s+q*w))
                     forward=dot(-2*(q*s+r*w),-2*(r*s-q*w),2*(q*q+r*r)-1)
                     assert forward>0 and max(abs(right),abs(up)*1920/804)<forward*math.tan(math.radians(fov/2)),(n,k)
+                    # Confirm mount distance in the moving carrier and
+                    # branch frames. For the other two cameras check the
+                    # complete offset in the fixed stage basis. Subject
+                    # positions in these tracks are rounded to 1 mm.
+                    u=(k+.5)/c['count']
+                    ease=u*u*(3-2*u)
+                    if n==16:
+                        arm=(-.068+.017*u,.012+.018*ease,.019+.041*ease)
+                        lens=57.8-6.12*u
+                    elif n==18:
+                        arm=(-.0394-.0014*u,.0164-.0012*u,.0252+.0022*u)
+                        lens=58.6-1.19*u
+                    elif n==20:
+                        arm=(-.081-.059*u,.024+.051*u,.058+.054*u)
+                        lens=65-5.41*u
+                    else:
+                        arm=(.102-.192*u,.097-.054*u,.254+.074*u)
+                        lens=56.31+5.78*u
+                    err=abs(math.hypot(*delta)-math.hypot(*arm)) if n in (16,18) else math.dist(delta,[-v for v in arm])
+                    assert err<.000005 and abs(lens-fov)<.00005,(n,k,err,lens,fov)
+                    offsets[n]=max(offsets[n],err)
                     seen.add((n,k))
                 prev=k
     assert len(seen)==sum(c['count'] for c in d['clips'] if c['id'] in intended)
     print('Projected all',len(seen),'frame centres for the four near-camera subjects independently')
+    print('Largest packed subject offset errors in mm',{n:round(e*1e6,3) for n,e in offsets.items()})
     print('Checked',sum(counts.values()),'object tracks')
     if largest:print('Track boundary review',len(largest),sorted(largest,reverse=True)[:12])
     return meshes,staged

@@ -160,26 +160,44 @@ template<class T> T get(ifstream& in){
     if(!in.read(reinterpret_cast<char*>(&item),sizeof(item)))throw runtime_error("Missing capture record");
     return item;
 }
-int checked=0;
-float deltaEye=0,deltaDirection=0,deltaFov=0,deltaTime=0;
-void compare(const Stage &stage,int frame,ifstream& in){
+int checked=0,deviations=0,failures=0;
+float deltaEye=0,deltaDirection=0,deltaFov=0,deltaTime=0,deltaExposure=0,deltaVertex=0;
+Camera compare(const Stage &stage,int frame,ifstream& in){
     auto packed=get<array<float,11>>(in);
     auto &c=stage.cam;
     V eye(packed[0],packed[1],packed[2]);
     M axes=mat3_cast(normalize(glm::quat(packed[6],packed[3],packed[4],packed[5])));
-    deltaEye=std::max(deltaEye,length(c.p-eye));
-    deltaDirection=std::max({deltaDirection,length(axes[0]-c.r),length(axes[1]-c.u),length(axes[2]+c.f)});
-    deltaFov=std::max({deltaFov,std::abs(atanf(c.tanHalf)*2/DEG-packed[7]),std::abs(c.roll-packed[8])});
-    deltaTime=std::max(deltaTime,std::abs(stage.t-packed[10]));
-    if(deltaEye>3.e-6f||deltaDirection>3.e-5f||deltaFov>3.e-5f||deltaTime>3.e-6f||
-            std::abs(c.exposure-packed[9])>5.e-6f)
-        throw runtime_error("Captured camera disagrees with the director on "+to_string(stage.id)+"/"+to_string(frame));
+    float p=length(c.p-eye);
+    float d=std::max({length(axes[0]-c.r),length(axes[1]-c.u),length(axes[2]+c.f)});
+    float a=std::max(std::abs(atanf(c.tanHalf)*2/DEG-packed[7]),std::abs(c.roll-packed[8]));
+    float t=std::abs(stage.t-packed[10]),e=std::abs(c.exposure-packed[9]);
+    deltaEye=std::max(deltaEye,p);
+    deltaDirection=std::max(deltaDirection,d);
+    deltaFov=std::max(deltaFov,a);
+    deltaTime=std::max(deltaTime,t);
+    deltaExposure=std::max(deltaExposure,e);
+    if(p>3.e-6f||d>3.e-5f||a>3.e-5f||t>3.e-6f||e>5.e-6f){
+        if(deviations++<40)cout<<scientific<<"  Recheck "<<stage.id<<"/"<<frame<<" eye "
+            <<p<<" axes "<<d<<" fov/roll "<<a<<" time "<<t<<" exp "<<e<<endl<<fixed;
+        // Investigate every outlier, including a single rounded float
+        // step at large coordinates. Permit up to two increments of the
+        // stored position only when the other four checks also pass.
+        V spacing;
+        for(int j=0;j<3;j++)spacing[j]=std::nextafter(eye[j],1e6f)-eye[j];
+        if(p>std::max(3.e-6f,2.f*length(spacing))||d>3.e-5f||a>3.e-5f||t>3.e-6f||e>5.e-6f)++failures;
+    }
     ++checked;
     in.ignore(44);
     const int count=int(roundf(stage.span*24.f));
     if(frame%3==0||frame+1==count)in.ignore(28*get<unsigned>(in));
     in.ignore(76*get<unsigned>(in));
     in.ignore(40*get<unsigned>(in));
+    Camera archived=c;
+    archived.p=eye;
+    archived.r=axes[0];archived.u=axes[1];archived.f=-axes[2];
+    archived.tanHalf=tanf(packed[7]*DEG*.5f);
+    archived.px=2*archived.tanHalf/archived.W;
+    return archived;
 }
 // The aft points below the folding wing in 18 belong to a different
 // escort from the broad hull crossing the left edge. Resolve them from
@@ -229,13 +247,14 @@ void closeup(const Shot& s,Trace& tr,Sky& sky,Textures& tiles,Bending& bend,bool
     }
     int cuts=0;
     float margin=1e6f,occurs=0,radius=1e6f,widest=0,narrowest=1e6f;
-    float nearest=1e6f;
+    float nearest=1e6f,shift=0;
     Minimum environs;
     for(int k=0;k<count;k++){
         const float at=(roundf(s.start*24)+k+.5f)/24;
         Stage stage(sky,tiles,tr,bend,1920,804,s,at,2);
         stage.action();
-        if(testCapture)compare(stage,k,capture);
+        Camera archived=stage.cam;
+        if(testCapture)archived=compare(stage,k,capture);
         if(!hero)continue;
         if(s.id==18&&k==138)escorts(stage);
         // In 20, the close wingmen use the same numeric label as the
@@ -269,7 +288,9 @@ void closeup(const Shot& s,Trace& tr,Sky& sky,Textures& tiles,Bending& bend,bool
             V edge=glm::clamp(local,mesh.lo*b.size,mesh.hi*b.size);
             nearest=std::min(nearest,length(local-edge));
             for(V v:mesh.p){
-                V pixel=camera.proj(pose.at(v*b.size));
+                V world=pose.at(v*b.size);
+                V pixel=camera.proj(world);
+                if(testCapture)shift=std::max(shift,length(V2(pixel-archived.proj(world))));
                 lo=glm::min(lo,pixel);hi=glm::max(hi,pixel);
             }
         }
@@ -286,8 +307,10 @@ void closeup(const Shot& s,Trace& tr,Sky& sky,Textures& tiles,Bending& bend,bool
         cout<<"  Frames with cropped vertices "<<cuts<<endl;
         if(environs.distance<.3f)environs.show("  Closest other non-debris envelope");
         else cout<<"  Other non-debris envelopes beyond 300 m"<<endl;
+        if(testCapture)cout<<"  Maximum vertex shift between camera evaluations "<<shift<<" pixels"<<endl;
+        deltaVertex=std::max(deltaVertex,shift);
         if(nearest<=0||(s.id==18&&cuts))throw runtime_error("Inspect the close camera");
-    }else cout<<"Shot "<<s.id<<"  "<<count<<" poses match"<<endl;
+    }else cout<<"Shot "<<s.id<<"  "<<count<<" poses checked"<<endl;
 }
 void study(Trace& tr,Sky& sky,Textures& tiles,Bending& bend){
     ifstream file("workshop/survey30/report.csv");
@@ -321,18 +344,26 @@ void study(Trace& tr,Sky& sky,Textures& tiles,Bending& bend){
 }
 }
 int main(int argc,char** argv)try{
-    bool all=argc==2&&string_view(argv[1])=="--poses";
+    bool all=argc>=2&&string_view(argv[1])=="--poses";
+    int first=all&&argc>=3?stoi(argv[2]):1;
+    if(first<1||first>51)throw runtime_error("Unknown first shot");
+    int expected=0;
     Trace tr(1);Sky sky;Textures tiles;Bending bend;
     cout<<fixed<<setprecision(5);
-    inspect::study(tr,sky,tiles,bend);
+    if(first==1)inspect::study(tr,sky,tiles,bend);
     for(const auto& s:edit(true)){
+        if(s.id<first)continue;
+        expected+=int(roundf((s.end-s.start)*24));
         if(s.id==3||s.id==5||s.id==46)inspect::inspect(s,tr,sky,tiles,bend);
         inspect::closeup(s,tr,sky,tiles,bend,all);
     }
     if(all){
-        cout<<scientific<<"Compared "<<inspect::checked<<" poses. Maximum differences in km, unit direction, degrees, seconds "
-            <<inspect::deltaEye<<" "<<inspect::deltaDirection<<" "<<inspect::deltaFov<<" "<<inspect::deltaTime<<endl;
-        if(inspect::checked!=9216)throw runtime_error("Frame count");
+        cout<<scientific<<"Compared "<<inspect::checked<<" poses. Maximum differences in km, unit direction, degrees, seconds, exposure "
+            <<inspect::deltaEye<<" "<<inspect::deltaDirection<<" "<<inspect::deltaFov<<" "<<inspect::deltaTime
+            <<" "<<inspect::deltaExposure<<endl;
+        cout<<"  Rechecks "<<inspect::deviations<<", failed tolerances "<<inspect::failures<<endl;
+        if(inspect::checked!=expected||(first==1&&expected!=9216))throw runtime_error("Frame count");
+        if(inspect::failures||inspect::deltaVertex>.14f)throw runtime_error("Inspect camera differences");
     }
     return 0;
 }catch(exception& e){cerr<<e.what()<<endl;return 1;}

@@ -10,7 +10,7 @@ Shot **[22 · Hundreds of little wars](Blocking.html#22)** opens on the high dec
 
 The counter covers active paths in the staged shot, including contacts outside the picture. The two release streams and the closer passes have their own numbering. A shot can show a launch stream, a crossing and an insert for the same force. Adding these together would overstate fleet strength.
 
-[Cues.csv](Cues.csv) gives the zero-based screen frame, local frame and station clock for the cue in every picture shot. It breaks down the path count by formation and lists active contacts at the same instant. It includes the weaker flashes and the off-camera events in the blocking data. Each count describes one frame.
+[Cues.csv](Cues.csv) gives the zero-based screen frame, local frame and station clock for the cue in every picture shot. It breaks down the path count by formation and lists active contacts at the same instant. It includes the weaker flashes and the off-camera events in the blocking data. Each count describes one frame. The **Gas** and **Flashes** columns count preview samples. In the film, a single impact can throw a fan of separate jets.
 
 At screen frame **4,405** the clock reads **T+159.5625 s**. The two release streams still account for 4,672 Gannets and 6,310 Vanes. Another 702 paths on each side cross in the foreground. The low strike and high decoy each have 395 paths, while 149 interceptors take the high route. These seven groups give the 13,325 paths shown in the opening view. There are ten beams and 31 pulses in flight at that instant.
 
@@ -67,6 +67,8 @@ The packer calls the production director at every frame centre. Its temporary co
 
 The ships retain their production hull pivots. Close drone and fracture poses use the native frame rate. Most other bodies use 8 Hz, with distant screens at 1 or 4 Hz. A track always includes its first and last frame. Gaps start separate tracks. Positions interpolate linearly and rotations use spherical quaternion interpolation. The reduced hulls include 22 moving projectors, rings and rotor assemblies. The Gannet keeps all 5,024 triangles of its medium mesh in the closest view. All 144 interlock plates follow the gate’s opening law from T+318.26 to T+323.09. Each cassette sits 2.70 km ahead of the rim along −X.
 
+Use the reduced geometry for framing and movement. The middle-distance models of Assize, Writ and Harrow have intersecting wheel surfaces in m34. The [geometry review](../design/review/Qualification.md#where-the-model-stops) gives the clearances for the full-detail assemblies and documents the simplified wheels.
+
 Each massed flight uses short arcs through one to four measured frame centres. The packer checks every intervening centre against the original position. It splits an arc if its error exceeds 1.8 m anywhere. For points inside the lens the limit tightens to 0.14 picture pixels at the subject’s depth, with a 2.8 cm floor. This check measures three-dimensional centre displacement. The marks can be larger than their hulls on screen to keep the motion legible.
 
 The map shows a short velocity trace for each moving point. Selecting one draws its path for the continuous interval in which the director stages it. A hit or withdrawal can terminate that interval. The two longer curves in Crossfire show the planned centres of the decoy and strike branches across cuts. The carrier and district guides use the cubic turn and convoy timing of the closing manoeuvre.
@@ -102,6 +104,8 @@ For a compression change affecting only known shots, `--cache --shots 13,26` rep
 
 ## Checks
 
+The [verification record](Checks.txt) includes the standalone file’s SHA-256 digest, motion and geometry checks, camera comparisons and the offline browser smoke test. The browser here blocks direct file navigation. Playwright copied the complete HTML into a blank offline page for that test.
+
 The embedded camera records match the 9,216 frame-centre records in the m34 capture byte for byte. The clip archive contains 9,021 object tracks and 10,459,202 smallcraft positions on 230,531 arcs. The verifier compared 1,511 detailed hull paths with their flight intervals and identified 6,782 additional poses before release. The largest recorded centre displacement from compression is 1.79998 m across the full field. The event record includes 70,960 samples, of which 17,336 are travelling impulses and 5,984 are beams. Repeated samples of a sustained beam describe the same shot.
 
 ```sh
@@ -115,11 +119,17 @@ The first check reads the standalone HTML. It verifies the edit, clocks, optical
 
 Use `--report` to regenerate the cue table. Where the four-pass survey is available, the verifier estimates the pose of the logged shutter sample from adjacent frame centres. The survey CSV uses the nominal centre for its time label. Its pose comes from the third of four exposures, 0.06 frames later. The geometry check evaluates that instant directly.
 
-This edition preserves the m34 staging capture. Its source record predates the final drive lighting pass. The print changes touched `production.inl`, `blocking.inl`, `direction.inl` and `shading.inl`. Changes to `trace.hpp` added a ray tracing option and a separate fracture surface for the fragment in P3. The viewer still uses a scaled copy of the parent rock at the fragment’s pose. A local check against those files reports their changed hashes. The viewer applies the five load and startup envelopes from `ignition.inl` at display time and reduces the older stern flash, fill and plume levels. The clocks, lens tracks and source hashes in the archive retain the m34 values.
+This edition preserves the m34 staging capture. A local source check against the later print files reports changed hashes. Three visible differences are worth knowing about.
+
+* The print’s drive lighting changes touched `production.inl`, `blocking.inl`, `direction.inl` and `shading.inl`. The viewer applies the five load and startup envelopes from `ignition.inl` at display time and reduces the older stern flash, fill and plume levels.
+* The impact pass in `effects.inl` and `blocking.inl` changed the duration and distribution of the secondary gas clouds. The viewer retains the earlier circular impact marks.
+* Changes to `trace.hpp` added a ray tracing option and a separate fracture surface for the fragment in P3. The viewer uses a scaled copy of the parent rock at the fragment’s pose.
+
+The clocks, lens tracks and source hashes in the archive retain the m34 values.
 
 The JavaScript check compares the viewer’s interpolation with an independent Lagrange calculation at every recorded smallcraft frame. With the production mesh directory available, it also projects all three detail levels of the close subjects through the archived poses. It checks the ignition cues and the shutdown after registration.
 
-Across the full capture the two interpolation methods agreed to within 0.001 mm. At shot 22’s cue the low group’s mean height is −0.647 km and the decoy’s is +16.909 km. The outermost vertices of the four close subjects stayed in frame at every sampled pose. The following dimensions are in pixels on a 1920 × 804 gate, with widths rounded to the nearest pixel and margins rounded down. The margin measures the nearest frame edge. Another ship can still pass in front.
+Across the full capture the two interpolation methods agreed to within 0.001 mm. At shot 22’s cue the low group’s mean height is −0.647 km and the decoy’s is +16.909 km. The outermost vertices of the four close subjects stayed in frame at every sampled pose. The following dimensions are in pixels on a 1920 × 804 gate, with widths rounded to the nearest pixel and margins rounded down. These widths span the three models measured separately at each archived pose. The margin measures the nearest frame edge. Another ship can still pass in front.
 
 | Subject | Frames | Width range | Smallest margin |
 | --- | ---: | ---: | ---: |
@@ -145,21 +155,30 @@ For the rack, carrier and Sirius shots, `clearance.cpp` checks the director’s 
 
 The same program tests each close subject in 16, 18, 20 and 47. It projects every vertex from all three detail levels and checks the subject centre throughout the take. Add `--poses` to re-evaluate all 9,216 camera positions, orientations, fields of view, rolls, exposures and station times directly against the local capture. A separate pass at all 50 logged study instants found differences below 5.8 cm in camera position, 0.0000066 in unit direction and 0.000050° in field of view.
 
+In this production check, the width at each frame encloses all three detail levels together. The camera stays at least 53.3 m from the envelope of Gannet 1837, 26.5 m from Outrider, 82.5 m from the leader at the merge and 192.9 m from Pharos 16. Nearby traffic can pass closer. At ejection, for example, Gannet 1813 approaches the lens to a conservative bound of 47.6 m.
+
+The first comparison raised a 3 mm position warning on shot 47, frame 76. Nine frames of this take have differences between 3.30 and 4.27 mm when the C++ director is compiled separately. That range fits two floating-point steps in the recorded three-dimensional position. The verifier records the warnings and measures their effect by projecting the same full-detail vertices through the two cameras. The largest shift on Pharos 16 is under 0.027 pixels. Across all 9,216 frames, the maximum difference in unit direction was 0.000001164. The clock, field of view, roll and exposure agreed at every frame.
+
 For shot 18, frame 138, the program projects the three drive lips of each passing escort at the 896 × 374 review size. Before optical deflection, Weir 12’s rightmost lip is 143.9 pixels off the left edge. Shoal 123’s lips project near x = 348 and y = 294. The phase front places the three returns at (366, 310), (368, 306) and (366, 315). This identifies the hull associated with those points. The test leaves brightness and occlusion to the film renderer.
 
 | Shot | Frame centres checked | Minimum camera clearance | Minimum non-debris pair clearance |
 | --- | ---: | ---: | ---: |
 | 03 · Rack | 192 | 636 m | 372 m |
 | 05 · Carrier | 216 | 849 m | 104 m |
-| 46 · Sirius | 264 | 8,836 m | 1,826 m |
+| 46 · Sirius | 264 | 8,836 m | 1,819 m |
 
-The figures are rounded down to whole metres. The receiver’s clear bore has a radius of at least 10,059 m. The closest cylinder retains at least 4,514 m of radial clearance. At T+337.5 and the two adjacent exposures, the outermost district vertex is at least 117 pixels from the edge of the 1920 × 804 picture. In the viewer, shot 46’s cue shows the first frame centre after that instant.
+The figures are rounded down to whole metres. The receiver’s clear bore has a radius of at least 10,059 m. The closest cylinder retains at least 4,510 m of radial clearance. At T+337.5 and the two adjacent exposures, the outermost district vertex is at least 116.8 pixels from the edge of the 1920 × 804 picture. In the viewer, shot 46’s cue shows the first frame centre after that instant.
 
 ```sh
 source environment.sh
 mkdir -p blocking/.work
 export TARE_MESH_DIR=workshop/m34/workshop/meshes
 TMPDIR="$PWD/blocking/.work" nice -n 14 g++ -std=c++20 -O1 -march=native -ffast-math -fopenmp -Wno-volatile -Iworkshop/tools/usr/include blocking/clearance.cpp -o blocking/.work/clearance -l:libembree4.so.4
-nice -n 14 blocking/.work/clearance
+if test -f blocking/.work/48.bin
+then
+    nice -n 14 blocking/.work/clearance --poses
+else
+    nice -n 14 blocking/.work/clearance
+fi
 ```
 

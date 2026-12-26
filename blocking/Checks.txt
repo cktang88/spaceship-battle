@@ -1,0 +1,182 @@
+TARE    /    CAMERA BLOCKING
+51 shots, 384 seconds, 24 frames per second
+
+SHA-256
+f6bb756d528dea98ef37db8d3892bab9ebf0a27ac2cfa734c53a827da8e11f1b  blocking/Blocking.html
+c21fa8018dcbe0129b5081293ad2b9ecd7338111a18fd40b74f83fec64475cce  blocking/Cues.csv
+9089ed3836b2068b194a9ab54e49adc2171c89f7ecf88d03a096a10c829b9e6c  blocking/Field.jpg
+0506f6ccf4a274df143603e6f5288978b40079fa61365dde7c37465f66eb0dbd  blocking/Outrider.jpg
+
+01    /    STANDALONE ARCHIVE AND FROZEN M34 RECORDS
+The older layout predates the shot revisions. The changed sources are described in README.md.
+
+Standalone camera payloads match the director capture byte for byte
+Checked 9,216 frame-centre camera poses and 51 shot ranges
+Compared 3072 earlier 8 Hz layout samples
+Revised takes {1: 80, 3: 64, 4: 80, 5: 72, 8: 64, 9: 64, 11: 48, 12: 56, 18: 48, 19: 40, 24: 46, 27: 56, 46: 88, 47: 72}
+Remaining maxima in km, unit direction and degrees 8.45e-05,8.12e-06,5.45e-05
+Compared 50 interpolated study poses at shutter sample 3 of 4
+Remaining maxima in km, unit direction and degrees 5.77e-05,0.000702,4.71e-05
+Checked 50 mesh sets with 354715 triangles at their highest level and 22 moving assemblies
+Checked 9,216 light states, 9315 local source samples and 88 nozzle mouths
+Production sources changed since capture ['src/production.inl', 'src/blocking.inl', 'src/direction.inl', 'src/effects.inl', 'src/trace.hpp', 'src/shading.inl']
+Projected all 600 frame centres for the four near-camera subjects independently
+Largest packed subject offset errors in mm {16: 1.025, 18: 0.912, 20: 0.926, 47: 2.013}
+Checked 9021 object tracks
+Verified hand-offs for 1,511 resolved paths and 6,782 pre-launch poses
+Checked 10,459,202 smallcraft samples in 230,531 arcs, all 11 formations
+Maximum centre interpolation error across the complete field 1.79998 m
+Checked 70,960 contact samples, including 17,336 travelling impulses and 5,984 beams
+
+02    /    FLIGHT DECODER AND PACKED CLOSE SUBJECTS
+The test uses all three mesh levels. Widths span the independent models in the 1920 × 804 gate.
+
+Shot 22 low 395 centroid km 7.266 -0.647 -6.414
+Shot 22 high 395 centroid km 15.663 16.909 -8.211
+Compared 10459202 positions on 230531 arcs. Maximum browser interpolation difference 2.6586074758753435e-11 m
+Shot 16 width range 875.47 1139.93 minimum margin 52.921 px at frame 114 cropped frames 0
+Shot 18 width range 1097.79 1134.30 minimum margin 56.268 px at frame 0 cropped frames 0
+Shot 20 width range 258.25 377.55 minimum margin 21.516 px at frame 0 cropped frames 0
+Shot 47 width range 638.91 832.57 minimum margin 112.523 px at frame 0 cropped frames 0
+All five carrier ignition cues and shutdown verified
+
+03    /    DIRECTOR REPLAY AND PRODUCTION GEOMETRY
+The camera check compares two separate C++ builds. The near-subject check measures the shift
+of full production vertices at a fixed world pose between those two camera evaluations.
+Each width in this section encloses all three levels together. Depth and eye errors use km.
+Shoal and Weir lip positions use the 896 × 374 review gate. The other margins use 1920 × 804.
+Shots 49, 50 and 51 are P1, P2 and P3. The final hold is shot 48.
+
+Re-evaluated 50 shutter samples. Maximum differences in km, unit direction and degrees 5.77268e-05 6.55658e-06 4.95911e-05
+Shot 1  240 poses checked
+Shot 2  216 poses checked
+Shot 3  192 frames
+  Closest camera to articulated envelope  0.63695 km  picket.152 at T+22.52083
+  Minimum district separation bound  3.49961 km  ark.0 / ark.2 at T+19.02083
+  Minimum non-debris pair bound  0.37209 km  picket.141 / picket.142 at T+26.97917
+  Pair envelope overlaps 0
+Shot 3  192 poses checked
+Shot 4  240 poses checked
+Shot 5  216 frames
+  Closest camera to articulated envelope  0.84976 km  sound.0 at T+37.02083
+  Minimum district separation bound  3.37143 km  ark.0 / ark.2 at T+45.97917
+  Minimum non-debris pair bound  0.10425 km  picket.53 / picket.54 at T+45.97917
+  Pair envelope overlaps 0
+Shot 5  216 poses checked
+Shot 6  192 poses checked
+Shot 7  240 poses checked
+Shot 8  192 poses checked
+Shot 9  192 poses checked
+Shot 10  168 poses checked
+Shot 11  144 poses checked
+Shot 12  168 poses checked
+Shot 13  192 poses checked
+Shot 14  192 poses checked
+Shot 15  168 poses checked
+Shot 16  needle.1837  120 centres
+  Minimum camera range 70.04571 m, subject envelope clearance 53.33529 m
+  Width 876.09625..1139.93921 px, minimum margin 52.91003 px at T+124.91650 s
+  Frames with cropped vertices 0
+  Closest other non-debris envelope  0.04768 km  needle.1813 at T+124.99463
+  Maximum vertex shift between camera evaluations 0.00113 pixels
+Shot 17  168 poses checked
+  f138  Weir 12 linear centre 95.75336, 145.44635 depth 4.71838 km
+    lip -191.23413, 34.91820 apparent -191.23413, 34.91820 weight 1.00000
+    lip -143.90131, -3.74667 apparent -143.90131, -3.74667 weight 1.00000
+    lip -205.90619, 95.46825 apparent -205.90619, 95.46825 weight 1.00000
+  f138  Shoal 123 linear centre 373.96252, 297.31418 depth 13.50355 km
+    lip 346.84515, 293.79065 apparent 365.96078, 310.46277 weight 1.00000
+    lip 348.83896, 288.09918 apparent 368.06000, 305.65967 weight 1.00000
+    lip 347.66199, 299.90100 apparent 365.88260, 315.35889 weight 1.00000
+Shot 18  needle.0  144 centres
+  Minimum camera range 49.56804 m, subject envelope clearance 26.58748 m
+  Width 1100.57886..1134.30322 px, minimum margin 56.27118 px at T+135.02084 s
+  Frames with cropped vertices 0
+  Other non-debris envelopes beyond 300 m
+  Maximum vertex shift between camera evaluations 0.00073 pixels
+Shot 19  120 poses checked
+Shot 20  needle.0  120 centres
+  Minimum camera range 102.84608 m, subject envelope clearance 82.53157 m
+  Width 258.25049..377.54962 px, minimum margin 21.51379 px at T+146.02084 s
+  Frames with cropped vertices 0
+  Closest other non-debris envelope  0.08010 km  razor.1030 at T+149.02084
+  Maximum vertex shift between camera evaluations 0.00070 pixels
+Shot 21  120 poses checked
+Shot 22  168 poses checked
+Shot 23  120 poses checked
+Shot 24  144 poses checked
+Shot 25  168 poses checked
+Shot 26  192 poses checked
+Shot 27  168 poses checked
+Shot 28  192 poses checked
+Shot 29  192 poses checked
+Shot 30  192 poses checked
+Shot 31  168 poses checked
+Shot 32  192 poses checked
+Shot 33  168 poses checked
+Shot 34  192 poses checked
+Shot 35  168 poses checked
+Shot 36  192 poses checked
+Shot 37  168 poses checked
+Shot 38  168 poses checked
+Shot 39  168 poses checked
+Shot 40  192 poses checked
+Shot 41  168 poses checked
+Shot 42  192 poses checked
+Shot 43  192 poses checked
+Shot 44  144 poses checked
+Shot 45  216 poses checked
+Shot 46  264 frames
+  T+337.47916  ark.0  x 690.62439..979.55054  y 424.22134..511.80597  near 18.34457 km
+  T+337.47916  ark.1  x 763.87933..1006.72510  y 549.71344..631.96503  near 21.72288 km
+  T+337.47916  ark.2  x 1079.72461..1369.66846  y 117.13828..216.33020  near 17.28692 km
+  T+337.52084  ark.0  x 690.03162..979.25031  y 424.30728..511.91153  near 18.33461 km
+  T+337.52084  ark.1  x 763.77014..1006.85571  y 550.01569..632.27667  near 21.71110 km
+  T+337.52084  ark.2  x 1079.25037..1369.66113  y 116.83002..216.16949  near 17.27208 km
+  T+337.50000  ark.0  x 690.32678..979.39929  y 424.26105..511.85553  near 18.33958 km
+  T+337.50000  ark.1  x 763.82349..1006.78912  y 549.86127..632.11755  near 21.71699 km
+  T+337.50000  ark.2  x 1079.48645..1369.66394  y 116.98087..216.24664  near 17.27949 km
+  Closest camera to articulated envelope  8.83607 km  gate.0 at T+332.02084
+  Minimum district separation bound  1.81992 km  ark.0 / ark.1 at T+342.97916
+  Minimum non-debris pair bound  1.81992 km  ark.0 / ark.1 at T+342.97916
+  Receiver clear bore radius  10.05900 km
+  Receiver passage clearance  4.51072 km  ark.2 at T+339.72916
+  Pair envelope overlaps 0
+Shot 46  264 poses checked
+  Recheck 47/76 eye 3.30362e-06 axes 1.84919e-07 fov/roll 0.00000e+00 time 0.00000e+00 exp 0.00000e+00
+  Recheck 47/92 eye 3.43852e-06 axes 1.21058e-07 fov/roll 0.00000e+00 time 0.00000e+00 exp 0.00000e+00
+  Recheck 47/103 eye 3.30362e-06 axes 3.41429e-08 fov/roll 0.00000e+00 time 0.00000e+00 exp 0.00000e+00
+  Recheck 47/112 eye 3.43852e-06 axes 6.32203e-08 fov/roll 0.00000e+00 time 0.00000e+00 exp 0.00000e+00
+  Recheck 47/128 eye 3.43852e-06 axes 7.77863e-08 fov/roll 0.00000e+00 time 0.00000e+00 exp 0.00000e+00
+  Recheck 47/162 eye 3.43852e-06 axes 4.53201e-08 fov/roll 0.00000e+00 time 0.00000e+00 exp 0.00000e+00
+  Recheck 47/189 eye 4.26496e-06 axes 1.16397e-06 fov/roll 0.00000e+00 time 0.00000e+00 exp 0.00000e+00
+  Recheck 47/192 eye 3.30362e-06 axes 6.86910e-08 fov/roll 0.00000e+00 time 0.00000e+00 exp 0.00000e+00
+  Recheck 47/196 eye 3.30362e-06 axes 1.02429e-07 fov/roll 0.00000e+00 time 0.00000e+00 exp 0.00000e+00
+Shot 47  pod.15  216 centres
+  Minimum camera range 289.00922 m, subject envelope clearance 192.97716 m
+  Width 644.81152..833.15344 px, minimum margin 112.52063 px at T+343.02084 s
+  Frames with cropped vertices 0
+  Closest other non-debris envelope  0.17345 km  pod.9 at T+343.89584
+  Maximum vertex shift between camera evaluations 0.02616 pixels
+Shot 48  192 poses checked
+Shot 49  192 poses checked
+Shot 50  192 poses checked
+Shot 51  192 poses checked
+Compared 9216 poses. Maximum differences in km, unit direction, degrees, seconds, exposure 4.26496e-06 1.16397e-06 0.00000e+00 0.00000e+00 0.00000e+00
+  Rechecks 9, failed tolerances 0
+
+04    /    OFFLINE CHROMIUM SMOKE TEST
+Playwright loaded the complete HTML into a blank page. WebGL and networking were disabled.
+
+Launching offline
+Reading HTML
+Loaded {'shot': 'SHOT 22', 'screen': '03:03:13', 'size': [1440, 900], 'body': [1440, 900], 'rail': 0, 'optics': '28.5 mm'}
+desk {'shot': 'SHOT 22', 'screen': '03:03:13', 'size': [1440, 900], 'body': [1440, 900], 'rail': 0, 'optics': '28.5 mm'}
+lens {'shot': 'SHOT 22', 'screen': '03:03:13', 'size': [1440, 900], 'body': [1440, 900], 'rail': 0, 'optics': '28.5 mm'}
+s-18 {'shot': 'SHOT 18', 'screen': '02:41:12', 'size': [1440, 900], 'body': [1440, 900], 'rail': 0, 'optics': '32.4 mm'}
+s-39 {'shot': 'SHOT 39', 'screen': '05:07:00', 'size': [1440, 900], 'body': [1440, 900], 'rail': 0, 'optics': '31.1 mm'}
+s-47 {'shot': 'SHOT 47', 'screen': '06:12:04', 'size': [1440, 900], 'body': [1440, 900], 'rail': 0, 'optics': '31.4 mm'}
+s-21 {'shot': 'SHOT 21', 'screen': '02:57:09', 'size': [1440, 900], 'body': [1440, 900], 'rail': 0, 'optics': '31.8 mm'}
+s-46 {'shot': 'SHOT 46', 'screen': '06:01:12', 'size': [1440, 900], 'body': [1440, 900], 'rail': 0, 'optics': '31.9 mm'}
+orbit_s-22_g-5 {'shot': 'SHOT 22', 'screen': '03:03:13', 'size': [1440, 900], 'body': [1440, 900], 'rail': 0, 'optics': '28.5 mm'}
+Pass
