@@ -1,0 +1,28 @@
+system,polity,direct_ly,via_founders_ly,path,route_hops,sol_cost,assembly_cost,neutral_cost,earliest_new_link
+Gl 65A,Neutral yards,5.05952,25.05118,Rán → Sirius → Sol → Gl 65A,3,7.90667,4.7323,4.50581,2310
+Tau Ceti,Neutral yards,5.46227,28.36042,Rán → Sirius → Sol → Gl 65A → Tau Ceti,4,11.14664,6.55259,1.23614,2310
+Keid,Rán Assembly,6.18354,18.64401,Rán → Sirius → Keid,2,14.74996,6.76835,13.56973,2311
+Gl 54.1,Neutral yards,6.90272,28.70513,Rán → Sirius → Sol → Gl 65A → Gl 54.1,4,10.9137,7.23393,4.19639,2311
+Sirius,Rán Assembly,7.85859,7.85859,Rán → Sirius,1,10.33647,10.19988,16.11238,2312
+Gl 83.1,Rán Assembly,7.91016,33.50405,Rán → Sirius → Sol → Gl 65A → Gl 83.1,4,13.98255,8.11369,10.50836,2312
+GJ 1061,Neutral yards,8.08832,33.70538,Rán → Sirius → Sol → Gl 65A → GJ 1061,4,12.78499,10.32041,9.9281,2313
+Kapteyn's Star,Rán Assembly,8.77624,15.50186,Rán → Sirius → Kapteyn's Star,2,12.35049,8.38749,15.18467,2313
+Ross 614,Rán Assembly,9.47974,13.44406,Rán → Sirius → Ross 614,2,12.22735,11.03892,17.81472,2314
+Van Maanen's Star,Neutral yards,9.5547,34.28853,Rán → Sirius → Sol → Gl 65A → Tau Ceti → Van Maanen's Star,5,14.23042,11.69516,8.76968,2314
+Sol,Solar Compact,10.50695,16.44999,Rán → Sirius → Sol,2,2.05739,10.40828,15.55731,2315
+Gl 205,Rán Assembly,10.74772,43.72322,Rán → Sirius → Sol → Wolf 359 → Procyon → Gl 205,5,17.67498,12.81642,18.47389,2315
+GJ 3323,Rán Assembly,11.02088,22.54786,Rán → Sirius → Ross 614 → GJ 3323,3,19.34445,11.96347,19.49059,2316
+GJ 3379,Rán Assembly,11.39309,17.97099,Rán → Sirius → GJ 3379,2,16.2592,13.02985,19.71089,2316
+Lacaille 9352,Neutral yards,11.40136,37.59781,Rán → Sirius → Sol → Barnard's Star → Ross 154 → Lacaille 9352,5,11.03252,11.98307,9.58743,2316
+Procyon,Solar Compact,11.52247,32.8848,Rán → Sirius → Sol → Wolf 359 → Procyon,4,11.30467,11.96234,20.2059,2316
+Luyten's Star,Rán Assembly,11.63113,34.00345,Rán → Sirius → Sol → Wolf 359 → Luyten's Star,4,13.03729,12.94865,19.45664,2316
+Gl 1,Neutral yards,11.64558,41.92785,Rán → Sirius → Sol → Barnard's Star → Ross 154 → Lacaille 9352 → Gl 1,6,14.84992,13.75318,8.45585,2316
+GJ 1002,Neutral yards,11.89691,35.12364,Rán → Sirius → Sol → Gl 65A → Tau Ceti → GJ 1002,5,16.1484,13.29002,8.19348,2316
+GJ 1005A,Neutral yards,12.1348,33.74217,Rán → Sirius → Sol → Gl 65A → GJ 1005A,4,15.34349,14.07397,10.1079,2317
+82 G. Eri,Rán Assembly,12.4924,24.34825,Rán → Sirius → Kapteyn's Star → 82 G. Eri,3,17.88548,13.37259,15.19692,2317
+Alpha Centauri,Solar Compact,12.57215,20.74395,Rán → Sirius → Sol → Alpha Centauri,3,6.05622,12.21831,15.56014,2317
+Ross 248,Solar Compact,12.58074,26.6939,Rán → Sirius → Sol → Ross 248,3,9.73943,14.64309,15.86592,2317
+EZ Aqr,Rán Assembly,12.58768,37.4692,Rán → Sirius → Sol → Barnard's Star → Ross 154 → EZ Aqr,5,12.28561,11.71923,12.05696,2317
+Groombridge 34,Rán Assembly,12.62745,38.56567,Rán → Sirius → Sol → Barnard's Star → 61    Cyg → Groombridge 34,5,13.09954,13.08978,15.3574,2317
+Gl 229,Rán Assembly,12.64692,18.25663,Rán → Sirius → Gl 229,2,18.86244,13.79274,22.40558,2317
+Gl 213,Rán Assembly,12.79947,21.215,Rán → Sirius → Ross 614 → Gl 213,3,16.84673,14.41169,21.21751,2317

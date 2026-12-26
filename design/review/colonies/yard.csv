@@ -1,0 +1,32 @@
+measurement,value,unit
+Orbit period,46232.1058459,s
+Hours between node crossings,6.4211258,h
+Next node after T+0,3.2958407,h
+Relative circular encounter speed,5.9488912,km/s
+Impact per tonne,17.6946530,GJ/t
+Gap half width,120.0000000,km
+Gate circumsphere,23.7774809,km
+Nominal yard lead,5655.3398815,km
+Low impulse,3.3962102,m/s
+High impulse,3.3956421,m/s
+High circular drift,20.3687425,m/s
+Nominal range at test without hold,1340.9482311,km
+Range at end of sixth lap,2827.6277350,km
+Range at end of seventh lap,2356.3671926,km
+Transverse offset at forecast if parked after 6 laps,2699.0056397,km
+Transverse offset at forecast if parked after 7 laps,2250.1938610,km
+Transverse offset at forecast if parked after 8 laps,1800.9679143,km
+Hours between lap seven and scheduled scale,30.0591065,h
+Mean annual capacity at 18 days per frame,20.2777778,frames
+Minimum processing rate for one frame over proof,30.8641975,t/s
+Nominal work to raise orbital energy,3.3102356,PJ
+Priority work to raise orbital energy,6.6182570,PJ
+Tonnes per second for four heavy frames per year,6.0882801,t/s
+Average electrical precharge over year for 1 heavy stroke(s),14.2266826,GW
+Average electrical precharge over year for 4 heavy stroke(s),56.9067305,GW
+Frosted envelope,50995058.7551296,m³
+Remaining cage budget at 917 kg per cubic metre,1237531.1215461,t
+Remaining cage budget at 918.288 kg per cubic metre,1171849.4858695,t
+Remaining cage budget at 930 kg per cubic metre,574595.3577294,t
+Solar Compact first-line ships,587564000.0000000,t
+Rán Assembly first-line ships,257952000.0000000,t

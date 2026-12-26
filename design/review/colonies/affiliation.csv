@@ -1,0 +1,8 @@
+routed_weight,assembly_fee,compact_systems,assembly_systems,neutral_systems,compact_ex_sol,assembly_people,neutral_people,switched,border_legs,sirius
+0,0,178,62,20,460920901,116337138,54718976,0,34,Rán Assembly
+0,0.13,182,58,20,473062430,104195609,54718976,4,34,Rán Assembly
+0,0.14,183,57,20,487544431,89713608,54718976,5,39,Solar Compact
+0,0.25,184,56,20,488509276,88748763,54718976,6,39,Solar Compact
+0.1,0,197,47,16,500308466,90197667,41470882,20,21,Rán Assembly
+0.5,0,226,22,12,530201720,63927625,37847670,52,11,Rán Assembly
+1,0,241,7,12,558080901,36048444,37847670,67,17,Rán Assembly
