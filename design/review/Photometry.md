@@ -31,7 +31,7 @@ The indirect estimate has limits. The receiver sees five possible sky directions
 
 The [controller](../../src/blocking.inl) takes the exposed working faces from 1,320 to 1,338 K and back. Their [shader](../../src/radiometry.inl) gives approximately 759–962 cd/m². Direct Planck integration against the CIE observer gives 755–967 cd/m² for grey faces at the same temperatures. The RGB fit approximates this small visible tail. The renderer does not trace infrared photons or solve the temperature distribution.
 
-The earlier 917 K quiet setting failed for a different reason. On the old survey of 1.4371 km² it gave 50.6 GW at rest and 97.9 GW on average through the first 307 s. Even crediting the full surplus later would add 33.18 TJ to the then-estimated 84.63 TJ pulse, exceeding 106.25 TJ. At the M30 area and pulse, the same control curve would still require 118.56 TJ if no surplus is credited. This last calculation even grants full emissivity at 917 K.
+The earlier 917 K quiet setting failed for a different reason. On the old survey of 1.4371 km² it gave 50.6 GW at rest and 97.9 GW on average through the first 307 s. Even crediting the full surplus later would add 33.18 TJ to the then-estimated 84.63 TJ pulse, exceeding 106.25 TJ. With no surplus credit the same curve requires 118.56 TJ on M30 and **118.53 TJ on M34**. Both calculations grant full emissivity at 917 K.
 
 | M30 test to the latch | Minimum capacity | Heat to store | Unused bank |
 |---|---:|---:|---:|
@@ -45,7 +45,16 @@ The [10 ms integration](photometry/temperature.py) pays the whole 71.53 TJ conve
 
 On the [forty-eight slats](../../src/fleet.hpp), each 10 × 29 face contains a 9 × 23 opening in local design units. Six darker bars cover 52% of its length across 95% of its width. On the two aft grilles those proportions are reversed in function. The twenty bars are the visible hot faces and the spaces between them are dark. The [area probe](../engineering/measure.cpp) samples each point once, at the top of a bar or on the exposed backing.
 
-Those visible working patches account for at most **0.74816 km²** of the surveyed planes before obstruction. Even granting them the entire outward hemisphere gives just 113.34 GW at 1,320 K. On that accounting, standby uses 65.85% of installed capacity. Depending on window exposure, the part behind the dark surfaces must operate at 46.45–65.85% of its rating. The fraction over the whole bank rises to 68.09% while charging at 213 GW. At 1,338 K it falls to 62.35% for the same 206 GW standby load. These fractions are a required heat-routing capability. The film does not animate a valve for every section.
+Those visible working patches account for at most **0.74816 km²** of the surveyed planes before obstruction. Even granting them the entire outward hemisphere gives just 113.34 GW at 1,320 K. The [flight replay](flight/replay.sh) repeats the heat-routing calculation with the new obstructions. The range for the concealed bank depends on window exposure.
+
+| Required share of available capacity | M30 | M34 |
+|---|---:|---:|
+| Standby, 206 GW at 1,320 K | 65.85% | 65.88% |
+| Concealed bank alone, same conditions | 46.45–65.85% | 46.48–65.88% |
+| Charging, 213 GW at 1,320 K | 68.09% | 68.12% |
+| Standby, 206 GW at 1,338 K | 62.35% | 62.37% |
+
+The film does not animate a valve for every section.
 
 **Did we miss other glowing walls?** The [two exterior runs on M34](../engineering/first_hit.csv) include the full dry carrier at clock zero with shutters closed. They count sidewalls, return fittings and unrelated grilles along with the named windows. Direct exposure of the materials RADIATOR and FURNACE comes to 0.795 and 0.797 km². The material GRILLE contributes another 0.2285 and 0.2348 km², at a shader temperature 260 K lower. Treating all of them as grey emitters gives 134.78 and 135.56 GW at the starting temperature, or 142.56 and 143.40 GW at peak on the same geometry. They still leave room for concealed cooling. These are alternate estimates of part of the same outgoing light. Adding them to the M34 rating of 312.69 GW would count some surfaces twice.
 
@@ -64,7 +73,7 @@ The [spectral check](photometry/selectivity.py) integrates Planck exitance by wa
 
 At 1,320 K the product of emissivity and transmission in the passband must reach **0.95255** to deliver the specified 0.88. The assumed 0.97515 clears that threshold. At 917 K even the perfect passband fails. The estimate counts only energy leaving the hot circuit. It takes no additional credit for the cooler screen.
 
-**Where does the screen dump its own heat?** At 810 K an outward emissivity of 0.92 beyond 8 µm and 48% escape to cold sky allow 2,426 W/m². Even subtracting every visible window from the direct survey leaves an estimated mean escape fraction of at least 50.4% over the remaining masked bank. This requires lateral heat sharing. A deeply shadowed individual slot may have much less sky.
+**Where does the screen dump its own heat?** At 810 K an outward emissivity of 0.92 beyond 8 µm and 48% escape to cold sky allow 2,426 W/m². Even subtracting every visible window from the direct survey leaves an estimated mean escape fraction of at least 50.36% over the remaining masked bank on M34. This requires lateral heat sharing. A deeply shadowed individual slot may have much less sky.
 
 For the 1,338 K case, allow full direct starlight at 440 W/m², blackbody irradiation below 0.83 µm from a hot surrounding hemisphere, 0.1% absorption of the middle band from both sides and an extra 500 W/m² for conducted heat, local sources and long-wave leakage. That totals **1,460 W/m²**. Above 8 µm the inner face must reflect the screen’s emission and other nearby components must be cool or similarly filtered. A hot unfiltered neighbour can invalidate the allowance.
 
@@ -76,7 +85,7 @@ At 810 K even a black screen has a visible luminance of only 0.0115 cd/m². Allo
 
 A dark finish is costly in this orbit. The [MUSCLES spectrum](../physics/Photometry.md) places 42.02% of the incident energy between 380 and 780 nm. A surface absorbing 80% in that interval already takes 33.61% of the total, even with perfect rejection elsewhere. An exposed infrared window may absorb much more. About 49.41% of stellar energy is in the measured interval from 0.83 to 5.5 µm alone. Roughly 0.63% lies outside the tabulated normalization.
 
-The 35% value in the [charging test](../engineering/README.md#charge-and-conversion) is a sensitivity assumption. Under a hotter 5,098 K star, allow 10% beyond the maximum projected box, charge every named hot face the full direct beam and assign 35% absorption elsewhere. Direct absorption becomes **5.250 GW**. Keeping a 35% mean on that whole enlarged silhouette would require 26.1% or less elsewhere. This deliberately overstates exposure by facing both sides of the slats to the star at once. For scale, the dry ship’s measured orientation-averaged silhouette is 11.97 km², against the stressed 27.84 km² box.
+The 35% value in the [charging test](../engineering/README.md#charge-and-conversion) is a sensitivity assumption. Under a hotter 5,098 K star, allow 10% beyond the maximum projected box, charge every named hot face the full direct beam and assign 35% absorption elsewhere. Direct absorption becomes **5.250 GW**. Keeping a 35% mean on that whole enlarged silhouette would require 26.1% or less elsewhere. This deliberately overstates exposure by facing both sides of the slats to the star at once. For scale, the [dry M34 hull](../engineering/first_hit.csv) has a measured orientation-averaged silhouette of 11.98 km², against the stressed 27.84 km² box.
 
 **Try to break the remaining 0.750 GW.** Sum the five yard sky sources at their individual best orientations. At an assumed 86.2 lm/W and full absorption, their 864 lx costs 0.279 GW on the enlarged box. Use the same maximum projected area for every direction across Edda’s 0.529 sr disk. With uniform blackbody brightness at 200 K, its infrared adds 0.425 GW, leaving only 0.046 GW for other loads. At 230 K the total exceeds 6 GW by 0.273 GW. The crossover in this deliberately severe combination is about 205 K. No thermal map of Edda or measured absorptance for the fictional coatings is available. The 6 GW allocation is conditional, and crossing it consumes some of the larger cooling margin.
 
