@@ -5,6 +5,7 @@
 #include "bay.inl"
 #include "deck.inl"
 #include "custody.inl"
+#include "escort.inl"
 #include "traction.inl"
 #include "gallery.inl"
 inline void Build::sounding(){
@@ -156,12 +157,12 @@ inline void Build::sounding(){
     for(auto c:{V(162,49,-28),V(227,45,42),V(404,42,-60)})stem(c,Y,24,1.47);
 }
 inline void Build::support(int id){
-    bool heavy=id==TENDER; bool little=id==NEEDLE;
+    bool heavy=id==TENDER;
     // The fast family has a continuous chisel and two longer independent nacelles.
-    loft(O,{{-430,10,0,39,72},{-270,9,0,69,100},{48,0,0,57,83},{320,4,0,31,47},{511,21,0,12,18}},little?TITANIUM:IRON);
+    loft(O,{{-430,10,0,39,72},{-270,9,0,69,100},{48,0,0,57,83},{320,4,0,31,47},{511,21,0,12,18}},IRON);
     plate(V(-155,55,0),404,107,33,I,heavy?STEEL:BONE,7);
-    plate(V(102,38,0),251,83,34,I,little?INK:TITANIUM,6);
-    if(!little){
+    plate(V(102,38,0),251,83,34,I,TITANIUM,6);
+    {
         yard(V(57,56,0),179,69,11,I,4,12);
         if(heavy)gun(V(-174,76,0),I,2.37,COLD,true);
         gun(V(221,48,0),I,1.45,COLD,false);
@@ -170,17 +171,6 @@ inline void Build::support(int id){
     engine(V(-450,0,0),41,BLUE);
     for(float s:{-1.f,1.f}){
         M side=rx(s*PI*.5f);
-        if(little){
-            loft(O,{{-524,-19,355*s,8,11},{-489,-10,312*s,23,47},{-150,9,192*s,43,102},{95,6,89*s,32,67},{263,-4,43*s,18,22}},IRON);
-            loft(O,{{-493,18,218*s,28,49},{-214,22,209*s,34,54},{25,19,171*s,26,36},{211,32,89*s,13,26}},BONE);
-            plate(V(-245,52,213*s),277,52,12,I,BLACK,3);
-            if(rich)block(V(-345,61,213*s),V(16,7,44),ORANGE);
-            else box(V(-345,61,213*s),V(16,7,44),ORANGE);
-            engine(V(-504,13,219*s),31,BLUE,I,12);
-            block(V(84,-49,87*s),V(399,18,33),IRON);
-            box(V(245,-43,104*s),V(38,6,5),COLD);
-            continue;
-        }
         if(heavy){
             // Heat wings and clipped cargo blocks
             block(V(-128,-9,s*128),V(532,96,88),STEEL);
@@ -765,7 +755,7 @@ inline void Build::fittings(int id){
                 box(V(x+21*k-21,51,182*s),V(4,9,8),k?INK:ORANGE);
         }
     }
-    if(id==NEEDLE)gannetFittings();
+
     if(id==POD)for(float s:{-1.f,1.f}){
         M side(s*Z,Y,-X*s);
         // Split thermal shutters protect the two bar repeaters. The strips

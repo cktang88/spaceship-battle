@@ -27,14 +27,8 @@ struct Build{
     m().quad(a,a+3,a+2,a+1,s);m().quad(a+4,a+5,a+6,a+7,s);
     for(int i=0;i<4;++i){int j=(i+1)%4;m().quad(a+i,a+j,a+j+4,a+i+4,s);}
  }
- // Sloped return on a press-formed cover, keeping the mounting footprint
- // and box budget. Camera-side hatch covers on the Gannet get a full bevel.
+ // Sloped return on a press-formed cover.
  void cover(V p,V size,Paint s,M R){
-    if(hull==NEEDLE&&rich&&p.y>0&&p.y<66){
-        if(size.z>size.x)block(p,V(size.z,size.y,size.x),s,M(R[2],R[1],-R[0]),.42f);
-        else block(p,size,s,R,.42f);
-        return;
-    }
     int a=m().p.size();
     box(p,size,s,R);
     // Tops of the oblique boxes can define a swept extent. Only draw the
@@ -56,7 +50,7 @@ struct Build{
         auto a=stations.begin();
         float span=(stations.end()-1)->x-a->x;
         float thick=std::min(a[1].h,a[1].w);
-        bool small=hull==NEEDLE||hull==RAZOR;
+        bool small=hull==RAZOR;
         bool rollEnds=shoulders&&!small&&(hull!=POD||(thick>115&&span>20));
         if((span>=(small?120.f:36.f)&&thick>=(small?12.f:4.f))||(hull==POD&&s.m==AMBER))
             rolls.push_back({part,int(m().p.size()),int(m().t.size()),int(stations.size()),rollEnds});
@@ -129,7 +123,7 @@ struct Build{
         V a=pts[i-1]-pts[i],b=pts[i+1]-pts[i];
         float d=std::min(2.5f*rad,.4f*std::min(length(a),length(b)));
         V q=unit(a)*d,r=unit(b)*d;
-        int divisions=hull==NEEDLE?6:3;
+        int divisions=3;
         for(int j=0;j<=divisions;j++){
             float t=float(j)/divisions;
             path.push_back(pts[i]+q*sq(1-t)+r*sq(t));
@@ -282,13 +276,10 @@ struct Build{
  }
  void engine(V p,float a,int glow=BLUE,M R=I,int n=24){
     // p is the open face. Collar extends along +X into the ship.
-    bool gannet=hull==NEEDLE&&rich;
-    int arcs=gannet?56:rich&&hull==SOUND&&a>16?64:n;
-    ring(p+R[0]*a*.58f,a,.16f*a,a*1.28f,IRON,R,gannet?arcs:n,0,TAU,.89f);
-    ring(p+R[0]*a*.85f,1.03f*a,a*.18f,a*.28f,STEEL,R,gannet?arcs:n);
-    // The turned Gannet lip replaces the flat band, which would otherwise
-    // sit entirely inside its cooling jacket.
-    if(!gannet)ring(p,a*.99f,.045f*a,a*.055f,TITANIUM,R,arcs);
+    int arcs=rich&&hull==SOUND&&a>16?64:n;
+    ring(p+R[0]*a*.58f,a,.16f*a,a*1.28f,IRON,R,n,0,TAU,.89f);
+    ring(p+R[0]*a*.85f,1.03f*a,a*.18f,a*.28f,STEEL,R,n);
+    ring(p,a*.99f,.045f*a,a*.055f,TITANIUM,R,arcs);
     cyl(p+R[0]*a*.47f,a*.821f,.13f*a,SEAM,R,arcs);
     cyl(p+R[0]*a*.36f,a*.57f,a*.05f,glow,R,arcs);
     ring(p+R[0]*a*.294f,a*.738f,.053f*a,.08f*a,glow,R,arcs);
@@ -297,11 +288,9 @@ struct Build{
     ring(p+R[0]*a*.1f,.86f*a,.05f*a,a*.05f,glow==BLUE?COLD:AMBER,R,arcs);
     for(int j=0;j<n;j++){
         M B=R*rx(TAU*j/n);
-        if(gannet)gannetShoe(p,B,a,n,r.range(.67,1.16),pick(j%3?STEEL:GRILLE));
-        else box(p+B*V(a*.5f,a*.995f,0),V(r.range(.67,1.16)*a,.086*a,a*3.78f/n),pick(j%3?STEEL:GRILLE),B);
+        box(p+B*V(a*.5f,a*.995f,0),V(r.range(.67,1.16)*a,.086*a,a*3.78f/n),pick(j%3?STEEL:GRILLE),B);
         if(j%3==0)box(p+B*V(a*.343f,a*.682f,0),V(.23f*a,.38f*a,.031f*a),BLACK,B);
     }
-    if(gannet)gannetBell(p,a,R);
     if(arcs==64){
         // The axial hub, insulated throat and radial vane roots are all
         // visible between the ignition pulses of the carrier's main bells.
@@ -371,17 +360,14 @@ struct Build{
  void skin(int id);
  void apron(int id);
  void flagship(int id);
- void gantry();
- void gannetBell(V p,float a,M R);
- void gannetShoe(V p,M B,float a,int n,float len,Paint finish);
- void gannetVent(V p,V size,M frame,int count,int material);
- void gannetFittings();
+ void wedge();
  void formEdges();
  void fittings(int id);
  void sounding();
  void hardpoints(int id);
  void corridors(int id);
  void custody(int id);
+ void escort(int id);
  void traction();
  void archive(int id);
  void support(int id);
@@ -393,7 +379,8 @@ struct Build{
  HullData make(int id){
     switch(id){
     case SOUND:sounding();break;
-    case TENDER:case PICKET:case NEEDLE:support(id);break;
+    case TENDER:case PICKET:support(id);break;
+    case NEEDLE:wedge();break;
     case POD:case ARK:civilian(id);break;
     case JUDGE:case WRIT:case THORN:case RAZOR:tall(id);break;
     case GATE:gate();break;
@@ -405,9 +392,9 @@ struct Build{
     formEdges();
     if(rich)fittings(id);
     if(rich&&id>=JUDGE&&id<=RAZOR){stat();custody(id);}
+    if(id==TENDER||id==PICKET||id==POD){stat();escort(id);}
     if(rich&&(id==SOUND||id==LIP)){stat();apron(id);}
     if(rich&&id==SOUND){stat();flagship(id);}
-    if(rich&&id==NEEDLE){stat();gantry();}
     out.fit(bounds[id]);
     if(id==SOUND||id==JUDGE){hardpoints(id);corridors(id);}
     if(rich&&id==SOUND&&!std::getenv("TARE_BARE_DRIVE")){stat();traction();}

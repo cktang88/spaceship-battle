@@ -99,9 +99,9 @@ picket|33|Narrow optical heads pass a time-stamped baseline to the screen.|Rever
 picket|34|A quiet mass on the scan axis supplies an independent roll reference.|Suspend ranging during uncontrolled roll.
 picket|35|Paired mooring receipts log the exemption that permits a hostile release.|Preserve the last valid entry after loss of clock contact.
 picket|36|The two halves drift independently when cut at the scan joint.|Treat both pieces as separate collision tracks.
-needle|01|Twin small propulsors give a short insertion burn beside the carrier.|Coast out of the launch corridor on the surviving drive.
-needle|02|A ceramic thrust fork transfers the ejector impulse into the center body.|Leave the damaged craft on its rack.
-needle|03|Folding tips change attitude without swinging the entire thrust fork.|Stop rolling before a relay handoff.
+needle|01|Two 6.25 × 1.74 m field slots share a protected recess and separate buses.|Return to a shallow drift on one channel. Revoke high-curvature flight.
+needle|02|A ceramic thrust fork carries differential thrust. The launch field couples to the entire body.|Leave the damaged craft on its rack.
+needle|03|Split control along the slot and distributed trim under the shoulder ridges change the attitude.|Stop rolling before a relay handoff.
 needle|04|A single-use conversion cell feeds the short flight.|Finish the last certified relay and go cold.
 needle|05|A sealed feed wafer fits behind the hot nose.|Abort a powered return on wafer damage.
 needle|06|One closed microchannel loop links nose and sink.|Leave the active stream if flow stops.

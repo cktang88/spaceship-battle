@@ -79,7 +79,7 @@ inline void Build::formEdges(){
 // the corners of the loft. Keeps the same coordinate frame as the launch doors.
 inline void Build::skin(int id){
  if(!rich||id>=SHARD)return;
- float step=id==GATE?10.f:id==SOUND?8.f:id==JUDGE?9.f:id==NEEDLE||id==RAZOR?55.f:id==POD?28.f:13.f;
+ float step=id==GATE?10.f:id==SOUND?8.f:id==JUDGE?9.f:id==RAZOR?55.f:id==POD?28.f:13.f;
  float mx=step*step*2.66f;
  Seed a(923104+id);
  for(int ms=0;ms<out.parts.size();ms++){
@@ -148,8 +148,7 @@ inline void Build::skin(int id){
                 }else if(choice==2){
                     int count=std::min(16,3+int(sx/(.21f*e)));
                     V dims(sx*.84f,e*.093f,sz*.83f);
-                    if(id==NEEDLE&&N.y>.9f&&ctr.x<-380)gannetVent(ctr,dims,orient,count,color.m);
-                    else grille(ctr,dims,orient,count,color.m);
+                    grille(ctr,dims,orient,count,color.m);
                 }else if(choice==3||choice==4){
                     V v=ctr+U*(sx*.19f);
                     cover(v,V(sx*.38f,e*.078f,sz*.84f),pick(IRON),orient);
