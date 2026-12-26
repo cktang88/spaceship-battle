@@ -1,0 +1,322 @@
+hull|id|fit|response
+sound|01|Four outboard bells and a recessed center drive transfer recoil to Edda.|Match the other bells to the weaker side.
+sound|02|Floating shear bearings keep the field load off the two drone galleries.|Release the bent drive collar and revoke dry certification.
+sound|03|Opposing vanes along both fork tips correct roll without a mass jet.|Cancel docking while roll error persists.
+sound|04|Twin induction piles supply 1.28 TW continuously at rated load.|Isolate one pile and ration the active screen.
+sound|05|Inert feed blocks ride on separate cold shelves behind each pile.|Quarantine a heated shelf inside the hull until recovery.
+sound|06|Each hot spar returns its working fluid through a self-sealing artery.|Close the affected tie and cut demand at its source.
+sound|07|Four hollow spars expose ceramic fins to separate arcs of cold sky.|Turn toward open sky before extending the duty cycle.
+sound|08|Two pulse stores hold 24 PJ in total. Rated discharge is 3 PW.|Open the dump loop and abandon the sprint.
+sound|09|Insulated tungsten beads circulate between six feeder roots and the long silos.|Rest a bank before its local temperature limit.
+sound|10|Six power islands each keep one feeder and one tow latch alive.|Restart one island at a time on the dark bus.
+sound|11|Breakaway rails share the high-current feed between field and launch equipment.|Finish the shield handover before enabling the throats.
+sound|12|Staggered blankets keep pile leakage off the rescue cells.|Seal both ends of the nearest service passage.
+sound|13|6,400 Gannets sit in indexed stacks on two mission decks.|Report the mass of every stuck machine. Inhibit the dry tag.
+sound|14|An empty magnetic trough can brake friendly machines during normal retrieval.|Divert the returning flight to Weir when the dry tag is armed.
+sound|15|Twelve gated throats on each flank share a shutter sequencer.|Close a damaged throat and redistribute its queue.
+sound|16|Three widths of coolant-fed berth accept maintenance bodies and cold spares.|Move the repair queue to the next gallery.
+sound|17|A closed tile forge reuses the fragments caught behind the shield.|Fit cold spares while the press is isolated.
+sound|18|Every spare and every captured plate is on the dry mass ledger.|Demand a fresh measurement after loss or recovery.
+sound|19|Sacrificial lens tiles are consumed inside a sealed service drum.|Collect spent tiles without venting material across the scale.
+sound|20|Split axial windings let a loaded carrier accept a paired transit.|Defer a normal jump as soon as the load leaves its certified range.
+sound|21|An isolated handle closes the counterweight loop across the whole keel.|Drop the offer if the long loop fails continuity.
+sound|22|Gimballed field heads on separate shoulders overlap above the trench.|Stop the damaged head and preserve a clear launch sector.
+sound|23|Six feeder roots deliver a transferable patch field at 60 GW per root.|Route a moving breach over expendable structure.
+sound|24|Shingled scales over an insulated collection pan protect the cold hull.|Retain loose plates or forfeit the dry certificate.
+sound|25|Two rails each hold eight Pharos lighters of 16,000 t each.|Require sixteen independent release confirmations.
+sound|26|384 empty rescue bunks are isolated from ordinary machine servicing.|Reject the dry tag while any bunk is occupied.
+sound|27|Cold standby air and water plants can serve only the rescue wards.|Recover air from isolated wards before opening replacements.
+sound|28|A perfusion bridge connects a rescued biological or augmented patient to a lighter.|Keep the occupied berth pressurized through the mechanical transfer.
+sound|29|Ebb navigates. Fallow witnesses civil decisions on separate hardware.|Transfer their live states to separate Pharos vehicles before surrender.
+sound|30|Independent track desks compare the shield edge with the three civil tracks.|Suspend projection through an uncertain contact.
+sound|31|Shadowed apertures along both prows measure the distortion of background stars.|Use inertial drift through temporary glare.
+sound|32|Outrigger returns and Shoal baselines resolve the two ends of a moving field.|Hold the last clear lane while range is disputed.
+sound|33|Steerable optical repeaters carry orders and local proof receipts.|Use coarse radio to direct recovery only.
+sound|34|A freefall corridor down the spine measures induced strain against a quiet mass.|Hold the carrier off the collar until references agree.
+sound|35|Two separate record banks carry the civil exemption and the tested dry tag.|Allow only actions covered by the last witnessed order.
+sound|36|The keel separates into designated sections after surrender to the intake.|Before custody stop the attempt on any fracture signal.
+tender|01|Widely spaced bells keep the hot radiator arc out of the wake.|Coast broadside without crossing the civilian lane.
+tender|02|A short impulse cradle joins the two wide shoulders.|Unload the strained side before changing course.
+tender|03|Corner jets oppose the torque of an extended hot panel.|Stow the remote panel before rolling.
+tender|04|Paired conversion towers can feed separate screen sectors.|Shed the borrowed field on the weak side.
+tender|05|Two cool vaults flank the conversion towers.|Shift the active pile to the sound vault.
+tender|06|An armored root valve links each donor branch to the common return.|If one valve fails shut the hot end must live on its local buffer.
+tender|07|A broad wing doubles as a field return and a heat radiator.|Shorten a transfer when a wing cannot see cold sky.
+tender|08|A short pulse bank can keep the field alive while swapping donors.|Allow a deliberate hole before the reserve discharges.
+tender|09|A small local sink sits downstream of each root valve. The common bank is much larger.|End a transfer on local overload even when the common bank is cold.
+tender|10|An independent restart bus reaches the hot and cold halves separately.|Restart cooling first, then release the field locks.
+tender|11|Two exposed return channels cross the shoulder hinge.|Trip the damaged channel before the hinge seizes.
+tender|12|Offset service tunnels put two shield plates between the pile and the ward.|Close the hot tunnel and leave the second path clear.
+tender|13|Empty receiver clamps shelter Gannets diverted from a carrier.|Stop retrieval if a clamp is hot.
+tender|14|A wide catch web admits a drifting machine with one failed drive.|Send the next arrival to an adjacent cruiser.
+tender|15|A short throat returns a repaired Gannet to its assigned stream.|Secure the machine and treat it as new carried mass.
+tender|16|Glare-shielded crawler nests face the radiator bearings.|Pass the wing to an adjacent repair crew.
+tender|17|A press casts replacement thermal joints between field rotations.|Turn off the press during a combat transfer.
+tender|18|Spare seal faces and tungsten cartridges ride inside the collector frame.|Keep damaged stock in an isolated catch bin.
+tender|19|Cold patch rolls feed the donor field as its outer tiles burn through.|Abandon a patch that has lost both neighboring tiles.
+tender|22|Articulated emitters follow the sheltered ship through a change of bearing.|Let the ward leave the sector without dragging a locked return.
+tender|23|The donor bridge keeps a shield wrapped around a separate civil hull.|Transfer its load to a sound neighbor before the bridge fails.
+tender|24|Heat-resistant scales shelter the narrow side of each radiator wing.|Roll the surviving edge toward the incoming fragments.
+tender|25|Rescue pallets slide straight from the ward to a visiting lighter.|Keep them behind the inner door if the transfer seal is lost.
+tender|26|48 short-stay bunks lie behind two independent pressure boundaries.|Isolate each compromised group and call a lighter.
+tender|27|An independent gas loop shares only heat rejection with the main ship.|Send the patients away before shutting the return.
+tender|28|A perfused transfer couch also accepts augmented patients.|Keep the couch cold until a receiving vessel is ready.
+tender|29|Separate service and field minds share a single overload stop.|Save the casualty trace before abandoning the wing.
+tender|30|The load desk tracks the temperature of each active shield tile.|Drop a channel that no longer reports at the root.
+tender|31|Edge mirrors follow the protected hull through its own glare.|Switch to the shadowed mirror or release the lock.
+tender|32|Tether range sensors measure the distance between donor and ward.|Detach on differential motion outside the supported range.
+tender|33|Low-power optical beacons advertise empty recovery slots.|Close all slots on link loss.
+tender|34|Two quiet masses in the shoulders sense a gradient before it reaches the spine.|Rotate away from the intake or abandon the transfer.
+tender|35|A donor ledger records whose field was taken and where its heat went.|Save the last valid heat account in the nearest relay.
+tender|36|The wing roots part along a transverse joint before the hot end reaches the ward.|Isolate the wing and let its section continue in free fall.
+picket|01|A compact paired drive leaves room between the sensing prows.|Match drift with the nearest intact picket.
+picket|02|A light fork connects the engine bed to the ranging baseline.|Stop forming a pair if either fork slips.
+picket|03|Opposed trim rings carry the outriggers through a slow scan.|Freeze the scan and broadcast a fixed baseline.
+picket|04|A low-noise pile runs continuously while the scanner listens.|Disconnect the noisy pile from the sensor bus.
+picket|05|Two small field feed vaults flank the rear bearing.|Drop to passive watch when the reserve is reached.
+picket|06|Coolant crosses the rotating joint through a dual seal.|Stow a leaking outrigger.
+picket|07|Long strips on the backs of the prows reject detector heat.|Slow the scan to protect the cold mirrors.
+picket|08|Independent coils supply one hard mooring pull.|Release the line before an unsafe second pull.
+picket|09|A small bead rack smooths the pulse at line capture.|Wait in the rear until the rack cools.
+picket|10|One isolated pack keeps the distress beacon lit after separation.|Send both local clocks and the last range reading.
+picket|11|A flexible supply link crosses the rotating baseline.|Coast the injured outrigger through the next turn.
+picket|12|A dark inner wall shadows the cold detector set from the pile.|Flag the resulting ranges as suspect.
+picket|13|Empty instrument sockets accept local beacon packages.|Do without the remote baseline until the next service.
+picket|14|A fine catch hoop retrieves drifting reference bodies.|Abandon the damaged body clear of the lane.
+picket|15|A tool port places a short-lived reference outside the optical bench.|Use the fixed onboard mirror if deployment jams.
+picket|16|Small dry manipulators fold into the outrigger hubs.|Stop the scan before bringing a crawler out of its berth.
+picket|18|Indexed mirrors and mooring eyes are carried in the central rack.|Mark a lost eye as an unavailable mooring.
+picket|19|Field blanks form a nonlethal clamp at the free end of a tow.|Open the clamp if its reference is lost.
+picket|22|A revolving arm points a civil mooring at a free clock socket.|Let it yield before the tether tears the picket apart.
+picket|23|A shallow field protects the vulnerable scan joint during docking.|Retract the arm during a field reset.
+picket|24|Thin angled plates intercept dust ahead of the paired mirrors.|Accept a narrower aperture after a puncture.
+picket|25|An uncrewed memory pod can leave through either arm root.|Transmit witness data locally before separation.
+picket|29|The independent watch mind keeps custody of one local depth record.|Pass its final fix to a neighboring picket.
+picket|30|Two sight lines and a rolling baseline yield a 3D track.|Return a line of possible positions after losing one view.
+picket|31|Cold mirrors occupy opposite rotating prows.|Reject a mirror looking through the hot exhaust of another ship.
+picket|32|A short range loop checks mooring geometry at close approach.|Back off on disagreement with the passive pair.
+picket|33|Narrow optical heads pass a time-stamped baseline to the screen.|Revert to a local safety signal in a dust cloud.
+picket|34|A quiet mass on the scan axis supplies an independent roll reference.|Suspend ranging during uncontrolled roll.
+picket|35|Paired mooring receipts log the exemption that permits a hostile release.|Preserve the last valid entry after loss of clock contact.
+picket|36|The two halves drift independently when cut at the scan joint.|Treat both pieces as separate collision tracks.
+needle|01|Twin small propulsors give a short insertion burn beside the carrier.|Coast out of the launch corridor on the surviving drive.
+needle|02|A ceramic thrust fork transfers the ejector impulse into the center body.|Leave the damaged craft on its rack.
+needle|03|Folding tips change attitude without swinging the entire thrust fork.|Stop rolling before a relay handoff.
+needle|04|A single-use conversion cell feeds the short flight.|Finish the last certified relay and go cold.
+needle|05|A sealed feed wafer fits behind the hot nose.|Abort a powered return on wafer damage.
+needle|06|One closed microchannel loop links nose and sink.|Leave the active stream if flow stops.
+needle|07|The backs of the vanes reject heat when unfolded.|Defer the relay pass with a stuck vane.
+needle|08|A compact pulse pack covers a turn and a field handoff.|Spend the remaining charge clearing the civil line.
+needle|09|A bead sleeve around the pulse pack soaks the first hot return.|Break contact and coast toward a receiver.
+needle|11|Split foil tracks carry current along opposite end plates.|Disable the side with the failed track.
+needle|12|A thin ceramic bulkhead shadows the flight processor.|Drop out of formation after an unexplained reset.
+needle|19|One cold lens wafer can carry a false pilot image or a detached shield injury.|Present no signature when the wafer is spent.
+needle|22|A tiny tip joint steers the wafer during the handoff.|Hold the last alignment until the field decays.
+needle|24|A replaceable ceramic cap takes the leading dust impacts.|Turn the intact side forward and withdraw.
+needle|29|A local flight process contains no unique civil mind.|Surrender the task to a neighbor on loss of control.
+needle|30|A short track buffer keeps the assigned lane separate from the road below.|Break off if the lane is uncertain.
+needle|31|Two narrow cameras look through the ceramic nose.|Switch to range-only spacing in glare.
+needle|32|Near-field beacons maintain separation on leaving the port.|Follow the precleared exit vector after a missed return.
+needle|33|A dorsal flash head exchanges one-hop flight orders.|Finish the current safe segment without new orders.
+needle|34|A free bead gives a local drift reference after thrust ends.|Leave the tight stream when the estimate drifts.
+needle|36|The thin outer vanes shear off ahead of the flight processor.|Announce the new footprint to the recovery ship.
+pod|01|A short-duty motor clears the carrier and then sleeps.|Drift to a free recovery lane without drawing on life support.
+pod|02|An isolation cradle carries the release impulse around the cold vault.|Cut propulsion if the cradle moves.
+pod|03|Opposite faces carry independent pointing vanes for the amber beacons.|Use the second face when one vane jams.
+pod|04|A watch cell feeds eight hours of independent service.|Keep continuity and ward loads alive first.
+pod|05|A cold feed cassette stays sealed from patient circulation.|Give up powered rendezvous when the seal fails.
+pod|06|Two cold loops meet at the skin but never mix.|Quarantine the hot loop and call a receiver.
+pod|07|Recessed heat strips radiate between the beacon pairs.|Hold the cold side away from debris glare.
+pod|08|A dedicated separation pack stays charged on the carrier rail.|Use the carrier ejector on pack failure.
+pod|09|A compact buffer buys time with the heat strips covered.|Unmask the cool face before the buffer saturates.
+pod|10|A separate pack retains continuity data and an amber pulse.|Stop transmissions other than the distress pair.
+pod|11|Isolated conductors feed living cells and the dry vault separately.|Protect the live payload through a short circuit.
+pod|12|A dense shadow wall shields the vault from neighboring drive starts.|Turn the wall toward the nearest departing lighter.
+pod|16|Folded repair bodies can take an arriving machine identity.|Retain the identity in cold storage on actuator failure.
+pod|18|Sealed cassette slots hold launch spares and patient coolant.|Report the loaded mass before undocking.
+pod|23|A passive tab accepts the carrier’s final patch on release.|Leave under the adjacent tab if the near one fails.
+pod|24|An insulating double skin surrounds the ward and the continuity vault.|Seal the impact pocket independently.
+pod|25|A universal capture spine lets a receiving ship take the entire lighter.|Use the outboard loop if the spine is bent.
+pod|26|Eight short-stay service bunks share a protected central capsule.|Retain one sealed patient group at a time during docking.
+pod|27|A closed atmosphere cartridge supports a watch away from the carrier.|Ask for immediate transfer on loop contamination.
+pod|28|A cold bridge accepts one patient couch at a time from either end.|Stay on the existing support circuit if the new seal fails.
+pod|29|An isolated vault receives a live ship process. Ebb and Fallow use different craft.|Keep the process cold until a new chassis is safe.
+pod|30|A local tracker follows the other fifteen lighters and the carrier’s exclusion zone.|Wait off the recovery path on stale tracks.
+pod|31|A wide cold camera looks away from the parent drive.|Blank the detector during an engine flare.
+pod|32|The return transponder answers a local rescue vessel at low power.|Expose a passive reflector if the battery dips.
+pod|33|Two amber repeaters pulse in a recognizable pair.|Leave the second flasher on its own oscillator after loss of the first.
+pod|34|A sealed oscillator keeps time throughout a powerless drift.|Tag the next verified time against the local sequence.
+pod|35|A physical witness capsule retains only the records actually received.|Preserve local evidence if the yard cannot deliver the scale receipt.
+pod|36|The equipment rim detaches before an impact reaches the central capsule.|Shed the rim and continue the distress pulse.
+ark|01|A low-acceleration mover detaches the district and takes it out to the fixed lane.|Coast at the group velocity and call for assistance.
+ark|02|A continuous axial cradle distributes motion across the pressure clusters.|Cancel any independent maneuver after a load imbalance.
+ark|03|Widely separated trim vanes keep the pressure spine aligned with the saddle.|Allow the station to align the hull without a local roll.
+ark|04|Two converters normally take shore power from the district grid.|Transfer patient loads to the isolated battery.
+ark|05|A short feed reserve covers transit between the two fixed shore circuits.|Forbid departure from a working berth without a receiving ward.
+ark|06|Each pressure district returns heat through two separated loops.|Run the sound loop and isolate the hot ward.
+ark|07|Short-trip radiator strips span the dark spaces between amber rings.|Reduce nonessential heat until shore cooling returns.
+ark|08|A protected buffer takes the current surge of pump handover.|Restart pumps in ward order to avoid a second surge.
+ark|09|A temporary heat reservoir absorbs excess heat during detachment.|Finish the shore transfer before the reservoir saturates.
+ark|10|The pump bus, pressure accumulators and chilled loop carry a 540-second disconnected rating.|Disconnect all other circuits on loss of shore service.
+ark|11|Two sealed conduits follow different sides of the spine.|Close the damaged side without venting the ward.
+ark|12|Water storage lines the outer wall of each inhabited pressure cell.|Retain water as shielding during a power loss.
+ark|16|Dry maintenance crawlers service seals from the unpressurized side.|Carry sterile replacement tools in through the medical lock.
+ark|17|A clean press produces fitted gaskets and sterile valve seats.|Use the packaged reserve before opening a new section.
+ark|18|Stock lockers separate oxygen service, sterile equipment and structural repair.|Reject contaminated stock without opening the neighboring locker.
+ark|23|Receiver plates hold the protective field of a donor ship.|Close the affected patient doors before coverage contracts.
+ark|24|Spaced ice and ceramic skirts intercept small fragments outside the pressure wall.|Isolate a damaged sector and turn the remaining skirt forward.
+ark|25|Twelve transfer collars each pass a sealed 16-person cell in forty seconds.|Route a waiting cell to a free collar without opening it.
+ark|26|Four wards of 500 pressure cells carry 32,000 sedated residents per district.|Keep patients inside their own pressure cell during removal.
+ark|27|District pressure and water circuits have a fixed shore connection at each end.|Use the independent battery only for the disconnected interval.
+ark|28|Each ward accepts biological and augmented passengers through the same cold transfer seal.|Retain perfusion while a replacement seal is tested.
+ark|29|A civil pilot and a separate patient desk must agree on release.|Veto any maneuver outside the verified load limit.
+ark|30|The pilot compares all three station saddle tracks against the booked group.|Hold the group together until the station releases it.
+ark|31|Covered cameras look forward between the amber bands.|Use station markers through the last approach.
+ark|32|Collar reflectors establish the axis of each independent translation domain.|Reseat a misaligned saddle before commitment.
+ark|33|Two optical trunks carry the district census to the transfer scale.|Retain the manifest locally when the receiving lamp goes dark.
+ark|34|Free masses at both ends measure the residual gradient inside the translation field.|Inhibit commitment if the two readings diverge.
+ark|35|A sealed pressure manifest accounts for the live district and its present mass.|Reject a dry-weight substitution for any occupied hull.
+ark|36|Opposing pressure doors protect local cells if the long frame is damaged.|Seal affected sections and preserve both independent return loops.
+judge|01|Twin banks of bells keep the tall frame level around the intake socket.|Hold a balanced drift rather than sweeping the neighboring formation.
+judge|02|A transverse bearing splits impulse between the upper and lower foils.|Take the suspect foil out of service before slewing the socket.
+judge|03|Fine jets at opposite tips desaturate the turning vanes.|Let the remaining vanes counterrotate on the last valid bearing.
+judge|04|Paired plants feed the socket actuators and the drone galleries separately.|Drop flight services before abandoning an active clock.
+judge|05|Protected fuel drums sit outside the gap between the rotating leaves.|Isolate a single drum from both plants.
+judge|06|Coolant returns through annular channels in each moving joint.|Reduce rotation when the return pressure slips.
+judge|07|Black outward-facing fins reject heat clear of the central optical channel.|Unmask the cold foil between turns.
+judge|08|A local capacitor bank powers field handling. The main energy store stays at the port.|Stop local slewing and leave the port in charge of the discharge.
+judge|09|Two heat silos smooth bursts from the densely packed launch walls.|Cut the local launch rate to stay within one silo.
+judge|10|A separate controller can maintain custody of the live relay during plant restart.|Pass the warrant to a surviving socket.
+judge|11|Split feeds run along the inside of both vanes.|Isolate the gap before opening a new actuator.
+judge|12|Layered foil and ceramic packs protect the flight walls.|Clear the exposed magazine before recharging a pile.
+judge|13|2,048 Vanes per custody ship wait in an inclined stack behind the socket.|Keep a jammed stack cold and record the missing clocks.
+judge|14|The gallery receives inspection tools and empty service trolleys.|Park a stranded trolley outside the launch wall.
+judge|15|Vertical release shutters put the Vanes above and below the line.|Stop the affected lane until it reports clear.
+judge|16|Dry maintenance cells send crawlers around the rotating iris.|Withdraw the bodies before restarting a stalled leaf.
+judge|17|A joint press casts short replacement bearing segments.|Hold a longer fracture still for a port repair.
+judge|18|Cold stock includes seals, empty clock cases and replacement observation plates.|Record lost stock before the next inspection.
+judge|19|A cold magazine carries sacrificial liners for the aperture.|Stow the active liner during uncontrolled rotation.
+judge|20|Split coils let a custody vessel use a qualified paired route.|Wait for the next valid appointment after a failed test.
+judge|21|One of four authorized handles controls the single leased intake at Edda.|Another vessel can assume control of that same intake.
+judge|22|Counterrotating leaves turn the copper-lit image socket through the central gap.|Stop the outer leaves if the inner bearing sticks.
+judge|23|An overlapping field protects the rim while the socket faces open space.|Let the aperture go dark until adjacent coverage returns.
+judge|24|Angled black ribs shelter the exposed edges of the vane stacks.|Rotate an undamaged edge into the debris cone.
+judge|25|A machine evacuation rail ejects sealed continuity cases clear of the vanes.|Send an independent local receipt before ejecting.
+judge|29|An inspection mind interprets a local warrant subject to a hard civil restraint.|Hand custody to another valid mind or allow the port to restore its test.
+judge|30|A separate desk compares actual pressure hulls with apparent pilot signatures.|Withhold a shear on an uncertain civil classification.
+judge|31|Cold optical heads track the central arc around a secondary image.|Discard the image with the wrong parallax.
+judge|32|Cross-formation ranging follows the separation between the two towing eyes.|Relinquish steering when a physical endpoint breaks.
+judge|33|Optical links connect the four custody sockets to the same leased mechanism.|Keep the live socket in control until its replacement confirms.
+judge|34|A long vertical baseline measures drift of the intake against the actual shore reference.|Reject any correction derived solely from a lensed image.
+judge|35|A linked pair of record banks carries Sen’s local safety order and its exceptions.|Honor the registered ballast even after a conflicting order.
+judge|36|The iris uncouples from the intact vanes at a designed shear joint.|Leave an uncontrolled aperture to the fixed relief hardware.
+writ|01|A lateral drive keeps the hooked body clear of its partner’s sight line.|Relinquish the moving field and coast on the last tangent.
+writ|02|A forked saddle carries thrust around the open hook.|Do not pull on a line with a distorted saddle.
+writ|03|Opposed tip vanes align the foil with the far clock.|Hold one bearing through a pointing failure.
+writ|04|A steady power plant keeps the clock isolated from field transients.|Disconnect the field if its pulse reaches the reference.
+writ|05|A pair of short fuel sleeves fit beneath the hook.|Power the clock alone when one sleeve is hot.
+writ|06|Coolant passes behind the throat through two independently sealed tubes.|Reduce the pulse width after a single leak.
+writ|07|Narrow back fins lose heat while the hook faces the line.|Rotate the fins onto clear sky during the next reset.
+writ|08|A short-interval flux store pays for clock alignment and a field sweep.|Freeze the field until the store recovers.
+writ|09|A heat pack behind the hook absorbs a long hold on one bearing.|Yield the endpoint to a cool frigate.
+writ|10|An isolated starter keeps time through a plant interruption.|Restore the shared reference before reopening the field.
+writ|11|Separate leads go to the hook and the vertical foil.|Inhibit motion on an unequal load.
+writ|12|An offset partition shadows the clock from the drive.|Discard a pulse that coincides with a drive fault.
+writ|13|Instrument clamps store replacement optical heads on the hook.|Keep the existing head fixed after a clamp failure.
+writ|14|A shallow capture pocket receives a local clock for maintenance.|Pass repairs to the next frigate when the pocket is blocked.
+writ|15|A radial port deploys a service head along the foil.|Use the fixed head at reduced coverage.
+writ|16|Narrow crawlers service the bearing from within the hook.|Keep the bearing still during retrieval.
+writ|17|A cold press shapes the thin foil backing in replaceable lengths.|Leave the damaged sector out of the next sweep.
+writ|18|Spare bearings and clock housings sit in a balanced pair of racks.|Rebalance the foil before slewing.
+writ|19|Dry blanks become the short-lived boundary of a shear.|Extinguish a failing boundary without carrying it into a new lane.
+writ|22|A rotary support lets the illuminated hook face its second clock.|Hold the line fixed after losing the other clock.
+writ|23|A narrow cover field protects the optical return at the hook.|Stand down as an endpoint while coverage is interrupted.
+writ|24|Thin slanted armor leaves the moving optical slot clear.|Close the slot when a loose plate reaches the bearing.
+writ|25|A dry memory carrier rides on the outside of the foil.|Release on the free side of the hook.
+writ|29|One line mind must hear a second clock before any moving cut.|Keep the last field fixed and let it time out.
+writ|30|A separation desk predicts whether both clocks will retain a clear view.|Do not assign a new line behind an obstruction.
+writ|31|Cold mirrors on the hook read the opposite foil.|Wait for direct sight through a dust occultation.
+writ|32|A local reference measures motion of the line against the actual ship.|Drop the line when the bearing slips.
+writ|33|A tight optical channel carries the shared clock reference.|Stop motion on loss of mutual lock.
+writ|34|A shielded oscillator measures the mismatch between local and shared time.|Require a new agreement before moving.
+writ|35|A local register identifies which line the warrant protects.|Reject a cut that cannot be distinguished from an occupied shelter.
+writ|36|A sacrificial foil joint protects the main clock compartment.|Leave the drifting foil unpowered.
+thorn|01|A short stern drive moves the two scoops as a single mass.|Leave the boundary on the original tangent if thrust fails.
+thorn|02|A transverse yoke carries both scoop loads.|Open the tow if either attachment comes loose.
+thorn|03|Tip actuators keep the copper throat aimed between the offset scoops.|Stop the turn before the scoops shadow each other.
+thorn|04|A compact induction bank feeds a single field sector.|Keep only collision sensing live after a conversion fault.
+thorn|05|A narrow pair of feed drums rides outside the throat.|Back out of the line while either drum is isolated.
+thorn|06|A cold return pipe passes each scoop before reaching the stern.|Deactivate the affected scoop on flow loss.
+thorn|07|Two outward fins dump the heat of the illuminated throat.|Shorten the next hold when debris masks a fin.
+thorn|08|An impulse bank maintains the boundary during a change of heading.|Allow the lock to decay if the turn consumes its reserve.
+thorn|09|Two short bead sleeves surround the throat.|Open the binding before the hotter sleeve reaches its limit.
+thorn|10|A shielded pack holds the ranging desk through one interruption.|Signal a lost boundary on restart.
+thorn|11|Staggered bus runs keep the long axis open for observation.|Isolate the broken run and stop working the free end.
+thorn|12|Two stepped walls protect the range clocks.|Reject a fix interrupted by plant glare.
+thorn|18|Replaceable throat seals sit on the cold side of the scoop.|Withdraw for a new seal on leakage.
+thorn|19|Boundary wafers allow a carrier-scale field to change its permitted edge.|Release a torn wafer clear of the second scoop.
+thorn|22|A limited-angle joint points the boundary throat between the foils.|Let the ship coast through a turn outside its bearing range.
+thorn|23|Overlapping local patches cover each side of the throat.|Stop towing when the outer patch fails.
+thorn|24|Staggered inner shields catch debris entering the open scoop.|Abandon a dust-filled approach before the second layer fails.
+thorn|29|An expendable boundary agent follows the last authenticated inspection task.|Let the task die with the failed vehicle.
+thorn|30|A separate observer distinguishes the true tow from a projected beacon.|Suspend a correction on ambiguous images.
+thorn|31|Offset cameras look around both sides of the copper throat.|Disengage in a hot debris cone.
+thorn|32|A range pair watches the two ends of the active boundary.|Record loss of a physical end and release the matching load.
+thorn|33|A narrow return channel reports boundary drift to Assize.|Carry no new steering demand through a broken link.
+thorn|34|A local reference remains independent of the towed image.|Abandon image tracking after a reference jump.
+thorn|35|The onboard instruction register carries a bounded copy of the warrant.|Decline any expansion of the boundary without a witness.
+thorn|36|The throat separates before an overload strips the entire scoop.|Continue apart on the two existing tracks.
+razor|01|A short impulse motor takes a Vane out of the departure field.|Pass clear on inertia after losing the motor.
+razor|02|A single backbone accepts the inclined launch impulse.|Hold the damaged blade in its rack.
+razor|03|A small side vane corrects the final turn.|Remain on the preassigned tangent after tip loss.
+razor|04|One compact cell supplies one interception pass.|Go dark on exhaustion.
+razor|05|A sealed field cartridge is sized for one sortie.|Forfeit the pass on damage.
+razor|06|A single microchannel leads back to the disposable heat sleeve.|Drop the field before the clock overheats.
+razor|07|Thin aft fins reject a little heat during the initial coast.|Use the remaining thermal reserve for safe separation.
+razor|08|A stamped pulse cell supplies the final clock handoff.|Suppress an incomplete handoff.
+razor|09|A one-pass thermal sink has no in-flight recovery margin.|Prevent a second pass after thermal lockout.
+razor|11|An embedded foil supplies the two scarlet indicators.|Treat simultaneous light loss as an unavailable clock.
+razor|12|A ceramic plate keeps the flight cell in the shadow of the blade.|Blank the sensor if that plate breaks.
+razor|19|A disposable timing wafer carries a single field reference.|Discard a spent reference.
+razor|22|A tip-mounted arm exposes the clock across the opposing stream.|Take no new assignment after the one sweep.
+razor|24|The leading edge sacrifices a thin ceramic strip to dust.|Leave the stream if the pressure of impacts tips the blade.
+razor|29|A single-use inspection process carries no civil witness.|Expire at the end of the pass.
+razor|30|A short prediction window compares the next two approach lanes.|Yield to the neighboring clock on overlap.
+razor|31|Two cold pinholes observe the space above and below the lane.|Refuse to act through a glare wash.
+razor|32|A short-range return separates adjacent departures from the same stack.|Continue along the default path through a dropout.
+razor|33|A single optical receiver accepts the current pass assignment.|Never extend the pass on an unconfirmed signal.
+razor|34|A sealed reference bead checks the apparent turn of the lane.|Go inert if the two tracked bearings disagree.
+razor|36|The vane and pulse cell separate at the tip joint.|Send one final debris marker as the clock decays.
+gate|03|Small stationkeeping clusters keep the ring on its scheduled orbit.|Refer the next alignment to the neighboring cluster.
+gate|04|Independent conversion halls charge the shore store between appointments.|Cancel the next free appointment after a plant trip.
+gate|05|Segmented cold banks keep the reserve feed clear of the public saddles.|Isolate one section before closing either adjacent crossing.
+gate|06|Sector return pipes feed separate hot and cold sides of the torus.|Close a pressure break at both ends.
+gate|07|Large radial heat panels radiate away from the passenger opening.|Extend the cooling interval between appointments.
+gate|08|A precharged 440 PJ shore reservoir permits 80 PW at peak.|Refuse an unpinned stroke without its full energy reserve.
+gate|09|Distributed thermal bins take the short burst of losses from a complete crossing.|Close to later traffic until the bank cools.
+gate|10|A physically separate bus can complete a committed accounting stroke.|Disconnect discretionary loads first.
+gate|11|Two radial feeds meet each moving cassette at different azimuths.|Continue on the second feed only after testing the joint.
+gate|12|Dense shadow walls protect the overside service galleries.|Move the service crew out of a newly exposed sector.
+gate|13|Dry service racks accept inspection crawlers at each station stop.|Keep the affected sector clear of new arrivals.
+gate|14|An empty repair gallery exchanges tools without opening the throat.|Take damaged equipment to the adjoining service port.
+gate|15|A small tool gate opens outward beyond the passenger cylinder.|Hold the gate shut during an occupied passage.
+gate|16|Dry repair nests open onto the outer maintenance track.|Pass an unreachable cassette to an adjacent machine.
+gate|17|A foundry services ordinary seals and vane guides between cycles.|Return a failed weighing loop to a certified proof yard.
+gate|18|Calibrated trim tanks may transfer up to 48 t on this booking.|Reject a mismatch beyond the physical trim range.
+gate|20|Three registered translation saddles share one paired appointment with Sirius.|Lock the group until all three domains agree.
+gate|21|One dry collar couples the entire ballast frame to a remote horizon.|Keep the fixed relief pocket exposed during a controlled discharge.
+gate|22|A moving socket guides one tow loop with an outgoing eye and return splice.|Use the fixed relief position when either tow end is lost.
+gate|23|Independent sleeves shield the three passenger saddles from the dry intake.|Hold the civil side closed on a failed field test.
+gate|24|A segmented rim catches small particles outside the moving shutter planes.|Close the nearest service lock on a puncture.
+gate|25|Outboard transfer rings let docked rescue craft collect maintenance cases.|Mark an obstructed ring unavailable to the next approach.
+gate|26|An empty medical pressure lock depends on the South Arc service bridge.|Seal it after the bridge fails. No independent ward remains.
+gate|27|Shore air and water circuits reach the passenger district through fixed connectors.|Disconnect and sterilize the broken line.
+gate|28|An indexed transfer table mates with a pressurized service cell.|Retain the patient in the ship when the shore pump is down.
+gate|29|A fixed comparator applies the two registries and the measured mass.|Carry out the last seated stroke even under a conflicting warrant.
+gate|30|Independent weigh desks compare the three passenger readings against one dry frame.|Reject a partial keel or an unproved joint.
+gate|31|Protected optical desks inspect the berth after its thermal shroud opens.|Report a missing optical return separately from a measured zero.
+gate|32|Short-range probes track saddle clearance and the dry latch center.|Refuse commitment outside the acceptance ring.
+gate|33|A pilot circuit sends a fixed audit record at the paired appointment.|Retain it locally through a fully completed quarantine.
+gate|34|Independent quiet masses at the two mouths define the reference for a stroke.|Bleed down through the controlled relief path on disagreement.
+gate|35|The sealed tally joins reserve discharges to the next independent receipt.|Retain the original tally until the far end verifies the record.
+gate|36|Breakaway segments isolate the rim without cutting a loaded crossing.|Separate damaged outer services and protect any committed stroke.

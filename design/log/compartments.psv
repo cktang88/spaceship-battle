@@ -1,0 +1,37 @@
+id|room|family|weights|2026|2060|2120|2170|2240|2300|breach
+01|Main drive|Motion|3,10,11,10,10,9|Visiting vehicle reboost|Replaceable tug pallet|Pulsed fusion tow|Clustered magnetic bells|Regenerative induction keel|Separated thrust girders|Limit thrust and coast on other side
+02|Thrust saddle|Frame|2,4,5,5,4,4|Docking ring|Clamped thrust pad|Sacrificial isolation cone|Two cradle rails|Sliding impulse frame|Segmented shear bearings|Release a bent drive at its collar
+03|Trim jets|Motion|2,2,2,2,1,1|Small chemical jets|Metered boil-off|Dual cold loops|Swing-out trim clusters|Magnetic exhaust steering|Paired corner vanes|Lock roll until a tug can attach
+04|Power conversion|Power|5,6,7,7,7,6|Sun-tracking arrays|Fission heat engine|Fusion power island|Direct recovery bank|Nested induction plant|Twin dry converter piles|Close interconnect and coast
+05|Fuel vault|Power|2,5,8,7,6,5|Service tanks|Cryogenic cassettes|Pellet canister train|Protected cold cylinders|Separate reserve cores|Inert convertible feed blocks|Drop the hot sector outboard
+06|Return manifold|Heat|2,3,3,4,4,4|Pumped fluid loop|Two-temperature coolant bus|Liquid-metal heat circuit|Collector behind each bell|Detachable dry couplers|Self-sealing return arteries|Isolate contaminated return
+07|Radiator garden|Heat|3,5,7,8,9,9|Flat external panels|Deployable fins|Radiating fabric|Redundant roll-up wings|Droplet recovery gutters|Ceramic feather banks|Lower the shield duty cycle
+08|Pulse reservoir|Power|3,4,4,5,6,6|Station batteries|Swappable flywheels|Solid-state surge rack|Vacuum induction cells|Sectioned flux store|Two impulse coffers|Divert residual current to a dump
+09|Thermal buffer|Heat|1,2,3,4,5,6|Thermal inertia|Melting salt cartridges|Replaceable hot bricks|Graphite pulse store|Closed phase-change bank|Tungsten bead silos|Declare a cooling interval
+10|Emergency bus|Power|3,2,2,2,2,2|Independent battery|Shielded starter|Local restart pile|Segment microgrids|Dark-start current loop|Six isolated power islands|Relight islands one by one
+11|Transmission trunk|Power|6,4,4,3,3,3|Insulated wire runs|Pallet spine|Cold conductor bundles|Protected trunk tunnels|Contactless couplings|Two breakaway arterial rails|Bypass the severed bay
+12|Radiation baffle|Frame|2,3,4,4,4,4|Equipment shadow|Water curtain|Neutron blanket|Serviceable cake shields|Staggered return walls|Vacuum gap and blanket pack|Seal the nearest crossing
+13|Drone berth|Flight|0,2,3,5,7,9|No dedicated bay|Service cubbies|Hot-swap tender clamps|Rotating flight shelves|Paired launch trenches|Mass-indexed cradle stacks|Hold locked stacks and mark the loss
+14|Recovery gallery|Flight|2,3,2,3,4,4|Robot arm socket|Catch collar|Soft capture web|Machine triage sled|Separate outbound road|Cold magnetic catch trough|Divert damaged craft to a tender
+15|Launch throat|Flight|0,1,1,2,3,4|No dedicated throat|Open tool rack|Uncrewed airlock|Retracting shutters|Dry acceleration tunnel|Staggered vacuum gates|Seal a jammed mouth
+16|Machine berths|Life|1,3,4,4,4,4|Robot tool store|Crawler charging rack|Manipulator cradles|Coolant-fed repair nests|Embodiment exchange|Three sizes of dry cradle|Move jobs to adjacent bodies
+17|Foundry|Frame|1,3,4,4,4,4|Parts printer|Feedstock mill|Vacuum deposition shop|Modular press train|Reclaim-and-print loop|Shield tile repair forge|Use cold spares only
+18|Spares and capture|Frame|6,5,4,3,3,3|Cargo racks|Returnable pallet|Certified material bins|Mobile salvage cubicles|Sorted mass cartridges|Accounted replacement stock|Reweigh before transit
+19|Field magazine|Field|0,0,1,2,4,5|Absent|Absent|Test-film cabinet|Blank field tiles|Sealed curvature charges|Cold sacrificial lens seeds|Vent dry toward free space
+20|Fold bench|Field|0,0,2,4,5,6|Absent|Absent|Pulse projection bench|Transit yoke|Return aperture array|Split axial field generator|Inhibit independent crossing
+21|Horizon coupler|Field|0,0,0,1,3,4|Absent|Absent|Absent|Remote ballast sensor|Leased horizon tap|Isolated tidal handle|Ground field to the anchor
+22|Projector bearing|Field|0,0,1,2,3,4|Absent|Absent|Instrument test stand|Rotatable patch arm|Nested gimbal socket|Articulated gradient collar|Stow on the intact axis
+23|Shield exchange|Field|0,0,0,3,5,6|Absent|Absent|Absent|Bus for patch tiles|Transfer manifold|Six independent feeder roots|Route the hole toward an empty compartment
+24|Skin and dust screen|Frame|6,6,7,7,7,7|Spaced debris blankets|Replaceable bumpers|Sacrificial ice skin|Field-backed tiles|Interlocking outer ribs|Shingled ceramic scales|Drop a damaged shingle
+25|Lifeboat rail|Life|5,3,2,2,2,2|Docked return vehicle|Standard rescue capsule|Train of stasis cells|Separate machine ferry|Dual-purpose lighter|Sixteen dry continuity lighters|Exit on the outboard face
+26|Wet refuge|Life|9,5,3,2,1,0.8|Pressurized habitation|Buried storm room|Torpor berth|Radiation refuge|Convertible ward|Isolated rescue bunks|Keep two barriers to vacuum
+27|Air and water|Life|7,4,3,2,1,0.8|Water recovery and air cleanup|Membrane recycle|Distributed oxygen loop|Individual closed wards|Cold standby life pack|Independent rescue atmosphere|Scrub the occupied cell only
+28|Medical bridge|Life|2,2,2,2,1,0.7|Treatment kit|Remote intervention station|Cyborg service couch|Perfused interface dock|Isolated restart room|Wet-to-dry transfer cradle|Recover patients before equipment
+29|Custodian cores|Mind|3,3,3,3,3,3|Command computers|Planning engines|Independent mission minds|Quorum chassis|Separated civil and ship desks|Distributed pilot and countermand|Carry the last witness to a lighter
+30|Track and compare|Mind|1,2,2,3,3,3|Telemetry processing|Autonomous fault checks|Delayed-contact library|Independent ranging desks|Consensus fusion pool|Local scene and uncertainty models|Label stale tracks and withhold a field
+31|Passive optics|Sense|1,1,2,2,2,2|Star camera|Detached optical bench|Long-baseline pair|Distributed spectrometers|Cold distributed mirrors|Shadowed forebody apertures|Fall back to inertial drift
+32|Local ranging|Sense|1,1,2,2,2,2|Docking rangefinder|Scanning proximity head|Deployed corner beacons|Coasting beacons|Dust return array|Three-dimensional beacon net|Decline close formation
+33|Link garden|Sense|2,2,2,2,2,2|RF dishes|Articulated laser relay|Beam and burst recorder|Fold-mouth courier box|Directional relay tendrils|Cold optical outstations|Use the coarse radio bus
+34|Inertial room|Motion|2,2,2,2,2,2|Gyros and wheels|Star-aided mass center|Free test mass|Local gravity reference|Nested clock reference|Shielded freefall corridor|Freeze a disputed reference
+35|Covenant archive|Mind|0,1,1,1,1,1|Ground records only|Local mandate copy|Mass certificate vault|Independent rescue ledger|Tamper-evident weight receipt|Two banks with physical witness|No new discretionary action
+36|Collision boundary|Frame|3,3,4,4,4,4|Hatches and seals|Breakaway collar|Vacuum firebreak|Self-closing hard doors|Severable axial ties|Designed fracture planes|Rebalance around the surviving spine

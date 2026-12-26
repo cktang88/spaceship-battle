@@ -1,0 +1,1045 @@
+year,id,system,family,phase,tonnes,percent
+2026,01,Main drive,Motion,Visiting vehicle reboost,14.651,3.4883
+2026,02,Thrust saddle,Frame,Docking ring,9.768,2.3257
+2026,03,Trim jets,Motion,Small chemical jets,9.767,2.3255
+2026,04,Power conversion,Power,Sun-tracking arrays,24.419,5.814
+2026,05,Fuel vault,Power,Service tanks,9.767,2.3255
+2026,06,Return manifold,Heat,Pumped fluid loop,9.767,2.3255
+2026,07,Radiator garden,Heat,Flat external panels,14.651,3.4883
+2026,08,Pulse reservoir,Power,Station batteries,14.651,3.4883
+2026,09,Thermal buffer,Heat,Thermal inertia,4.884,1.1629
+2026,10,Emergency bus,Power,Independent battery,14.651,3.4883
+2026,11,Transmission trunk,Power,Insulated wire runs,29.302,6.9767
+2026,12,Radiation baffle,Frame,Equipment shadow,9.768,2.3257
+2026,13,Drone berth,Flight,No dedicated bay,0.0,0.0
+2026,14,Recovery gallery,Flight,Robot arm socket,9.767,2.3255
+2026,15,Launch throat,Flight,No dedicated throat,0.0,0.0
+2026,16,Machine berths,Life,Robot tool store,4.884,1.1629
+2026,17,Foundry,Frame,Parts printer,4.884,1.1629
+2026,18,Spares and capture,Frame,Cargo racks,29.302,6.9767
+2026,19,Field magazine,Field,Absent,0.0,0.0
+2026,20,Fold bench,Field,Absent,0.0,0.0
+2026,21,Horizon coupler,Field,Absent,0.0,0.0
+2026,22,Projector bearing,Field,Absent,0.0,0.0
+2026,23,Shield exchange,Field,Absent,0.0,0.0
+2026,24,Skin and dust screen,Frame,Spaced debris blankets,29.302,6.9767
+2026,25,Lifeboat rail,Life,Docked return vehicle,24.419,5.814
+2026,26,Wet refuge,Life,Pressurized habitation,43.954,10.4652
+2026,27,Air and water,Life,Water recovery and air cleanup,34.186,8.1395
+2026,28,Medical bridge,Life,Treatment kit,9.768,2.3257
+2026,29,Custodian cores,Mind,Command computers,14.651,3.4883
+2026,30,Track and compare,Mind,Telemetry processing,4.884,1.1629
+2026,31,Passive optics,Sense,Star camera,4.884,1.1629
+2026,32,Local ranging,Sense,Docking rangefinder,4.884,1.1629
+2026,33,Link garden,Sense,RF dishes,9.767,2.3255
+2026,34,Inertial room,Motion,Gyros and wheels,9.767,2.3255
+2026,35,Covenant archive,Mind,Ground records only,0.0,0.0
+2026,36,Collision boundary,Frame,Hatches and seals,14.651,3.4883
+2030,01,Main drive,Motion,Visiting vehicle reboost → Replaceable tug pallet  (12%),22.654,4.3565
+2030,02,Thrust saddle,Frame,Docking ring → Clamped thrust pad  (12%),13.244,2.5469
+2030,03,Trim jets,Motion,Small chemical jets → Metered boil-off  (12%),11.85,2.2788
+2030,04,Power conversion,Power,Sun-tracking arrays → Fission heat engine  (12%),30.322,5.8312
+2030,05,Fuel vault,Power,Service tanks → Cryogenic cassettes  (12%),13.941,2.681
+2030,06,Return manifold,Heat,Pumped fluid loop → Two-temperature coolant bus  (12%),12.547,2.4129
+2030,07,Radiator garden,Heat,Flat external panels → Deployable fins  (12%),19.169,3.6863
+2030,08,Pulse reservoir,Power,Station batteries → Swappable flywheels  (12%),18.472,3.5523
+2030,09,Thermal buffer,Heat,Thermal inertia → Melting salt cartridges  (12%),6.622,1.2735
+2030,10,Emergency bus,Power,Independent battery → Shielded starter  (12%),17.078,3.2842
+2030,11,Transmission trunk,Power,Insulated wire runs → Pallet spine  (12%),34.155,6.5683
+2030,12,Radiation baffle,Frame,Equipment shadow → Water curtain  (12%),12.547,2.4129
+2030,13,Drone berth,Flight,No dedicated bay → Service cubbies  (12%),1.394,0.2681
+2030,14,Recovery gallery,Flight,Robot arm socket → Catch collar  (12%),12.547,2.4129
+2030,15,Launch throat,Flight,No dedicated throat → Open tool rack  (12%),0.697,0.134
+2030,16,Machine berths,Life,Robot tool store → Crawler charging rack  (12%),7.319,1.4075
+2030,17,Foundry,Frame,Parts printer → Feedstock mill  (12%),7.319,1.4075
+2030,18,Spares and capture,Frame,Cargo racks → Returnable pallet  (12%),34.852,6.7023
+2030,19,Field magazine,Field,Absent,0.0,0.0
+2030,20,Fold bench,Field,Absent,0.0,0.0
+2030,21,Horizon coupler,Field,Absent,0.0,0.0
+2030,22,Projector bearing,Field,Absent,0.0,0.0
+2030,23,Shield exchange,Field,Absent,0.0,0.0
+2030,24,Skin and dust screen,Frame,Spaced debris blankets → Replaceable bumpers  (12%),35.55,6.8365
+2030,25,Lifeboat rail,Life,Docked return vehicle → Standard rescue capsule  (12%),28.23,5.4288
+2030,26,Wet refuge,Life,Pressurized habitation → Buried storm room  (12%),50.536,9.7185
+2030,27,Air and water,Life,Water recovery and air cleanup → Membrane recycle  (12%),39.383,7.5737
+2030,28,Medical bridge,Life,Treatment kit → Remote intervention station  (12%),11.85,2.2788
+2030,29,Custodian cores,Mind,Command computers → Planning engines  (12%),17.775,3.4183
+2030,30,Track and compare,Mind,Telemetry processing → Autonomous fault checks  (12%),6.622,1.2735
+2030,31,Passive optics,Sense,Star camera → Detached optical bench  (12%),5.925,1.1394
+2030,32,Local ranging,Sense,Docking rangefinder → Scanning proximity head  (12%),5.925,1.1394
+2030,33,Link garden,Sense,RF dishes → Articulated laser relay  (12%),11.85,2.2788
+2030,34,Inertial room,Motion,Gyros and wheels → Star-aided mass center  (12%),11.85,2.2788
+2030,35,Covenant archive,Mind,Ground records only,0.0,0.0
+2030,36,Collision boundary,Frame,Hatches and seals → Breakaway collar  (12%),17.775,3.4183
+2040,01,Main drive,Motion,Visiting vehicle reboost → Replaceable tug pallet  (41%),82.662,6.3586
+2040,02,Thrust saddle,Frame,Docking ring → Clamped thrust pad  (41%),39.678,3.0522
+2040,03,Trim jets,Motion,Small chemical jets → Metered boil-off  (41%),28.105,2.1619
+2040,04,Power conversion,Power,Sun-tracking arrays → Fission heat engine  (41%),76.049,5.8499
+2040,05,Fuel vault,Power,Service tanks → Cryogenic cassettes  (41%),45.464,3.4972
+2040,06,Return manifold,Heat,Pumped fluid loop → Two-temperature coolant bus  (41%),33.891,2.607
+2040,07,Radiator garden,Heat,Flat external panels → Deployable fins  (41%),53.73,4.1331
+2040,08,Pulse reservoir,Power,Station batteries → Swappable flywheels  (41%),47.944,3.688
+2040,09,Thermal buffer,Heat,Thermal inertia → Melting salt cartridges  (41%),19.839,1.5261
+2040,10,Emergency bus,Power,Independent battery → Shielded starter  (41%),36.371,2.7978
+2040,11,Transmission trunk,Power,Insulated wire runs → Pallet spine  (41%),72.743,5.5956
+2040,12,Radiation baffle,Frame,Equipment shadow → Water curtain  (41%),33.892,2.6071
+2040,13,Drone berth,Flight,No dedicated bay → Service cubbies  (41%),11.573,0.8902
+2040,14,Recovery gallery,Flight,Robot arm socket → Catch collar  (41%),33.892,2.6071
+2040,15,Launch throat,Flight,No dedicated throat → Open tool rack  (41%),5.786,0.4451
+2040,16,Machine berths,Life,Robot tool store → Crawler charging rack  (41%),25.625,1.9712
+2040,17,Foundry,Frame,Parts printer → Feedstock mill  (41%),25.625,1.9712
+2040,18,Spares and capture,Frame,Cargo racks → Returnable pallet  (41%),78.529,6.0407
+2040,19,Field magazine,Field,Absent,0.0,0.0
+2040,20,Fold bench,Field,Absent,0.0,0.0
+2040,21,Horizon coupler,Field,Absent,0.0,0.0
+2040,22,Projector bearing,Field,Absent,0.0,0.0
+2040,23,Shield exchange,Field,Absent,0.0,0.0
+2040,24,Skin and dust screen,Frame,Spaced debris blankets → Replaceable bumpers  (41%),84.315,6.4858
+2040,25,Lifeboat rail,Life,Docked return vehicle → Standard rescue capsule  (41%),58.69,4.5146
+2040,26,Wet refuge,Life,Pressurized habitation → Buried storm room  (41%),103.328,7.9483
+2040,27,Air and water,Life,Water recovery and air cleanup → Membrane recycle  (41%),81.009,6.2315
+2040,28,Medical bridge,Life,Treatment kit → Remote intervention station  (41%),28.105,2.1619
+2040,29,Custodian cores,Mind,Command computers → Planning engines  (41%),42.158,3.2429
+2040,30,Track and compare,Mind,Telemetry processing → Autonomous fault checks  (41%),19.839,1.5261
+2040,31,Passive optics,Sense,Star camera → Detached optical bench  (41%),14.053,1.081
+2040,32,Local ranging,Sense,Docking rangefinder → Scanning proximity head  (41%),14.053,1.081
+2040,33,Link garden,Sense,RF dishes → Articulated laser relay  (41%),28.105,2.1619
+2040,34,Inertial room,Motion,Gyros and wheels → Star-aided mass center  (41%),28.105,2.1619
+2040,35,Covenant archive,Mind,Ground records only → Local mandate copy  (33%),4.684,0.3603
+2040,36,Collision boundary,Frame,Hatches and seals → Breakaway collar  (41%),42.158,3.2429
+2050,01,Main drive,Motion,Visiting vehicle reboost → Replaceable tug pallet  (71%),334.778,8.1653
+2050,02,Thrust saddle,Frame,Docking ring → Clamped thrust pad  (71%),143.831,3.5081
+2050,03,Trim jets,Motion,Small chemical jets → Metered boil-off  (71%),84.314,2.0564
+2050,04,Power conversion,Power,Sun-tracking arrays → Fission heat engine  (71%),240.544,5.8669
+2050,05,Fuel vault,Power,Service tanks → Cryogenic cassettes  (71%),173.589,4.2339
+2050,06,Return manifold,Heat,Pumped fluid loop → Two-temperature coolant bus  (71%),114.073,2.7823
+2050,07,Radiator garden,Heat,Flat external panels → Deployable fins  (71%),185.988,4.5363
+2050,08,Pulse reservoir,Power,Station batteries → Swappable flywheels  (71%),156.23,3.8105
+2050,09,Thermal buffer,Heat,Thermal inertia → Melting salt cartridges  (71%),71.915,1.754
+2050,10,Emergency bus,Power,Independent battery → Shielded starter  (71%),96.714,2.3589
+2050,11,Transmission trunk,Power,Insulated wire runs → Pallet spine  (71%),193.427,4.7177
+2050,12,Radiation baffle,Frame,Equipment shadow → Water curtain  (71%),114.073,2.7823
+2050,13,Drone berth,Flight,No dedicated bay → Service cubbies  (71%),59.516,1.4516
+2050,14,Recovery gallery,Flight,Robot arm socket → Catch collar  (71%),114.073,2.7823
+2050,15,Launch throat,Flight,No dedicated throat → Open tool rack  (71%),29.758,0.7258
+2050,16,Machine berths,Life,Robot tool store → Crawler charging rack  (71%),101.673,2.4798
+2050,17,Foundry,Frame,Parts printer → Feedstock mill  (71%),101.673,2.4798
+2050,18,Spares and capture,Frame,Cargo racks → Returnable pallet  (71%),223.185,5.4435
+2050,19,Field magazine,Field,Absent,0.0,0.0
+2050,20,Fold bench,Field,Absent,0.0,0.0
+2050,21,Horizon coupler,Field,Absent,0.0,0.0
+2050,22,Projector bearing,Field,Absent,0.0,0.0
+2050,23,Shield exchange,Field,Absent,0.0,0.0
+2050,24,Skin and dust screen,Frame,Spaced debris blankets → Replaceable bumpers  (71%),252.944,6.1694
+2050,25,Lifeboat rail,Life,Docked return vehicle → Standard rescue capsule  (71%),151.27,3.6895
+2050,26,Wet refuge,Life,Pressurized habitation → Buried storm room  (71%),260.383,6.3508
+2050,27,Air and water,Life,Water recovery and air cleanup → Membrane recycle  (71%),205.827,5.0202
+2050,28,Medical bridge,Life,Treatment kit → Remote intervention station  (71%),84.315,2.0565
+2050,29,Custodian cores,Mind,Command computers → Planning engines  (71%),126.472,3.0847
+2050,30,Track and compare,Mind,Telemetry processing → Autonomous fault checks  (71%),71.915,1.754
+2050,31,Passive optics,Sense,Star camera → Detached optical bench  (71%),42.157,1.0282
+2050,32,Local ranging,Sense,Docking rangefinder → Scanning proximity head  (71%),42.157,1.0282
+2050,33,Link garden,Sense,RF dishes → Articulated laser relay  (71%),84.314,2.0564
+2050,34,Inertial room,Motion,Gyros and wheels → Star-aided mass center  (71%),84.315,2.0565
+2050,35,Covenant archive,Mind,Ground records only → Local mandate copy  (67%),28.105,0.6855
+2050,36,Collision boundary,Frame,Hatches and seals → Breakaway collar  (71%),126.472,3.0847
+2060,01,Main drive,Motion,Replaceable tug pallet,1323.529,9.8039
+2060,02,Thrust saddle,Frame,Clamped thrust pad,529.412,3.9216
+2060,03,Trim jets,Motion,Metered boil-off,264.706,1.9608
+2060,04,Power conversion,Power,Fission heat engine,794.117,5.8823
+2060,05,Fuel vault,Power,Cryogenic cassettes,661.764,4.902
+2060,06,Return manifold,Heat,Two-temperature coolant bus,397.059,2.9412
+2060,07,Radiator garden,Heat,Deployable fins,661.764,4.902
+2060,08,Pulse reservoir,Power,Swappable flywheels,529.412,3.9216
+2060,09,Thermal buffer,Heat,Melting salt cartridges,264.706,1.9608
+2060,10,Emergency bus,Power,Shielded starter,264.706,1.9608
+2060,11,Transmission trunk,Power,Pallet spine,529.412,3.9216
+2060,12,Radiation baffle,Frame,Water curtain,397.059,2.9412
+2060,13,Drone berth,Flight,Service cubbies,264.706,1.9608
+2060,14,Recovery gallery,Flight,Catch collar,397.059,2.9412
+2060,15,Launch throat,Flight,Open tool rack,132.353,0.9804
+2060,16,Machine berths,Life,Crawler charging rack,397.059,2.9412
+2060,17,Foundry,Frame,Feedstock mill,397.059,2.9412
+2060,18,Spares and capture,Frame,Returnable pallet,661.765,4.902
+2060,19,Field magazine,Field,Absent,0.0,0.0
+2060,20,Fold bench,Field,Absent,0.0,0.0
+2060,21,Horizon coupler,Field,Absent,0.0,0.0
+2060,22,Projector bearing,Field,Absent,0.0,0.0
+2060,23,Shield exchange,Field,Absent,0.0,0.0
+2060,24,Skin and dust screen,Frame,Replaceable bumpers,794.117,5.8823
+2060,25,Lifeboat rail,Life,Standard rescue capsule,397.059,2.9412
+2060,26,Wet refuge,Life,Buried storm room,661.764,4.902
+2060,27,Air and water,Life,Membrane recycle,529.412,3.9216
+2060,28,Medical bridge,Life,Remote intervention station,264.706,1.9608
+2060,29,Custodian cores,Mind,Planning engines,397.059,2.9412
+2060,30,Track and compare,Mind,Autonomous fault checks,264.706,1.9608
+2060,31,Passive optics,Sense,Detached optical bench,132.353,0.9804
+2060,32,Local ranging,Sense,Scanning proximity head,132.353,0.9804
+2060,33,Link garden,Sense,Articulated laser relay,264.706,1.9608
+2060,34,Inertial room,Motion,Star-aided mass center,264.706,1.9608
+2060,35,Covenant archive,Mind,Local mandate copy,132.353,0.9804
+2060,36,Collision boundary,Frame,Breakaway collar,397.059,2.9412
+2070,01,Main drive,Motion,Replaceable tug pallet → Pulsed fusion tow  (17%),3847.994,9.7913
+2070,02,Thrust saddle,Frame,Clamped thrust pad → Sacrificial isolation cone  (17%),1577.047,4.0128
+2070,03,Trim jets,Motion,Metered boil-off → Dual cold loops  (17%),756.982,1.9262
+2070,04,Power conversion,Power,Fission heat engine → Fusion power island  (17%),2334.029,5.939
+2070,05,Fuel vault,Power,Cryogenic cassettes → Pellet canister train  (17%),2081.702,5.297
+2070,06,Return manifold,Heat,Two-temperature coolant bus → Liquid-metal heat circuit  (17%),1135.474,2.8892
+2070,07,Radiator garden,Heat,Deployable fins → Radiating fabric  (17%),2018.62,5.1364
+2070,08,Pulse reservoir,Power,Swappable flywheels → Solid-state surge rack  (17%),1513.965,3.8523
+2070,09,Thermal buffer,Heat,Melting salt cartridges → Replaceable hot bricks  (17%),820.064,2.0867
+2070,10,Emergency bus,Power,Shielded starter → Local restart pile  (17%),756.982,1.9262
+2070,11,Transmission trunk,Power,Pallet spine → Cold conductor bundles  (17%),1513.965,3.8523
+2070,12,Radiation baffle,Frame,Water curtain → Neutron blanket  (17%),1198.555,3.0498
+2070,13,Drone berth,Flight,Service cubbies → Hot-swap tender clamps  (17%),820.064,2.0867
+2070,14,Recovery gallery,Flight,Catch collar → Soft capture web  (17%),1072.392,2.7287
+2070,15,Launch throat,Flight,Open tool rack → Uncrewed airlock  (17%),378.491,0.9631
+2070,16,Machine berths,Life,Crawler charging rack → Manipulator cradles  (17%),1198.555,3.0498
+2070,17,Foundry,Frame,Feedstock mill → Vacuum deposition shop  (17%),1198.555,3.0498
+2070,18,Spares and capture,Frame,Returnable pallet → Certified material bins  (17%),1829.374,4.6549
+2070,19,Field magazine,Field,Absent,0.0,0.0
+2070,20,Fold bench,Field,Absent,0.0,0.0
+2070,21,Horizon coupler,Field,Absent,0.0,0.0
+2070,22,Projector bearing,Field,Absent,0.0,0.0
+2070,23,Shield exchange,Field,Absent,0.0,0.0
+2070,24,Skin and dust screen,Frame,Replaceable bumpers → Sacrificial ice skin  (17%),2334.029,5.939
+2070,25,Lifeboat rail,Life,Standard rescue capsule → Train of stasis cells  (17%),1072.392,2.7287
+2070,26,Wet refuge,Life,Buried storm room → Torpor berth  (17%),1766.292,4.4944
+2070,27,Air and water,Life,Membrane recycle → Distributed oxygen loop  (17%),1450.883,3.6918
+2070,28,Medical bridge,Life,Remote intervention station → Cyborg service couch  (17%),756.982,1.9262
+2070,29,Custodian cores,Mind,Planning engines → Independent mission minds  (17%),1135.474,2.8892
+2070,30,Track and compare,Mind,Autonomous fault checks → Delayed-contact library  (17%),756.982,1.9262
+2070,31,Passive optics,Sense,Detached optical bench → Long-baseline pair  (17%),441.573,1.1236
+2070,32,Local ranging,Sense,Scanning proximity head → Deployed corner beacons  (17%),441.573,1.1236
+2070,33,Link garden,Sense,Articulated laser relay → Beam and burst recorder  (17%),756.982,1.9262
+2070,34,Inertial room,Motion,Star-aided mass center → Free test mass  (17%),756.982,1.9262
+2070,35,Covenant archive,Mind,Local mandate copy → Mass certificate vault  (17%),378.491,0.9631
+2070,36,Collision boundary,Frame,Breakaway collar → Vacuum firebreak  (17%),1198.555,3.0498
+2080,01,Main drive,Motion,Replaceable tug pallet → Pulsed fusion tow  (33%),11246.057,9.7792
+2080,02,Thrust saddle,Frame,Clamped thrust pad → Sacrificial isolation cone  (33%),4716.089,4.1009
+2080,03,Trim jets,Motion,Metered boil-off → Dual cold loops  (33%),2176.656,1.8927
+2080,04,Power conversion,Power,Fission heat engine → Fusion power island  (33%),6892.745,5.9937
+2080,05,Fuel vault,Power,Cryogenic cassettes → Pellet canister train  (33%),6529.969,5.6782
+2080,06,Return manifold,Heat,Two-temperature coolant bus → Liquid-metal heat circuit  (33%),3264.984,2.8391
+2080,07,Radiator garden,Heat,Deployable fins → Radiating fabric  (33%),6167.193,5.3628
+2080,08,Pulse reservoir,Power,Swappable flywheels → Solid-state surge rack  (33%),4353.312,3.7855
+2080,09,Thermal buffer,Heat,Melting salt cartridges → Replaceable hot bricks  (33%),2539.432,2.2082
+2080,10,Emergency bus,Power,Shielded starter → Local restart pile  (33%),2176.656,1.8927
+2080,11,Transmission trunk,Power,Pallet spine → Cold conductor bundles  (33%),4353.312,3.7855
+2080,12,Radiation baffle,Frame,Water curtain → Neutron blanket  (33%),3627.76,3.1546
+2080,13,Drone berth,Flight,Service cubbies → Hot-swap tender clamps  (33%),2539.432,2.2082
+2080,14,Recovery gallery,Flight,Catch collar → Soft capture web  (33%),2902.208,2.5237
+2080,15,Launch throat,Flight,Open tool rack → Uncrewed airlock  (33%),1088.328,0.9464
+2080,16,Machine berths,Life,Crawler charging rack → Manipulator cradles  (33%),3627.76,3.1546
+2080,17,Foundry,Frame,Feedstock mill → Vacuum deposition shop  (33%),3627.76,3.1546
+2080,18,Spares and capture,Frame,Returnable pallet → Certified material bins  (33%),5078.865,4.4164
+2080,19,Field magazine,Field,Absent,0.0,0.0
+2080,20,Fold bench,Field,Absent,0.0,0.0
+2080,21,Horizon coupler,Field,Absent,0.0,0.0
+2080,22,Projector bearing,Field,Absent,0.0,0.0
+2080,23,Shield exchange,Field,Absent,0.0,0.0
+2080,24,Skin and dust screen,Frame,Replaceable bumpers → Sacrificial ice skin  (33%),6892.745,5.9937
+2080,25,Lifeboat rail,Life,Standard rescue capsule → Train of stasis cells  (33%),2902.208,2.5237
+2080,26,Wet refuge,Life,Buried storm room → Torpor berth  (33%),4716.089,4.1009
+2080,27,Air and water,Life,Membrane recycle → Distributed oxygen loop  (33%),3990.536,3.47
+2080,28,Medical bridge,Life,Remote intervention station → Cyborg service couch  (33%),2176.656,1.8927
+2080,29,Custodian cores,Mind,Planning engines → Independent mission minds  (33%),3264.984,2.8391
+2080,30,Track and compare,Mind,Autonomous fault checks → Delayed-contact library  (33%),2176.656,1.8927
+2080,31,Passive optics,Sense,Detached optical bench → Long-baseline pair  (33%),1451.104,1.2618
+2080,32,Local ranging,Sense,Scanning proximity head → Deployed corner beacons  (33%),1451.104,1.2618
+2080,33,Link garden,Sense,Articulated laser relay → Beam and burst recorder  (33%),2176.656,1.8927
+2080,34,Inertial room,Motion,Star-aided mass center → Free test mass  (33%),2176.656,1.8927
+2080,35,Covenant archive,Mind,Local mandate copy → Mass certificate vault  (33%),1088.328,0.9464
+2080,36,Collision boundary,Frame,Breakaway collar → Vacuum firebreak  (33%),3627.76,3.1546
+2090,01,Main drive,Motion,Replaceable tug pallet → Pulsed fusion tow  (50%),23832.558,9.7674
+2090,02,Thrust saddle,Frame,Clamped thrust pad → Sacrificial isolation cone  (50%),10213.954,4.186
+2090,03,Trim jets,Motion,Metered boil-off → Dual cold loops  (50%),4539.535,1.8605
+2090,04,Power conversion,Power,Fission heat engine → Fusion power island  (50%),14753.488,6.0465
+2090,05,Fuel vault,Power,Cryogenic cassettes → Pellet canister train  (50%),14753.488,6.0465
+2090,06,Return manifold,Heat,Two-temperature coolant bus → Liquid-metal heat circuit  (50%),6809.302,2.7907
+2090,07,Radiator garden,Heat,Deployable fins → Radiating fabric  (50%),13618.605,5.5814
+2090,08,Pulse reservoir,Power,Swappable flywheels → Solid-state surge rack  (50%),9079.07,3.7209
+2090,09,Thermal buffer,Heat,Melting salt cartridges → Replaceable hot bricks  (50%),5674.419,2.3256
+2090,10,Emergency bus,Power,Shielded starter → Local restart pile  (50%),4539.535,1.8605
+2090,11,Transmission trunk,Power,Pallet spine → Cold conductor bundles  (50%),9079.07,3.7209
+2090,12,Radiation baffle,Frame,Water curtain → Neutron blanket  (50%),7944.186,3.2558
+2090,13,Drone berth,Flight,Service cubbies → Hot-swap tender clamps  (50%),5674.419,2.3256
+2090,14,Recovery gallery,Flight,Catch collar → Soft capture web  (50%),5674.419,2.3256
+2090,15,Launch throat,Flight,Open tool rack → Uncrewed airlock  (50%),2269.767,0.9302
+2090,16,Machine berths,Life,Crawler charging rack → Manipulator cradles  (50%),7944.186,3.2558
+2090,17,Foundry,Frame,Feedstock mill → Vacuum deposition shop  (50%),7944.186,3.2558
+2090,18,Spares and capture,Frame,Returnable pallet → Certified material bins  (50%),10213.953,4.186
+2090,19,Field magazine,Field,Absent,0.0,0.0
+2090,20,Fold bench,Field,Absent,0.0,0.0
+2090,21,Horizon coupler,Field,Absent,0.0,0.0
+2090,22,Projector bearing,Field,Absent,0.0,0.0
+2090,23,Shield exchange,Field,Absent,0.0,0.0
+2090,24,Skin and dust screen,Frame,Replaceable bumpers → Sacrificial ice skin  (50%),14753.488,6.0465
+2090,25,Lifeboat rail,Life,Standard rescue capsule → Train of stasis cells  (50%),5674.419,2.3256
+2090,26,Wet refuge,Life,Buried storm room → Torpor berth  (50%),9079.07,3.7209
+2090,27,Air and water,Life,Membrane recycle → Distributed oxygen loop  (50%),7944.186,3.2558
+2090,28,Medical bridge,Life,Remote intervention station → Cyborg service couch  (50%),4539.535,1.8605
+2090,29,Custodian cores,Mind,Planning engines → Independent mission minds  (50%),6809.302,2.7907
+2090,30,Track and compare,Mind,Autonomous fault checks → Delayed-contact library  (50%),4539.535,1.8605
+2090,31,Passive optics,Sense,Detached optical bench → Long-baseline pair  (50%),3404.651,1.3953
+2090,32,Local ranging,Sense,Scanning proximity head → Deployed corner beacons  (50%),3404.651,1.3953
+2090,33,Link garden,Sense,Articulated laser relay → Beam and burst recorder  (50%),4539.535,1.8605
+2090,34,Inertial room,Motion,Star-aided mass center → Free test mass  (50%),4539.535,1.8605
+2090,35,Covenant archive,Mind,Local mandate copy → Mass certificate vault  (50%),2269.767,0.9302
+2090,36,Collision boundary,Frame,Breakaway collar → Vacuum firebreak  (50%),7944.186,3.2558
+2100,01,Main drive,Motion,Replaceable tug pallet → Pulsed fusion tow  (67%),47421.687,9.6386
+2100,02,Thrust saddle,Frame,Clamped thrust pad → Sacrificial isolation cone  (67%),20746.988,4.2169
+2100,03,Trim jets,Motion,Metered boil-off → Dual cold loops  (67%),8891.566,1.8072
+2100,04,Power conversion,Power,Fission heat engine → Fusion power island  (67%),29638.554,6.0241
+2100,05,Fuel vault,Power,Cryogenic cassettes → Pellet canister train  (67%),31120.482,6.3253
+2100,06,Return manifold,Heat,Two-temperature coolant bus → Liquid-metal heat circuit  (67%),13337.349,2.7108
+2100,07,Radiator garden,Heat,Deployable fins → Radiating fabric  (67%),28156.626,5.7229
+2100,08,Pulse reservoir,Power,Swappable flywheels → Solid-state surge rack  (67%),17783.133,3.6145
+2100,09,Thermal buffer,Heat,Melting salt cartridges → Replaceable hot bricks  (67%),11855.422,2.4096
+2100,10,Emergency bus,Power,Shielded starter → Local restart pile  (67%),8891.566,1.8072
+2100,11,Transmission trunk,Power,Pallet spine → Cold conductor bundles  (67%),17783.133,3.6145
+2100,12,Radiation baffle,Frame,Water curtain → Neutron blanket  (67%),16301.205,3.3133
+2100,13,Drone berth,Flight,Service cubbies → Hot-swap tender clamps  (67%),11855.422,2.4096
+2100,14,Recovery gallery,Flight,Catch collar → Soft capture web  (67%),10373.494,2.1084
+2100,15,Launch throat,Flight,Open tool rack → Uncrewed airlock  (67%),4445.783,0.9036
+2100,16,Machine berths,Life,Crawler charging rack → Manipulator cradles  (67%),16301.205,3.3133
+2100,17,Foundry,Frame,Feedstock mill → Vacuum deposition shop  (67%),16301.205,3.3133
+2100,18,Spares and capture,Frame,Returnable pallet → Certified material bins  (67%),19265.06,3.9157
+2100,19,Field magazine,Field,Absent → Test-film cabinet  (33%),1481.928,0.3012
+2100,20,Fold bench,Field,Absent → Pulse projection bench  (33%),2963.855,0.6024
+2100,21,Horizon coupler,Field,Absent,0.0,0.0
+2100,22,Projector bearing,Field,Absent → Instrument test stand  (33%),1481.928,0.3012
+2100,23,Shield exchange,Field,Absent,0.0,0.0
+2100,24,Skin and dust screen,Frame,Replaceable bumpers → Sacrificial ice skin  (67%),29638.554,6.0241
+2100,25,Lifeboat rail,Life,Standard rescue capsule → Train of stasis cells  (67%),10373.494,2.1084
+2100,26,Wet refuge,Life,Buried storm room → Torpor berth  (67%),16301.205,3.3133
+2100,27,Air and water,Life,Membrane recycle → Distributed oxygen loop  (67%),14819.277,3.012
+2100,28,Medical bridge,Life,Remote intervention station → Cyborg service couch  (67%),8891.566,1.8072
+2100,29,Custodian cores,Mind,Planning engines → Independent mission minds  (67%),13337.349,2.7108
+2100,30,Track and compare,Mind,Autonomous fault checks → Delayed-contact library  (67%),8891.566,1.8072
+2100,31,Passive optics,Sense,Detached optical bench → Long-baseline pair  (67%),7409.639,1.506
+2100,32,Local ranging,Sense,Scanning proximity head → Deployed corner beacons  (67%),7409.639,1.506
+2100,33,Link garden,Sense,Articulated laser relay → Beam and burst recorder  (67%),8891.566,1.8072
+2100,34,Inertial room,Motion,Star-aided mass center → Free test mass  (67%),8891.566,1.8072
+2100,35,Covenant archive,Mind,Local mandate copy → Mass certificate vault  (67%),4445.783,0.9036
+2100,36,Collision boundary,Frame,Breakaway collar → Vacuum firebreak  (67%),16301.205,3.3133
+2110,01,Main drive,Motion,Replaceable tug pallet → Pulsed fusion tow  (83%),77086.384,9.5168
+2110,02,Thrust saddle,Frame,Clamped thrust pad → Sacrificial isolation cone  (83%),34392.387,4.246
+2110,03,Trim jets,Motion,Metered boil-off → Dual cold loops  (83%),14231.332,1.757
+2110,04,Power conversion,Power,Fission heat engine → Fusion power island  (83%),48623.719,6.0029
+2110,05,Fuel vault,Power,Cryogenic cassettes → Pellet canister train  (83%),53367.496,6.5886
+2110,06,Return manifold,Heat,Two-temperature coolant bus → Liquid-metal heat circuit  (83%),21346.999,2.6354
+2110,07,Radiator garden,Heat,Deployable fins → Radiating fabric  (83%),47437.775,5.8565
+2110,08,Pulse reservoir,Power,Swappable flywheels → Solid-state surge rack  (83%),28462.665,3.5139
+2110,09,Thermal buffer,Heat,Melting salt cartridges → Replaceable hot bricks  (83%),20161.054,2.489
+2110,10,Emergency bus,Power,Shielded starter → Local restart pile  (83%),14231.332,1.757
+2110,11,Transmission trunk,Power,Pallet spine → Cold conductor bundles  (83%),28462.665,3.5139
+2110,12,Radiation baffle,Frame,Water curtain → Neutron blanket  (83%),27276.72,3.3675
+2110,13,Drone berth,Flight,Service cubbies → Hot-swap tender clamps  (83%),20161.054,2.489
+2110,14,Recovery gallery,Flight,Catch collar → Soft capture web  (83%),15417.277,1.9034
+2110,15,Launch throat,Flight,Open tool rack → Uncrewed airlock  (83%),7115.666,0.8785
+2110,16,Machine berths,Life,Crawler charging rack → Manipulator cradles  (83%),27276.72,3.3675
+2110,17,Foundry,Frame,Feedstock mill → Vacuum deposition shop  (83%),27276.72,3.3675
+2110,18,Spares and capture,Frame,Returnable pallet → Certified material bins  (83%),29648.609,3.6603
+2110,19,Field magazine,Field,Absent → Test-film cabinet  (67%),4743.778,0.5857
+2110,20,Fold bench,Field,Absent → Pulse projection bench  (67%),9487.555,1.1713
+2110,21,Horizon coupler,Field,Absent,0.0,0.0
+2110,22,Projector bearing,Field,Absent → Instrument test stand  (67%),4743.778,0.5857
+2110,23,Shield exchange,Field,Absent,0.0,0.0
+2110,24,Skin and dust screen,Frame,Replaceable bumpers → Sacrificial ice skin  (83%),48623.719,6.0029
+2110,25,Lifeboat rail,Life,Standard rescue capsule → Train of stasis cells  (83%),15417.277,1.9034
+2110,26,Wet refuge,Life,Buried storm room → Torpor berth  (83%),23718.887,2.9283
+2110,27,Air and water,Life,Membrane recycle → Distributed oxygen loop  (83%),22532.943,2.7818
+2110,28,Medical bridge,Life,Remote intervention station → Cyborg service couch  (83%),14231.332,1.757
+2110,29,Custodian cores,Mind,Planning engines → Independent mission minds  (83%),21346.999,2.6354
+2110,30,Track and compare,Mind,Autonomous fault checks → Delayed-contact library  (83%),14231.332,1.757
+2110,31,Passive optics,Sense,Detached optical bench → Long-baseline pair  (83%),13045.388,1.6105
+2110,32,Local ranging,Sense,Scanning proximity head → Deployed corner beacons  (83%),13045.388,1.6105
+2110,33,Link garden,Sense,Articulated laser relay → Beam and burst recorder  (83%),14231.332,1.757
+2110,34,Inertial room,Motion,Star-aided mass center → Free test mass  (83%),14231.332,1.757
+2110,35,Covenant archive,Mind,Local mandate copy → Mass certificate vault  (83%),7115.666,0.8785
+2110,36,Collision boundary,Frame,Breakaway collar → Vacuum firebreak  (83%),27276.72,3.3675
+2120,01,Main drive,Motion,Pulsed fusion tow,119401.709,9.4017
+2120,02,Thrust saddle,Frame,Sacrificial isolation cone,54273.504,4.2735
+2120,03,Trim jets,Motion,Dual cold loops,21709.402,1.7094
+2120,04,Power conversion,Power,Fusion power island,75982.906,5.9829
+2120,05,Fuel vault,Power,Pellet canister train,86837.607,6.8376
+2120,06,Return manifold,Heat,Liquid-metal heat circuit,32564.103,2.5641
+2120,07,Radiator garden,Heat,Radiating fabric,75982.906,5.9829
+2120,08,Pulse reservoir,Power,Solid-state surge rack,43418.803,3.4188
+2120,09,Thermal buffer,Heat,Replaceable hot bricks,32564.103,2.5641
+2120,10,Emergency bus,Power,Local restart pile,21709.402,1.7094
+2120,11,Transmission trunk,Power,Cold conductor bundles,43418.803,3.4188
+2120,12,Radiation baffle,Frame,Neutron blanket,43418.803,3.4188
+2120,13,Drone berth,Flight,Hot-swap tender clamps,32564.102,2.5641
+2120,14,Recovery gallery,Flight,Soft capture web,21709.402,1.7094
+2120,15,Launch throat,Flight,Uncrewed airlock,10854.701,0.8547
+2120,16,Machine berths,Life,Manipulator cradles,43418.803,3.4188
+2120,17,Foundry,Frame,Vacuum deposition shop,43418.803,3.4188
+2120,18,Spares and capture,Frame,Certified material bins,43418.803,3.4188
+2120,19,Field magazine,Field,Test-film cabinet,10854.701,0.8547
+2120,20,Fold bench,Field,Pulse projection bench,21709.402,1.7094
+2120,21,Horizon coupler,Field,Absent,0.0,0.0
+2120,22,Projector bearing,Field,Instrument test stand,10854.701,0.8547
+2120,23,Shield exchange,Field,Absent,0.0,0.0
+2120,24,Skin and dust screen,Frame,Sacrificial ice skin,75982.906,5.9829
+2120,25,Lifeboat rail,Life,Train of stasis cells,21709.402,1.7094
+2120,26,Wet refuge,Life,Torpor berth,32564.103,2.5641
+2120,27,Air and water,Life,Distributed oxygen loop,32564.102,2.5641
+2120,28,Medical bridge,Life,Cyborg service couch,21709.402,1.7094
+2120,29,Custodian cores,Mind,Independent mission minds,32564.102,2.5641
+2120,30,Track and compare,Mind,Delayed-contact library,21709.402,1.7094
+2120,31,Passive optics,Sense,Long-baseline pair,21709.402,1.7094
+2120,32,Local ranging,Sense,Deployed corner beacons,21709.402,1.7094
+2120,33,Link garden,Sense,Beam and burst recorder,21709.402,1.7094
+2120,34,Inertial room,Motion,Free test mass,21709.402,1.7094
+2120,35,Covenant archive,Mind,Mass certificate vault,10854.701,0.8547
+2120,36,Collision boundary,Frame,Vacuum firebreak,43418.803,3.4188
+2130,01,Main drive,Motion,Pulsed fusion tow → Clustered magnetic bells  (20%),169662.162,9.1216
+2130,02,Thrust saddle,Frame,Sacrificial isolation cone → Two cradle rails  (20%),78547.297,4.223
+2130,03,Trim jets,Motion,Dual cold loops → Swing-out trim clusters  (20%),31418.919,1.6892
+2130,04,Power conversion,Power,Fusion power island → Direct recovery bank  (20%),109966.216,5.9122
+2130,05,Fuel vault,Power,Pellet canister train → Protected cold cylinders  (20%),122533.784,6.5878
+2130,06,Return manifold,Heat,Liquid-metal heat circuit → Collector behind each bell  (20%),50270.27,2.7027
+2130,07,Radiator garden,Heat,Radiating fabric → Redundant roll-up wings  (20%),113108.108,6.0811
+2130,08,Pulse reservoir,Power,Solid-state surge rack → Vacuum induction cells  (20%),65979.73,3.5473
+2130,09,Thermal buffer,Heat,Replaceable hot bricks → Graphite pulse store  (20%),50270.27,2.7027
+2130,10,Emergency bus,Power,Local restart pile → Segment microgrids  (20%),31418.919,1.6892
+2130,11,Transmission trunk,Power,Cold conductor bundles → Protected trunk tunnels  (20%),59695.946,3.2095
+2130,12,Radiation baffle,Frame,Neutron blanket → Serviceable cake shields  (20%),62837.838,3.3784
+2130,13,Drone berth,Flight,Hot-swap tender clamps → Rotating flight shelves  (20%),53412.162,2.8716
+2130,14,Recovery gallery,Flight,Soft capture web → Machine triage sled  (20%),34560.811,1.8581
+2130,15,Launch throat,Flight,Uncrewed airlock → Retracting shutters  (20%),18851.351,1.0135
+2130,16,Machine berths,Life,Manipulator cradles → Coolant-fed repair nests  (20%),62837.838,3.3784
+2130,17,Foundry,Frame,Vacuum deposition shop → Modular press train  (20%),62837.838,3.3784
+2130,18,Spares and capture,Frame,Certified material bins → Mobile salvage cubicles  (20%),59695.946,3.2095
+2130,19,Field magazine,Field,Test-film cabinet → Blank field tiles  (20%),18851.351,1.0135
+2130,20,Fold bench,Field,Pulse projection bench → Transit yoke  (20%),37702.703,2.027
+2130,21,Horizon coupler,Field,Absent,0.0,0.0
+2130,22,Projector bearing,Field,Instrument test stand → Rotatable patch arm  (20%),18851.351,1.0135
+2130,23,Shield exchange,Field,Absent,0.0,0.0
+2130,24,Skin and dust screen,Frame,Sacrificial ice skin → Field-backed tiles  (20%),109966.216,5.9122
+2130,25,Lifeboat rail,Life,Train of stasis cells → Separate machine ferry  (20%),31418.919,1.6892
+2130,26,Wet refuge,Life,Torpor berth → Radiation refuge  (20%),43986.487,2.3649
+2130,27,Air and water,Life,Distributed oxygen loop → Individual closed wards  (20%),43986.487,2.3649
+2130,28,Medical bridge,Life,Cyborg service couch → Perfused interface dock  (20%),31418.919,1.6892
+2130,29,Custodian cores,Mind,Independent mission minds → Quorum chassis  (20%),47128.378,2.5338
+2130,30,Track and compare,Mind,Delayed-contact library → Independent ranging desks  (20%),34560.811,1.8581
+2130,31,Passive optics,Sense,Long-baseline pair → Distributed spectrometers  (20%),31418.919,1.6892
+2130,32,Local ranging,Sense,Deployed corner beacons → Coasting beacons  (20%),31418.919,1.6892
+2130,33,Link garden,Sense,Beam and burst recorder → Fold-mouth courier box  (20%),31418.919,1.6892
+2130,34,Inertial room,Motion,Free test mass → Local gravity reference  (20%),31418.919,1.6892
+2130,35,Covenant archive,Mind,Mass certificate vault → Independent rescue ledger  (20%),15709.459,0.8446
+2130,36,Collision boundary,Frame,Vacuum firebreak → Self-closing hard doors  (20%),62837.838,3.3784
+2140,01,Main drive,Motion,Pulsed fusion tow → Clustered magnetic bells  (40%),231819.699,8.8481
+2140,02,Thrust saddle,Frame,Sacrificial isolation cone → Two cradle rails  (40%),109348.915,4.1736
+2140,03,Trim jets,Motion,Dual cold loops → Swing-out trim clusters  (40%),43739.566,1.6694
+2140,04,Power conversion,Power,Fusion power island → Direct recovery bank  (40%),153088.481,5.8431
+2140,05,Fuel vault,Power,Pellet canister train → Protected cold cylinders  (40%),166210.35,6.3439
+2140,06,Return manifold,Heat,Liquid-metal heat circuit → Collector behind each bell  (40%),74357.262,2.8381
+2140,07,Radiator garden,Heat,Radiating fabric → Redundant roll-up wings  (40%),161836.394,6.177
+2140,08,Pulse reservoir,Power,Solid-state surge rack → Vacuum induction cells  (40%),96227.045,3.6728
+2140,09,Thermal buffer,Heat,Replaceable hot bricks → Graphite pulse store  (40%),74357.262,2.8381
+2140,10,Emergency bus,Power,Local restart pile → Segment microgrids  (40%),43739.566,1.6694
+2140,11,Transmission trunk,Power,Cold conductor bundles → Protected trunk tunnels  (40%),78731.219,3.005
+2140,12,Radiation baffle,Frame,Neutron blanket → Serviceable cake shields  (40%),87479.132,3.3389
+2140,13,Drone berth,Flight,Hot-swap tender clamps → Rotating flight shelves  (40%),83105.175,3.172
+2140,14,Recovery gallery,Flight,Soft capture web → Machine triage sled  (40%),52487.479,2.0033
+2140,15,Launch throat,Flight,Uncrewed airlock → Retracting shutters  (40%),30617.696,1.1686
+2140,16,Machine berths,Life,Manipulator cradles → Coolant-fed repair nests  (40%),87479.132,3.3389
+2140,17,Foundry,Frame,Vacuum deposition shop → Modular press train  (40%),87479.132,3.3389
+2140,18,Spares and capture,Frame,Certified material bins → Mobile salvage cubicles  (40%),78731.219,3.005
+2140,19,Field magazine,Field,Test-film cabinet → Blank field tiles  (40%),30617.696,1.1686
+2140,20,Fold bench,Field,Pulse projection bench → Transit yoke  (40%),61235.392,2.3372
+2140,21,Horizon coupler,Field,Absent,0.0,0.0
+2140,22,Projector bearing,Field,Instrument test stand → Rotatable patch arm  (40%),30617.696,1.1686
+2140,23,Shield exchange,Field,Absent,0.0,0.0
+2140,24,Skin and dust screen,Frame,Sacrificial ice skin → Field-backed tiles  (40%),153088.481,5.8431
+2140,25,Lifeboat rail,Life,Train of stasis cells → Separate machine ferry  (40%),43739.566,1.6694
+2140,26,Wet refuge,Life,Torpor berth → Radiation refuge  (40%),56861.436,2.1703
+2140,27,Air and water,Life,Distributed oxygen loop → Individual closed wards  (40%),56861.436,2.1703
+2140,28,Medical bridge,Life,Cyborg service couch → Perfused interface dock  (40%),43739.566,1.6694
+2140,29,Custodian cores,Mind,Independent mission minds → Quorum chassis  (40%),65609.349,2.5042
+2140,30,Track and compare,Mind,Delayed-contact library → Independent ranging desks  (40%),52487.479,2.0033
+2140,31,Passive optics,Sense,Long-baseline pair → Distributed spectrometers  (40%),43739.566,1.6694
+2140,32,Local ranging,Sense,Deployed corner beacons → Coasting beacons  (40%),43739.566,1.6694
+2140,33,Link garden,Sense,Beam and burst recorder → Fold-mouth courier box  (40%),43739.566,1.6694
+2140,34,Inertial room,Motion,Free test mass → Local gravity reference  (40%),43739.566,1.6694
+2140,35,Covenant archive,Mind,Mass certificate vault → Independent rescue ledger  (40%),21869.783,0.8347
+2140,36,Collision boundary,Frame,Vacuum firebreak → Self-closing hard doors  (40%),87479.132,3.3389
+2150,01,Main drive,Motion,Pulsed fusion tow → Clustered magnetic bells  (60%),318349.835,8.5809
+2150,02,Thrust saddle,Frame,Sacrificial isolation cone → Two cradle rails  (60%),153052.805,4.1254
+2150,03,Trim jets,Motion,Dual cold loops → Swing-out trim clusters  (60%),61221.122,1.6502
+2150,04,Power conversion,Power,Fusion power island → Direct recovery bank  (60%),214273.927,5.7756
+2150,05,Fuel vault,Power,Pellet canister train → Protected cold cylinders  (60%),226518.152,6.1056
+2150,06,Return manifold,Heat,Liquid-metal heat circuit → Collector behind each bell  (60%),110198.02,2.9703
+2150,07,Radiator garden,Heat,Radiating fabric → Redundant roll-up wings  (60%),232640.264,6.2706
+2150,08,Pulse reservoir,Power,Solid-state surge rack → Vacuum induction cells  (60%),140808.581,3.7954
+2150,09,Thermal buffer,Heat,Replaceable hot bricks → Graphite pulse store  (60%),110198.02,2.9703
+2150,10,Emergency bus,Power,Local restart pile → Segment microgrids  (60%),61221.122,1.6502
+2150,11,Transmission trunk,Power,Cold conductor bundles → Protected trunk tunnels  (60%),104075.908,2.8053
+2150,12,Radiation baffle,Frame,Neutron blanket → Serviceable cake shields  (60%),122442.244,3.3003
+2150,13,Drone berth,Flight,Hot-swap tender clamps → Rotating flight shelves  (60%),128564.356,3.4653
+2150,14,Recovery gallery,Flight,Soft capture web → Machine triage sled  (60%),79587.459,2.1452
+2150,15,Launch throat,Flight,Uncrewed airlock → Retracting shutters  (60%),48976.898,1.3201
+2150,16,Machine berths,Life,Manipulator cradles → Coolant-fed repair nests  (60%),122442.244,3.3003
+2150,17,Foundry,Frame,Vacuum deposition shop → Modular press train  (60%),122442.244,3.3003
+2150,18,Spares and capture,Frame,Certified material bins → Mobile salvage cubicles  (60%),104075.908,2.8053
+2150,19,Field magazine,Field,Test-film cabinet → Blank field tiles  (60%),48976.898,1.3201
+2150,20,Fold bench,Field,Pulse projection bench → Transit yoke  (60%),97953.795,2.6403
+2150,21,Horizon coupler,Field,Absent,0.0,0.0
+2150,22,Projector bearing,Field,Instrument test stand → Rotatable patch arm  (60%),48976.898,1.3201
+2150,23,Shield exchange,Field,Absent,0.0,0.0
+2150,24,Skin and dust screen,Frame,Sacrificial ice skin → Field-backed tiles  (60%),214273.927,5.7756
+2150,25,Lifeboat rail,Life,Train of stasis cells → Separate machine ferry  (60%),61221.122,1.6502
+2150,26,Wet refuge,Life,Torpor berth → Radiation refuge  (60%),73465.347,1.9802
+2150,27,Air and water,Life,Distributed oxygen loop → Individual closed wards  (60%),73465.347,1.9802
+2150,28,Medical bridge,Life,Cyborg service couch → Perfused interface dock  (60%),61221.122,1.6502
+2150,29,Custodian cores,Mind,Independent mission minds → Quorum chassis  (60%),91831.683,2.4752
+2150,30,Track and compare,Mind,Delayed-contact library → Independent ranging desks  (60%),79587.459,2.1452
+2150,31,Passive optics,Sense,Long-baseline pair → Distributed spectrometers  (60%),61221.122,1.6502
+2150,32,Local ranging,Sense,Deployed corner beacons → Coasting beacons  (60%),61221.122,1.6502
+2150,33,Link garden,Sense,Beam and burst recorder → Fold-mouth courier box  (60%),61221.122,1.6502
+2150,34,Inertial room,Motion,Free test mass → Local gravity reference  (60%),61221.122,1.6502
+2150,35,Covenant archive,Mind,Mass certificate vault → Independent rescue ledger  (60%),30610.561,0.8251
+2150,36,Collision boundary,Frame,Vacuum firebreak → Self-closing hard doors  (60%),122442.244,3.3003
+2160,01,Main drive,Motion,Pulsed fusion tow → Clustered magnetic bells  (80%),410128.411,8.1862
+2160,02,Thrust saddle,Frame,Sacrificial isolation cone → Two cradle rails  (80%),201043.339,4.0128
+2160,03,Trim jets,Motion,Dual cold loops → Swing-out trim clusters  (80%),80417.336,1.6051
+2160,04,Power conversion,Power,Fusion power island → Direct recovery bank  (80%),281460.674,5.618
+2160,05,Fuel vault,Power,Pellet canister train → Protected cold cylinders  (80%),289502.408,5.7785
+2160,06,Return manifold,Heat,Liquid-metal heat circuit → Collector behind each bell  (80%),152792.937,3.0498
+2160,07,Radiator garden,Heat,Radiating fabric → Redundant roll-up wings  (80%),313627.608,6.26
+2160,08,Pulse reservoir,Power,Solid-state surge rack → Vacuum induction cells  (80%),193001.605,3.8523
+2160,09,Thermal buffer,Heat,Replaceable hot bricks → Graphite pulse store  (80%),152792.937,3.0498
+2160,10,Emergency bus,Power,Local restart pile → Segment microgrids  (80%),80417.335,1.6051
+2160,11,Transmission trunk,Power,Cold conductor bundles → Protected trunk tunnels  (80%),128667.737,2.5682
+2160,12,Radiation baffle,Frame,Neutron blanket → Serviceable cake shields  (80%),160834.671,3.2103
+2160,13,Drone berth,Flight,Hot-swap tender clamps → Rotating flight shelves  (80%),184959.872,3.6918
+2160,14,Recovery gallery,Flight,Soft capture web → Machine triage sled  (80%),112584.27,2.2472
+2160,15,Launch throat,Flight,Uncrewed airlock → Retracting shutters  (80%),72375.602,1.4446
+2160,16,Machine berths,Life,Manipulator cradles → Coolant-fed repair nests  (80%),160834.671,3.2103
+2160,17,Foundry,Frame,Vacuum deposition shop → Modular press train  (80%),160834.671,3.2103
+2160,18,Spares and capture,Frame,Certified material bins → Mobile salvage cubicles  (80%),128667.737,2.5682
+2160,19,Field magazine,Field,Test-film cabinet → Blank field tiles  (80%),72375.602,1.4446
+2160,20,Fold bench,Field,Pulse projection bench → Transit yoke  (80%),144751.204,2.8892
+2160,21,Horizon coupler,Field,Absent → Remote ballast sensor  (50%),20104.334,0.4013
+2160,22,Projector bearing,Field,Instrument test stand → Rotatable patch arm  (80%),72375.602,1.4446
+2160,23,Shield exchange,Field,Absent → Bus for patch tiles  (50%),60313.002,1.2039
+2160,24,Skin and dust screen,Frame,Sacrificial ice skin → Field-backed tiles  (80%),281460.674,5.618
+2160,25,Lifeboat rail,Life,Train of stasis cells → Separate machine ferry  (80%),80417.335,1.6051
+2160,26,Wet refuge,Life,Torpor berth → Radiation refuge  (80%),88459.069,1.7657
+2160,27,Air and water,Life,Distributed oxygen loop → Individual closed wards  (80%),88459.069,1.7657
+2160,28,Medical bridge,Life,Cyborg service couch → Perfused interface dock  (80%),80417.335,1.6051
+2160,29,Custodian cores,Mind,Independent mission minds → Quorum chassis  (80%),120626.003,2.4077
+2160,30,Track and compare,Mind,Delayed-contact library → Independent ranging desks  (80%),112584.27,2.2472
+2160,31,Passive optics,Sense,Long-baseline pair → Distributed spectrometers  (80%),80417.335,1.6051
+2160,32,Local ranging,Sense,Deployed corner beacons → Coasting beacons  (80%),80417.336,1.6051
+2160,33,Link garden,Sense,Beam and burst recorder → Fold-mouth courier box  (80%),80417.335,1.6051
+2160,34,Inertial room,Motion,Free test mass → Local gravity reference  (80%),80417.335,1.6051
+2160,35,Covenant archive,Mind,Mass certificate vault → Independent rescue ledger  (80%),40208.668,0.8026
+2160,36,Collision boundary,Frame,Vacuum firebreak → Self-closing hard doors  (80%),160834.671,3.2103
+2170,01,Main drive,Motion,Clustered magnetic bells,523437.5,7.8125
+2170,02,Thrust saddle,Frame,Two cradle rails,261718.75,3.9062
+2170,03,Trim jets,Motion,Swing-out trim clusters,104687.5,1.5625
+2170,04,Power conversion,Power,Direct recovery bank,366406.25,5.4688
+2170,05,Fuel vault,Power,Protected cold cylinders,366406.25,5.4688
+2170,06,Return manifold,Heat,Collector behind each bell,209375.0,3.125
+2170,07,Radiator garden,Heat,Redundant roll-up wings,418750.0,6.25
+2170,08,Pulse reservoir,Power,Vacuum induction cells,261718.75,3.9062
+2170,09,Thermal buffer,Heat,Graphite pulse store,209375.0,3.125
+2170,10,Emergency bus,Power,Segment microgrids,104687.5,1.5625
+2170,11,Transmission trunk,Power,Protected trunk tunnels,157031.25,2.3438
+2170,12,Radiation baffle,Frame,Serviceable cake shields,209375.0,3.125
+2170,13,Drone berth,Flight,Rotating flight shelves,261718.75,3.9062
+2170,14,Recovery gallery,Flight,Machine triage sled,157031.25,2.3438
+2170,15,Launch throat,Flight,Retracting shutters,104687.5,1.5625
+2170,16,Machine berths,Life,Coolant-fed repair nests,209375.0,3.125
+2170,17,Foundry,Frame,Modular press train,209375.0,3.125
+2170,18,Spares and capture,Frame,Mobile salvage cubicles,157031.25,2.3438
+2170,19,Field magazine,Field,Blank field tiles,104687.5,1.5625
+2170,20,Fold bench,Field,Transit yoke,209375.0,3.125
+2170,21,Horizon coupler,Field,Remote ballast sensor,52343.75,0.7812
+2170,22,Projector bearing,Field,Rotatable patch arm,104687.5,1.5625
+2170,23,Shield exchange,Field,Bus for patch tiles,157031.25,2.3438
+2170,24,Skin and dust screen,Frame,Field-backed tiles,366406.25,5.4688
+2170,25,Lifeboat rail,Life,Separate machine ferry,104687.5,1.5625
+2170,26,Wet refuge,Life,Radiation refuge,104687.5,1.5625
+2170,27,Air and water,Life,Individual closed wards,104687.5,1.5625
+2170,28,Medical bridge,Life,Perfused interface dock,104687.5,1.5625
+2170,29,Custodian cores,Mind,Quorum chassis,157031.25,2.3438
+2170,30,Track and compare,Mind,Independent ranging desks,157031.25,2.3438
+2170,31,Passive optics,Sense,Distributed spectrometers,104687.5,1.5625
+2170,32,Local ranging,Sense,Coasting beacons,104687.5,1.5625
+2170,33,Link garden,Sense,Fold-mouth courier box,104687.5,1.5625
+2170,34,Inertial room,Motion,Local gravity reference,104687.5,1.5625
+2170,35,Covenant archive,Mind,Independent rescue ledger,52343.75,0.7812
+2170,36,Collision boundary,Frame,Self-closing hard doors,209375.0,3.125
+2180,01,Main drive,Motion,Clustered magnetic bells → Regenerative induction keel  (14%),672928.177,7.7348
+2180,02,Thrust saddle,Frame,Two cradle rails → Sliding impulse frame  (14%),326850.829,3.7569
+2180,03,Trim jets,Motion,Swing-out trim clusters → Magnetic exhaust steering  (14%),124972.376,1.4365
+2180,04,Power conversion,Power,Direct recovery bank → Nested induction plant  (14%),471049.724,5.4144
+2180,05,Fuel vault,Power,Protected cold cylinders → Separate reserve cores  (14%),461436.464,5.3039
+2180,06,Return manifold,Heat,Collector behind each bell → Detachable dry couplers  (14%),269171.271,3.0939
+2180,07,Radiator garden,Heat,Redundant roll-up wings → Droplet recovery gutters  (14%),547955.801,6.2983
+2180,08,Pulse reservoir,Power,Vacuum induction cells → Sectioned flux store  (14%),346077.348,3.9779
+2180,09,Thermal buffer,Heat,Graphite pulse store → Closed phase-change bank  (14%),278784.53,3.2044
+2180,10,Emergency bus,Power,Segment microgrids → Dark-start current loop  (14%),134585.635,1.547
+2180,11,Transmission trunk,Power,Protected trunk tunnels → Contactless couplings  (14%),201878.453,2.3204
+2180,12,Radiation baffle,Frame,Serviceable cake shields → Staggered return walls  (14%),269171.271,3.0939
+2180,13,Drone berth,Flight,Rotating flight shelves → Paired launch trenches  (14%),355690.608,4.0884
+2180,14,Recovery gallery,Flight,Machine triage sled → Separate outbound road  (14%),211491.713,2.4309
+2180,15,Launch throat,Flight,Retracting shutters → Dry acceleration tunnel  (14%),144198.895,1.6575
+2180,16,Machine berths,Life,Coolant-fed repair nests → Embodiment exchange  (14%),269171.271,3.0939
+2180,17,Foundry,Frame,Modular press train → Reclaim-and-print loop  (14%),269171.271,3.0939
+2180,18,Spares and capture,Frame,Mobile salvage cubicles → Sorted mass cartridges  (14%),201878.453,2.3204
+2180,19,Field magazine,Field,Blank field tiles → Sealed curvature charges  (14%),153812.155,1.768
+2180,20,Fold bench,Field,Transit yoke → Return aperture array  (14%),278784.53,3.2044
+2180,21,Horizon coupler,Field,Remote ballast sensor → Leased horizon tap  (14%),86519.337,0.9945
+2180,22,Projector bearing,Field,Rotatable patch arm → Nested gimbal socket  (14%),144198.895,1.6575
+2180,23,Shield exchange,Field,Bus for patch tiles → Transfer manifold  (14%),221104.972,2.5414
+2180,24,Skin and dust screen,Frame,Field-backed tiles → Interlocking outer ribs  (14%),471049.724,5.4144
+2180,25,Lifeboat rail,Life,Separate machine ferry → Dual-purpose lighter  (14%),134585.635,1.547
+2180,26,Wet refuge,Life,Radiation refuge → Convertible ward  (14%),124972.376,1.4365
+2180,27,Air and water,Life,Individual closed wards → Cold standby life pack  (14%),124972.376,1.4365
+2180,28,Medical bridge,Life,Perfused interface dock → Isolated restart room  (14%),124972.376,1.4365
+2180,29,Custodian cores,Mind,Quorum chassis → Separated civil and ship desks  (14%),201878.453,2.3204
+2180,30,Track and compare,Mind,Independent ranging desks → Consensus fusion pool  (14%),201878.453,2.3204
+2180,31,Passive optics,Sense,Distributed spectrometers → Cold distributed mirrors  (14%),134585.635,1.547
+2180,32,Local ranging,Sense,Coasting beacons → Dust return array  (14%),134585.635,1.547
+2180,33,Link garden,Sense,Fold-mouth courier box → Directional relay tendrils  (14%),134585.635,1.547
+2180,34,Inertial room,Motion,Local gravity reference → Nested clock reference  (14%),134585.635,1.547
+2180,35,Covenant archive,Mind,Independent rescue ledger → Tamper-evident weight receipt  (14%),67292.817,0.7735
+2180,36,Collision boundary,Frame,Self-closing hard doors → Severable axial ties  (14%),269171.271,3.0939
+2190,01,Main drive,Motion,Clustered magnetic bells → Regenerative induction keel  (29%),850109.409,7.6586
+2190,02,Thrust saddle,Frame,Two cradle rails → Sliding impulse frame  (29%),400765.864,3.6105
+2190,03,Trim jets,Motion,Swing-out trim clusters → Magnetic exhaust steering  (29%),145733.041,1.3129
+2190,04,Power conversion,Power,Direct recovery bank → Nested induction plant  (29%),595076.586,5.3611
+2190,05,Fuel vault,Power,Protected cold cylinders → Separate reserve cores  (29%),570787.746,5.1422
+2190,06,Return manifold,Heat,Collector behind each bell → Detachable dry couplers  (29%),340043.764,3.0635
+2190,07,Radiator garden,Heat,Redundant roll-up wings → Droplet recovery gutters  (29%),704376.368,6.3457
+2190,08,Pulse reservoir,Power,Vacuum induction cells → Sectioned flux store  (29%),449343.545,4.0481
+2190,09,Thermal buffer,Heat,Graphite pulse store → Closed phase-change bank  (29%),364332.604,3.2823
+2190,10,Emergency bus,Power,Segment microgrids → Dark-start current loop  (29%),170021.882,1.5317
+2190,11,Transmission trunk,Power,Protected trunk tunnels → Contactless couplings  (29%),255032.823,2.2976
+2190,12,Radiation baffle,Frame,Serviceable cake shields → Staggered return walls  (29%),340043.764,3.0635
+2190,13,Drone berth,Flight,Rotating flight shelves → Paired launch trenches  (29%),473632.385,4.267
+2190,14,Recovery gallery,Flight,Machine triage sled → Separate outbound road  (29%),279321.663,2.5164
+2190,15,Launch throat,Flight,Retracting shutters → Dry acceleration tunnel  (29%),194310.722,1.7505
+2190,16,Machine berths,Life,Coolant-fed repair nests → Embodiment exchange  (29%),340043.764,3.0635
+2190,17,Foundry,Frame,Modular press train → Reclaim-and-print loop  (29%),340043.764,3.0635
+2190,18,Spares and capture,Frame,Mobile salvage cubicles → Sorted mass cartridges  (29%),255032.823,2.2976
+2190,19,Field magazine,Field,Blank field tiles → Sealed curvature charges  (29%),218599.562,1.9694
+2190,20,Fold bench,Field,Transit yoke → Return aperture array  (29%),364332.604,3.2823
+2190,21,Horizon coupler,Field,Remote ballast sensor → Leased horizon tap  (29%),133588.621,1.2035
+2190,22,Projector bearing,Field,Rotatable patch arm → Nested gimbal socket  (29%),194310.722,1.7505
+2190,23,Shield exchange,Field,Bus for patch tiles → Transfer manifold  (29%),303610.503,2.7352
+2190,24,Skin and dust screen,Frame,Field-backed tiles → Interlocking outer ribs  (29%),595076.586,5.3611
+2190,25,Lifeboat rail,Life,Separate machine ferry → Dual-purpose lighter  (29%),170021.882,1.5317
+2190,26,Wet refuge,Life,Radiation refuge → Convertible ward  (29%),145733.042,1.3129
+2190,27,Air and water,Life,Individual closed wards → Cold standby life pack  (29%),145733.041,1.3129
+2190,28,Medical bridge,Life,Perfused interface dock → Isolated restart room  (29%),145733.041,1.3129
+2190,29,Custodian cores,Mind,Quorum chassis → Separated civil and ship desks  (29%),255032.823,2.2976
+2190,30,Track and compare,Mind,Independent ranging desks → Consensus fusion pool  (29%),255032.823,2.2976
+2190,31,Passive optics,Sense,Distributed spectrometers → Cold distributed mirrors  (29%),170021.882,1.5317
+2190,32,Local ranging,Sense,Coasting beacons → Dust return array  (29%),170021.882,1.5317
+2190,33,Link garden,Sense,Fold-mouth courier box → Directional relay tendrils  (29%),170021.882,1.5317
+2190,34,Inertial room,Motion,Local gravity reference → Nested clock reference  (29%),170021.882,1.5317
+2190,35,Covenant archive,Mind,Independent rescue ledger → Tamper-evident weight receipt  (29%),85010.941,0.7659
+2190,36,Collision boundary,Frame,Self-closing hard doors → Severable axial ties  (29%),340043.764,3.0635
+2200,01,Main drive,Motion,Clustered magnetic bells → Regenerative induction keel  (43%),1054171.181,7.584
+2200,02,Thrust saddle,Frame,Two cradle rails → Sliding impulse frame  (43%),481906.826,3.467
+2200,03,Trim jets,Motion,Swing-out trim clusters → Magnetic exhaust steering  (43%),165655.471,1.1918
+2200,04,Power conversion,Power,Direct recovery bank → Nested induction plant  (43%),737919.827,5.3088
+2200,05,Fuel vault,Power,Protected cold cylinders → Separate reserve cores  (43%),692741.062,4.9837
+2200,06,Return manifold,Heat,Collector behind each bell → Detachable dry couplers  (43%),421668.473,3.0336
+2200,07,Radiator garden,Heat,Redundant roll-up wings → Droplet recovery gutters  (43%),888515.71,6.3922
+2200,08,Pulse reservoir,Power,Vacuum induction cells → Sectioned flux store  (43%),572264.355,4.117
+2200,09,Thermal buffer,Heat,Graphite pulse store → Closed phase-change bank  (43%),466847.237,3.3586
+2200,10,Emergency bus,Power,Segment microgrids → Dark-start current loop  (43%),210834.236,1.5168
+2200,11,Transmission trunk,Power,Protected trunk tunnels → Contactless couplings  (43%),316251.354,2.2752
+2200,12,Radiation baffle,Frame,Serviceable cake shields → Staggered return walls  (43%),421668.473,3.0336
+2200,13,Drone berth,Flight,Rotating flight shelves → Paired launch trenches  (43%),617443.12,4.442
+2200,14,Recovery gallery,Flight,Machine triage sled → Separate outbound road  (43%),361430.119,2.6002
+2200,15,Launch throat,Flight,Retracting shutters → Dry acceleration tunnel  (43%),256013.001,1.8418
+2200,16,Machine berths,Life,Coolant-fed repair nests → Embodiment exchange  (43%),421668.473,3.0336
+2200,17,Foundry,Frame,Modular press train → Reclaim-and-print loop  (43%),421668.473,3.0336
+2200,18,Spares and capture,Frame,Mobile salvage cubicles → Sorted mass cartridges  (43%),316251.354,2.2752
+2200,19,Field magazine,Field,Blank field tiles → Sealed curvature charges  (43%),301191.766,2.1668
+2200,20,Fold bench,Field,Transit yoke → Return aperture array  (43%),466847.237,3.3586
+2200,21,Horizon coupler,Field,Remote ballast sensor → Leased horizon tap  (43%),195774.648,1.4085
+2200,22,Projector bearing,Field,Rotatable patch arm → Nested gimbal socket  (43%),256013.001,1.8418
+2200,23,Shield exchange,Field,Bus for patch tiles → Transfer manifold  (43%),406608.884,2.9252
+2200,24,Skin and dust screen,Frame,Field-backed tiles → Interlocking outer ribs  (43%),737919.827,5.3088
+2200,25,Lifeboat rail,Life,Separate machine ferry → Dual-purpose lighter  (43%),210834.236,1.5168
+2200,26,Wet refuge,Life,Radiation refuge → Convertible ward  (43%),165655.471,1.1918
+2200,27,Air and water,Life,Individual closed wards → Cold standby life pack  (43%),165655.471,1.1918
+2200,28,Medical bridge,Life,Perfused interface dock → Isolated restart room  (43%),165655.471,1.1918
+2200,29,Custodian cores,Mind,Quorum chassis → Separated civil and ship desks  (43%),316251.354,2.2752
+2200,30,Track and compare,Mind,Independent ranging desks → Consensus fusion pool  (43%),316251.354,2.2752
+2200,31,Passive optics,Sense,Distributed spectrometers → Cold distributed mirrors  (43%),210834.236,1.5168
+2200,32,Local ranging,Sense,Coasting beacons → Dust return array  (43%),210834.236,1.5168
+2200,33,Link garden,Sense,Fold-mouth courier box → Directional relay tendrils  (43%),210834.236,1.5168
+2200,34,Inertial room,Motion,Local gravity reference → Nested clock reference  (43%),210834.236,1.5168
+2200,35,Covenant archive,Mind,Independent rescue ledger → Tamper-evident weight receipt  (43%),105417.118,0.7584
+2200,36,Collision boundary,Frame,Self-closing hard doors → Severable axial ties  (43%),421668.473,3.0336
+2210,01,Main drive,Motion,Clustered magnetic bells → Regenerative induction keel  (57%),1239270.386,7.5107
+2210,02,Thrust saddle,Frame,Two cradle rails → Sliding impulse frame  (57%),548819.742,3.3262
+2210,03,Trim jets,Motion,Swing-out trim clusters → Magnetic exhaust steering  (57%),177038.627,1.073
+2210,04,Power conversion,Power,Direct recovery bank → Nested induction plant  (57%),867489.27,5.2575
+2210,05,Fuel vault,Power,Protected cold cylinders → Separate reserve cores  (57%),796673.82,4.8283
+2210,06,Return manifold,Heat,Collector behind each bell → Detachable dry couplers  (57%),495708.155,3.0043
+2210,07,Radiator garden,Heat,Redundant roll-up wings → Droplet recovery gutters  (57%),1062231.76,6.4378
+2210,08,Pulse reservoir,Power,Vacuum induction cells → Sectioned flux store  (57%),690450.644,4.1845
+2210,09,Thermal buffer,Heat,Graphite pulse store → Closed phase-change bank  (57%),566523.605,3.4335
+2210,10,Emergency bus,Power,Segment microgrids → Dark-start current loop  (57%),247854.077,1.5021
+2210,11,Transmission trunk,Power,Protected trunk tunnels → Contactless couplings  (57%),371781.116,2.2532
+2210,12,Radiation baffle,Frame,Serviceable cake shields → Staggered return walls  (57%),495708.155,3.0043
+2210,13,Drone berth,Flight,Rotating flight shelves → Paired launch trenches  (57%),761266.094,4.6137
+2210,14,Recovery gallery,Flight,Machine triage sled → Separate outbound road  (57%),442596.567,2.6824
+2210,15,Launch throat,Flight,Retracting shutters → Dry acceleration tunnel  (57%),318669.528,1.9313
+2210,16,Machine berths,Life,Coolant-fed repair nests → Embodiment exchange  (57%),495708.154,3.0043
+2210,17,Foundry,Frame,Modular press train → Reclaim-and-print loop  (57%),495708.154,3.0043
+2210,18,Spares and capture,Frame,Mobile salvage cubicles → Sorted mass cartridges  (57%),371781.116,2.2532
+2210,19,Field magazine,Field,Blank field tiles → Sealed curvature charges  (57%),389484.979,2.3605
+2210,20,Fold bench,Field,Transit yoke → Return aperture array  (57%),566523.605,3.4335
+2210,21,Horizon coupler,Field,Remote ballast sensor → Leased horizon tap  (57%),265557.94,1.6094
+2210,22,Projector bearing,Field,Rotatable patch arm → Nested gimbal socket  (57%),318669.528,1.9313
+2210,23,Shield exchange,Field,Bus for patch tiles → Transfer manifold  (57%),513412.017,3.1116
+2210,24,Skin and dust screen,Frame,Field-backed tiles → Interlocking outer ribs  (57%),867489.27,5.2575
+2210,25,Lifeboat rail,Life,Separate machine ferry → Dual-purpose lighter  (57%),247854.077,1.5021
+2210,26,Wet refuge,Life,Radiation refuge → Convertible ward  (57%),177038.627,1.073
+2210,27,Air and water,Life,Individual closed wards → Cold standby life pack  (57%),177038.627,1.073
+2210,28,Medical bridge,Life,Perfused interface dock → Isolated restart room  (57%),177038.627,1.073
+2210,29,Custodian cores,Mind,Quorum chassis → Separated civil and ship desks  (57%),371781.116,2.2532
+2210,30,Track and compare,Mind,Independent ranging desks → Consensus fusion pool  (57%),371781.116,2.2532
+2210,31,Passive optics,Sense,Distributed spectrometers → Cold distributed mirrors  (57%),247854.077,1.5021
+2210,32,Local ranging,Sense,Coasting beacons → Dust return array  (57%),247854.077,1.5021
+2210,33,Link garden,Sense,Fold-mouth courier box → Directional relay tendrils  (57%),247854.077,1.5021
+2210,34,Inertial room,Motion,Local gravity reference → Nested clock reference  (57%),247854.077,1.5021
+2210,35,Covenant archive,Mind,Independent rescue ledger → Tamper-evident weight receipt  (57%),123927.039,0.7511
+2210,36,Collision boundary,Frame,Self-closing hard doors → Severable axial ties  (57%),495708.154,3.0043
+2220,01,Main drive,Motion,Clustered magnetic bells → Regenerative induction keel  (71%),1413390.011,7.4389
+2220,02,Thrust saddle,Frame,Two cradle rails → Sliding impulse frame  (71%),605738.576,3.1881
+2220,03,Trim jets,Motion,Swing-out trim clusters → Magnetic exhaust steering  (71%),181721.573,0.9564
+2220,04,Power conversion,Power,Direct recovery bank → Nested induction plant  (71%),989373.007,5.2072
+2220,05,Fuel vault,Power,Protected cold cylinders → Separate reserve cores  (71%),888416.578,4.6759
+2220,06,Return manifold,Heat,Collector behind each bell → Detachable dry couplers  (71%),565356.004,2.9756
+2220,07,Radiator garden,Heat,Redundant roll-up wings → Droplet recovery gutters  (71%),1231668.438,6.4825
+2220,08,Pulse reservoir,Power,Vacuum induction cells → Sectioned flux store  (71%),807651.435,4.2508
+2220,09,Thermal buffer,Heat,Graphite pulse store → Closed phase-change bank  (71%),666312.434,3.5069
+2220,10,Emergency bus,Power,Segment microgrids → Dark-start current loop  (71%),282678.002,1.4878
+2220,11,Transmission trunk,Power,Protected trunk tunnels → Contactless couplings  (71%),424017.003,2.2317
+2220,12,Radiation baffle,Frame,Serviceable cake shields → Staggered return walls  (71%),565356.004,2.9756
+2220,13,Drone berth,Flight,Rotating flight shelves → Paired launch trenches  (71%),908607.864,4.7821
+2220,14,Recovery gallery,Flight,Machine triage sled → Separate outbound road  (71%),524973.433,2.763
+2220,15,Launch throat,Flight,Retracting shutters → Dry acceleration tunnel  (71%),383634.432,2.0191
+2220,16,Machine berths,Life,Coolant-fed repair nests → Embodiment exchange  (71%),565356.004,2.9756
+2220,17,Foundry,Frame,Modular press train → Reclaim-and-print loop  (71%),565356.004,2.9756
+2220,18,Spares and capture,Frame,Mobile salvage cubicles → Sorted mass cartridges  (71%),424017.003,2.2317
+2220,19,Field magazine,Field,Blank field tiles → Sealed curvature charges  (71%),484590.861,2.5505
+2220,20,Fold bench,Field,Transit yoke → Return aperture array  (71%),666312.434,3.5069
+2220,21,Horizon coupler,Field,Remote ballast sensor → Leased horizon tap  (71%),343251.86,1.8066
+2220,22,Projector bearing,Field,Rotatable patch arm → Nested gimbal socket  (71%),383634.431,2.0191
+2220,23,Shield exchange,Field,Bus for patch tiles → Transfer manifold  (71%),625929.862,3.2944
+2220,24,Skin and dust screen,Frame,Field-backed tiles → Interlocking outer ribs  (71%),989373.007,5.2072
+2220,25,Lifeboat rail,Life,Separate machine ferry → Dual-purpose lighter  (71%),282678.002,1.4878
+2220,26,Wet refuge,Life,Radiation refuge → Convertible ward  (71%),181721.573,0.9564
+2220,27,Air and water,Life,Individual closed wards → Cold standby life pack  (71%),181721.573,0.9564
+2220,28,Medical bridge,Life,Perfused interface dock → Isolated restart room  (71%),181721.573,0.9564
+2220,29,Custodian cores,Mind,Quorum chassis → Separated civil and ship desks  (71%),424017.003,2.2317
+2220,30,Track and compare,Mind,Independent ranging desks → Consensus fusion pool  (71%),424017.003,2.2317
+2220,31,Passive optics,Sense,Distributed spectrometers → Cold distributed mirrors  (71%),282678.002,1.4878
+2220,32,Local ranging,Sense,Coasting beacons → Dust return array  (71%),282678.002,1.4878
+2220,33,Link garden,Sense,Fold-mouth courier box → Directional relay tendrils  (71%),282678.002,1.4878
+2220,34,Inertial room,Motion,Local gravity reference → Nested clock reference  (71%),282678.002,1.4878
+2220,35,Covenant archive,Mind,Independent rescue ledger → Tamper-evident weight receipt  (71%),141339.001,0.7439
+2220,36,Collision boundary,Frame,Self-closing hard doors → Severable axial ties  (71%),565356.004,2.9756
+2230,01,Main drive,Motion,Clustered magnetic bells → Regenerative induction keel  (86%),1584210.526,7.3684
+2230,02,Thrust saddle,Frame,Two cradle rails → Sliding impulse frame  (86%),656315.789,3.0526
+2230,03,Trim jets,Motion,Swing-out trim clusters → Magnetic exhaust steering  (86%),181052.632,0.8421
+2230,04,Power conversion,Power,Direct recovery bank → Nested induction plant  (86%),1108947.368,5.1579
+2230,05,Fuel vault,Power,Protected cold cylinders → Separate reserve cores  (86%),973157.895,4.5263
+2230,06,Return manifold,Heat,Collector behind each bell → Detachable dry couplers  (86%),633684.21,2.9474
+2230,07,Radiator garden,Heat,Redundant roll-up wings → Droplet recovery gutters  (86%),1403157.895,6.5263
+2230,08,Pulse reservoir,Power,Vacuum induction cells → Sectioned flux store  (86%),927894.737,4.3158
+2230,09,Thermal buffer,Heat,Graphite pulse store → Closed phase-change bank  (86%),769473.684,3.5789
+2230,10,Emergency bus,Power,Segment microgrids → Dark-start current loop  (86%),316842.105,1.4737
+2230,11,Transmission trunk,Power,Protected trunk tunnels → Contactless couplings  (86%),475263.158,2.2105
+2230,12,Radiation baffle,Frame,Serviceable cake shields → Staggered return walls  (86%),633684.211,2.9474
+2230,13,Drone berth,Flight,Rotating flight shelves → Paired launch trenches  (86%),1063684.21,4.9474
+2230,14,Recovery gallery,Flight,Machine triage sled → Separate outbound road  (86%),611052.632,2.8421
+2230,15,Launch throat,Flight,Retracting shutters → Dry acceleration tunnel  (86%),452631.579,2.1053
+2230,16,Machine berths,Life,Coolant-fed repair nests → Embodiment exchange  (86%),633684.211,2.9474
+2230,17,Foundry,Frame,Modular press train → Reclaim-and-print loop  (86%),633684.211,2.9474
+2230,18,Spares and capture,Frame,Mobile salvage cubicles → Sorted mass cartridges  (86%),475263.158,2.2105
+2230,19,Field magazine,Field,Blank field tiles → Sealed curvature charges  (86%),588421.053,2.7368
+2230,20,Fold bench,Field,Transit yoke → Return aperture array  (86%),769473.684,3.5789
+2230,21,Horizon coupler,Field,Remote ballast sensor → Leased horizon tap  (86%),430000.0,2.0
+2230,22,Projector bearing,Field,Rotatable patch arm → Nested gimbal socket  (86%),452631.579,2.1053
+2230,23,Shield exchange,Field,Bus for patch tiles → Transfer manifold  (86%),746842.105,3.4737
+2230,24,Skin and dust screen,Frame,Field-backed tiles → Interlocking outer ribs  (86%),1108947.368,5.1579
+2230,25,Lifeboat rail,Life,Separate machine ferry → Dual-purpose lighter  (86%),316842.105,1.4737
+2230,26,Wet refuge,Life,Radiation refuge → Convertible ward  (86%),181052.632,0.8421
+2230,27,Air and water,Life,Individual closed wards → Cold standby life pack  (86%),181052.632,0.8421
+2230,28,Medical bridge,Life,Perfused interface dock → Isolated restart room  (86%),181052.632,0.8421
+2230,29,Custodian cores,Mind,Quorum chassis → Separated civil and ship desks  (86%),475263.158,2.2105
+2230,30,Track and compare,Mind,Independent ranging desks → Consensus fusion pool  (86%),475263.158,2.2105
+2230,31,Passive optics,Sense,Distributed spectrometers → Cold distributed mirrors  (86%),316842.105,1.4737
+2230,32,Local ranging,Sense,Coasting beacons → Dust return array  (86%),316842.105,1.4737
+2230,33,Link garden,Sense,Fold-mouth courier box → Directional relay tendrils  (86%),316842.105,1.4737
+2230,34,Inertial room,Motion,Local gravity reference → Nested clock reference  (86%),316842.105,1.4737
+2230,35,Covenant archive,Mind,Independent rescue ledger → Tamper-evident weight receipt  (86%),158421.053,0.7368
+2230,36,Collision boundary,Frame,Self-closing hard doors → Severable axial ties  (86%),633684.21,2.9474
+2240,01,Main drive,Motion,Regenerative induction keel,1817518.248,7.2993
+2240,02,Thrust saddle,Frame,Sliding impulse frame,727007.299,2.9197
+2240,03,Trim jets,Motion,Magnetic exhaust steering,181751.825,0.7299
+2240,04,Power conversion,Power,Nested induction plant,1272262.774,5.1095
+2240,05,Fuel vault,Power,Separate reserve cores,1090510.949,4.3796
+2240,06,Return manifold,Heat,Detachable dry couplers,727007.299,2.9197
+2240,07,Radiator garden,Heat,Droplet recovery gutters,1635766.423,6.5693
+2240,08,Pulse reservoir,Power,Sectioned flux store,1090510.949,4.3796
+2240,09,Thermal buffer,Heat,Closed phase-change bank,908759.124,3.6496
+2240,10,Emergency bus,Power,Dark-start current loop,363503.65,1.4599
+2240,11,Transmission trunk,Power,Contactless couplings,545255.474,2.1898
+2240,12,Radiation baffle,Frame,Staggered return walls,727007.299,2.9197
+2240,13,Drone berth,Flight,Paired launch trenches,1272262.774,5.1095
+2240,14,Recovery gallery,Flight,Separate outbound road,727007.299,2.9197
+2240,15,Launch throat,Flight,Dry acceleration tunnel,545255.474,2.1898
+2240,16,Machine berths,Life,Embodiment exchange,727007.299,2.9197
+2240,17,Foundry,Frame,Reclaim-and-print loop,727007.299,2.9197
+2240,18,Spares and capture,Frame,Sorted mass cartridges,545255.474,2.1898
+2240,19,Field magazine,Field,Sealed curvature charges,727007.299,2.9197
+2240,20,Fold bench,Field,Return aperture array,908759.124,3.6496
+2240,21,Horizon coupler,Field,Leased horizon tap,545255.475,2.1898
+2240,22,Projector bearing,Field,Nested gimbal socket,545255.475,2.1898
+2240,23,Shield exchange,Field,Transfer manifold,908759.124,3.6496
+2240,24,Skin and dust screen,Frame,Interlocking outer ribs,1272262.774,5.1095
+2240,25,Lifeboat rail,Life,Dual-purpose lighter,363503.65,1.4599
+2240,26,Wet refuge,Life,Convertible ward,181751.825,0.7299
+2240,27,Air and water,Life,Cold standby life pack,181751.825,0.7299
+2240,28,Medical bridge,Life,Isolated restart room,181751.825,0.7299
+2240,29,Custodian cores,Mind,Separated civil and ship desks,545255.474,2.1898
+2240,30,Track and compare,Mind,Consensus fusion pool,545255.474,2.1898
+2240,31,Passive optics,Sense,Cold distributed mirrors,363503.65,1.4599
+2240,32,Local ranging,Sense,Dust return array,363503.65,1.4599
+2240,33,Link garden,Sense,Directional relay tendrils,363503.65,1.4599
+2240,34,Inertial room,Motion,Nested clock reference,363503.65,1.4599
+2240,35,Covenant archive,Mind,Tamper-evident weight receipt,181751.825,0.7299
+2240,36,Collision boundary,Frame,Severable axial ties,727007.299,2.9197
+2250,01,Main drive,Motion,Regenerative induction keel → Separated thrust girders  (17%),2018252.145,7.1316
+2250,02,Thrust saddle,Frame,Sliding impulse frame → Segmented shear bearings  (17%),820983.924,2.901
+2250,03,Trim jets,Motion,Magnetic exhaust steering → Paired corner vanes  (17%),205245.981,0.7253
+2250,04,Power conversion,Power,Nested induction plant → Twin dry converter piles  (17%),1402514.203,4.9559
+2250,05,Fuel vault,Power,Separate reserve cores → Inert convertible feed blocks  (17%),1197268.222,4.2306
+2250,06,Return manifold,Heat,Detachable dry couplers → Self-sealing return arteries  (17%),820983.923,2.901
+2250,07,Radiator garden,Heat,Droplet recovery gutters → Ceramic feather banks  (17%),1847213.828,6.5273
+2250,08,Pulse reservoir,Power,Sectioned flux store → Two impulse coffers  (17%),1231475.885,4.3515
+2250,09,Thermal buffer,Heat,Closed phase-change bank → Tungsten bead silos  (17%),1060437.568,3.7471
+2250,10,Emergency bus,Power,Dark-start current loop → Six isolated power islands  (17%),410491.962,1.4505
+2250,11,Transmission trunk,Power,Contactless couplings → Two breakaway arterial rails  (17%),615737.943,2.1758
+2250,12,Radiation baffle,Frame,Staggered return walls → Vacuum gap and blanket pack  (17%),820983.924,2.901
+2250,13,Drone berth,Flight,Paired launch trenches → Mass-indexed cradle stacks  (17%),1505137.193,5.3185
+2250,14,Recovery gallery,Flight,Separate outbound road → Cold magnetic catch trough  (17%),820983.924,2.901
+2250,15,Launch throat,Flight,Dry acceleration tunnel → Staggered vacuum gates  (17%),649945.606,2.2966
+2250,16,Machine berths,Life,Embodiment exchange → Three sizes of dry cradle  (17%),820983.923,2.901
+2250,17,Foundry,Frame,Reclaim-and-print loop → Shield tile repair forge  (17%),820983.924,2.901
+2250,18,Spares and capture,Frame,Sorted mass cartridges → Accounted replacement stock  (17%),615737.943,2.1758
+2250,19,Field magazine,Field,Sealed curvature charges → Cold sacrificial lens seeds  (17%),855191.587,3.0219
+2250,20,Fold bench,Field,Return aperture array → Split axial field generator  (17%),1060437.568,3.7471
+2250,21,Horizon coupler,Field,Leased horizon tap → Isolated tidal handle  (17%),649945.606,2.2966
+2250,22,Projector bearing,Field,Nested gimbal socket → Articulated gradient collar  (17%),649945.606,2.2966
+2250,23,Shield exchange,Field,Transfer manifold → Six independent feeder roots  (17%),1060437.568,3.7471
+2250,24,Skin and dust screen,Frame,Interlocking outer ribs → Shingled ceramic scales  (17%),1436721.866,5.0768
+2250,25,Lifeboat rail,Life,Dual-purpose lighter → Sixteen dry continuity lighters  (17%),410491.962,1.4505
+2250,26,Wet refuge,Life,Convertible ward → Isolated rescue bunks  (17%),198404.448,0.7011
+2250,27,Air and water,Life,Cold standby life pack → Independent rescue atmosphere  (17%),198404.448,0.7011
+2250,28,Medical bridge,Life,Isolated restart room → Wet-to-dry transfer cradle  (17%),194983.682,0.689
+2250,29,Custodian cores,Mind,Separated civil and ship desks → Distributed pilot and countermand  (17%),615737.943,2.1758
+2250,30,Track and compare,Mind,Consensus fusion pool → Local scene and uncertainty models  (17%),615737.943,2.1758
+2250,31,Passive optics,Sense,Cold distributed mirrors → Shadowed forebody apertures  (17%),410491.962,1.4505
+2250,32,Local ranging,Sense,Dust return array → Three-dimensional beacon net  (17%),410491.962,1.4505
+2250,33,Link garden,Sense,Directional relay tendrils → Cold optical outstations  (17%),410491.962,1.4505
+2250,34,Inertial room,Motion,Nested clock reference → Shielded freefall corridor  (17%),410491.962,1.4505
+2250,35,Covenant archive,Mind,Tamper-evident weight receipt → Two banks with physical witness  (17%),205245.981,0.7253
+2250,36,Collision boundary,Frame,Severable axial ties → Designed fracture planes  (17%),820983.923,2.901
+2260,01,Main drive,Motion,Regenerative induction keel → Separated thrust girders  (33%),2277924.574,6.9661
+2260,02,Thrust saddle,Frame,Sliding impulse frame → Segmented shear bearings  (33%),942589.479,2.8825
+2260,03,Trim jets,Motion,Magnetic exhaust steering → Paired corner vanes  (33%),235647.37,0.7206
+2260,04,Power conversion,Power,Nested induction plant → Twin dry converter piles  (33%),1570982.464,4.8042
+2260,05,Fuel vault,Power,Separate reserve cores → Inert convertible feed blocks  (33%),1335335.095,4.0836
+2260,06,Return manifold,Heat,Detachable dry couplers → Self-sealing return arteries  (33%),942589.479,2.8825
+2260,07,Radiator garden,Heat,Droplet recovery gutters → Ceramic feather banks  (33%),2120826.327,6.4857
+2260,08,Pulse reservoir,Power,Sectioned flux store → Two impulse coffers  (33%),1413884.218,4.3238
+2260,09,Thermal buffer,Heat,Closed phase-change bank → Tungsten bead silos  (33%),1256785.972,3.8434
+2260,10,Emergency bus,Power,Dark-start current loop → Six isolated power islands  (33%),471294.739,1.4413
+2260,11,Transmission trunk,Power,Contactless couplings → Two breakaway arterial rails  (33%),706942.109,2.1619
+2260,12,Radiation baffle,Frame,Staggered return walls → Vacuum gap and blanket pack  (33%),942589.479,2.8825
+2260,13,Drone berth,Flight,Paired launch trenches → Mass-indexed cradle stacks  (33%),1806629.834,5.5249
+2260,14,Recovery gallery,Flight,Separate outbound road → Cold magnetic catch trough  (33%),942589.479,2.8825
+2260,15,Launch throat,Flight,Dry acceleration tunnel → Staggered vacuum gates  (33%),785491.232,2.4021
+2260,16,Machine berths,Life,Embodiment exchange → Three sizes of dry cradle  (33%),942589.479,2.8825
+2260,17,Foundry,Frame,Reclaim-and-print loop → Shield tile repair forge  (33%),942589.479,2.8825
+2260,18,Spares and capture,Frame,Sorted mass cartridges → Accounted replacement stock  (33%),706942.109,2.1619
+2260,19,Field magazine,Field,Sealed curvature charges → Cold sacrificial lens seeds  (33%),1021138.602,3.1227
+2260,20,Fold bench,Field,Return aperture array → Split axial field generator  (33%),1256785.972,3.8434
+2260,21,Horizon coupler,Field,Leased horizon tap → Isolated tidal handle  (33%),785491.232,2.4021
+2260,22,Projector bearing,Field,Nested gimbal socket → Articulated gradient collar  (33%),785491.232,2.4021
+2260,23,Shield exchange,Field,Transfer manifold → Six independent feeder roots  (33%),1256785.972,3.8434
+2260,24,Skin and dust screen,Frame,Interlocking outer ribs → Shingled ceramic scales  (33%),1649531.588,5.0444
+2260,25,Lifeboat rail,Life,Dual-purpose lighter → Sixteen dry continuity lighters  (33%),471294.739,1.4413
+2260,26,Wet refuge,Life,Convertible ward → Isolated rescue bunks  (33%),219937.545,0.6726
+2260,27,Air and water,Life,Cold standby life pack → Independent rescue atmosphere  (33%),219937.545,0.6726
+2260,28,Medical bridge,Life,Isolated restart room → Wet-to-dry transfer cradle  (33%),212082.633,0.6486
+2260,29,Custodian cores,Mind,Separated civil and ship desks → Distributed pilot and countermand  (33%),706942.109,2.1619
+2260,30,Track and compare,Mind,Consensus fusion pool → Local scene and uncertainty models  (33%),706942.109,2.1619
+2260,31,Passive optics,Sense,Cold distributed mirrors → Shadowed forebody apertures  (33%),471294.739,1.4413
+2260,32,Local ranging,Sense,Dust return array → Three-dimensional beacon net  (33%),471294.739,1.4413
+2260,33,Link garden,Sense,Directional relay tendrils → Cold optical outstations  (33%),471294.739,1.4413
+2260,34,Inertial room,Motion,Nested clock reference → Shielded freefall corridor  (33%),471294.739,1.4413
+2260,35,Covenant archive,Mind,Tamper-evident weight receipt → Two banks with physical witness  (33%),235647.37,0.7206
+2260,36,Collision boundary,Frame,Severable axial ties → Designed fracture planes  (33%),942589.479,2.8825
+2270,01,Main drive,Motion,Regenerative induction keel → Separated thrust girders  (50%),2455782.313,6.8027
+2270,02,Thrust saddle,Frame,Sliding impulse frame → Segmented shear bearings  (50%),1034013.605,2.8643
+2270,03,Trim jets,Motion,Magnetic exhaust steering → Paired corner vanes  (50%),258503.401,0.7161
+2270,04,Power conversion,Power,Nested induction plant → Twin dry converter piles  (50%),1680272.109,4.6545
+2270,05,Fuel vault,Power,Separate reserve cores → Inert convertible feed blocks  (50%),1421768.708,3.9384
+2270,06,Return manifold,Heat,Detachable dry couplers → Self-sealing return arteries  (50%),1034013.605,2.8643
+2270,07,Radiator garden,Heat,Droplet recovery gutters → Ceramic feather banks  (50%),2326530.612,6.4447
+2270,08,Pulse reservoir,Power,Sectioned flux store → Two impulse coffers  (50%),1551020.408,4.2965
+2270,09,Thermal buffer,Heat,Closed phase-change bank → Tungsten bead silos  (50%),1421768.708,3.9384
+2270,10,Emergency bus,Power,Dark-start current loop → Six isolated power islands  (50%),517006.803,1.4322
+2270,11,Transmission trunk,Power,Contactless couplings → Two breakaway arterial rails  (50%),775510.204,2.1482
+2270,12,Radiation baffle,Frame,Staggered return walls → Vacuum gap and blanket pack  (50%),1034013.605,2.8643
+2270,13,Drone berth,Flight,Paired launch trenches → Mass-indexed cradle stacks  (50%),2068027.211,5.7286
+2270,14,Recovery gallery,Flight,Separate outbound road → Cold magnetic catch trough  (50%),1034013.605,2.8643
+2270,15,Launch throat,Flight,Dry acceleration tunnel → Staggered vacuum gates  (50%),904761.905,2.5063
+2270,16,Machine berths,Life,Embodiment exchange → Three sizes of dry cradle  (50%),1034013.605,2.8643
+2270,17,Foundry,Frame,Reclaim-and-print loop → Shield tile repair forge  (50%),1034013.605,2.8643
+2270,18,Spares and capture,Frame,Sorted mass cartridges → Accounted replacement stock  (50%),775510.204,2.1482
+2270,19,Field magazine,Field,Sealed curvature charges → Cold sacrificial lens seeds  (50%),1163265.306,3.2223
+2270,20,Fold bench,Field,Return aperture array → Split axial field generator  (50%),1421768.708,3.9384
+2270,21,Horizon coupler,Field,Leased horizon tap → Isolated tidal handle  (50%),904761.905,2.5063
+2270,22,Projector bearing,Field,Nested gimbal socket → Articulated gradient collar  (50%),904761.905,2.5063
+2270,23,Shield exchange,Field,Transfer manifold → Six independent feeder roots  (50%),1421768.708,3.9384
+2270,24,Skin and dust screen,Frame,Interlocking outer ribs → Shingled ceramic scales  (50%),1809523.81,5.0125
+2270,25,Lifeboat rail,Life,Dual-purpose lighter → Sixteen dry continuity lighters  (50%),517006.803,1.4322
+2270,26,Wet refuge,Life,Convertible ward → Isolated rescue bunks  (50%),232653.061,0.6445
+2270,27,Air and water,Life,Cold standby life pack → Independent rescue atmosphere  (50%),232653.061,0.6445
+2270,28,Medical bridge,Life,Isolated restart room → Wet-to-dry transfer cradle  (50%),219727.891,0.6087
+2270,29,Custodian cores,Mind,Separated civil and ship desks → Distributed pilot and countermand  (50%),775510.204,2.1482
+2270,30,Track and compare,Mind,Consensus fusion pool → Local scene and uncertainty models  (50%),775510.204,2.1482
+2270,31,Passive optics,Sense,Cold distributed mirrors → Shadowed forebody apertures  (50%),517006.803,1.4322
+2270,32,Local ranging,Sense,Dust return array → Three-dimensional beacon net  (50%),517006.803,1.4322
+2270,33,Link garden,Sense,Directional relay tendrils → Cold optical outstations  (50%),517006.803,1.4322
+2270,34,Inertial room,Motion,Nested clock reference → Shielded freefall corridor  (50%),517006.803,1.4322
+2270,35,Covenant archive,Mind,Tamper-evident weight receipt → Two banks with physical witness  (50%),258503.401,0.7161
+2270,36,Collision boundary,Frame,Severable axial ties → Designed fracture planes  (50%),1034013.605,2.8643
+2280,01,Main drive,Motion,Regenerative induction keel → Separated thrust girders  (67%),2643263.757,6.6414
+2280,02,Thrust saddle,Frame,Sliding impulse frame → Segmented shear bearings  (67%),1132827.325,2.8463
+2280,03,Trim jets,Motion,Magnetic exhaust steering → Paired corner vanes  (67%),283206.831,0.7116
+2280,04,Power conversion,Power,Nested induction plant → Twin dry converter piles  (67%),1793643.264,4.5066
+2280,05,Fuel vault,Power,Separate reserve cores → Inert convertible feed blocks  (67%),1510436.433,3.7951
+2280,06,Return manifold,Heat,Detachable dry couplers → Self-sealing return arteries  (67%),1132827.325,2.8463
+2280,07,Radiator garden,Heat,Droplet recovery gutters → Ceramic feather banks  (67%),2548861.48,6.4042
+2280,08,Pulse reservoir,Power,Sectioned flux store → Two impulse coffers  (67%),1699240.987,4.2694
+2280,09,Thermal buffer,Heat,Closed phase-change bank → Tungsten bead silos  (67%),1604838.71,4.0323
+2280,10,Emergency bus,Power,Dark-start current loop → Six isolated power islands  (67%),566413.662,1.4231
+2280,11,Transmission trunk,Power,Contactless couplings → Two breakaway arterial rails  (67%),849620.493,2.1347
+2280,12,Radiation baffle,Frame,Staggered return walls → Vacuum gap and blanket pack  (67%),1132827.325,2.8463
+2280,13,Drone berth,Flight,Paired launch trenches → Mass-indexed cradle stacks  (67%),2360056.926,5.9298
+2280,14,Recovery gallery,Flight,Separate outbound road → Cold magnetic catch trough  (67%),1132827.325,2.8463
+2280,15,Launch throat,Flight,Dry acceleration tunnel → Staggered vacuum gates  (67%),1038425.047,2.6091
+2280,16,Machine berths,Life,Embodiment exchange → Three sizes of dry cradle  (67%),1132827.325,2.8463
+2280,17,Foundry,Frame,Reclaim-and-print loop → Shield tile repair forge  (67%),1132827.325,2.8463
+2280,18,Spares and capture,Frame,Sorted mass cartridges → Accounted replacement stock  (67%),849620.493,2.1347
+2280,19,Field magazine,Field,Sealed curvature charges → Cold sacrificial lens seeds  (67%),1321631.879,3.3207
+2280,20,Fold bench,Field,Return aperture array → Split axial field generator  (67%),1604838.71,4.0323
+2280,21,Horizon coupler,Field,Leased horizon tap → Isolated tidal handle  (67%),1038425.047,2.6091
+2280,22,Projector bearing,Field,Nested gimbal socket → Articulated gradient collar  (67%),1038425.047,2.6091
+2280,23,Shield exchange,Field,Transfer manifold → Six independent feeder roots  (67%),1604838.71,4.0323
+2280,24,Skin and dust screen,Frame,Interlocking outer ribs → Shingled ceramic scales  (67%),1982447.818,4.981
+2280,25,Lifeboat rail,Life,Dual-purpose lighter → Sixteen dry continuity lighters  (67%),566413.662,1.4231
+2280,26,Wet refuge,Life,Convertible ward → Isolated rescue bunks  (67%),245445.92,0.6167
+2280,27,Air and water,Life,Cold standby life pack → Independent rescue atmosphere  (67%),245445.92,0.6167
+2280,28,Medical bridge,Life,Isolated restart room → Wet-to-dry transfer cradle  (67%),226565.465,0.5693
+2280,29,Custodian cores,Mind,Separated civil and ship desks → Distributed pilot and countermand  (67%),849620.493,2.1347
+2280,30,Track and compare,Mind,Consensus fusion pool → Local scene and uncertainty models  (67%),849620.493,2.1347
+2280,31,Passive optics,Sense,Cold distributed mirrors → Shadowed forebody apertures  (67%),566413.662,1.4231
+2280,32,Local ranging,Sense,Dust return array → Three-dimensional beacon net  (67%),566413.662,1.4231
+2280,33,Link garden,Sense,Directional relay tendrils → Cold optical outstations  (67%),566413.662,1.4231
+2280,34,Inertial room,Motion,Nested clock reference → Shielded freefall corridor  (67%),566413.662,1.4231
+2280,35,Covenant archive,Mind,Tamper-evident weight receipt → Two banks with physical witness  (67%),283206.831,0.7116
+2280,36,Collision boundary,Frame,Severable axial ties → Designed fracture planes  (67%),1132827.324,2.8463
+2290,01,Main drive,Motion,Regenerative induction keel → Separated thrust girders  (83%),2826163.819,6.482
+2290,02,Thrust saddle,Frame,Sliding impulse frame → Segmented shear bearings  (83%),1233235.121,2.8285
+2290,03,Trim jets,Motion,Magnetic exhaust steering → Paired corner vanes  (83%),308308.78,0.7071
+2290,04,Power conversion,Power,Nested induction plant → Twin dry converter piles  (83%),1901237.478,4.3606
+2290,05,Fuel vault,Power,Separate reserve cores → Inert convertible feed blocks  (83%),1592928.698,3.6535
+2290,06,Return manifold,Heat,Detachable dry couplers → Self-sealing return arteries  (83%),1233235.121,2.8285
+2290,07,Radiator garden,Heat,Droplet recovery gutters → Ceramic feather banks  (83%),2774779.022,6.3642
+2290,08,Pulse reservoir,Power,Sectioned flux store → Two impulse coffers  (83%),1849852.681,4.2428
+2290,09,Thermal buffer,Heat,Closed phase-change bank → Tungsten bead silos  (83%),1798467.885,4.1249
+2290,10,Emergency bus,Power,Dark-start current loop → Six isolated power islands  (83%),616617.56,1.4143
+2290,11,Transmission trunk,Power,Contactless couplings → Two breakaway arterial rails  (83%),924926.341,2.1214
+2290,12,Radiation baffle,Frame,Staggered return walls → Vacuum gap and blanket pack  (83%),1233235.121,2.8285
+2290,13,Drone berth,Flight,Paired launch trenches → Mass-indexed cradle stacks  (83%),2672009.428,6.1285
+2290,14,Recovery gallery,Flight,Separate outbound road → Cold magnetic catch trough  (83%),1233235.121,2.8285
+2290,15,Launch throat,Flight,Dry acceleration tunnel → Staggered vacuum gates  (83%),1181850.324,2.7107
+2290,16,Machine berths,Life,Embodiment exchange → Three sizes of dry cradle  (83%),1233235.121,2.8285
+2290,17,Foundry,Frame,Reclaim-and-print loop → Shield tile repair forge  (83%),1233235.121,2.8285
+2290,18,Spares and capture,Frame,Sorted mass cartridges → Accounted replacement stock  (83%),924926.341,2.1214
+2290,19,Field magazine,Field,Sealed curvature charges → Cold sacrificial lens seeds  (83%),1490159.104,3.4178
+2290,20,Fold bench,Field,Return aperture array → Split axial field generator  (83%),1798467.885,4.1249
+2290,21,Horizon coupler,Field,Leased horizon tap → Isolated tidal handle  (83%),1181850.324,2.7107
+2290,22,Projector bearing,Field,Nested gimbal socket → Articulated gradient collar  (83%),1181850.324,2.7107
+2290,23,Shield exchange,Field,Transfer manifold → Six independent feeder roots  (83%),1798467.885,4.1249
+2290,24,Skin and dust screen,Frame,Interlocking outer ribs → Shingled ceramic scales  (83%),2158161.461,4.9499
+2290,25,Lifeboat rail,Life,Dual-purpose lighter → Sixteen dry continuity lighters  (83%),616617.56,1.4143
+2290,26,Wet refuge,Life,Convertible ward → Isolated rescue bunks  (83%),256923.983,0.5893
+2290,27,Air and water,Life,Cold standby life pack → Independent rescue atmosphere  (83%),256923.983,0.5893
+2290,28,Medical bridge,Life,Isolated restart room → Wet-to-dry transfer cradle  (83%),231231.585,0.5303
+2290,29,Custodian cores,Mind,Separated civil and ship desks → Distributed pilot and countermand  (83%),924926.341,2.1214
+2290,30,Track and compare,Mind,Consensus fusion pool → Local scene and uncertainty models  (83%),924926.341,2.1214
+2290,31,Passive optics,Sense,Cold distributed mirrors → Shadowed forebody apertures  (83%),616617.56,1.4143
+2290,32,Local ranging,Sense,Dust return array → Three-dimensional beacon net  (83%),616617.56,1.4143
+2290,33,Link garden,Sense,Directional relay tendrils → Cold optical outstations  (83%),616617.56,1.4143
+2290,34,Inertial room,Motion,Nested clock reference → Shielded freefall corridor  (83%),616617.56,1.4143
+2290,35,Covenant archive,Mind,Tamper-evident weight receipt → Two banks with physical witness  (83%),308308.78,0.7071
+2290,36,Collision boundary,Frame,Severable axial ties → Designed fracture planes  (83%),1233235.121,2.8285
+2300,01,Main drive,Motion,Separated thrust girders,3035839.775,6.2414
+2300,02,Thrust saddle,Frame,Segmented shear bearings,1349262.122,2.774
+2300,03,Trim jets,Motion,Paired corner vanes,337315.531,0.6935
+2300,04,Power conversion,Power,Twin dry converter piles,2023893.184,4.161
+2300,05,Fuel vault,Power,Inert convertible feed blocks,1686577.653,3.4675
+2300,06,Return manifold,Heat,Self-sealing return arteries,1349262.122,2.774
+2300,07,Radiator garden,Heat,Ceramic feather banks,3035839.775,6.2414
+2300,08,Pulse reservoir,Power,Two impulse coffers,2023893.183,4.161
+2300,09,Thermal buffer,Heat,Tungsten bead silos,2023893.184,4.161
+2300,10,Emergency bus,Power,Six isolated power islands,674631.061,1.387
+2300,11,Transmission trunk,Power,Two breakaway arterial rails,1011946.592,2.0805
+2300,12,Radiation baffle,Frame,Vacuum gap and blanket pack,1349262.122,2.774
+2300,13,Drone berth,Flight,Mass-indexed cradle stacks,3419839.775,7.0309
+2300,14,Recovery gallery,Flight,Cold magnetic catch trough,1349262.122,2.774
+2300,15,Launch throat,Flight,Staggered vacuum gates,1349262.122,2.774
+2300,16,Machine berths,Life,Three sizes of dry cradle,1349262.122,2.774
+2300,17,Foundry,Frame,Shield tile repair forge,1349262.122,2.774
+2300,18,Spares and capture,Frame,Accounted replacement stock,1011946.592,2.0805
+2300,19,Field magazine,Field,Cold sacrificial lens seeds,1686577.653,3.4675
+2300,20,Fold bench,Field,Split axial field generator,2023893.184,4.161
+2300,21,Horizon coupler,Field,Isolated tidal handle,1349262.122,2.774
+2300,22,Projector bearing,Field,Articulated gradient collar,1349262.122,2.774
+2300,23,Shield exchange,Field,Six independent feeder roots,2023893.183,4.161
+2300,24,Skin and dust screen,Frame,Shingled ceramic scales,2361208.714,4.8545
+2300,25,Lifeboat rail,Life,Sixteen dry continuity lighters,930631.061,1.9133
+2300,26,Wet refuge,Life,Isolated rescue bunks,269852.425,0.5548
+2300,27,Air and water,Life,Independent rescue atmosphere,269852.425,0.5548
+2300,28,Medical bridge,Life,Wet-to-dry transfer cradle,236120.871,0.4854
+2300,29,Custodian cores,Mind,Distributed pilot and countermand,1011946.592,2.0805
+2300,30,Track and compare,Mind,Local scene and uncertainty models,1011946.592,2.0805
+2300,31,Passive optics,Sense,Shadowed forebody apertures,674631.061,1.387
+2300,32,Local ranging,Sense,Three-dimensional beacon net,674631.061,1.387
+2300,33,Link garden,Sense,Cold optical outstations,674631.061,1.387
+2300,34,Inertial room,Motion,Shielded freefall corridor,674631.061,1.387
+2300,35,Covenant archive,Mind,Two banks with physical witness,337315.531,0.6935
+2300,36,Collision boundary,Frame,Designed fracture planes,1349262.122,2.774
