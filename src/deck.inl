@@ -439,7 +439,7 @@ inline void Build::flagship(int id){
     // be turned down into the crown rather than projecting out of it.
     // The two dimensions of 'well' refer to local X and Z.
     auto cowl=[&](V p,M R,float l,float w,float h,int finish,V2 well,
-                  float depth,float sweep,int res){
+                  float depth,float sweep,int res,bool vault=false){
         int n=4*(res+1),last=-1;
         auto section=[&](float y,float x0,float z0,float length,float width,
                          float radius,int color){
@@ -468,6 +468,14 @@ inline void Build::flagship(int id){
         if(shell)roll*=.61f;
         float r0=std::min(.37f*std::min(l,w),1.44f*roll);
         float rise=std::min(.87f*h,.64f*roll+.48f*extra);
+        if(vault){
+            // Maintain the pressure vessel clearance and the optical datum at
+            // y=63.3. Bevel the armour carrier over the two load paths. Only
+            // the transitions into the vertical skirt and lid have curvature.
+            roll=6.64f;
+            r0=8.19f;
+            rise=7.1f;
+        }
         if(shell){
             // A destructive strip and a recessed nipping land pass behind
             // the leading edge. The outer lip shades the translating seal.
@@ -487,10 +495,25 @@ inline void Build::flagship(int id){
             close(finish,true);
         }
         section(h-rise,0,0,l,w,r0,finish);
-        for(int j=1;j<=res+2;j++){
-            float t=.5f*PI*j/(res+2),d=1.f-cosf(t);
-            section(h-rise*(1-sinf(t)),extra*.5f*d,0,l-(2*roll+extra)*d,w-2*roll*d,
+        auto shoulder=[&](float d,float y){
+            section(h-rise*(1-y),extra*.5f*d,0,l-(2*roll+extra)*d,w-2*roll*d,
                     r0*(1-.61f*d),finish);
+        };
+        if(vault){
+            // Tangent circular-looking bends on either side of a long,
+            // straight load web. Short and long ends have different rakes.
+            int k=res/2+1;
+            for(int j=1;j<=k;j++){
+                float t=float(j)/k;
+                shoulder(.09f*t*t,.17f*t+.0065f*t*t);
+            }
+            for(int j=0;j<=k;j++){
+                float t=float(j)/k;
+                shoulder(.81f+.18f*t+.01f*t*t,1.f-.0915f*(1-t)*(1-t));
+            }
+        }else for(int j=1;j<=res+2;j++){
+            float t=.5f*PI*j/(res+2);
+            shoulder(1.f-cosf(t),sinf(t));
         }
         if(well.x<.01f){close(finish,false);return;}
         float cx=.5f*extra;float r=.39f*std::min(well.x,well.y);
@@ -541,8 +564,8 @@ inline void Build::flagship(int id){
         // Its machined cutout is just deep enough to shadow the shutters.
         // Two hot bays alternate so one can close when debris is inbound.
         V p(196.4f,38.7f,81.3f*s);
-        cowl(p,I,147.6f,68.45f,24.6f,BONE,V2(91,26.4f),2.25f,.57f,near?14:10);
-        V q=p+V(7.01,22.52,0);
+        cowl(p,I,147.6f,68.45f,24.6f,STEEL,V2(91,26.4f),3.79f,.57f,near?14:10,true);
+        V q=p+V(7.011f,20.99f,0);
         for(float sign:{-1.f,1.f}){
             V a=q+Z*(5.73f*sign);
             for(int j=0;j<2;j++){

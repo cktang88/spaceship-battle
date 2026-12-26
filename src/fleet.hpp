@@ -59,7 +59,7 @@ inline void Build::sounding(){
         for(float d:{-1.f,1.f}){
             M top=d>0?I:rx(PI);
             // deep paired launch hoods along the long flank, a recognisable ragged edge
-            loft(V(0,d*27,s*100),{{-316,4,d*s*6,19,37},{-272,6,d*s*3,22,38},{-109,6,-2*d*s,16,31},{121,0,-8*d*s,13,26},{195,0,-9*d*s,22,29}},pick(d>0?BONE:TITANIUM),top);
+            loft(V(0,d*27,s*100),{{-316,4,d*s*6,19,37},{-272,6,d*s*3,22,38},{-109,6,-2*d*s,16,31},{121,0,-8*d*s,13,26},{168,0,-9*d*s,19,28},{195,0,-11*d*s,17,24}},pick(d>0?BONE:TITANIUM),top);
             plate(V(-233,52*d,98*s),125,59,17,top,STEEL,4);
             plate(V(-115,49*d,93*s),98,51,13,top,BONE,2);
             grille(V(-215,61*d,105*s),V(65,4,26),top,14,IRON);
@@ -105,7 +105,7 @@ inline void Build::sounding(){
         for(int j=0;j<3;j++){
             float x=197+j*92;
             V q(x,j*3,s*(113-j*5));
-            plate(q,87,78-6*j,13,side,j?BONE:WHITE,4);
+            plate(q,87,78-6*j,13,side,j?BONE:STEEL,4);
             if(j==0){
                 box(q+V(-18,0,7.23f*s),V(13,66,1),ORANGE);
                 box(q+V(-7,0,7.23f*s),V(3.2,66,1),ORANGE);
