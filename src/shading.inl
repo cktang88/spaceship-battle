@@ -38,6 +38,7 @@ struct FilmLook{
     float glow=1,grain=1,flare=1,sat=.98f;
 };
 #include "radiometry.inl"
+#include "finish.inl"
 struct Lighting{
     Sky &sky;Textures &tex;Trace &tr;
     FilmLook look;
@@ -45,7 +46,7 @@ struct Lighting{
     float now=0,px=0;
     int quality=1;
     V sunA,sunB;
-    bool archive=false,share=std::getenv("TARE_REUSE")!=nullptr;
+    bool archive=false,share=!std::getenv("TARE_UNSHARED");
     void setSun(){
         sunA=sky.starRadius()*unit(cross(sky.sun,X));
         sunB=cross(sky.sun,sunA);
@@ -126,7 +127,6 @@ struct Lighting{
         int m=color.m;const auto &f=finishes[m];
         V base=tex.paint[m]*color.v();
         float rough=f.rough,metal=f.metal;
-        bool hot=obj.h>=JUDGE&&obj.h<=RAZOR;
         V emiss=radiator(obj,m,local);
         if(m==AMBER&&(obj.h==ARK||obj.h==POD)){
             // The luminous strips also return the local daylight. Mask
@@ -140,33 +140,22 @@ struct Lighting{
             }
         }
         if(m<COLD&&m!=GLASS&&m!=STONE&&m!=FROST&&m!=SEAM){
-            float size=std::clamp(span*.056f,.035f,.48f);
-            if(obj.h==GATE)size=.927f;
-            if(obj.h==NEEDLE||obj.h==RAZOR)size=.0127f;
-            float fp=2048*dx/(size*sqrtf(std::max(.193f,-dot(ng,d))));
-            V2 at=uv/size+V2(.019f*obj.h,.54f);
-            Tile t=tex.sample(at,fp*.68f);
-            Tile b=tex.sample(1.73f+V2(at.y,-at.x)*.227f,fp*.203f);
-            float coverage=ramp(608.f,112.f,fp);
-            float scale=mix(1.f,t.albedo*mix(.95f,b.albedo,.73f),coverage);
-            float age=(m==WHITE||m==BONE?.84f:1.1f);
-            base*=mix(1.f,scale,age);
-            float grime=noise(uv.x*31.f/size)*.2f+.79f;
-            base*=mix(1.f,grime,.36f*coverage);
-            if((m==INK||m==BLACK||m==IRON||m==STEEL)&&fp<31.f){
-                // Tension creases in the thin outer fabric on dark panels.
-                float weight=(m==INK||m==BLACK?1.f:.27f)*ramp(31.f,5.f,fp);
-                V2 cre=at*V2(57.7f,121.f);
-                float wrinkle=fb(cre*.7f+V2(13.f,95.f),2);
-                float crease=n2(V2(cre.x*3.f+1.84f*wrinkle,cre.y*.73f));
-                float v=(crease-.48f)*weight;
-                n=unit(n+it.pose.r*(xu*(.19f*v)+xv*(.137f*wrinkle*weight)));
-                base*=1.f+v*.195f;
-                rough=std::clamp(rough+.12f*v,.17f,.9f);
+            if(obj.h<=RAZOR || obj.h==LIP || obj.h==EYE || obj.h==PACK){
+                topcoat(local,dx,-dot(ng,d),it,obj,m,base,n,rough);
+            }else{
+                // The stationary frame is assembled in orbit. Its exposed
+                // replaceable tiles are distinct from mobile vehicle skins.
+                float size=obj.h==GATE?.927f:std::clamp(span*.056f,.035f,.48f);
+                float fp=2048*dx/(size*sqrtf(std::max(.193f,-dot(ng,d))));
+                V2 at=uv/size+V2(.019f*obj.h,.54f);
+                Tile t=tex.sample(at,fp*.68f);
+                Tile b=tex.sample(1.73f+V2(at.y,-at.x)*.227f,fp*.203f);
+                float coverage=ramp(608.f,112.f,fp);
+                base*=mix(1.f,t.albedo*mix(.95f,b.albedo,.73f),coverage*.80f);
+                rough=std::clamp(rough+t.rgh*.39f+b.rgh*.19f,.188f,.9f);
+                V grad=xu*(t.slopeX-.81f*b.slopeY)+xv*(t.slopeY+.81f*b.slopeX);
+                n=unit(n-(it.pose.r*grad)*(.41f*coverage));
             }
-            rough=std::clamp(rough+t.rgh*.39f+b.rgh*.19f,.188f,.9f);
-            V grad=xu*(t.slopeX-.81f*b.slopeY)+xv*(t.slopeY+.81f*b.slopeX);
-            n=unit(n-(it.pose.r*grad)*(.41f*coverage));
             if(dot(n,d)>-.019f)n=ng;
             // Replaceable ablative rings bolted around the stern master
             // orifice. Only the aft bulkhead receives these local markings.
@@ -187,13 +176,6 @@ struct Lighting{
                     base*=mix(ONE,V(tile)*(ONE-oxide*V(.045f,.167f,.337f)),gate);
                     rough=mix(rough,.53f+.21f*seed,gate);
                 }
-            }
-            // Sparse self-lit inspection squares and pale micro-etching
-            V circuit=hot?V(1,.211,.037):obj.h==ARK?V(1,.56,.13):V(.76,.87,1);
-            float signal=t.lamp+.61f*b.lamp;
-            emiss+=signal*(hot?.047f:.081f)*circuit*obj.light*coverage;
-            if(m==RADIATOR||m==GRILLE){
-                emiss*=std::clamp((.68f+.32f*b.albedo)*(.77f+.23f*noise(266*uv.x)),.38f,1.f);
             }
             // Printed technical markings use ship coordinates, never camera coordinates.
             if((obj.h==SOUND||obj.h==JUDGE||obj.h==PICKET||obj.h==POD||obj.h==TENDER)&&an.z>.85f){

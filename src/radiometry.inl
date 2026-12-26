@@ -29,20 +29,22 @@ struct Coating {
     V diffuse,f0;
     float r;
     Coating(int m,V tint,float rough,float metal):r(rough){
-        // Fraction of area exposing a conductor through the binder.
-        V metalF(.529f,.513f,.494f);
-        float coverage=metal;
+        // Visible normal incidence reflectance. Real dielectric indices
+        // n=1.45, 1.62, 1.71, 1.83, 1.94 give ~.034, .056, .069, .086, .102.
+        // Nominal values span the outer coatings. They say nothing by
+        // themselves about the substrate, IR emittance or heat transport.
+        float coverage=0;
+        f0=V(.04f);
         switch(m){
-        case TITANIUM:metalF=V(.616f,.580f,.542f);coverage=.56f;break;
-        case STEEL:coverage=.49f;break;
-        case IRON:coverage=.34f;break;
-        case COPPER:metalF=V(.912f,.623f,.519f);break;
-        case GOLD:metalF=V(1,.732f,.353f);break;
-        case GLASS:case WHITE:case BONE:case FROST:case STONE:case CHAR:
-        case RADIATOR:case BLACK:case INK:case ORANGE:case SEAM:coverage=0;break;
-        default:coverage=m>=COLD?0:metal*.34f;
+        case TITANIUM:f0=V(.086f);break;
+        case STEEL:f0=V(.069f);break;
+        case IRON:case INK:f0=V(.056f);break;
+        case GRILLE:case RADIATOR:f0=V(.102f);break;
+        case BONE:case WHITE:f0=V(.034f);break;
+        case FROST:f0=V(.019f);break;
+        case COPPER:f0=mix(f0,V(.912f,.623f,.519f),coverage=metal);break;
+        case GOLD:f0=mix(f0,V(1,.732f,.353f),coverage=metal);break;
         }
-        f0=mix(V(m==FROST?.019f:.04f),metalF,coverage);
         diffuse=glm::clamp(tint,O,V(.94f))*(1.f-coverage);
         if(m==GLASS)diffuse*=.116f;
         // White-furnace envelope for the grazing microfacet lobe.

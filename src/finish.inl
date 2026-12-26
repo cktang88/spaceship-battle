@@ -1,0 +1,66 @@
+#pragma once
+// A differentiable scalar field in the material, including d(field)/d(position).
+// No face projection, so a change of dominant axis cannot introduce a seam.
+struct FilmField {
+    float value;
+    V slope;
+    explicit FilmField(V p) {
+        V i=floor(p),u=p-i,v=u*u*(V(3)-2.f*u);
+        int x=int(i.x),y=int(i.y),z=int(i.z);
+        float a=cell(x,y,z),b=cell(x+1,y,z),c=cell(x,y+1,z),d=cell(x+1,y+1,z);
+        float e=cell(x,y,z+1),f=cell(x+1,y,z+1),g=cell(x,y+1,z+1),h=cell(x+1,y+1,z+1);
+        float ab=mix(a,b,v.x),cd=mix(c,d,v.x),ef=mix(e,f,v.x),gh=mix(g,h,v.x);
+        float near=mix(ab,cd,v.y),far=mix(ef,gh,v.y);
+        value=mix(near,far,v.z)-.5f;
+        slope=6.f*u*(ONE-u)*V(mix(mix(b-a,d-c,v.y),mix(f-e,h-g,v.y),v.z),
+                             mix(cd-ab,gh-ef,v.z),far-near);
+    }
+};
+// Shallow waviness follows the carrier sheet. A substantially finer directional
+// finish follows the deposition pass. Correlation lengths in metres, held
+// constant throughout a shot. These are optical assumptions, not metrology.
+inline void topcoat(V local,float pixel,float cosine,const Instance &it,const Body &obj,
+                    int m,V &base,V &normal,float &rough){
+    V p=1000.f*local;
+    float footprint=pixel*1000.f/sqrtf(std::max(.075f,cosine));
+    float span=std::clamp(26.f*maxi(bounds[obj.h]),1.44f,115.f);
+    if(footprint>=span*1.2f)return;
+    const bool pale=m==WHITE||m==BONE||m==TITANIUM;
+    const bool working=m==COPPER||m==GOLD||m==GRILLE||m==RADIATOR||m==RUST;
+    V org(9.823f*obj.h+4.37f,13.069f,-1.805f);
+    // An oblique deposition direction avoids axis alignment with engineering lands.
+    const M xform(V(.8f,.48f,.36f),V(-.6f,.64f,.48f),V(0.f,-.6f,.8f));
+    FilmField a(xform*(p/span)+org);
+    float gain=ramp(1.2f*span,.31f*span,footprint);
+    float mixRatio=gain*a.value;
+    V deriv=transpose(xform)*a.slope*(.00115f*gain);
+    // Thin refractory surfaces change burnish faster under the same dose.
+    float variation=working?.195f:pale?.088f:.149f;
+    float band=mixRatio;
+    if(footprint<.297f*span){
+        float detail=ramp(.297f*span,.069f*span,footprint);
+        FilmField b(p*(V(1.43f,6.73f,6.73f)/span)+V(31.46f,19.22f,27.73f));
+        band+=b.value*(detail*.62f);
+        deriv+=b.slope*V(.00024f,.00113f,.00113f)*detail;
+    }
+    if(footprint<.68f){
+        // At metre and sub-metre scale the gloss changes earlier than colour.
+        // The sub-pixel part of the spectrum already contributes to GGX roughness.
+        float fade=ramp(.68f,.094f,footprint);
+        FilmField c(xform*(p*V(.83f,3.71f,3.71f))+org);
+        deriv+=transpose(xform)*c.slope*V(.00051f,.00228f,.00228f)*fade;
+        band+=c.value*(fade*.26f);
+        rough+=c.value*fade*.038f;
+        if(footprint<.093f){
+            float fine=ramp(.093f,.012f,footprint);
+            FilmField d(p*V(22.8f,13.2f,15.2f)+org);
+            deriv+=d.slope*V(.0036f,.0021f,.0024f)*fine;
+            band+=d.value*(fine*.41f);
+        }
+    }
+    base*=1.f+variation*band;
+    base*=ONE+V(.015f,-.003f,-.026f)*mixRatio;
+    rough=std::clamp(rough+(working?.111f:.068f)*band,.22f,.89f);
+    V grad=(it.pose.r*deriv)*(working?1.7f:1.f);
+    normal=unit(normal+normal*dot(normal,grad)-grad);
+}
