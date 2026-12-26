@@ -3,6 +3,7 @@
 #include "skin.hpp"
 #include "gannet.inl"
 #include "bay.inl"
+#include "director.inl"
 #include "deck.inl"
 #include "custody.inl"
 #include "escort.inl"

@@ -464,10 +464,28 @@ inline void Build::flagship(int id){
         float roll=std::min(.365f*w,std::min(.281f*l,h*.84f));
         float extra=std::min(l*.23f,h*sweep);
         if(well.x>0)roll=std::min(roll,.34f*std::min(l-well.x-extra,w-well.y));
+        bool shell=l>27.f && (finish==BONE||finish==WHITE||finish==STEEL);
+        if(shell)roll*=.61f;
         float r0=std::min(.37f*std::min(l,w),1.44f*roll);
         float rise=std::min(.87f*h,.64f*roll+.48f*extra);
-        section(0,0,0,l,w,r0,finish);
-        close(finish,true);
+        if(shell){
+            // A destructive strip and a recessed nipping land pass behind
+            // the leading edge. The outer lip shades the translating seal.
+            float w0=.31f*roll,v=.53f*(h-rise);
+            section(0,0,0,l-.43f*w0,w-.43f*w0,r0,IRON);
+            close(INK,true);
+            section(.61f*v,0,0,l-.32f*w0,w-.32f*w0,r0,IRON);
+            section(.68f*v,0,0,l-.75f*w0,w-.75f*w0,r0,STEEL);
+            section(.78f*v,0,0,l-1.5f*w0,w-1.5f*w0,r0,SEAM);
+            section(.955f*v,0,0,l-1.5f*w0,w-1.5f*w0,r0,SEAM);
+            section(v,0,0,l-.483f*w0,w-.483f*w0,r0,INK);
+            section(1.044f*v,0,0,l-.061f*w0,w-.061f*w0,r0,IRON);
+            section(1.14f*v,0,0,l,w,r0,TITANIUM);
+            if(finish==BONE||finish==WHITE)finish=TITANIUM;
+        }else{
+            section(0,0,0,l,w,r0,finish);
+            close(finish,true);
+        }
         section(h-rise,0,0,l,w,r0,finish);
         for(int j=1;j<=res+2;j++){
             float t=.5f*PI*j/(res+2),d=1.f-cosf(t);
@@ -731,7 +749,8 @@ inline void Build::flagship(int id){
     for(size_t i=1;i<out.parts.size();i++){
         const auto& o=out.parts[i];
         if(o.drive!=YAW||int(i)==swivel)continue;
-        float size=o.pivot.x<0?1.72f:o.pivot.x>220?1.2f:1.32f;
+        if(o.pivot.x<0){director(i);continue;}
+        float size=o.pivot.x>220?1.2f:1.32f;
         M R(X,o.axle,cross(X,o.axle));
         V p=o.pivot;
         V c=p+o.axle*(7.f*size);

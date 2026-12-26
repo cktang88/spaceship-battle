@@ -360,6 +360,7 @@ struct Build{
  void skin(int id);
  void apron(int id);
  void flagship(int id);
+ void director(int index);
  void wedge();
  void formEdges();
  void fittings(int id);

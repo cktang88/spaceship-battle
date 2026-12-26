@@ -34,7 +34,7 @@ render-assets: procedural $(MAPS)/sky.f $(MAPS)/moon.f
 procedural: $(BIN)/tare workshop/meshes/complete $(MAPS)/giant.f $(HULL_MAPS)
 
 $(BIN)/model $(BIN)/tare $(BIN)/plans $(BIN)/clouds: | $(BIN)
-$(BIN)/model: src/model.cpp src/noise.hpp src/core.hpp src/build.hpp src/fleet.hpp src/skin.hpp src/gannet.inl src/bay.inl src/deck.inl src/gallery.inl src/custody.inl src/escort.inl src/traction.inl
+$(BIN)/model: src/model.cpp src/noise.hpp src/core.hpp src/build.hpp src/fleet.hpp src/skin.hpp src/gannet.inl src/bay.inl src/deck.inl src/director.inl src/gallery.inl src/custody.inl src/escort.inl src/traction.inl
 	$(CXX) $(CXXFLAGS) $(CPPFLAGS) $< -o $@
 workshop/meshes/complete: $(BIN)/model
 	mkdir -p workshop/meshes
