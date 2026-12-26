@@ -33,3 +33,10 @@ The [first-hit survey](../engineering/exterior.cpp) samples the exposed surface 
 The forward end of the carrier is several kilometres away. A crew hatch is a speck here. Scale has to come from larger assemblies. The projection head turns on an exposed bearing, with folded rings and separate optical pickups. Shielded trunks need saddles, sleeves and room for thermal expansion. The two decks should read as different machinery from each other and as parts of the same ship.
 
 The [neutral monitor](../screen/) preserves early camera frames. The [ship drawings](../plans/) describe the assembled fleet. These concept images are reference material for the build. They do not supply the animation.
+
+## Aft field director
+
+![A dark saddle over an azimuth ring with a real split between its asymmetrical arms](Sounding-Director.png)
+
+A prompt study for the paired directors on Sounding. At 1.72 times the standard mounting scale, the old saddle had a rounded lid reminiscent of a consumer appliance. The new study asks for a single folded face over a short protected race, an oblique measuring port, two unequal field guides and no illuminated gun barrel. The photometric test is the rotating mesh under the same star as the old unit. This generated image is a design target and contributes zero pixels to the film.
+
