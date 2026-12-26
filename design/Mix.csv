@@ -87,7 +87,7 @@ at_s,out_s,frame,bus,cue,source,in_s,end_s,gain_db,rate,pan,highpass_hz,lowpass_
 274.07,278.85573,6578,signal,Last seal,fields,6.02,9.37,-9.2,0.7,"(-0.43, -0.12)",0,3940,-14.53
 275.32,284.61033,6608,signal,Handoff,hull,12.94,21.58,5.6,0.93,0.0,0,940,-12.88
 277.9,278.93,6670,signal,Civil acknowledgment repeated,beacon,10.91,11.94,-4.8,1,-0.12,0,0,-18.92
-286.0,384.0,6864,score,IV   The weighing,receipt,0,98,0,1,0.0,0,0,-5.73
+286.0,384.0,6864,score,IV   The weighing,receipt,0,98,0,1,0.0,0,0,-7.87
 286.04,288.89952,6865,signal,Release word,latch,15.91,19.37,1.76,1.21,-0.14,104,0,-12.32
 287.27,307.53231,6894,signal,Lighter gallery,hull,12.9,37.62,7.65,1.22,0.19,0,0,-9.26
 290.62,293.65031,6975,signal,First lighter,latch,0,4,-5.1,1.32,"(-0.44, -0.21)",0,0,-11.04
