@@ -6,17 +6,18 @@ Reuse the production NormalMap before splitting materials. Hard surfaces stay
 indexed and flat. Curved triangles also split at normal discontinuities, so a
 beveled edge shares shading with its neighbours but a corner stays sharp.
 """
-import csv, json, math, struct, subprocess
+import csv, json, math, os, struct, subprocess
 import numpy as np
 from pathlib import Path
 from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ROOT/'workshop'
+MESHES = Path(os.environ.get('TARE_MESH_DIR',ROOT/'workshop/meshes')).resolve()
+FILES = MESHES.parent
 MODELS = ROOT/'design/models'
-NAMES = ['Iron', 'Steel', 'Titanium', 'White enamel', 'Ceramic', 'Carbon', 'Graphite', 'Copper', 'Gold',
+NAMES = ['Dark refractory', 'Grey ceramic', 'Pale ceramic', 'White enamel', 'Ceramic', 'Carbon', 'Graphite', 'Copper', 'Gold',
          'Safety stripe', 'Oxide', 'Grille', 'Radiator', 'Optical glass', 'Frost', 'Stone', 'Char', 'Seam',
-         'Cold strip', 'Blue drive', 'Custody drive', 'Custody signal', 'Amber signal', 'Service lamp',
+         'Cold strip', 'Blue return', 'Amber return', 'Custody signal', 'Amber signal', 'Service lamp',
          'Heat exchanger', 'Threshold', 'Standby', 'Halo']
 DRIVES = ['Fixed', 'Coil', 'Counter', 'Traverse', 'Tilt', 'Flap', 'Reel']
 TYPES = {'f': 5126, 'H': 5123, 'I': 5125, 'B': 5121}
@@ -28,7 +29,7 @@ SHIPS.append(dict(key='dock', name='Ice cradle', role='Reserve berth', flag='Joi
 FLEET = {s['key']:s for s in SHIPS}
 
 def parts(key, lod=2):
-    path = FILES/'meshes'/f'{key}{lod}.dat'
+    path = MESHES/f'{key}{lod}.dat'
     with path.open('rb') as f:
         def read(fmt): return struct.unpack(fmt, f.read(struct.calcsize(fmt)))
         def array(n, dtype):
@@ -67,21 +68,71 @@ def corners(key,lod):
         yield ids,ns
     assert offset==len(data)
 
-def material(j):
-    packed = (FILES/'finishes.bin').read_bytes()
-    code, metal, rough, *emission = struct.unpack_from('<I5f', packed, 24*j)
-    def linear(x): return x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4
-    # Tint is a normalised four-channel attribute. The 1.5 headroom accommodates wear.
-    rgb = [linear(((code>>b)&255)/255.) for b in [16,8,0]]
-    boost = min(1.5,1/max(rgb))
-    base = [min(1, v*boost) for v in rgb]
-    mat = dict(name=NAMES[j],doubleSided=True,pbrMetallicRoughness=dict(
+def incandescence(K):
+    """Same logarithmic CIE sample interpolation as src/radiometry.inl."""
+    if K<=850:return [0.,0.,0.]
+    rows=[(850,.000019,.00000014),(1000,.0013,.00001),(1200,.056,.003),
+          (1320,.32,.028),(1400,.863,.093),(1570,5.106,.769)]
+    for (lo,r,g),(hi,s,t) in zip(rows,rows[1:]):
+        if K<=hi:
+            u=(K-lo)/(hi-lo)
+            return [r*(s/r)**u,g*(t/g)**u,0.]
+    raise ValueError(K)
+
+def inspection_light(key,j,emission):
+    """Fixed, low load inspection state. No strobe, overload or atmospheric glow.
+    Working temperatures are illustrative. The film animates them and the clock
+    and charge phases. The whole drive opening is never an area light on Gannet.
+    """
+    active={'sound':1320,'tender':1250,'judge':1180,'writ':1160,
+            'thorn':1160,'ark':1080,'razor':980}.get(key,810)
+    if j in (11,12,24):return incandescence(active-(260 if j==11 else 0))
+    if j<18:return [0.,0.,0.]
+    custody=key in ('judge','writ','thorn','razor')
+    gain={18:.0682,19:.064,20:.076,21:.0682,22:.046,23:.0682,25:.021}.get(j,1.)
+    if j==19 and key=='needle':
+        # The 72 thin refractory returns and the outer sheaths share a slot.
+        # Use the brighter centre of the height profile in plain glTF. WebGL
+        # attenuates the sheaths according to distance from the slot centre.
+        throttle=.10
+        u=(throttle-.033)/(.47-.033)
+        gain=.014*throttle*.96*(.08+.92*u*u*(3.-2.*u))
+        emission=[71.,94.,117.]
+    elif j==19:
+        gain=(.028 if key=='sound' else .064)*.12*.96
+    elif j==20:gain*=.11*.96*(.126 if custody else 1.)
+    elif j==21 and custody:gain*=.4
+    elif j==22 and key=='pod':gain=.154*.15*.65
+    elif j==22 and key=='ark':gain*=.63*.56*.65
+    elif key=='gate':gain*=.20 if j==25 else .22
+    return [e*gain for e in emission]
+
+def material(j,key):
+    packed=(FILES/'finishes.bin').read_bytes()
+    assert len(packed)==24*len(NAMES)
+    code,metal,rough,*emission=struct.unpack_from('<I5f',packed,24*j)
+    # Match the scene-linear 2.2 transfer in Textures::load. Preserve the source
+    # coefficients and the inspection state separately in material extras.
+    rgb=[(((code>>b)&255)/255.)**2.2 for b in [16,8,0]]
+    optical=dict(rgb=rgb,roughness=rough,metallic=metal)
+    if key=='needle':
+        if j==19:rgb=[.034,.046,.058];rough=.351;metal=0.
+        if j in (0,1,5,6):
+            rgb=[a*b for a,b in zip(rgb,[1.19,1.043,.886])]
+            rough-=.046
+    if j==22 and key in ('ark','pod'):rgb=[v*.37 for v in rgb]
+    boost=min(1.52,1/max(rgb))
+    base=[min(1,v*boost) for v in rgb]
+    working=inspection_light(key,j,emission)
+    mat=dict(name=NAMES[j],doubleSided=True,pbrMetallicRoughness=dict(
         baseColorFactor=base+[1.0],metallicFactor=metal,roughnessFactor=rough),
-        extras={'filmMaterial':j, 'linearEmission':emission})
-    if max(emission)>0:
-        # Clamp radiance for general-purpose SDR viewers, preserve channel ratios.
-        mat['emissiveFactor']=[min(1,e/max(max(emission),1)) for e in emission]
-        mat['extensions']={'KHR_materials_emissive_strength':dict(emissiveStrength=min(3.2,max(1,max(emission)**.275)))}
+        extras=dict(filmMaterial=j,source=optical,linearEmission=emission,
+                    inspectionEmission=working))
+    peak=max(working)
+    if peak>0:
+        mat['emissiveFactor']=[e/max(1.,peak) for e in working]
+        if peak>1:
+            mat['extensions']={'KHR_materials_emissive_strength':dict(emissiveStrength=peak)}
     return mat,boost
 
 class Writer:
@@ -123,7 +174,7 @@ class Writer:
 
     def primitive(self, points, triangles, palette, slot, mask, normals=None):
         if slot not in self.mat:
-            m,boost=material(slot)
+            m,boost=material(slot,self.ship['key'])
             self.mat[slot]=len(self.g['materials']),boost
             self.g['materials'].append(m)
             if m.get('extensions'):self.g['extensionsUsed']=['KHR_materials_emissive_strength']
