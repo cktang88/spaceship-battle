@@ -4,6 +4,8 @@
 
 Three districts are leaving a ringed planet. A port can put them through to Sirius if it consumes an equal mass. The reserve was signed out three weeks ago.
 
+[**Play the launch · 19 s**](https://raw.githubusercontent.com/cktang88/spaceship-battle/main/movie/TARE-Launch.mp4)  ·  [**Watch from the beginning · 70 s**](https://raw.githubusercontent.com/cktang88/spaceship-battle/main/movie/TARE-Opening.mp4)  ·  [**Camera layout · 6:24**](https://raw.githubusercontent.com/cktang88/spaceship-battle/main/movie/TARE-Layout.mp4)
+
 ![An unmanned carrier opens fire across the approach to the transfer rings](design/screen/Volley.jpg)
 
 ## Watch
@@ -20,7 +22,7 @@ The screening bundle keeps these files together in `movie/`. Open an MP4 directl
 | Neutral | `TARE-Neutral.mp4` | Hull detail, shadows and reflected light before creative grading. Port records are optional in the player. |
 | Layout | `TARE-Layout.mp4` | A silent 8 fps study of the formations, camera moves and cuts |
 
-The public source checkout includes [full-size frames](design/screen/), [ship plans](design/plans/) and the tools to generate the screening bundle. Video, sound recordings, downloaded reference materials and render caches are distributed separately.
+The [two excerpts and the camera layout](movie/) are checked in alongside [full-size frames](design/screen/), [ship plans](design/plans/) and the tools to generate the film. The full-resolution masters, sound recordings, downloaded reference materials and render caches are kept separately.
 
 | 00:00 | 00:24 | 01:28 | 02:27 | 03:40 | 04:49 | 05:56 |
 |---|---|---|---|---|---|---|
