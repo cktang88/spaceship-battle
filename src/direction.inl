@@ -18,9 +18,7 @@ inline void Stage::afterimage(){
     // Film gate response varies with viewing platform. Avoid gelatinous
     // follow cams. The exposure jump is tied to a live source, where present.
     if(id==20||id==24||id==18)lit.look.flare=.58f;
-    if(id==34||id==36||id==40)lit.look.fill*=1.2f;
     if(id==39||id==16)lit.look.flare=.43f;
-    if(id>=7&&id<=12){lit.look.fill*=1.82f;lit.look.bounce*=1.28f;}
     if(id>=28&&id<=44)lit.look.sat=.849f;
 }
 inline void Stage::assembly(){
@@ -789,8 +787,7 @@ inline void Stage::receipt(){
         sky.band=rx(-.42f)*ry(-.918f);
         sky.sun=unit(V(.47f,.145f,-1.f));
         sky.solar=V(1.676f,2.14f,2.819f);
-        sky.starlight=.167f;sky.day=1.09f;
-        lit.look.fill=V(.063,.074,.092);lit.look.bounce=V(.08,.133,.197);
+        sky.starlight=.00052f;sky.day=1.09f;
         lit.look.sat=.831f;
         V eye=V(5.41f+.637f*a,1.671f-1.43f*u,21.78f-3.867f*u);
         V target=V(2.42f+a*.943f,.859f,-1.01f);
@@ -919,7 +916,6 @@ inline void Stage::preface(){
         V aim=p+course*V(.214f,-.023f,.003f+.186f*u);
         camera(eye,aim,66.1f+5.91f*u,14.34f-21.6f*u,1.079f,Y,.014f);
         ship(VISITOR,p,rot(unit(V(.644,.051,.859)),.149f*a)*ry(.884f),0,.01673f);
-        lit.look.fill*=1.46f;lit.look.bounce*=1.62f;
         for(int j=0;j<1786;j++){
             Seed r(4151+j);
             V v=r.vec();

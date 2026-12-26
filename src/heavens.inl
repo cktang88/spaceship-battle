@@ -4,7 +4,7 @@
 // over the deliberately small (~200 km) battle volume. Radius 1 is 60,000 km.
 struct Sky{
     Buffer<V> stars,moon,cloud;
-    V sun=unit(V(.685,.39,-.741));
+    V sun=unit(V(-.38,.90,-.18));
     V solar=V(1.48f,1.29f,1.103f);
     V center=unit(V(-.185,-.373,-.906))*2.49f;
     V pole=unit(V(.182,.976,-.12));
@@ -12,7 +12,7 @@ struct Sky{
     V other=unit(V(.913,-.072,-.389));
     V warmth=V(1);
     M band=rz(.38f)*rx(-.057f)*ry(.307f),spin=ry(PI+.31f)*rz(.2f)*rx(.16f);
-    float clock=0,starlight=.136f,giant=1,day=1;
+    float clock=0,starlight=.00059f,giant=1,day=1;
     bool arrival=false;
     vector<float> rings;
     vector<vector<float>> ringlod;
@@ -65,27 +65,26 @@ struct Sky{
         V b=unit(cross(n,e));
         V N=unit(n-1.04f*(e*sample.x+b*sample.y));
         float dl=dot(n,sun),a=std::max(.0f,dot(N,sun))*ramp(-.055f,.037f,dl);
-        float base=.11f*powf(std::max(.05f,sample.z)*1.45f,2.08f);
+        float base=.031f*powf(std::max(.05f,sample.z)*1.45f,2.08f);
         float back=sat(dot(n,unit(center)));
-        V glow=.033f*back*V(.51,.76,1);
-        return base*(solar*V(.95f,.98f,1.02f)*a+.0047f+glow);
+        V glow=.014f*back*V(.51,.76,1);
+        return base*(solar*V(.95f,.98f,1.02f)*a+.0005f+glow);
     }
     V night(V d)const{
         V st=stars.polar(band*d);
         float a=dot(st,V(.27,.65,.08));
-        // Limit over-bright cores. The plate is scene-linear and kept below the
-        // luminance of local metal, except for the nearest stars.
+        // Daylight exposure. Retain only the bright cores of the HDR sky.
         float w=.235f+.58f*ramp(.012f,.135f,a);
         V out=st*V(.88f,.966f,1.04f)*w*starlight;
         float sunang=length(d-sun);
         if(sunang<.45f){
             float r=sunang;
-            float corona=.000137f/(r*r+.000042f)*ramp(.46,.21,r);
-            float diffuse=.0048f*expf(-r*8.f);
+            float corona=.0000032f/(r*r+.000012f)*ramp(.39,.048,r);
+            float diffuse=.000046f*expf(-r*19.f);
             float disc=1950*ramp(.00376f,.00302f,r);
             out+=solar*day*(disc+corona+diffuse);
         }
-        return out+V(.000063,.000103,.00018);
+        return out;
     }
     V view(V d,float da)const{
         if(arrival){

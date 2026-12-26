@@ -58,8 +58,8 @@ struct Stage {
         cast.reserve(2600);spray.trails.reserve(12500);
         sky.center=unit(V(-.185,-.373,-.906))*2.49f;
         sky.rock=unit(V(-.429,.077,-.88));sky.other=unit(V(.913,-.072,-.389));
-        sky.clock=t;sky.sun=unit(V(.685,.39,-.741));sky.solar=V(1.48f,1.29f,1.103f);
-        sky.starlight=.123f;sky.giant=1;sky.arrival=false;sky.day=.74f;
+        sky.clock=t;sky.sun=unit(V(-.38,.90,-.18));sky.solar=V(1.48f,1.29f,1.103f);
+        sky.starlight=.00059f;sky.giant=1;sky.arrival=false;sky.day=.74f;
         sky.band=rz(.38f)*rx(-.057f)*ry(.307f);sky.spin=ry(PI+.31f+t*.000142f)*rz(.2f)*rx(.16f);
     }
     void camera(V p,V aim,float fov,float roll=0,float exposure=1,V up=Y,float noiseLevel=.021f){
