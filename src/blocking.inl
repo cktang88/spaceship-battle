@@ -173,6 +173,14 @@ inline void Stage::blockade(int count){
             Body &b=ship(JUDGE,p.p,p.r,.628f,1,j);
             b.light=.09f+phase*.91f;
             b.act=.4f+2.26f*env(t,189.76,9.016,203,13.17);
+            // Illuminate the inside of the iris from the opposing contacts.
+            // Follows its parent even in the dark during the approach.
+            if(length2(cam.p-p.p)<18.f*18.f){
+                for(float sign:{-1.f,1.f}){
+                    V q=p.at(V(1.52f,sign*.396f,0));
+                    lamp(q,V(.923f,.155f,.036f)*b.light*(.17f+.11f*b.act),.232f);
+                }
+            }
         }
         if(phase>.001f&&phase<.9999f){
             float g=std::sin(phase*PI);

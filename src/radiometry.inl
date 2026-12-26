@@ -71,10 +71,19 @@ inline V incandescence(float K){
     if(K<1400)return blend(1320,1400,.32f,.028f,.863f,.093f);
     return blend(1400,1570,.863f,.093f,5.106f,.769f);
 }
-inline V hotFace(const Body& b,int m){
+inline V hotFace(const Body& b,int m,V local,float time){
     float drive=std::max(0.f,b.temp);
     float k=drive<.42f?mix(715.f,1320.f,drive/.42f):
                     mix(1320.f,1570.f,(drive-.42f)/1.1f);
+    // The exposed outboard return on one shoulder carries the overload.
+    // The opposite spar still runs at its rated temperature.
+    if(b.h==TENDER&&time>181.f&&time<192.f){
+        float x=std::abs(local.x+.35f);
+        float heat=ramp(-.01f,.20f,local.z)*ramp(1.12f,.235f,x);
+        float front=ramp(.15f+.62f*x,2.66f+.49f*x,time-181.f);
+        float room=std::max(k-1320.f,0.f);
+        k-=room*(1.f-heat*front);
+    }
     if(m==GRILLE)k-=260.f;
     return incandescence(k);
 }

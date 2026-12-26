@@ -52,7 +52,7 @@ struct Lighting{
         archive=length2(sky.center)<5;
     }
     V radiator(const Body& obj,int m,V local)const{
-        if(m==FURNACE||m==RADIATOR||m==GRILLE)return hotFace(obj,m);
+        if(m==FURNACE||m==RADIATOR||m==GRILLE)return hotFace(obj,m,local,now);
         if(m<COLD)return O;
         bool hot=obj.h>=JUDGE&&obj.h<=RAZOR;
         float gain=obj.light;
@@ -120,7 +120,7 @@ struct Lighting{
             float size=std::clamp(span*.056f,.035f,.48f);
             if(obj.h==GATE)size=.927f;
             if(obj.h==NEEDLE||obj.h==RAZOR)size=.032f;
-            float fp=2048*dx/size;
+            float fp=2048*dx/(size*sqrtf(std::max(.193f,-dot(ng,d))));
             V2 at=uv/size+V2(.019f*obj.h,.54f);
             Tile t=tex.sample(at,fp*.68f);
             Tile b=tex.sample(1.73f+V2(at.y,-at.x)*.227f,fp*.203f);
@@ -130,13 +130,24 @@ struct Lighting{
             base*=mix(1.f,scale,age);
             float grime=noise(uv.x*31.f/size)*.2f+.79f;
             base*=mix(1.f,grime,.36f*coverage);
+            if((m==INK||m==BLACK||m==IRON||m==STEEL)&&fp<31.f){
+                // Tension creases in the thin outer fabric on dark panels.
+                float weight=(m==INK||m==BLACK?1.f:.27f)*ramp(31.f,5.f,fp);
+                V2 cre=at*V2(57.7f,121.f);
+                float wrinkle=fb(cre*.7f+V2(13.f,95.f),2);
+                float crease=n2(V2(cre.x*3.f+1.84f*wrinkle,cre.y*.73f));
+                float v=(crease-.48f)*weight;
+                n=unit(n+it.pose.r*(xu*(.19f*v)+xv*(.137f*wrinkle*weight)));
+                base*=1.f+v*.195f;
+                rough=std::clamp(rough+.12f*v,.17f,.9f);
+            }
             rough=std::clamp(rough+t.rgh*.39f+b.rgh*.19f,.188f,.9f);
             V grad=xu*(t.slopeX-.81f*b.slopeY)+xv*(t.slopeY+.81f*b.slopeX);
             n=unit(n-(it.pose.r*grad)*(.41f*coverage));
             if(dot(n,d)>-.019f)n=ng;
             // Sparse self-lit inspection squares and pale micro-etching
             V circuit=hot?V(1,.211,.037):obj.h==ARK?V(1,.56,.13):V(.76,.87,1);
-            float signal=t.lamp+1.1f*b.lamp;
+            float signal=t.lamp+.61f*b.lamp;
             emiss+=signal*(hot?.047f:.081f)*circuit*obj.light*coverage;
             if(m==RADIATOR||m==GRILLE){
                 emiss*=std::clamp((.68f+.32f*b.albedo)*(.77f+.23f*noise(266*uv.x)),.38f,1.f);
@@ -188,7 +199,7 @@ struct Lighting{
         V skySpec(0),diffuse(0);
         V indirect(0);
         bool glossy=quality>=2&&dot(ng,ri)>.008f&&
-                    (rough<.41f||maxi(fview)>.135f);
+                    (rough<.37f||maxi(fview)>.22f);
         float visible=1.f;
         if(!sky.arrival){
             if(archive){
@@ -235,6 +246,14 @@ struct Lighting{
                 indirect+=q;
             }
         }
+        // Wide sky highlights share the diffuse visibility filter. Polished
+        // objects keep their own directional sample and silhouette.
+        bool filtered=!glossy&&m<COLD;
+        if(filtered){
+            V norm=glm::max(rho,V(.027f));
+            indirect=(rho*indirect+skySpec*visible)/norm;
+            rho=norm;
+        }
         if(!gather||m>=COLD||maxi(rho)<=.0001f||
            !gather->record(indirect,rho,ng,hit.t))s+=indirect*rho;
         if(glossy){
@@ -250,7 +269,7 @@ struct Lighting{
                     s+=mix(skySpec,env*fview,clarity);
                 }else s+=skySpec;
             }
-        }else s+=skySpec*visible;
+        }else if(!filtered)s+=skySpec*visible;
         for(auto &lamp:sources){
             V dist=lamp.p-p;float t2=dot(dist,dist),k=lamp.rad*lamp.rad;
             if(t2>k*121)continue;
