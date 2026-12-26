@@ -124,6 +124,8 @@ The last row sums force magnitudes and grants the most favorable possible lever 
 
 **M34 has a separate flaw in the middle-distance models.** At clock zero the simplified wheels intersect on all three classes. On Assize, edge 1 of triangle 1087 in part 3 pierces triangle 1074 in part 4 at (1167.55, 505.81, 183.39) m. These indices start at zero. The coarser geometry cannot serve as manufacturing evidence. The [mesh audit](Geometry.md) also records one collapsed face on the fine Assize.
 
+The [separate wheel repair](flight/Wheels.md) clears all six simplified wheels through a full revolution. It changes three of the 84 files. The closest remaining gap to a fixed surface exceeds 0.690 m on Harrow. The comparison above and the original [mesh counts](flight/Meshes.csv) retain the unmodified M34 measurements.
+
 **The Weighhouse leaves need tight alignment.** The closest nominal sector margin is 7.57 mm. Checking the 24 rotations of all six layers at every detail level leaves over 5.18 mm to the sector plane after allowing for rounding of the stored transforms. The calculation grants 5 mm of radial interpolation error and an absolute sine and cosine error of 2⁻²³. The margin increases as a leaf opens. Thermal distortion and elastic deflection could erase it.
 
 ## Reproduce the survey
