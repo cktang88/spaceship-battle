@@ -3,6 +3,13 @@
 // authoritative for side tests, intersection offsets and hard shadow rays.
 // There is one entry per corner. Normals are weighted by corner angle so a
 // single long triangle cannot tilt the shading on an entire pipe.
+// Intersection normals and face cross products have units km². Applying
+// the direction-vector cutoff would snap centimetre hardware to the X axis.
+// Keep that higher tolerance for the dimensionless camera and flight axes.
+inline V faceUnit(V a) {
+    float q=dot(a,a);
+    return q>1.e-36f ? a*(1.f/sqrtf(q)) : X;
+}
 struct NormalMap {
     vector<uint> offset;
     vector<array<V,3>> smooth;
@@ -14,7 +21,7 @@ struct NormalMap {
         auto index=[](const Tri &t,int j){return j==0?t.a:j==1?t.b:t.c;};
         for(int i=0;i<n;i++){
             auto &t=m.t[i];
-            ng[i]=unit(cross(m.p[t.b]-m.p[t.a],m.p[t.c]-m.p[t.a]));
+            ng[i]=faceUnit(cross(m.p[t.b]-m.p[t.a],m.p[t.c]-m.p[t.a]));
             for(int k=0;k<3;k++){
                 uint vertex=index(t,k);
                 next[3*i+k]=head[vertex];head[vertex]=3*i+k;

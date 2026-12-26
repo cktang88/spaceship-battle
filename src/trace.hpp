@@ -146,7 +146,7 @@ struct Trace{
     for(int j=0;j<8;j++)if(valid[j]&&rh.hit.geomID[j]!=RTC_INVALID_GEOMETRY_ID){
         h[j].prim=rh.hit.primID[j];h[j].t=a.tfar[j];h[j].inst=rh.hit.instID[0][j];
         h[j].bary=V2(rh.hit.u[j],rh.hit.v[j]);
-        h[j].ng=unit(V(rh.hit.Ng_x[j],rh.hit.Ng_y[j],rh.hit.Ng_z[j]));
+        h[j].ng=faceUnit(V(rh.hit.Ng_x[j],rh.hit.Ng_y[j],rh.hit.Ng_z[j]));
     }
  }
  bool trace(V o,V d,Hit &h,float start=.00001f)const{
@@ -159,7 +159,7 @@ struct Trace{
     if(rh.hit.geomID==RTC_INVALID_GEOMETRY_ID)return false;
     h.prim=rh.hit.primID;h.t=rh.ray.tfar;h.inst=rh.hit.instID[0];
     h.bary=V2(rh.hit.u,rh.hit.v);
-    h.ng=unit(V(rh.hit.Ng_x,rh.hit.Ng_y,rh.hit.Ng_z));
+    h.ng=faceUnit(V(rh.hit.Ng_x,rh.hit.Ng_y,rh.hit.Ng_z));
     return true;
  }
  bool shadow(V o,V d,float t=500.f,float start=.000018f)const{
