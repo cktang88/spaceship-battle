@@ -40,6 +40,18 @@ workshop/meshes/complete: $(BIN)/model
 	mkdir -p workshop/meshes
 	$(BIN)/model
 	touch $@
+
+# Optional tier 1 Compact refit. Read an existing TARE_MESH_DIR and stage a
+# separate cache so the original geometry and qualification stay reproducible.
+WHEEL_DIR ?= workshop/wheels/meshes
+.PHONY: wheels wheels-check
+$(BIN)/wheels: src/wheels.cpp src/core.hpp src/build.hpp src/gallery.inl src/trace.hpp src/clast.hpp src/fracture.hpp src/noise.hpp | $(BIN)
+	$(CXX) $(CXXFLAGS) $(CPPFLAGS) $< -o $@
+wheels: $(BIN)/wheels
+	$(PYTHON) -B design/review/flight/wheels.py --build $< --output "$(WHEEL_DIR)"
+wheels-check:
+	$(PYTHON) -B design/review/flight/wheels.py --check --output "$(WHEEL_DIR)"
+
 $(BIN)/plans: src/plans.cpp src/trace.hpp src/clast.hpp src/normals.hpp src/core.hpp
 	$(CXX) $(CXXFLAGS) $(CPPFLAGS) $< -o $@ $(LDLIBS)
 plates: $(BIN)/plans workshop/meshes/complete
