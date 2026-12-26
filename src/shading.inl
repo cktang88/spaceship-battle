@@ -47,7 +47,7 @@ struct Lighting{
     V sunA,sunB;
     bool archive=false;
     void setSun(){
-        sunA=.00339f*unit(cross(sky.sun,X));
+        sunA=sky.starRadius()*unit(cross(sky.sun,X));
         sunB=cross(sky.sun,sunA);
         archive=length2(sky.center)<5;
     }
@@ -142,7 +142,7 @@ struct Lighting{
         if(m<COLD&&m!=GLASS&&m!=STONE&&m!=FROST&&m!=SEAM){
             float size=std::clamp(span*.056f,.035f,.48f);
             if(obj.h==GATE)size=.927f;
-            if(obj.h==NEEDLE||obj.h==RAZOR)size=.032f;
+            if(obj.h==NEEDLE||obj.h==RAZOR)size=.0127f;
             float fp=2048*dx/(size*sqrtf(std::max(.193f,-dot(ng,d))));
             V2 at=uv/size+V2(.019f*obj.h,.54f);
             Tile t=tex.sample(at,fp*.68f);
@@ -168,6 +168,26 @@ struct Lighting{
             V grad=xu*(t.slopeX-.81f*b.slopeY)+xv*(t.slopeY+.81f*b.slopeX);
             n=unit(n-(it.pose.r*grad)*(.41f*coverage));
             if(dot(n,d)>-.019f)n=ng;
+            // Replaceable ablative rings bolted around the stern master
+            // orifice. Only the aft bulkhead receives these local markings.
+            if(obj.h==SOUND&&m==IRON&&an.x>.998f&&std::abs(local.x+4.016f)<.004f){
+                V2 q=(V2(local.y,local.z)+V2(.074872f,0.f))*V2(1.026f,.975f);
+                float radius=length(q);
+                if(radius>.219f&&radius<.386f){
+                    float t=std::max(dx,.0016f);
+                    float gate=ramp(.219f,.25f,radius)*ramp(.386f,.365f,radius)*ramp(.018f,.003f,dx);
+                    int band=int(floorf((radius-.253f)/.039f));
+                    float angle=atan2f(q.y,q.x)*(32.f/TAU)+.5f*band;
+                    float side=(.5f-std::abs(fract(angle)-.5f))*radius*(TAU/32.f);
+                    float end=(.5f-std::abs(fract((radius-.253f)/.039f)-.5f))*.039f;
+                    float gap=std::min(side,end);
+                    float seed=cell(int(floorf(angle))+16,band);
+                    float tile=(.69f+.55f*seed)*(.24f+.76f*ramp(.00047f,.00274f+.33f*t,gap));
+                    float oxide=ramp(.366f,.26f,radius)*(.76f+.23f*seed);
+                    base*=mix(ONE,V(tile)*(ONE-oxide*V(.045f,.167f,.337f)),gate);
+                    rough=mix(rough,.53f+.21f*seed,gate);
+                }
+            }
             // Sparse self-lit inspection squares and pale micro-etching
             V circuit=hot?V(1,.211,.037):obj.h==ARK?V(1,.56,.13):V(.76,.87,1);
             float signal=t.lamp+.61f*b.lamp;
@@ -213,7 +233,7 @@ struct Lighting{
         sincosf(TAU*a1,&sn,&cs);
         V sun=unit(sky.sun+sqrtf(a0)*(sunA*sn+sunB*cs));
         if(dot(ng,sun)>0&&dot(n,sun)>0&&!tr.shadow(pos,sun,570,bias*.65f)){
-            s+=coat.eval(n,-d,sun,sky.solar,2.87e-6f);
+            s+=coat.eval(n,-d,sun,sky.solar,.25f*sq(sky.starRadius()));
         }
 
         V ri=reflect(d,n);

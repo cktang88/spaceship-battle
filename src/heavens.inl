@@ -14,6 +14,7 @@ struct Sky{
     M band=rz(.38f)*rx(-.057f)*ry(.307f),spin=ry(PI+.31f)*rz(.2f)*rx(.16f);
     float clock=0,starlight=.00059f,giant=1,day=1;
     bool arrival=false;
+    float starRadius()const{return arrival?.00120f:.00339f;}
     vector<float> rings;
     vector<vector<float>> ringlod;
     void load(){
@@ -83,7 +84,8 @@ struct Sky{
             float r=sunang;
             float corona=.0000032f/(r*r+.000012f)*ramp(.39,.048,r);
             float diffuse=.000046f*expf(-r*19.f);
-            float disc=1950*ramp(.00376f,.00302f,r);
+            float edge=starRadius();
+            float disc=1950*ramp(edge+.00037f,edge-.00037f,r);
             out+=solar*day*(disc+corona+diffuse);
         }
         return out;

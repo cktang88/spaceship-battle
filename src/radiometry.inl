@@ -45,6 +45,11 @@ struct Coating {
         f0=mix(V(m==FROST?.019f:.04f),metalF,coverage);
         diffuse=glm::clamp(tint,O,V(.94f))*(1.f-coverage);
         if(m==GLASS)diffuse*=.116f;
+        // White-furnace envelope for the grazing microfacet lobe.
+        if(m==WHITE||m==BONE||m==FROST||m==STONE){
+            float cap=1.f-.643f*expf(-4.f*(r-.188f));
+            diffuse*=std::min(1.f,cap/std::max(1.e-5f,maxi(diffuse)));
+        }
     }
     // GGX distribution with joint Smith masking. The source is divided by
     // pi, cancelling the normalizer in both the Lambert and specular terms.
