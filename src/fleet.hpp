@@ -2,6 +2,8 @@
 #include "build.hpp"
 #include "skin.hpp"
 #include "gannet.inl"
+#include "bay.inl"
+#include "deck.inl"
 inline void Build::sounding(){
     // Continuous service keel. Outboard pressure casements keep a 48 m clear trench.
     loft(O,{{-481,0,0,48,92},{-399,0,0,56,101},{-196,0,0,53,79},{88,0,0,41,69},{233,3,0,39,64},{287,7,0,27,60}},IRON);
@@ -872,7 +874,30 @@ inline void Build::hardpoints(int id){
                 }
                 V exit=center+Z*(s*162.f);
                 box(exit,V(213,91,5),BLACK);
-                grille(exit+Z*5.f*s,V(189,5,71),side,12,GRILLE,SEAM);
+                if(rich){
+                    // Dark recessed cradle, with nested throat, anchored
+                    // roller paths and high-contrast alignment bars.
+                    box(exit+Z*(s*3.5f),V(189,1,71),Paint(SEAM,.36f),side);
+                    for(int r=0;r<3;r++){
+                        float x0=85.f+3.8f*r,y0=28.f+r*3.41f;
+                        V c=exit+Z*(s*(4.6f+2.72f*r));
+                        for(float d:{-1.f,1.f}){
+                            V h=c+V(0,y0*d,0);
+                            box(h,V(2.f*(x0-5.4f),1.4f,4.9f),r==2?IRON:BLACK);
+                            box(c+V(d*x0,0,0),V(1.52f,2.f*(y0-5.4f),4.9f),r==2?STEEL:BLACK);
+                            for(float e:{-1.f,1.f}){
+                                V a=c+V(x0*e,(y0-6.4f)*d,0);
+                                V b=c+V((x0-6.4f)*e,y0*d,0);
+                                bar(a,b,4.8f,1.35f,STEEL,Z);
+                                box(h+V(e*39.f,0,1.04f*s),V(4.7f,2.f,3.86f),COPPER);
+                            }
+                        }
+                    }
+                    for(int k:{-1,1})for(int f=0;f<3;f++){
+                        V base=exit+V((k*36.f)+(f-1)*5.28f,-28.f,6.72f*s);
+                        box(base,V(2.32f,1.57f,12.7f),f==1?ORANGE:STEEL);
+                    }
+                }else grille(exit+Z*5.f*s,V(189,5,71),side,12,GRILLE,SEAM);
                 if(fine)for(float v:{-1.f,1.f}){
                     box(exit+V(v*95.f,0,9*s),V(1.39,65,2),AMBER);
                     for(int a=0;a<4;a++)

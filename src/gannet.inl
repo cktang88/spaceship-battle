@@ -1,198 +1,442 @@
 #pragma once
-// The Gannet fills an exterior inspection camera and carries a second
-// camera over the starboard drive. These fittings are for that tier alone.
-inline void Build::gannetBell(V p,float a,M R){
-    M B(-R[0],R[1],-R[2]);
-    // A rolled ceramic lip on a recessed retaining ring. The original
-    // emissive annulus and the segmented cooling jackets remain visible.
-    turn(p,B,56,{{-.11f*a,1.011f*a,IRON},{.028f*a,1.011f*a,STEEL},
-        {.073f*a,.992f*a,TITANIUM},{.084f*a,.962f*a,STEEL},
-        {.084f*a,.927f*a,INK},{.077f*a,.906f*a,IRON},
-        {.048f*a,.879f*a,STEEL},{-.058f*a,.855f*a,INK}});
-    turn(p,B,32,{{-.17f*a,.16f*a,STEEL},{-.113f*a,.16f*a,TITANIUM},
-        {-.086f*a,.131f*a,IRON},{-.086f*a,.093f*a,SEAM},{-.104f*a,.07f*a,BLACK}});
-    cyl(p+R[0]*(.097f*a),a*.06f,.021f*a,GRILLE,R,20);
-    ring(p+R[0]*(.247f*a),.502f*a,.032f*a,.24f*a,IRON,R,48);
-    for(int j=0;j<12;j++){
-        M A=B*rx((j+.5f)*TAU/12);
-        cyl(p+A*V(.086f,.947f,0)*a,.022f*a,.012f*a,j%3?IRON:TITANIUM,A,6,.87f);
-        if(j%2==0)box(p+A*V(-.127f,.328f,0)*a,V(.035f,.35f,.017f)*a,STEEL,A);
+// Only the near Gannet sees these parts. Measurements below use the same
+// station drawing as the compact meshes. X points towards the ceramic nose.
+namespace gannet {
+struct Skin {
+    Build &b;
+    // Original fitted stations of the back and launch shoe. The formerly
+    // stamped panels at these extremities are now part of the curved skin.
+    static constexpr float crown=81.68986f,sole=-62.67710f;
+    static float arc(float u){return sqrtf(std::max(0.f,4.f*u*(1.f-u)));}
+    // Fillet a change in station slope without moving either straight run.
+    static float knee(float x,float h){
+        if(x<=-h)return 0;
+        return x>=h?x:sq(x+h)/(4.f*h);
     }
-}
+    static float shoulder(float x){return x*powf(.069f+.931f*sq(x),-.18f);}
 
-// Each tile follows the outer radius of the bell. Curl its leading edge
-// back into the cone and leave a narrow gap between adjacent tiles.
-inline void Build::gannetShoe(V p,M B,float a,int n,float len,Paint finish){
-    float x0=std::max(.032f,.5f-len*.5f),x1=.5f+len*.5f;
-    int arcs=n<24?6:4,k=m().p.size();
-    for(int i=0;i<=arcs;i++){
-        float angle=(2.f*i/arcs-1.f)*(2.08f/n);
-        V radial=B[1]*cosf(angle)+B[2]*sinf(angle);
-        float edge=i==0||i==arcs?.014f:0.f;
-        int t=m().p.size();
-        for(V2 v:{V2(x0,.94),V2(x0,1.008f-edge),V2(x0+.035f,1.038f-edge),
-                  V2(x1-.045f,1.038f-edge),V2(x1,1.007f-edge),V2(x1,.906f)})
-            m().push(p+a*(B[0]*v.x+radial*v.y));
-        if(i)for(int j=0;j<6;j++){
-            int l=(j+1)%6;
-            m().quad(t-6+j,t+j,t+l,t-6+l,j==1?Paint(STEEL):finish);
-        }
-    }
-    int t=k+arcs*6;
-    for(int j=1;j<5;j++){
-        m().tri(k,k+j,k+j+1,IRON);
-        m().tri(t,t+j+1,t+j,IRON);
-    }
-}
-
-// Rolled leading edges on the louvers. The pair of end rails supports the
-// tilted fins above a continuous black backing.
-inline void Build::gannetVent(V p,V size,M R,int count,int mat){
-    box(p,size*V(1,.63,1),SEAM,R);
-    float pitch=size.x/count;
-    for(int i=0;i<count;i++){
-        V c=p+R[0]*((i+.5f-.5f*count)*pitch);
-        int k=m().p.size();
-        for(float s:{-1.f,1.f})for(V2 v:{V2(-.29,.24),V2(.014,.24),V2(.29,.627),
-                     V2(.24,.747),V2(.092,.796),V2(-.081,.724)})
-            m().push(c+R*V(v.x*pitch,v.y*size.y,s*.462f*size.z));
-        for(int j=0;j<6;j++){
-            int u=k+j,v=k+(j+1)%6;
-            m().quad(u,v,v+6,u+6,j==3?TITANIUM:j==5?IRON:mat);
-        }
-        for(int j=1;j<5;j++){
-            m().tri(k,k+j+1,k+j,IRON);
-            m().tri(k+6,k+6+j,k+7+j,IRON);
-        }
-    }
-    for(float d:{-1.f,1.f}){
-        block(p+R*V(0,.451f*size.y,d*.454f*size.z),V(size.x+2,.664f*size.y,2.6f),IRON,R);
-        for(float s:{-1.f,1.f})
-            cyl(p+R*V(s*.444f*size.x,.81f*size.y,d*.454f*size.z),.77f,.57f,STEEL,orient(R[1]),6);
-    }
-}
-
-inline void Build::gannetFittings(){
-    auto head=[&](V p,V n,float r,int mat=STEEL){
-        cyl(p,r,.61f*r,mat,orient(n),6,.84f);
-    };
-    auto unionNut=[&](V p,V axis,float r,float l){
-        M B=orient(axis);
-        cyl(p,r,l,IRON,B,16);
-        cyl(p+axis*(l*.32f),1.069f*r,l*.24f,TITANIUM,B,12,.97f);
-    };
-    for(float s:{-1.f,1.f}){
-        // Twin lines run from the drive casing over the four saddles into
-        // the wing root. The small return follows the outer clamp face.
-        V a(-457,27,253*s),b(-399,55,266*s),c(-221,55,267*s),d(-174,29,242*s);
-        V run=unit(c-b),up=Y,out=s*Z;
-        pipe({a,b,c,d},4.2f,STEEL,20);
-        pipe({a+V(-7,2,-1*s),V(-411,43,275*s),V(-221,43,275*s),d-Y*8.f},
-              1.47f,s>0?COPPER:TITANIUM,12);
-        unionNut(mix(a,b,.65f),unit(b-a),5.41f,8.5f);
-        unionNut(mix(c,d,.36f),unit(d-c),5.17f,8.f);
-        for(int i=0;i<4;i++){
-            V u=b+run*(15.f+49*i);
-            int mat=i==2?ORANGE:IRON;
-            ring(u,6.27f,2.22f,8.43f,mat,orient(run),20);
-            block(u-Y*12.f-out*3.7f,V(9.53,17.3,13),mat);
-            bar(u+out*5.f,u-Y*12.f+out*8.6f,3.4f,4.f,mat,X);
-            V cap=u-Y*12.f+out*8.6f;
-            cyl(cap,2.69f,5.1f,STEEL,I,12);
-            head(u+up*6.27f,up,1.35f);
-            head(cap+out*2.65f,out,1.04f,INK);
-        }
-        V p(-262,24,267*s);
-        box(p,V(152,12,7),INK);
-        for(int k=0;k<5;k++)
-            box(p+V(-55+27*k,0,3.7f*s),V(18,4,3),k==0?QUIET:GLASS);
-        // A slide-in service cartridge. The orange saddle is its safety lock.
-        block(V(-344,64.51f,213*s),V(11.6,1.8,35.1),IRON);
-        for(int i=0;i<3;i++){
-            V q(-345,65.46f,(202+i*11)*s);
-            box(q,V(7.9,.58,8.12),i==0?STEEL:BLACK);
-            head(q-X*1.95f+Y*.4f,Y,.91f);
-        }
-        // Triangulated engine bridge, with a line crossing above the web.
-        V j(-397,24,179*s);
-        block(j,V(39,21,18),IRON);
-        bar(V(-415,29,65*s),j,9,10,STEEL);
-        bar(V(-314,30,78*s),j,12,8,INK);
-        pipe({V(-410,33,62*s),V(-412,39,82*s),V(-397,37,153*s),j},
-              2.08f,STEEL,12);
-        for(int k=0;k<3;k++){
-            float f=(k+1)*.25f;
-            bar(mix(V(-415,29,65*s),j,f),mix(V(-412,39,82*s),V(-397,37,153*s),f),
-                2.7f,2.2f,IRON);
-        }
-        // Recess the root connector in the otherwise bare aft plate.
-        M aft(-X,Y,-Z);
-        port(V(-495.6f,23,256*s),aft,20,11,4.35f,STEEL,SEAM,2);
-        for(float e:{-1.f,1.f})head(V(-493.26f,34.2f,218*s+e*32),-X,1.62f,TITANIUM);
-        // Tangent and normal of a ruled armour panel in the original loft.
-        auto panel=[&](float x,float y,float start,float z,float slope){
-            V n=unit(V(-slope,0,s));
-            return pair<V,M>{V(x,y,s*(z+(x-start)*slope)),orient(n)};
+    // Thin formed sheet, with a rolled lip over an open carbon channel.
+    // One face describes the membrane. At the exposed perimeter it turns
+    // back under itself. A 2.6 mm edge return follows the hollow channel.
+    // The sheet itself is represented by a single surface.
+    void panel(int nx,int ny,const function<V(float,float)> &shape,float side,
+               Paint finish,Paint trim=IRON,float width=.44f,float drop=1.24f,
+               array<int,4> opening={-1,-1,-1,-1}){
+        auto &m=b.m();
+        int step=ny+1,first=m.p.size(),face=m.t.size();
+        auto quad=[&](int a,int c,int d,int e,Paint s){
+            if(side>0)m.quad(a,c,d,e,s);else m.quad(a,e,d,c,s);
         };
-        auto flank=[&](float x,float y){return panel(x,y,-489,359,-65.f/339.f);};
-        auto shoulder=[&](float x,float y){return panel(x,y,-150,294,-138.f/245.f);};
-        auto cheek=[&](float x,float y){return panel(x,y,25,207,-92.f/186.f);};
-        auto nose=[&](float x,float y){return panel(x,y,320,47,-29.f/191.f);};
-        // The forward isolation panel and a louvered outlet have distinct
-        // depths. Keep open stretches of ceramic between the access points.
-        {
-            auto [q,B]=flank(-365,-4);
-            port(q+B[0]*4.5f,B,21,75,6,STEEL,RADIATOR,3);
-            for(float v:{-1.f,1.f})for(float u:{-1.f,1.f})
-                head(q+B*V(4.52f,9.32f*v,33.f*u),B[0],1.26f,TITANIUM);
-            for(float x:{-434.f,-425.f}){
-                auto [u,A]=flank(x,-6.5f);
-                box(u+A[0]*1.f,V(2.4f,30,x<-430?6.f:2.f),x<-430?ORANGE:BLACK,A);
+        for(int i=0;i<=nx;i++)for(int j=0;j<=ny;j++)
+            m.push(shape(float(i)/nx,float(j)/ny));
+        // If an aperture is present, its coaming is cut out of the same
+        // surface grid. The two sides remain tangent around both ends.
+        auto [left,right,low,high]=opening;
+        vector<int> rim;
+        for(int j=0;j<ny;j++)rim.push_back(first+j);
+        for(int i=0;i<nx;i++)rim.push_back(first+i*step+ny);
+        for(int j=ny;j>0;j--)rim.push_back(first+nx*step+j);
+        for(int i=nx;i>0;i--)rim.push_back(first+i*step);
+        for(int i=0;i<nx;i++)for(int j=0;j<ny;j++){
+            if(i>=left&&i<right&&j>=low&&j<high)continue;
+            int k=first+i*step+j;
+            quad(k,k+1,k+1+step,k+step,finish);
+        }
+        // Work in the physical metric here so vertical and horizontal
+        // edges have the same radius on the pressure shell.
+        const V metric(1,1.698f,.9674f);
+        auto hem=[&](float width,float drop){
+            int start=m.p.size(),total=rim.size();
+            vector<V> rolled;
+            rolled.reserve(total);
+            for(int k:rim){
+                int x=(k-first)/step,y=(k-first)%step;
+                V u=m.p[k+(x<nx?step:0)]-m.p[k-(x?step:0)];
+                V v=m.p[k+(y<ny?1:0)]-m.p[k-(y?1:0)];
+                V n=unit(cross(v*metric,u*metric))*side;
+                V du=unit(u*metric),dv=unit(v*metric);
+                V edge=width>0?(x==0?du:x==nx?-du:O)+(y==0?dv:y==ny?-dv:O):
+                             (x==left?-du:x==right?du:O)+(y==low?-dv:y==high?dv:O);
+                V p=m.p[k];
+                float w=std::min(std::abs(width),.32f*std::min(length(u*metric),length(v*metric)));
+                rolled.push_back(p+edge*w/metric);
+                m.push(p+(edge*.25f-n*.21f)*w/metric);
+                m.push(p-n*(.74f*w)/metric);
+                m.push(p+(edge*.39f*w-n*drop)/metric);
+                m.push(p+(edge*.39f*w-n*(drop+.07f)+.07f*edge)/metric);
+            }
+            for(int i=0;i<total;i++){
+                int j=(i+1)%total,k=start+i*4,l=start+j*4;
+                m.p[rim[i]]=rolled[i];
+                quad(rim[j],rim[i],k,l,trim);
+                quad(l,k,k+1,l+1,trim);
+                quad(l+1,k+1,k+2,l+2,BLACK);
+                quad(l+2,k+2,k+3,l+3,trim);
+            }
+        };
+        hem(width,drop);
+        if(left>=0){
+            auto index=[&](int x,int y){return first+x*step+y;};
+            rim.clear();
+            for(int i=left;i<right;i++)rim.push_back(index(i,low));
+            for(int j=low;j<high;j++)rim.push_back(index(right,j));
+            for(int i=right;i>left;i--)rim.push_back(index(i,high));
+            for(int j=high;j>low;j--)rim.push_back(index(left,j));
+            hem(-width,drop);
+            // Samples inside the opening served only to differentiate the
+            // adjacent curves. Omit them from the instanced mesh.
+            vector<int> map(m.p.size()-first);
+            int next=first;
+            for(int i=first;i<int(m.p.size());i++){
+                int x=(i-first)/step,y=(i-first)%step;
+                if(x>left&&x<right&&y>low&&y<high)continue;
+                map[i-first]=next;
+                m.p[next++]=m.p[i];
+            }
+            m.p.resize(next);
+            for(int i=face;i<int(m.t.size());i++){
+                Tri &t=m.t[i];
+                t.a=map[t.a-first];t.b=map[t.b-first];t.c=map[t.c-first];
             }
         }
-        {
-            auto [q,B]=shoulder(-94,5);
-            port(q+B[0]*5.33f,B,30,64,6.6f,INK,STEEL);
-            for(float v:{-1.f,1.f})for(float u:{-1.f,1.f})
-                head(q+B*V(5.34f,13.46f*v,27.82f*u),B[0],1.15f);
-            box(q+B*V(2.7f,0,-10),V(1.7f,11,2.18f),IRON,B);
-            box(q+B*V(2.7f,0,10),V(1.7f,11,2.18f),IRON,B);
-            auto [r,C]=shoulder(-68,24);
-            pipe({r+C*V(-4,0,-68),r+C*V(4,0,-57),r+C*V(4,0,67),r+C*V(-4,0,75)},
-                1.6f,TITANIUM,12);
-            for(int k=0;k<4;k++)
-                box(r+C*V(2.45f,0,-46+k*34),V(6.4f,4.76f,3.9f),k==1?ORANGE:IRON,C);
-        }
-        {
-            auto [q,B]=cheek(112,25);
-            port(q+B[0]*4.f,B,11.45f,81,5.7f,STEEL,SEAM,1);
-            for(int j=0;j<3;j++)
-                box(q+B*V(3,0,(j-1)*26),V(2.25,9.8,3.4),j==0?ORANGE:IRON,B);
-            auto [u,A]=nose(409,14.6f);
-            port(u+A[0]*3.15f,A,13.3f,44,4.3f,TITANIUM,GLASS,1);
-            for(float j:{-1.f,1.f})head(u+A*V(.17f,0,j*25),A[0],1.27f,IRON);
-            auto [v,C]=nose(461,16);
-            box(v+C[0]*1.2f,V(2.68f,17.8f,5.2f),ORANGE,C);
-        }
-        // Bottom guide rail. The inboard knees land on the keel before
-        // the wing tapers away. A guard crosses the marker on the outboard rim.
-        for(int i=0;i<3;i++){
-            float x=65+i*77;
-            V u(x,-46,87*s);
-            bar(u,V(x-21,-14,(71-i*9)*s),10,11,STEEL);
-            cyl(u+out*14.f,5.4f,8.5f,INK,orient(out),16);
-            head(u+out*18.5f,out,2.31f);
-        }
-        for(int i=0;i<3;i++)box(V(230+15*i,-44,106.7f*s),V(2.6,10,1.86),IRON);
     }
-    // Backbone. The removable grey cover is clamped against a black gasket.
-    M deck=rz(atanf(29.f/160.f));
-    V ctr(-395,49+35*29.f/160,0);
-    block(ctr,V(53,4.1,89),INK,deck);
-    block(ctr+deck[1]*2.21f,V(48,2.3,84),STEEL,deck);
+
+    void petals(V p,M R,float a);
+    void trunk(float s);
+    void saddle(float s);
+    void wing(float s);
+    void spine();
+    void prow(float s);
+};
+}
+
+// Three staggered rows of swept ceramic petals allow circumferential
+// expansion independently of the field ring and the pylon skin.
+inline void gannet::Skin::petals(V p,M R,float a){
+    for(int k=0;k<3;k++){
+        float offset=TAU*k/3-.69f;
+        for(int row=0;row<3;row++){
+            auto vane=[&](float u,float v){
+                float t=offset+v*2.076f+row*.46f+.44f*u;
+                float arch=sinf(PI*v);
+                float l=row==0?-.237f+.178f*v:row==1?-.138f+.247f*v:-.027f+.181f*v;
+                float h=row==0?.188f:row==1?.307f:.61f;
+                float x=mix(l,h,u)-.137f*arch*(1-u);
+                float r=row==0?1.011f+.047f*u+.022f*arch-.043f*sat(-x/.24f):
+                        row==1?1.063f+.03f*u+.036f*arch:1.123f+.095f*arc(u)+.041f*arch;
+                return p+R*V(x,r*cosf(t),r*sinf(t))*a;
+            };
+            panel(9,32,vane,1,row==0?Paint(IRON,.93f):row==1?Paint(INK,1.13f):Paint(INK,1.52f),
+                  row==2?Paint(COPPER,.88f):Paint(STEEL,1.04f),.37f,1.44f);
+        }
+    }
+}
+
+// Each split ring seats the petals against the original engine casting.
+// Retain the angular indexing of the attachment shoes on both drive sizes.
+inline void Build::gannetShoe(V p,M B,float a,int n,float len,Paint finish){
+    float h=(PI-.014f)/n;
+    ring(p+B[0]*(a*.15f),1.03f*a,.067f*a,(.15f+.076f*len)*a,
+         Paint(BLACK,finish.v()),B,n==12?7:4,-h,h);
+}
+
+inline void Build::gannetBell(V p,float a,M R){
+    // Keep the actual blue disk and throat ring in place. The flow liner
+    // hides the disk, leaving a narrow blue annulus between its two lips.
+    auto &shell=m();
+    for(int i=int(shell.col.size())-1;i>=0&&shell.col[i].m!=BLUE;--i)
+        if(shell.col[i].m==COLD)shell.col[i]=Paint(BLACK);
+    M B(-R[0],R[1],-R[2]);
+    turn(p,B,88,{{-.176f*a,1.008f*a,BLACK},{.063f*a,1.008f*a,IRON},
+        {.082f*a,.994f*a,INK},{.084f*a,.958f*a,IRON},
+        {.071f*a,.941f*a,BLACK},{.021f*a,.933f*a,BLACK},
+        {-.064f*a,.888f*a,BLACK},{-.178f*a,.787f*a,BLACK},
+        {-.223f*a,.742f*a,INK},{-.253f*a,.726f*a,BLACK}});
+    turn(p,B,72,{{-.32f*a,.138f*a,SEAM},{-.307f*a,.298f*a,BLACK},
+        {-.277f*a,.548f*a,BLACK},{-.26f*a,.682f*a,INK},{-.252f*a,.697f*a,BLACK}});
+    turn(p,R,48,{{.089f*a,.146f*a,BLACK},{.114f*a,.165f*a,BLACK},
+        {.301f*a,.256f*a,SEAM},{.329f*a,.26f*a,SEAM}});
+    cyl(p+R[0]*(.088f*a),.15f*a,.015f*a,SEAM,R,40);
+    ring(p+R[0]*(.273f*a),1.119f*a,.15f*a,.17f*a,INK,R,72);
+    gannet::Skin{*this}.petals(p,R,a);
+}
+
+// The shutter bank is fitted after the saddle is swept over the pylon.
+// Reserve the heat sink on the original deck without protruding grille bars.
+inline void Build::gannetVent(V p,V size,M R,int,int){
+    block(p,V(.91f*size.x,.42f*size.y,.92f*size.z),RADIATOR,R);
+}
+
+// One curved back from the centre drive to the sight fairing. The dark
+// strips are flush optical collectors. Keep the crest exactly on the
+// station drawing so the same mount and catapult offsets apply.
+inline void gannet::Skin::spine(){
+    auto dome=[&](float x,float a,float gap=0.f){
+        float d=x+240.f;
+        float h=crown-(d<0?.000697f:.000177f)*d*d;
+        float w=49.2f+61.5f*(1-expf(-std::max(0.f,x+456)/53.f))-.000248f*sq(std::max(0.f,x+161.f));
+        float c=8.f*ramp(-453,-362,x);
+        float y=c+(h-c)*mix(cosf(a),shoulder(cosf(a)),c*.125f);
+        return V(x,y+gap*cosf(a),w*sinf(a)+gap*sinf(a));
+    };
+    auto roof=[&](float u,float v){
+        float a=(v*2-1)*(1.91f-.36f*ramp(.34f,.9f,u));
+        float x=u<.375f?mix(-456.f+2.7f*sq(a),-240.f,u/.375f):
+                         mix(-240.f,221.f-15*sq(a),(u-.375f)/.625f);
+        return dome(x,a);
+    };
+    panel(104,72,roof,1,Paint(BONE,.96f),TITANIUM,.39f,4.19f);
     for(float s:{-1.f,1.f}){
-        for(float d:{-1.f,1.f})
-            head(ctr+deck*V(19*d,3.5,36*s),deck[1],1.42f,TITANIUM);
-        box(ctr+deck*V(0,3.53f,s*29),V(28,.72,2.6),IRON,deck);
+        auto strip=[&](float u,float v){
+            float a=.435f+.22f*sq(1-u)+(.076f+.21f*arc(u))*(v-.5f);
+            float x=mix(-421.f,-274.f,u);
+            return dome(x,s*a,.39f);
+        };
+        panel(31,10,strip,s,INK,STEEL,.36f,1.63f);
+        auto collector=[&](float u,float v){
+            float a=.305f+.112f*sq(1-u)+(.045f+.138f*arc(u))*(v-.5f);
+            return dome(mix(-187.f,25.f,u),s*a,.41f);
+        };
+        panel(32,8,collector,s,BLACK,IRON,.33f,1.63f);
+        auto wear=[&](float u,float v){
+            float a=.89f-.108f*arc(u)+v*(.016f+.026f*arc(u));
+            return dome(mix(-411.f,-68.f,u),s*a,.36f);
+        };
+        panel(36,3,wear,s,Paint(TITANIUM,1.02f),STEEL,.16f,.98f);
+    }
+}
+
+// An uninterrupted ceramic saddle wraps from the thrust bearing to the
+// forward cheek. Only the rejection vanes break its surface. Their long
+// edges follow the same curve as the opening and sit below its rolled rim.
+inline void gannet::Skin::saddle(float s){
+    auto section=[&](float x,float t,float gap){
+        float d=std::max(x+505.f,0.f);
+        float z=219-.036f*d-.215f*knee(x+219,36);
+        float h=51.74f+16.4f*(1-expf(-d/61.f))-.000353f*sq(std::max(0.f,x+289));
+        float w=38.54f+24.5f*(1-expf(-d/11.f))-.00032f*sq(std::max(0.f,x+251));
+        float y=13+(h-13)*mix(cosf(t),shoulder(cosf(t)),ramp(0,64,d));
+        return V(x,y+gap*cosf(t),s*(z+(w+gap)*sinf(t)));
+    };
+    auto sill=[](float u,float e){
+        return .228f+.12f*(1-u)+e*(.126f+.376f*arc(u));
+    };
+    auto edge=[](float t){return -478.f+13*t+8.7f*sq(std::min(0.f,t+.16f));};
+    auto cowl=[&](float u,float v){
+        float p=lin(.15625f,.5625f,u);
+        float a=sill(p,-1),c=sill(p,1);
+        float t=v<.5f?mix(-2.41f,a,v*2):v<.75f?mix(a,c,(v-.5f)*4):mix(c,2.41f,(v-.75f)*4);
+        float x0=-505.71f+.18f*sq(t);
+        float x=u<.15625f?mix(x0,edge(t),u/.15625f):
+                 u<.5625f?mix(edge(t),-315.f+13*t,p):
+                 mix(-315.f+13*t,-84.f-8*sq(t),(u-.5625f)/.4375f);
+        return section(x,t,0);
+    };
+    panel(96,64,cowl,s,Paint(BONE,.95f),Paint(TITANIUM,1.15f),.52f,5.63f,{15,54,32,48});
+    auto throat=[&](float u,float v){
+        float t=mix(-.54f,1.06f,v);
+        return section(mix(-486.f,-308.f,u)+13*t,t,-4.58f);
+    };
+    panel(30,16,throat,s,BLACK,INK,.42f,3.17f);
+    for(int k=0;k<9;k++){
+        auto fin=[&](float u,float v){
+            float t=sill(u,.191f*(k-4)+.113f*(v-.5f));
+            return section(mix(edge(t),-315.f+13*t,u),t,-1.65f-.81f*v);
+        };
+        panel(36,3,fin,s,k%3?Paint(IRON,.81f):Paint(INK,1.19f),IRON,.29f,3.86f);
+    }
+    // A shallow bridge shades the recoil joint, with a clear opening below.
+    auto bridge=[&](float u,float v){
+        float x=mix(-406.f+42.5f*sinf(PI*v),-124.f,u)+16*sq(v-.25f);
+        float y=30.f+21.4f*ramp(-398,-316,x)+6.15f*sq(2*v-1);
+        return V(x,y-.00061f*sq(std::max(0.f,x+256)),s*mix(52.f,189.f,v));
+    };
+    panel(35,24,bridge,s,Paint(BONE,.86f),STEEL,.51f,7.3f);
+}
+
+// Sacrificial field-return spine. The support and its end flexures nest
+// inside the uninterrupted carbon sleeve, outside the pressure boundary.
+inline void gannet::Skin::trunk(float s){
+    auto shape=[&](float x,float t,float gap){
+        float a=ramp(-469,-351,x),c=ramp(-259,-106,x);
+        float w=8.52f+10.6f*a-9.f*c;
+        float y=21.f+23.f*a-12*c;
+        float z=243.f+23.f*ramp(-473,-421,x)-35.f*c;
+        return V(x,y+(.92f*w+gap)*shoulder(cosf(t)),s*(z+(w+gap)*sinf(t)));
+    };
+    auto sheath=[&](float u,float v){
+        return shape(mix(-474.f,-114.f,u),mix(-1.28f,2.41f,v),0);
+    };
+    panel(68,35,sheath,s,Paint(IRON,.78f),INK,.37f,4.8f);
+    auto strip=[&](float u,float v){
+        float t=.84f+.1f*sq(u)+v*(.038f+.081f*arc(u));
+        return shape(mix(-435.f,-192.f,u),t,.28f);
+    };
+    panel(29,3,strip,s,Paint(INK,.94f),IRON,.12f,1.05f);
+}
+
+// The outer spar has one continuous surface around the directional
+// receiver. The moving throat lives in a separate cavity above it.
+inline void gannet::Skin::wing(float s){
+    auto section=[&](float x,float a,float gap){
+        float t=(x+524-knee(x+489,10))/35;
+        float u=(knee(x+489,10)-knee(x+150,43))/339,v=knee(x+150,43)/245;
+        float z=355-43*t-120*u-103*v,h=8+15*t+20*u-11*v;
+        float y=-19+9*t+19*u-3*v,w=11+36*t+55*u-35*v;
+        float r=std::min(w+8.6f+gap,365.71f-z);
+        return V(x,y+(h+9+gap)*shoulder(cosf(a)),s*(z+r*sinf(a)));
+    };
+    auto cut=[&](float u,float d){
+        float angle=1.026f+.084f*sinf(u*4.81f);
+        float slot=.037f+.061f*arc(u)+.104f*expf(-sq((u-.22f)/.121f));
+        return angle+d*slot;
+    };
+    auto run=[&](float u,float a){return -451.f+u*294.f+10*(a-1)-3.2f*sinf(5*a);};
+    auto spar=[&](float u,float v){
+        float p=lin(.15625f,.65625f,u),lo=cut(p,-1),hi=cut(p,1);
+        float a=v<.5f?mix(-1.01f,lo,2*v):v<.625f?mix(lo,hi,8*v-4):mix(hi,2.61f,(v-.625f)/.375f);
+        float x0=-516.56f+4*sq(a-.36f);
+        float x=u<.15625f?mix(x0,run(0,a),u/.15625f):u<.65625f?run(p,a):
+                mix(run(1,a),91.f-6*sq(a),(u-.65625f)/.34375f);
+        return section(x,a,0);
+    };
+    panel(96,64,spar,s,Paint(IRON,.84f),Paint(COPPER,.69f),.38f,5.31f,{15,63,32,40});
+    auto slot=[&](float u,float v){
+        float a=mix(cut(u,-1.2f),cut(u,1.2f),v);
+        return section(run(u,a),a,-3.43f);
+    };
+    panel(56,11,slot,s,BLACK,INK,.32f,2.66f);
+    for(float t:{.075f,.619f}){
+        auto sensor=[&](float u,float v){
+            float k=t+.196f*u,a=mix(cut(k,-.64f),cut(k,.64f),v);
+            return section(run(k,a),a,-2.61f);
+        };
+        panel(13,6,sensor,s,GLASS,IRON,.43f,2.74f);
+    }
+    for(float e:{-1.f,1.f}){
+        auto baffle=[&](float u,float v){
+            float a=cut(u,e*(.68f+.19f*v));
+            return section(run(u,a),a,-.84f-v*3.f);
+        };
+        panel(31,2,baffle,s,INK,IRON,.26f,2.66f);
+    }
+    // A flush ablation indicator follows the edge most exposed during
+    // separation. It occupies the same curved mould line as the spar.
+    auto strip=[&](float u,float v){
+        float a=.046f+.21f*sq(1-u)+(v-.5f)*(.098f+.19f*arc(u));
+        return section(mix(-496.f,-181.f,u),a,.46f);
+    };
+    panel(36,9,strip,s,Paint(BONE,.84f),TITANIUM,.28f,1.87f);
+    auto edge=[&](float u,float v){
+        float a=.585f+.058f*sinf(8*u)+v*(.029f+.046f*arc(u));
+        return section(mix(-477.f,-157.f,u),a,.38f);
+    };
+    panel(34,3,edge,s,Paint(INK,1.08f),IRON,.21f,1.4f);
+}
+
+// The optical apertures keep the original boresights. The cheeks extend
+// past the panes as glare stops. Nothing passes across their clear area.
+inline void gannet::Skin::prow(float s){
+    auto visor=[&](float x,float t,float gap){
+        float u=lin(48,320,x),v=lin(320,511,x);
+        float h=57-26*u-19*v+1.71f*ramp(435,474,x),w=83-36*u-29*v;
+        return V(x,4*u+17*v+(h+4+gap)*shoulder(cosf(t)),
+                 s*(w+4+gap)*sinf(t));
+    };
+    auto crown=[&](float u,float v){
+        float x=mix(176.f,506.6f,u)-14*sq(2*v-1);
+        float e=ramp(355,385,x)*ramp(466,434,x);
+        float t=(2*v-1)*(1.72f-.54f*e);
+        return visor(x,t,.11f+.66f*arc(u));
+    };
+    if(s>0)panel(54,44,crown,s,Paint(BONE,.94f),TITANIUM,.36f,5.93f);
+    auto jaw=[&](float u,float v){
+        float x=mix(237.f,493.f,u)+5.61f*v;
+        float t=mix(1.8f,2.49f,v);
+        return visor(x,t,.19f);
+    };
+    panel(23,8,jaw,s,Paint(IRON,.81f),IRON,.41f,5.13f);
+    M nose=orient(V(29.f/191,0,s));
+    V window(409,14.6f,s*(47-89*29.f/191));
+    b.port(window+nose[0]*3.15f,nose,13.3f,44,4.3f,TITANIUM,GLASS,1);
+
+    auto cheek=[&](float x,float a){
+        float u=lin(-214,25,x),v=lin(25,211,x);
+        float end=ramp(210,249,x);
+        float y=22-3*u+13*v-12*end,z=209-38*u-82*v-31*end;
+        float h=37-8*u-12*v-9*end,w=58-18*u-10*v-20*end;
+        return V(x,y+h*shoulder(cosf(a)),s*(z+w*sinf(a)));
+    };
+    auto fairing=[&](float u,float v){
+        float x=u<.5f?mix(-138.f,63.f,u*2):u<.75f?mix(63.f,160.f,4*u-2):
+                mix(160.f,251.f,4*u-3);
+        float axis=1.57f+.002f*(x-112);
+        float t=v<.625f?mix(-1.73f,axis-.326f,v/.625f):
+                v<.8125f?mix(axis-.326f,axis+.34f,(v-.625f)/.1875f):
+                mix(axis+.34f,3.16f,(v-.8125f)/.1875f);
+        return cheek(x,t);
+    };
+    panel(64,32,fairing,s,Paint(BONE,.91f),IRON,.41f,6.71f,{32,48,20,26});
+    M sight=orient(V(92.f/186,0,s));
+    V q(112,25,s*(207-87*92.f/186));
+    b.port(q+sight[0]*4.f,sight,11.45f,81,5.7f,STEEL,SEAM,1);
+    for(int j=0;j<3;j++)
+        b.block(q+sight*V(3,0,(j-1)*26),V(2.25,9.8,3.4),INK,sight);
+
+    // Sheath the sliding keel guide except where the castellated lip
+    // registers in the carrier and where the recovery marker must show.
+    auto shoe=[&](float x,float t,float d){
+        return V(x,-49+(12.46f+d)*cosf(t),s*(87+(20.42f+d)*sinf(t)));
+    };
+    auto shield=[&](float u,float v){
+        float x=mix(-112.f,213.f,u)+7.4f*v;
+        // Sample the contact line itself rather than a chord above it.
+        float theta=PI+(v-.9375f)*3.8f;
+        return shoe(x,theta,(-49.f-sole-12.46f)*arc(u));
+    };
+    panel(26,32,shield,s,Paint(IRON,.84f),IRON,.31f,4.78f);
+    for(int j=0;j<2;j++){
+        auto edge=[&](float u,float v){
+            float x=mix(214.f,284.f,u)+6.91f*v;
+            return shoe(x,j?mix(1.53f,3.27f,v):mix(-.41f,.64f,v),.28f);
+        };
+        panel(11,11,edge,s,Paint(INK,1.13f),STEEL,.38f,5.1f);
+    }
+    for(int i=0;i<3;i++){
+        float x=65+i*77;
+        V end(x,-46,87*s);
+        b.bar(end,V(x-21,-14,(71-i*9)*s),10,11,IRON);
+        auto brace=[&](float u,float v){
+            float t=mix(-.65f,2.11f,v);
+            return mix(end,V(x-21,-14,(71-i*9)*s),u)+V(7.6f*sinf(t),0,s*7.3f*cosf(t));
+        };
+        panel(4,8,brace,s,INK,IRON,.44f,3.42f);
+    }
+}
+
+// Lay the carrier-side mounting surfaces under the fairings. The lower
+// guide rail, drive lips, extremities and the forward sight are untouched.
+inline void Build::gannetFittings(){
+    auto &shell=m();
+    for(Paint &col:shell.col)
+        if(col.m==BONE||col.m==ORANGE||col.m==LAMP)col=Paint(INK,col.v());
+}
+
+inline void Build::gantry(){
+    Mesh &shell=m();
+    gannet::Skin skin{*this};
+    for(V &p:shell.p){
+        float z=std::abs(p.z),x=p.x;
+        bool main=x>=-475&&x< -395&&p.y*p.y+z*z<sq(53.f);
+        bool side=x>=-523&&x< -465&&sq(p.y-13)+sq(z-219)<sq(40.f);
+        if(main||side||p.y<0||x>287)continue;
+        p.y*=1-.34f*ramp(287,223,x);
+    }
+    skin.spine();
+    for(float s:{-1.f,1.f}){
+        skin.saddle(s);
+        skin.trunk(s);
+        skin.wing(s);
+        skin.prow(s);
     }
 }

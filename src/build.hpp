@@ -213,10 +213,12 @@ struct Build{
  }
  void stem(V p,V normal,float height,float thick=1){
     if(!fine)return;
+    // Only the time-transfer baseline is raised off Sounding’s deck.
+    if(hull==SOUND&&!(p.y==81 && p.z==24)){r.u();return;}
     M R=orient(normal);
     cyl(p+normal*(height*.15f),thick*2.2f,height*.36f,STEEL,R,8,.62f);
     cyl(p+normal*height*.56f,thick*.48f,height*.88f,IRON,R,6,.48f);
-    if(r.u()>.58)box(p+normal*height,V(thick*1.1f),LAMP);
+    if(r.u()>.58)box(p+normal*height,V(thick*1.1f),hull<=RAZOR?GLASS:LAMP);
  }
  // R columns are longitudinal, surface normal and transverse. Designed negative
  // space separates panel groups. Black recessed seams have their own material.
@@ -230,6 +232,10 @@ struct Build{
  }
  void yard(V p,float l,float w,float h,M R,int rows,int cols,int base=STEEL,int lamp=COLD){
     if(!fine)return;
+    // Retain the layout seed through the former stockyard calls. Mobile
+    // equipment is beneath the continuous working surface. Only exposed
+    // construction and docking stations keep the open service racks.
+    size_t v0=m().p.size(),t0=m().t.size(),r0=rolls.size();
     float dz=w/rows;
     for(int j=0;j<rows;j++){
         float z=(j+.5f-rows*.5f)*dz;
@@ -258,6 +264,10 @@ struct Build{
                 for(int j=0;j<n;j++)box(top+R*V(u*(start+j*.089f),h*.031f,.27f*v),V(std::min(h*.18f,u*.052f),h*.074f,std::min(h*.123f,.09f*v)),r.u()<.4?LAMP:lamp,R);
             }
         }
+    }
+    if(hull<=RAZOR){
+        m().p.resize(v0);m().t.resize(t0);m().col.resize(t0);
+        rolls.resize(r0);
     }
  }
  // Ribbed launch wells and cooling vanes
@@ -359,6 +369,9 @@ struct Build{
     part=old;
  }
  void skin(int id);
+ void apron(int id);
+ void flagship(int id);
+ void gantry();
  void gannetBell(V p,float a,M R);
  void gannetShoe(V p,M B,float a,int n,float len,Paint finish);
  void gannetVent(V p,V size,M frame,int count,int material);
@@ -385,9 +398,12 @@ struct Build{
     default:debris(id);
     }
     drafting=false;
-    skin(id);
+    if(id==GATE||id==CRADLE)skin(id);
     formEdges();
     if(rich)fittings(id);
+    if(rich&&(id==SOUND||id==LIP)){stat();apron(id);}
+    if(rich&&id==SOUND){stat();flagship(id);}
+    if(rich&&id==NEEDLE){stat();gantry();}
     out.fit(bounds[id]);
     if(id==SOUND||id==JUDGE)hardpoints(id);
     return std::move(out);
