@@ -23,3 +23,5 @@ node_modules/
 /design/models/*.glb
 /studio/Atlas.html
 /blocking/Blocking.html
+
+/movie/Screening.html
