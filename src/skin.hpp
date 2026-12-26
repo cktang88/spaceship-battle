@@ -1,3 +1,80 @@
+// Machine the two arrises on each 45 degree chamfer. The flat lands either
+// side have a narrow coplanar support strip to contain the normal gradient.
+// The old fan and side indices are reused before appending extra triangles.
+inline void Build::formEdges(){
+    for(auto run:rolls){
+        part=run.mesh;
+        Mesh &t=m();
+        Paint s=t.col[run.first];
+        int index=run.first,end=run.first+16*run.rows-4;
+        assert(end<=int(t.t.size()));
+        auto triangle=[&](int a,int b,int c){
+            if(index<end)t.t[index++]={uint(a),uint(b),uint(c)};
+            else t.tri(a,b,c,s);
+        };
+        using Section=array<V,8>;
+        auto row=[&](int y){
+            Section z;
+            std::copy_n(t.p.begin()+run.vertex+8*y,8,z.begin());
+            return z;
+        };
+        array<int,24> previous;
+        bool begin=true;
+        V center;
+        auto section=[&](const Section &v,int reuse=-1){
+            array<int,24> loop;
+            for(int i=0,n=0;i<8;i++){
+                V p=v[i],a=v[(i+7)%8]-p,b=v[(i+1)%8]-p;
+                // Cut back by equal distances on the adjoining faces. The
+                // bisector then lies at 22.5 degrees in the section plane.
+                float d=(hull==POD?.295f:.207f)*std::min(length(a),length(b));
+                V u=unit(a)*d,w=unit(b)*d;
+                if(!(i&1))loop[n++]=t.push(p+u*1.54f);
+                if(reuse>=0){
+                    int j=run.vertex+8*reuse+i;
+                    t.p[j]=p+u;
+                    loop[n++]=j;
+                }else loop[n++]=t.push(p+u);
+                loop[n++]=t.push(p+w);
+                if(i&1)loop[n++]=t.push(p+w*1.54f);
+            }
+            center=(v[0]+v[4])*.5f;
+            if(begin){
+                int pole=t.push(center);
+                for(int j=0;j<24;j++)triangle(pole,loop[(j+1)%24],loop[j]);
+                begin=false;
+            }else for(int j=0;j<24;j++){
+                int k=(j+1)%24;
+                triangle(previous[j],previous[k],loop[k]);
+                triangle(loop[k],loop[j],previous[j]);
+            }
+            previous=loop;
+        };
+        if(run.shoulders){
+            // Round the return from the sloping end into the full beam while
+            // leaving the transverse bulkhead and long center panel planar.
+            Section a=row(0),b=row(1),c=row(2),d=row(3);
+            auto between=[](const Section &q,const Section &r,float f){
+                Section t;for(int j=0;j<8;j++)t[j]=mix(q[j],r[j],f);
+                return t;
+            };
+            float h=.27f*length(a[0]-b[0])/length(c[0]-b[0]);
+            section(a,0);
+            section(between(b,a,.27f),1);
+            section(between(b,c,h));
+            section(between(b,c,1.48f*h));
+            section(between(c,b,1.48f*h));
+            section(between(c,b,h));
+            section(between(c,d,.27f),2);
+            section(d,3);
+        }else for(int y=0;y<run.rows;y++)section(row(y),y);
+        int pole=t.push(center);
+        for(int j=0;j<24;j++)triangle(pole,previous[j],previous[(j+1)%24]);
+        assert(index==end);
+    }
+    stat();
+}
+
 // Additional armor & service systems conform to the actual ruled panels, including
 // the corners of the loft. Keeps the same coordinate frame as the launch doors.
 inline void Build::skin(int id){
@@ -43,7 +120,14 @@ inline void Build::skin(int id){
                 float height=e*(choice<5?.035f:a.range(.005,.017));
                 V d=N*height;
                 int j0=t.p.size();
-                for(int k=0;k<4;++k){t.push(corners[k]-d*.13f);t.push(corners[k]+d);}
+                for(int k=0;k<4;++k){
+                    // A folded edge catches the sun along the side of the
+                    // plate. Preserve the outer mounting footprint and top
+                    // height so adjacent seams and attachment points stay put.
+                    V inset=(k==0||k==3?U:-U)+(k<2?-T:T);
+                    t.push(corners[k]-d*.13f);
+                    t.push(corners[k]+d+inset*(height*.47f));
+                }
                 Paint face(color.m,color.v()*a.range(.79f,1.15f));
                 if(choice==0||choice==1||choice==2)face=Paint(BLACK,.79);
                 for(int k=0;k<4;k++){
@@ -58,7 +142,7 @@ inline void Build::skin(int id){
                     for(int r=0;r<count;r++){
                         float raise=e*a.range(.07,.18);
                         V v=ctr+U*(sx*.77f*((r+.5f)/count-.5f))+N*(.44f*raise);
-                        box(v,V(sx*.62f/count,raise,sz*a.range(.33,.79)),pick(a.u()<.5?STEEL:IRON),orient);
+                        cover(v,V(sx*.62f/count,raise,sz*a.range(.33,.79)),pick(a.u()<.5?STEEL:IRON),orient);
                         if(r%4==2)box(v+N*raise*.5f,V(sx*.38f/count,.016f*e,sz*.31f),a.u()>.84?(id>=JUDGE&&id<=RAZOR?RED:LAMP):BLACK,orient);
                     }
                 }else if(choice==2){
@@ -66,10 +150,10 @@ inline void Build::skin(int id){
                     grille(ctr,V(sx*.84f,e*.093f,sz*.83f),orient,count,color.m);
                 }else if(choice==3||choice==4){
                     V v=ctr+U*(sx*.19f);
-                    box(v,V(sx*.38f,e*.078f,sz*.84f),pick(IRON),orient);
+                    cover(v,V(sx*.38f,e*.078f,sz*.84f),pick(IRON),orient);
                     for(int k=0;k<3;k++)
-                        box(v+T*((k-1)*sz*.218f)+N*(e*.055f),V(sx*.32f,e*.084f,sz*.15f),pick(k==0?STEEL:BLACK),orient);
-                    box(ctr-U*(sx*.24f),V(sx*.22f,e*.063f,sz*.74f),face,orient);
+                        cover(v+T*((k-1)*sz*.218f)+N*(e*.055f),V(sx*.32f,e*.084f,sz*.15f),pick(k==0?STEEL:BLACK),orient);
+                    cover(ctr-U*(sx*.24f),V(sx*.22f,e*.063f,sz*.74f),face,orient);
                 }else if(choice<10){
                     int count=2+a.n(4);
                     for(int k=0;k<count;k++){

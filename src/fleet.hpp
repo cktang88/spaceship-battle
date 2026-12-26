@@ -222,8 +222,23 @@ inline void Build::civilian(int id){
             box(c+V(54,-14,26*d),V(111,12,6),AMBER);
         }
         grille(V(0,152,0),V(265,23,102),I,20,IRON);
-        cyl(V(431,-28,0),76,137,IRON,I,12,.74);
-        cyl(V(500,-28,0),42,8,AMBER,I,12);
+        cyl(V(431,-28,0),76,137,IRON,I,rich?48:12,.74);
+        if(rich){
+            // The forward repeater has an amber annulus around a recessed
+            // lens. The steel lip still ends at station 504 on the nose.
+            V p(0,-28,0);
+            turn(p,I,48,{{476,57,BLACK},{478,66,TITANIUM},{486,66,BONE},
+                {490,63,IRON},{490,56,INK},{499,56,STEEL},{503,52,COPPER},
+                {504,49,TITANIUM},{504,43,BLACK},{500,40,AMBER},
+                {500,23,BLACK},{502,22,IRON},{502,18,GLASS},
+                {503,13,GLASS},{503.5f,6,AMBER}});
+            cyl(p+X*503.f,6.1f,1.3f,AMBER,I,20);
+            for(int j=0;j<8;j++){
+                M A=rx((j+.5f)*TAU/8);
+                box(p+A*V(496,54,0),V(15,8,8),j%2?STEEL:ORANGE,A);
+                box(p+A*V(500.8f,32,0),V(1.8f,20,2.5f),INK,A);
+            }
+        }else cyl(V(500,-28,0),42,8,AMBER,I,12);
         return;
     }
     // Each transport is a train of three sealed bright districts surrounding a dark spine.
@@ -382,7 +397,8 @@ inline void Build::tall(int id){
                 V p((judge?177:206)+i*31,s*(121-i*13),0);
                 block(p,V(47,65,147-i*22),i==2?trim:BLACK);
                 yard(p-X*24.f,106-i*18,48,8,M(Z,-X,-Y),3,6,IRON,RED);
-                box(p+X*24.f,V(4,40,99-i*22),i%2?RED:RADIATOR);
+                if(rich)port(p+X*26.f,I,46,103-i*22,3.8f,trim,i%2?RED:RADIATOR,i==3?5:3);
+                else box(p+X*24.f,V(4,40,99-i*22),i%2?RED:RADIATOR);
             }
             if(judge)for(int i=0;i<3;i++){
                 plate(V(81+i*19,(439+i*21)*s,0),49,58-i*9,18,I,INK,2);
@@ -636,6 +652,211 @@ inline void Build::debris(int id){
             int a=i*nx+j,b=i*nx+(j+1)%nx;
             m().quad(a,a+nx,b+nx,b,pick(id==HAIL?FROST:STONE,.33));
         }
+    }
+}
+
+// Production hardware in the original sketch coordinates. These fittings
+// bridge existing assemblies. Build them after the plate layout, so neither
+// fasteners nor curved glass inherit another layer of randomly sized armor.
+inline void Build::fittings(int id){
+    stat();
+    if(id==SOUND)for(float s:{-1.f,1.f}){
+        // A pair of supply and return pipes follow the step in the forward
+        // deck, held on saddles above an open girder inside each fork.
+        for(int j=0;j<2;j++){
+            float z=s*(46+j*3.7f);
+            pipe({V(204,52,z),V(214,61,z),V(365,61,z),V(383,56,z),
+                V(438,56,z),V(446,50,z)},j?1.03f:1.44f,j?STEEL:TITANIUM,12);
+        }
+        for(int j=0;j<9;j++){
+            float x=220+j*24.f,y=j<7?61:56;
+            if(j==6)continue;
+            block(V(x,y-2.7f,48*s),V(3.5,6.6,9),j==3?ORANGE:IRON);
+            box(V(x,y+1.46f,48*s),V(2.8,1.1,8),STEEL);
+        }
+        truss(V(307,43,44*s),186,11,1.45f,I,17,STEEL);
+        truss(V(359,21,32*s),146,13,1.32f,I,14,TITANIUM);
+        for(int j=0;j<5;j++){
+            V u(218+j*45,43,44*s);
+            bar(u,u+V(0,-9,15*s),3,4,IRON);
+            bar(u,u+V(0,10,6*s),2,2,TITANIUM);
+            if(j>1){
+                bar(u,u+V(0,-28,-12*s),2.5,2.5,STEEL);
+                box(u+V(0,-23,-12.6f*s),V(8,1,1.6),QUIET);
+            }
+        }
+        // The ranging head has a recessed optic, an off-axis feed and a
+        // triangulated stand. It sits outside the projector's travel.
+        V mast(316,56.5f,94*s);
+        cyl(mast+Y*2.f,5.25f,6,IRON,orient(Y),20,.81f);
+        cyl(mast+Y*6.f,3.4f,8,STEEL,orient(Y),16,.8f);
+        for(float side:{-1.f,1.f})rod(mast+V(6*side,-1,0),mast+Y*9.f,.61f,TITANIUM,10);
+        V head=mast+Y*12.4f;
+        M A=orient(s>0?V(.68,.51,.63):V(.96,.18,-.12));
+        turn(head,A,28,{{-4.2,1.2,BLACK},{-3.7,4.5,IRON},{-1.3,6.3,BONE},
+            {.7,7.2,TITANIUM},{1.05,7.2,STEEL},{1.05,6.55,IRON},
+            {-.31,5.85,GLASS},{-1.19,4.54,GLASS},{-1.96,2.67,BLACK},{-2.1,.5,STEEL}});
+        cyl(head+A[0]*2.5f,.58f,9,TITANIUM,A,10);
+        cyl(head+A[0]*6.7f,1.26f,1.87f,INK,A,14,.8f);
+        for(int j=0;j<3;j++){
+            M B=A*rx(j*TAU/3);
+            rod(head+B*V(.76,6.79,0),head+A[0]*6.4f,.17f,STEEL);
+        }
+        // Spine power bus below the line of the masts. The crossovers
+        // disappear into the shoulders instead of ending in open space.
+        for(int j=0;j<4;j++){
+            float x=-355+105*j;
+            pipe({V(x,j>1?38:53,71*s),V(x+6,64,71*s),V(x+19,66,68*s),
+                  V(x+80,66,68*s),V(x+87,58,72*s),V(x+88,j>1?37:46,72*s)},1.65f,STEEL,12);
+            for(int i=0;i<4;i++){
+                V q(x+21+18*i,63,68*s);
+                block(q,V(3,9,8),i==3?TITANIUM:IRON);
+                bar(q,q-V(0,8,8*s),2.6,2.6,STEEL);
+            }
+        }
+        truss(V(-14,48,106*s),161,8.9f,1.3f,I,16,TITANIUM);
+        for(int j=0;j<2;j++){
+            float z=(104+3.8f*j)*s;
+            pipe({V(-99,45,z),V(-82,56,z),V(56,56,z),V(74,38,z)},
+                j?1.12f:1.48f,j?COPPER:TITANIUM,10);
+        }
+        for(int k=0;k<7;k++){
+            V p(-77+21*k,51,106*s);
+            block(p,V(3.3,12.7,8.3),k==3?ORANGE:STEEL);
+            bar(p,p+V(-4,-12,-6*s),2.2,2.6,IRON);
+        }
+        // Feed lines tie the isolated rings of engines to the aft bulkhead.
+        for(float d:{-1.f,1.f}){
+            pipe({V(-475,37*d,105*s),V(-488,44*d,93*s),V(-489,44*d,49*s),
+                V(-485,33*d,29*s),V(-475,26*d,29*s)},2.49f,TITANIUM,12);
+            truss(V(-484,37*d,65*s),48,8.5f,1.15f,M(Z,Y,-X),7);
+        }
+    }
+    if(id==TENDER)for(float s:{-1.f,1.f}){
+        // Header along the outer edges of the five heat exchangers, with
+        // flexible risers at the ends. Each hot bank is isolated on two
+        // journals. Light can pass through the spaces below the upper faces.
+        pipe({V(-385,24,159*s),V(-374,51,182*s),V(109,51,182*s),
+            V(119,24,162*s)},3.18f,STEEL,14);
+        for(int j=0;j<5;j++){
+            float x=-338+j*102;
+            for(float d:{-1.f,1.f}){
+                V p(x+37.5f*d,51,171*s);
+                cyl(p+Z*(6*s),6.5f,15,IRON,orient(s*Z),16);
+                cyl(p+Z*(14*s),4.35f,3.4f,TITANIUM,orient(s*Z),12);
+                pipe({p+V(0,0,12*s),p+V(0,18,12*s),p+V(0,27,-1*s),
+                      p+V(0,27,-41*s),p+V(0,18,-46*s)},1.7f,d>0?TITANIUM:COPPER,10);
+                bar(p+V(-17*d,-12,4*s),p+V(0,14,4*s),4,5,STEEL);
+                box(p+V(0,25,-24*s),V(7,4.5,6),IRON);
+            }
+            for(int k=0;k<2;k++){
+                V q(x,77.4f,(138+19*k)*s);
+                box(q,V(70,1.23,1.31),INK);
+            }
+            truss(V(x,62.4f,173*s),68,12,1.7f,I,6,STEEL);
+            for(int k=0;k<3;k++)
+                box(V(x+21*k-21,51,182*s),V(4,9,8),k?INK:ORANGE);
+        }
+    }
+    if(id==NEEDLE)for(float s:{-1.f,1.f}){
+        // Two independent drives. An exposed ceramic fuel line runs along
+        // the outboard face and turns down through the wing root.
+        pipe({V(-457,27,253*s),V(-399,55,266*s),V(-221,55,267*s),
+            V(-174,29,242*s)},4.2f,STEEL,8);
+        for(int i=0;i<4;i++){
+            V c(-384+49*i,48,263*s);
+            cover(c,V(11,26,20),i==2?ORANGE:IRON,I);
+        }
+        V p(-262,24,267*s);
+        box(p,V(152,12,7),INK);
+        for(int k=0;k<5;k++)
+            box(p+V(-55+27*k,0,3.7f*s),V(18,4,3),k==0?QUIET:GLASS);
+    }
+    if(id==POD)for(float s:{-1.f,1.f}){
+        M side(s*Z,Y,-X*s);
+        // Split thermal shutters protect the two bar repeaters. The strips
+        // themselves retain their original size, color and blink clock.
+        port(V(54,-14,178.8f*s),side,59,132,7,STEEL);
+        for(int j=0;j<4;j++){
+            V q(-8+41*j,-14,174*s);
+            for(float d:{-1.f,1.f})box(q+Y*(19*d),V(5,18,7),j%3?IRON:BONE);
+        }
+        // Recessed ranging optics in each sloping cheek.
+        M b=orient(V(.114f,0,s));
+        port(V(321,4,152*s),b,49,97,12,TITANIUM,GLASS,1);
+        for(float d:{-1.f,1.f}){
+            V a(215,78*d,158*s);
+            block(a,V(24,38,24),d>0?STEEL:IRON);
+            pipe({a,a+V(29,0,7*s),V(359,57*d-10,144*s),V(389,43*d-14,122*s)},4.4f,STEEL,10);
+            rod(V(-178,90*d,141*s),V(195,90*d,141*s),4.1f,INK,10);
+        }
+    }
+    if(id==POD){
+        // The conical shoulder joins the octagonal pressure hull to the
+        // circular repeater casting. Leave the pilot lamp clear at its center.
+        turn(-Y*27.f,I,48,{{427,100,IRON},{435,110,STEEL},{442,110,BONE},
+            {449,106,BONE},{470,90,TITANIUM},{477,85,IRON},
+            {482,79,BLACK},{482,63,STEEL}});
+        for(int j=0;j<8;j++){
+            M A=rx(j*TAU/8);
+            V q=-Y*27.f+A*V(454,102,0);
+            box(q,V(23,5,14),j%2?IRON:STEEL,A*rz(-.59f));
+        }
+    }
+    if(id==ARK)for(int i=0;i<3;i++){
+        float x=-234+230*i;
+        for(int j=0;j<20;j++){
+            M A=rx(j*TAU/20);
+            if(j%5==0){
+                // Open service spines separate neighboring pressure sectors.
+                for(float d:{-1.f,1.f}){
+                    V p=A*V(x,154,14*d);
+                    rod(p-X*79.f,p+X*79.f,1.04f,TITANIUM,10);
+                    for(int k=0;k<5;k++)
+                        box(p+X*(37.f*(k-2)),V(3,5.6,4),k%2?STEEL:INK,A);
+                }
+            }else{
+                // The amber circuit passes through insulated clamps at the
+                // ends of each ceramic jacket. Its course remains continuous.
+                for(float d:{-1.f,1.f}){
+                    V u=A*V(x+d*58.5f,145.5f,(j%2?12:-12));
+                    box(u,V(14,4.9,4.3),INK,A);
+                    cover(u+A[1]*2.5f,V(8,1.8,5),j%4?STEEL:TITANIUM,A);
+                }
+            }
+            if(j%5==2||j%5==4){
+                // Individual dark panes interrupt the broad ceramic jacket.
+                // Small warm sources are staggered in the return jamb.
+                V p=A*V(x+3,151.6f,-9);
+                port(p,M(A[1],X,-A[2]),61,6.8f,3.5f,STEEL,GLASS,7);
+                for(int k=0;k<8;k++)if((k+i+j)%3==0)
+                    box(p+A*V(7.34f*(k-3.5f),-.99,1.9f),V(3.9,.77,.59),AMBER,A);
+            }
+        }
+    }
+    if(id==JUDGE||id==WRIT||id==THORN){
+        // The twin irises spin independently. All the metalwork attached
+        // to a wheel lives on that same mesh and follows its existing axle.
+        turn(O,I,96,{{150,132,IRON},{160,132,COPPER},{167,129,STEEL},
+            {169,127,INK},{169,123,BLACK},{166,121,RUST}});
+        for(int k=0;k<2;k++){
+            part=int(out.parts.size())-2+k;
+            float r=112-24*k;
+            V p(179+40*k,0,0);
+            for(int j=0;j<16;j++){
+                M b=rx(j*TAU/16);
+                V q=p+b[1]*r;
+                for(float d:{-1.f,1.f}){
+                    V c=q+b*V(22,0,d*6.4f);
+                    cyl(c,1.83f,4.8f,STEEL,b,12,.83f);
+                    cyl(c+X*2.5f,1.07f,.62f,SEAM,b,8);
+                    box(q+b*V(8,13,d*6),V(19,2,3),j%4?IRON:COPPER,b);
+                }
+                V u=q+b*V(0,12,0);
+                pipe({u-X*15.f,u-X*7.f+b[1]*3.3f,u+X*8.f+b[1]*3.3f,u+X*16.f},1.35f,COPPER,8);
+            }
+        }
+        stat();
     }
 }
 
