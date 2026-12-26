@@ -37,7 +37,7 @@ inline void Stage::chips(V p,V push,V v,float age,float amount,int seed,int coun
         float out=ramp(4.8f,.34f,s);
         float energy=out*(.16f+cube(g.u())*13.f)*fall;
         V hue=mix(V(.89,.091,.019),V(1,.776,.441),sq(g.u())*out);
-        V vel=(v+impulse);
+        V vel=v+impulse*drag;
         float dev=g.range(.006f,.096f);
         V ax=g.dir();
         if(j%6==0){
@@ -47,7 +47,7 @@ inline void Stage::chips(V p,V push,V v,float age,float amount,int seed,int coun
                 b.temp=out;b.light=out;
             }else g.u();
         }
-        spray.line(pt,pt-vel*dev,hue*energy,px,.087,.91f);
+        if(s>0)spray.line(pt,pt-vel*std::min(dev,s),hue*energy,px,.087,.91f);
     }
 }
 inline void Stage::burstRing(V p,V normal,float size,float age,V color,int seed,float level){
@@ -63,7 +63,19 @@ inline void Stage::burstRing(V p,V normal,float size,float age,V color,int seed,
         spray.shell(p+m[0]*size*g.s()*.011f,normal,d,color*(alpha*g.range(.13,1.54)),size*(.0047f+off*.019f),3,start,start+s);
     }
 }
-inline void Stage::blast(V p,V normal,V vel,float age,float scale,int seed,bool large){
+// Locate a torn utility on its own moving fragment. Positions and normals
+// are expressed in the fitted, intact frame. The hot source follows that
+// piece. Freed particles coast in their own ejection directions.
+inline void Stage::vent(Body host,V site,V normal,float age,float scale,int seed,bool large){
+    if(age<-.12f||age>10.f)return;
+    int piece=breach::fragment(bounds[host.h],site);
+    for(auto it=cast.rbegin();it!=cast.rend();++it)
+        if(it->h==host.h&&it->split==piece){host=*it;break;}
+    V axis=unit(host.pose.r*normal);
+    V p=host.at(site)+axis*(scale*.003f);
+    blast(p,axis,O,age,scale,seed,large,true);
+}
+inline void Stage::blast(V p,V normal,V vel,float age,float scale,int seed,bool large,bool attached){
     if(age<-.17f||age>12.f)return;
     float pop=env(age,-.12f,.148f,.04f,.35f);
     float burst=age<0?0:expf(-1.79f*age);
@@ -72,8 +84,14 @@ inline void Stage::blast(V p,V normal,V vel,float age,float scale,int seed,bool 
         float rad=scale*(.16f+1.23f*sqrtf(std::max(.0f,age)));
         float e=pop*19+burst*9.4f;
         V flame=mix(FLAME,V(1,.827,.612),pop);
-        lamp(c+normal*scale*.34f,flame*e,scale*1.843f,large);
-        flash(c,flame,scale*(.47f+.56f*pop),pop*3.79f+burst*.071f);
+        float gain=attached?(large?.76f:.52f):1.f;
+        lamp(c+normal*scale*(attached?.17f:.34f),flame*e*gain,scale*(attached?1.27f:1.843f),large||attached);
+        if(attached){
+            // The broad flash is the emitting volume below. Only the short
+            // point of contact can produce the unresolved optical return.
+            spray.point(c,flame*(gain*(105.f*pop+1.17f*burst)),scale*.033f);
+            spray.point(c,flame*(gain*(5.8f*pop+.31f*burst)),scale*.096f);
+        }else flash(c,flame,scale*(.47f+.56f*pop),pop*3.79f+burst*.071f);
         if(age>0){
             // Ejection into vacuum. A short-lived radiating column leaves the
             // opening, followed by colder fragments with persistent speeds.
@@ -86,7 +104,7 @@ inline void Stage::blast(V p,V normal,V vel,float age,float scale,int seed,bool 
             V origin=c+axis*(.44f*open);
             V width(1,.38f+.17f*cell(seed,2),.31f+.17f*cell(seed,3));
             V tint=mix(FLAME,BRASS,.46f*cell(seed,13));
-            gas.push_back({origin,jet,age,tint,large?10.4f:6.1f,seed,base,width,large?5:3});
+            gas.push_back({origin,jet,age,tint,large?10.4f:6.1f,seed,base,width,large?5:3,c,attached?axis:O});
             if(large){
                 Seed g(seed+14);
                 for(int j=0;j<7;j++){
@@ -99,11 +117,11 @@ inline void Stage::blast(V p,V normal,V vel,float age,float scale,int seed,bool 
                     M frame=orient(dir,base[2]);
                     V dim=V(1,g.range(.24f,.62f),g.range(.37f,.77f));
                     gas.push_back({point,jet*spread,age*1.12f,mix(tint,BRASS,g.u()),
-                        g.range(2.23f,6.78f),seed+32*j+3,frame,dim,3});
+                        g.range(2.23f,6.78f),seed+32*j+3,frame,dim,3,c,attached?axis:O});
                 }
             }
         }
-        if(large)burstRing(c,normal,scale,age,BRASS,seed,.214f);
+        if(large&&!attached)burstRing(c,normal,scale,age,BRASS,seed,.214f);
     }
     if(age>0)chips(p,normal,vel,age,scale,seed,large?317:61);
 }
@@ -159,8 +177,17 @@ inline void Stage::snap(Body b,float age,int seed,V tide,float factor){
         V pull=tide*(.26f*h*sq(e)*(.53f+.4f*r.u()))+V(0,h*.002f*ramp(0,.14f,t),0);
         V vel=l*(b.pose.r*V(.027f*h, r.s()*.048f,r.s()*.059f));
         V drift=b.pose.r*local+vel*e+pull;
-        o.pose.r=rot(twist,m*e)*b.pose.r;
-        o.pose.p+=drift-o.pose.r*local;
+        if(b.h==TENDER){
+            // A failed shoulder does not throw megatonne sections hundreds
+            // of metres. Integrate smoothstep to the release velocity in
+            // 0.32 s, then coast. Subtract the uniform-keel mass average.
+            float u=sat(t/.32f),coast=.32f*(cube(u)-.5f*sq(sq(u)))+std::max(0.f,t-.32f);
+            V delta=X*(.000530f*(h-.099f)*coast);
+            o.pose.p+=b.pose.r*delta;
+        }else{
+            o.pose.r=rot(twist,m*e)*b.pose.r;
+            o.pose.p+=drift-o.pose.r*local;
+        }
         o.temp=b.h==TENDER?b.temp*expf(-.16f*t):
                mix(b.temp,1.09f,ramp(0,.31f,t))*expf(-.16f*t);
         o.light=expf(-t*(i==0?.27f:.75f));

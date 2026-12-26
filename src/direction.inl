@@ -168,7 +168,8 @@ inline void Stage::inspection(){
         leadLine();
         Body b{PICKET,{p,orient1}};b.clock=t;b.thr=.817f;
         snap(b,hit,196,V(.033,-.122,-.026),.82f);
-        V cut=p+V(-.063,.043,.014);
+        V site(-.0781978f,.0625973f,.0119285f);
+        V cut=b.at(site);
         V source=cut+V(1.314f,.24f,-.64f);
         float peak=env(hit,-.66f,.55f,.04f,.491f);
         if(peak>0){
@@ -177,8 +178,8 @@ inline void Stage::inspection(){
             seam(source,slice,Y,FLAME,.0067f,t,peak*1.6f,419,1);
             flash(slice,BRASS,.082f,peak*.56f);
         }
-        blast(cut-X*(hit*.018f),unit(V(-.3,1,.4)),V(.014f,.052,.013),hit,.127f,871);
-        blast(p+V(.211,-.041,.041),-Y,O,hit-.713f,.076f,457,false);
+        vent(b,site,V(.275385,.961334,0),hit,.127f,871,true);
+        vent(b,V(.195764,-.038643,.0896465),V(.045723,-.998954,0),hit-.713f,.076f,457);
         nudge(2.51f,.392f);nudge(3.22f,.173f);
         ship(PICKET,p+V(.43,-1.8,-5.84),flight(-2,14,-7),.61f);
         ship(PICKET,p+V(-.916f,.63f,-3.62f),flight(-2,14,1.4f*a),.61f);
@@ -241,10 +242,12 @@ inline void Stage::inspection(){
           p+V(.421f-.46f*ease,.131f,.16f),55.38f+7.34f*u,-6.66f+12.93f*u,1.013f,Y,.012f);
         arks(1.17f);
         float hit=t-109.3f;
-        V focus=p+V(.309f,.172f,.672f);
+        V dir(.309f,.172f,.672f);
+        V focus=p+dir/length(dir/V(1.98,.715,.715));
         V src=focus+V(5.98,1.26,3.72);
         seam(src,focus,Y,FLAME,.009f,hit*1.21f,.92f*env(hit,-.81f,.31f,-.03f,.32f),134,1);
-        blast(focus,Z,V(.03f,.017f,.071f),hit,.081f,12,false);
+        // Nothing has penetrated this ward. Deflected light and
+        // replenishment belong to the field, with no hull spall.
         nudge(1.31f,.221f);
         ship(PICKET,p+V(1.23+.13f*a,-.59,-3.07),flight(-1,9,2),.371);
         wings(1,.41f);
@@ -401,15 +404,15 @@ inline void Stage::crossfire(){
             float e=a-3.338f;
             Body x{WRIT,{p2,flight(-4,168,21)}};x.clock=t;
             snap(x,e,212,V(-.064f,.11f,.013f),.59f);
-            blast(p2+V(.836f,.146f,-.126f),X,O,e,.249f,692);
+            vent(x,V(-.799791,.19088,.160447),V(-.50506,-.333731,.795951),e,.249f,692,true);
             chips(p+V(.28,.4,.18),unit(-X-Z),V(-.28,-.076,-.167),a-.573f,.264f,1190,402);
             nudge(3.312f,.371f);
         }
         clockRaid(b);
         Body z{THORN,{p,m}};z.light=1;z.thr=.816f;z.act=1.51f;z.clock=t;
         snap(z,b,4031,V(-.092,.112,-.082),.653f);
-        blast(p+V(.131,.126,.067),unit(V(.96,.17,.63)),V(.076,.015,-.003),b,.116f,571);
-        blast(p+V(-.167,-.073,.129),-Y,V(-.036,-.03,.014),b-.651f,.065f,123,false);
+        vent(z,V(-.139075,.158607,-.0971499),V(-.0500695,.998746,0),b,.116f,571,true);
+        vent(z,V(.190596,.134299,-.026196),V(.979963,-.199181,0),b-.651f,.065f,123);
         wings();blockade();station();conflict(1503,.521f);duel(82,.54f);
         break;}
     case 25:{
@@ -439,17 +442,18 @@ inline void Stage::crossfire(){
         V outer=m.at(V(-.256,.079,.49390));
         V feed=m.at(V(-.52001,.00675,-.52904));
         float heat=env(a,.314f,3.544f,4.236f,.566f);
-        lamp(outer+Y*.133f,FLAME*(heat*3.37f),.546f,false);
+        lamp(outer+Y*.133f,FLAME*(heat*3.37f),.546f,true);
         seam(train(t)+V(.76,.37,.46),feed,X,ICE,.016f,a,.721f*heat*ramp(2.941f,2.71f,a),78,1);
-        blast(outer,Y,O,fracture,.374f,156);
-        blast(m.at(V(.842,.02,.307)),unit(Z-X),V(.13,.053,.063),fracture-.714f,.229f,7142,false);
-        blast(m.at(V(-.82,-.113,-.05)),-Y,V(-.062,-.08,-.02),fracture-1.473f,.18f,9178,false);
+        vent(h,V(-.256,.079,.493898),Z,fracture,.268f,156,true);
+        vent(h,V(.842,.02,.314822),Z,fracture-.714f,.139f,7142);
+        vent(h,V(-.82,-.244385,-.05),V(.009865,-.999951,0),fracture-1.473f,.131f,9178);
         // Failure of the protected return. The automatic isolation follows
         // a second hit, well in advance of the thermal break.
         float struck=t-183.7f;
-        V focus=m.at(V(-.473f,.145f,.337f));
+        V strike(-.473f,.17106f,.36306f);
+        V focus=m.at(strike);
         seam(court(t).p,focus,Y,FLAME,.012f,t,env(struck,-.36f,.24f,-.01f,.161f),75,1);
-        blast(focus,unit(m.r[1]+m.r[2]),O,struck,.093f,1177,false);
+        vent(h,strike,Y,struck,.093f,1177);
         nudge(2.7f,.163f);
         nudge(4.12f,.5f);nudge(4.82f,.197f);
         arks(.55f*(1-ramp(4.11,6.4,a)));wings(1,.68f);blockade();
@@ -644,12 +648,14 @@ inline void Stage::exchange(){
         V eye=z.at(V(-5.91f-2.29f*ease,-.496f+1.014f*u,1.827f-2.74f*u));
         camera(eye,z.at(V(-3.593f,.018f,.126f)),66.64f-11.3f*u,-7.36f+14.7f*ease,.821f-.431f*ease,z.r[1],.018f);
         captain();arks();wings(1,.48f);intakeField();station();blockade();
-        for(int i=0;i<5;i++){
-            float at=i==4?3.78f:.24f+.806f*i;
-            V ignition=z.at(V(-4.203f,i==4?-.076f:i<2?.095f:-.249f,i==4?0:i%2?-.817f:.817f));
+        for(auto &bell:drive::mounts(tr,SOUND,2).bells){
+            int i=DryBank::station(bell.lip);
+            if(i<0)continue;
+            float at=DryBank::cues[i]-279.f;
+            V ignition=z.at(bell.lip);
             float heat=env(a,at,.238f,at+.267f,.751f);
             V glint(.61f,.824f,.948f);
-            float r=i==4?.2397f:.1723f;
+            float r=bell.radius;
             flash(ignition,glint,r*.49f,heat*.086f);
             burstRing(ignition,-z.r[0],r*.73f,a-at,glint,211+i,.174f);
             lamp(ignition-z.r[0]*.071f,glint*heat*.185f,r,true);

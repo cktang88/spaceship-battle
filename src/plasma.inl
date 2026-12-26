@@ -63,6 +63,8 @@ struct Plasma {
     M r=I;
     V width=ONE;
     int samples=3;
+    // Valve plane in world coordinates, normal pointing into vacuum.
+    V valve=O,outward=O;
     void mixInto(V o,V d,float depth,V &color,float &through)const{
         V s=center-o;
         float z=dot(s,d);
@@ -75,6 +77,12 @@ struct Plasma {
         if(e<=0)return;
         float h=sqrtf(e/b2);
         float entry=std::max(0.f,t-h),exit=std::min(depth,t+h);
+        if(outward!=O){
+            float at=dot(valve-o,outward),rate=dot(d,outward);
+            if(rate>1.e-8f)entry=std::max(entry,at/rate);
+            else if(rate<-1.e-8f)exit=std::min(exit,at/rate);
+            else if(at>0)return;
+        }
         if(entry>=exit)return;
         // Never integrate behind the hull. The actual column length takes
         // the glow to zero at grazing incidence or an intercepted front.
