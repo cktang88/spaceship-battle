@@ -87,11 +87,11 @@ inline void Stage::station(float level){
     float radius=11.653f;
     for(int j=0;j<8;j++){
         float a=j*PI/4.f;
-        V origin=anchor+rx(a)*V(-1.32f,10.72f,0);
+        V origin=anchor+rx(a)*V(-2.03f,10.72f,0);
         float power=level*ramp(.05f+.29f*j,.33f+.29f*j,phase);
         flash(origin,MILK,.51f,power);
         lamp(origin,ICE*power*1.9f,3,false);
-        if(power>.04f)spray.shell(anchor-X*1.32f,X,11.53f,ICE*power*1.22f,.061f,33,a-.385f,a+.38f);
+        if(power>.04f)spray.shell(anchor-X*2.03f,X,11.53f,ICE*power*1.22f,.061f,33,a-.385f,a+.38f);
     }
     if(level>.05f){
         shifts.push_back({anchor,radius,level,phase,X,V(.415f,.743f,1),2,level*.83f});
