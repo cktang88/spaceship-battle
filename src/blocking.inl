@@ -54,12 +54,13 @@ inline void Stage::arks(float strength){
         M r=rx(.021f*t*(j==1?-1:1)+j*.831f);
         ship(ARK,p,r,.383f+.046f*j+.25f*ramp(318,324,t),1,j);
         if(strength>.001){
-            float q=t-109.3f;
-            if(t>117)q=2.46f+1.28f*sinf(t*.81f+j);
+            // Only the lead ark takes the initiating hit. Its neighbours
+            // are on standby, with independent later impacts in duel().
+            float q=j==0?t-109.3f:7.f;
             float weight=(j==0?1:.69f)*strength;
             if(j!=0&&t<109)weight*=ramp(103.f+j,104.5f+j,t);
             if(weight>.004)
-               bubbles(p,V(1.98,.715,.715),I,V(.46,.25,1),q,weight,.65f);
+               bubbles(p,V(1.98,.715,.715),I,V(.309,.172,.672),q,weight,.65f);
         }
     }
 }
@@ -453,9 +454,11 @@ inline void Stage::streams(int count,int side,int variant){
 // on inserts. Distant clocks are distributed across the detached outer line.
 inline void Stage::duel(int count,float ferocity){
     if(t<79.3f||t>303.9f)return;
-    float ebb=env(t,81,17,176,19)*ramp(117,135,t)*.73f+.22f+env(t,97,36,164,90)*.286f;
-    ebb*=1-.977f*env(t,251,6,282,5);
-    float pressure=ferocity*ebb;
+    auto pressureAt=[&](float when){
+        float ebb=env(when,81,17,176,19)*ramp(117,135,when)*.73f+.22f+env(when,97,36,164,90)*.286f;
+        float intensity=id==27?1.f-sat((when-(t-a))/span):ferocity;
+        return intensity*ebb*(1-.977f*env(when,251,6,282,5));
+    };
     vector<int> escorts,inspectors;
     for(int k=0;k<int(cast.size());k++){
         auto &h=cast[k];
@@ -476,8 +479,11 @@ inline void Stage::duel(int count,float ferocity){
         return chosen;
     };
     Seed r(18066);
-    int waveBudget=(id==20||id==21)?1:id==17?2:4;
-    int impactBudget=id==22?4:id==25?2:1;
+    // Sample the entire pulse once. A per-frame cap made a flare
+    // blink off as soon as an unrelated emitter acquired a lock.
+    float waveChance=(id==20||id==21)?.22f:id==17?.38f:id==22?.25f:.46f;
+    float jetChance=id==22?.46f:id==25?.32f:.26f;
+    int wardCount=int(shields.size());
     count=int(count*(id==22?.53f:id==19||id==20||id==21?.183f:id==25?.34f:.32f));
     V red=court(t).p;
     V blue=carrier(std::min(279.f,t)).p;
@@ -487,7 +493,8 @@ inline void Stage::duel(int count,float ferocity){
         float phase=offset+cadence*t;
         float i=std::floor(phase),f=phase-i;
         float life=rnd(j*3947+uint(i));
-        if(life>pressure*.712f)continue;
+        float onset=t+(.42f-f)/cadence;
+        if(life>pressureAt(onset)*.712f)continue;
         V a=blue+V(7,2,-7)+aa*V(13,10,17);
         V b=red+V(-7.52f,-.14f,4)+bb*V(10,13,18);
         int e=-1,h=-1;
@@ -507,8 +514,8 @@ inline void Stage::duel(int count,float ferocity){
             if(impact>.001f){
                 V focus=mix(a,b,.748f);
                 V orange=mix(FLAME,MILK,.184f);
-                if(waveBudget>0&&kind>.33f){
-                    shifts.push_back({focus,2.016f+2.43f*kind,impact*.47f,t,unit(drift),orange,1,impact*.471f});waveBudget--;
+                if(kind>.33f&&cell(j,int(i),3301)<waveChance){
+                    shifts.push_back({focus,2.016f+2.43f*kind,impact*.47f,t,unit(drift),orange,1,impact*.471f});
                 }
                 float p=fract(f+.24f);
                 if(p>.514f&&p<.89f)burstRing(focus,a-b,.96f,p-.514f,orange,j,.69f);
@@ -518,16 +525,27 @@ inline void Stage::duel(int count,float ferocity){
         }
         // Only the projected screen outside the unarmed district can
         // serve as an inspection target. Blue never fires into its own ward.
-        bool ward=j%7==2&&j%2==0&&t>=109.3f&&t<221;
+        bool ward=wardCount==3&&j%7==2&&j%2==0&&onset>=117.f&&onset<221;
         if(ward){
-            V p=train(t,j%3);
-            V d=unit(a-p);
-            b=p+d/length(d/V(2.013f,.763f,.763f));
+            auto &skin=shields[h32(j+uint(i)*213u)%3];
+            V d=unit(a-skin.p);
+            b=skin.p+d/length(d/skin.rad);
+            float age=(f-.42f)/cadence;
+            // Decay before the earliest next cycle. Overlap only the
+            // localized response, never a second copy of the standby glow.
+            float strength=skin.react*env(age,-.053f,.091f,.42f,.526f);
+            if(strength>.001f){
+                Skin reaction=skin;
+                reaction.pole=unit((b-skin.p)/skin.rad);
+                reaction.age=age;reaction.bias=0;reaction.react=strength;
+                reaction.heal=4.95f;
+                shields.push_back(reaction);
+            }
         }
         V hue=j%2==0?FLAME:ICE;
         V mv=V(.18,.031,.063)+drift*.38f;
         if(ward)mv=unit(a-b)*.17f;
-        V tgt=ward?b:b-mv*f;
+        V tgt=b;
         float width=.0031f+.009f*kind;
         float peak=ferocity*.377f;
         float ttl=env(f,.006f,.056f,.34f,.23f);
@@ -543,17 +561,16 @@ inline void Stage::duel(int count,float ferocity){
             }
         }
         float age=(f-.42f)/cadence;
-        if(age>0&&age<1.6f&&j%5!=2){
+        if(age>0&&age<1.6f&&j%5!=2&&!ward){
             float q=std::exp(-5.f*age);
             V hit=tgt+mv*age;
             float s=.24f+.58f*kind;
             flash(hit,mix(hue,BRASS,.7f),s,ferocity*q*.47f);
-            if(kind>.73f&&impactBudget>0){
+            if(kind>.73f&&cell(j,int(i),9068)<jetChance){
                 V axis=unit(a-b);
                 float extent=s*(.054f+1.96f*age);
                 gas.push_back({hit+axis*(extent*.34f),extent,age,FLAME,4.6f,j,
                                orient(axis)*rx(TAU*cell(j,18)),V(1,.46f,.35f),3});
-                impactBudget--;
             }
             if(j%5==1)burstRing(hit,b-a,s,age,hue,j,q);
             if(j%3==0)chips(tgt,unit(a-b)+drift,mv,age,s*1.41f,j,26);
