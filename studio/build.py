@@ -9,7 +9,7 @@ if '--ui' not in sys.argv or not (NPM/'atlas.local.json').exists() or '--full' i
     import numpy as np
     from PIL import Image, ImageDraw
     from scipy.spatial import ConvexHull
-    from models import FILES, SHIPS, FLEET, export, parts, Writer
+    from models import MESHES, SHIPS, FLEET, export, parts, Writer
 LOG=ROOT/'design/log'
 enc=lambda b:base64.b64encode(b).decode('ascii')
 
@@ -24,17 +24,23 @@ def records(path,strings=('id',)):
             return v
         return [{k:cast(k,v) for k,v in row.items()} for row in csv.DictReader(f,delimiter='|' if path.suffix=='.psv' else ',')]
 
-# Interactive points are attached to the same part centres used to model the
-# film. The first field is the matching service allocation in the cutaway.
+# The current Rán hulls have hardpoints machined after the sketch fit.
+# Record them in metres. Other class coordinates use the authoring frame.
+METRIC={'sound','tender','picket','needle','pod'}
+# First field is the associated service allocation in Cutaway.
 LABELS={
- 'sound': [(1,'Outboard drives',[-498,24,106]),(22,'Field projector',[289,3,129]),(15,'Launch gates',[-181,-1,132]),(7,'Heat vanes',[-77,-58,150])],
- 'tender':[(7,'Heat wing',[-264,75,124]),(22,'Projector',[221,60,0])],
- 'picket':[(31,'Sensor boom',[424,12,57]),(1,'Split drives',[-425,0,96])],
- 'needle':[(1,'Outboard bell',[-504,13,219]),(31,'Nose optic',[409.18,14.6,34.65]),
-           (1,'Center bell',[-450,0,0]),(2,'Guide rail',[142,-56,87]),
-           (36,'Outer vane',[-365,-33,269]),(1,'Feed saddle',[-286,61,266.55]),
-           (24,'Ceramic cap',[511,21,0])],
- 'pod':[(33,'Amber repeater',[54,-14,176]),(1,'Return drive',[-488,74,123])],
+ 'sound': [(1,'Outboard drive',[-4155.58,100.316,814.76]),(22,'Field bearing',[-1710,472,0]),
+           (15,'Launch gates',[-1186.584,-74.872,1251]),(7,'Heat vanes',[-2350,569,176])],
+ 'tender':[(7,'Heat wing',[-481,172,409]),(22,'Bearing',[-599.095,171.22,0]),
+           (23,'Field return',[-520.01,6.75,529.04]),(6,'Vent',[-256,79,493.9]),
+           (23,'Transfer shoe',[-161,-245.86,301.6])],
+ 'picket':[(31,'Scan pupil',[434.044,3.973,58.773]),(1,'Outer drive',[-440.269,-22.868,97.28]),
+           (7,'Thermal trench',[-225,62,104])],
+ 'needle':[(1,'Drive slot',[-16.66,-.36,3.625]),(31,'Upper optic',[3.4567,2.6327,1.598]),
+           (2,'Septum',[-18.942,-.36,0]),(31,'Keel optic',[-8.34,-4.396,.4401]),
+           (7,'Heat vane',[-2.6167,-.8561,8.2267]),(24,'Aft datum',[-16.3433,.06385,11.1885]),
+           (24,'Leading edge',[18.83,-.051,.217])],
+ 'pod':[(33,'Amber repeater',[8.237,-3.55,31.46]),(1,'Return drive',[-85.424,13.168,21.989])],
  'ark':[(26,'Pressure cells',[226,140,0]),(7,'Cooling banks',[-410,84,86])],
  'judge':[(21,'Horizon socket',[242,0,0]),(7,'Thermal comb',[-76,304,79]),(22,'Projector',[-36,-196,152])],
  'writ':[(22,'Field socket',[239,0,0]),(1,'Drive bank',[-318,154,23])],
@@ -53,9 +59,9 @@ def geometry(key,lod):
     # Convex vertices let the orthographic lens fit each body at any attitude.
     hull=ConvexHull(cloud)
     hp=np.round(cloud[hull.vertices].astype(float),4).tolist()
-    sc=np.fromfile(FILES/'meshes'/f'{key}{lod}.dat',count=6,dtype='<f4')
+    sc=np.fromfile(MESHES/f'{key}{lod}.dat',count=6,dtype='<f4')
     def fit(p):return np.round(((np.array(p)-sc[3:])*sc[:3])*1000,4).tolist()
-    labs=[[None if b is None else f'{b:02}',label,fit(p)] for b,label,p in LABELS[key]]
+    labs=[[None if b is None else f'{b:02}',label,p if key in METRIC else fit(p)] for b,label,p in LABELS[key]]
     # Unlit single-colour dorsal or side silhouette. Build directly from coarse
     # mesh triangles and keep an alpha channel for accessible interface colours.
     icons=list(parts(key,0))
@@ -93,6 +99,8 @@ def departures():
 
 def data(models):
     ships=[]
+    drive=records(ROOT/'design/engineering/drive/fleet.csv')
+    cameras=records(ROOT/'design/engineering/inspection.psv')
     for s in SHIPS:
         out=dict(s)
         for k in ('length','beam','height','tonnes','bays','units','crew'):
@@ -101,6 +109,24 @@ def data(models):
         entry,model=models[key]
         lod=2 if key in ALREADY_FULL else 1
         out.update(geometry(key,lod))
+        # Keep the same physical spans and sight lines as the inspection
+        # negatives. Atlas uses an orthographic projection for measurement.
+        out['studies']=[]
+        for r in cameras:
+            if r['id']!=key:continue
+            if r['width_m']>.90*max(out['length'],out['beam'],out['height']):continue
+            triples=lambda v:list(map(float,v.split(',')))
+            name=re.sub(r'^[0-9]+-','',r['view']).removeprefix(s['name'].removeprefix('The '))
+            if not name:name='Detail'
+            if name=='port':name='Port'
+            aim=triples(r['aim_m'])
+            eye=triples(r['eye_direction'])
+            assert len(aim)==len(eye)==3 and all(math.isfinite(x) for x in [*aim,*eye])
+            out['studies'].append(dict(name=name,aim=aim,eye=eye,width=r['width_m']))
+        d=next((d for d in drive if d['hull']==key),None)
+        if d and d['mouths']:
+            assert d['length_m']==out['length'] and d['tonnes']==out['tonnes']
+            out['drive']={k:d[k] for k in ('mouths','area_m2','test_axial_m_s2')}
         out.update(entry)
         ships.append(out)
     bays=records(ROOT/'design/plans/bays.csv')
@@ -145,6 +171,22 @@ def data(models):
     return dict(ships=ships, systems=systems, bays=bays, years=design, changes=changes, census=census,
                 populations=ages, ports=ports, sensitivity=records(LOG/'sensitivity.csv'), launches=departures())
 
+def port_lights():
+    """Use the sun and broad Rán sky sources of the current film build."""
+    sky=(ROOT/'src/heavens.inl').read_text()
+    light=(ROOT/'src/radiometry.inl').read_text().split('yard[5]={')[1].split('};')[0]
+    quantity=lambda values:list(map(float,values.replace('f','').split(',')))
+    sun=quantity(re.search(r'V sun=unit\(V\((.*?)\)\)',sky)[1])
+    sun=[x/math.hypot(*sun) for x in sun]
+    flux=quantity(re.search(r'V solar=V\((.*?)\)',sky)[1])
+    radius=float(re.search(r'starRadius\(\)const\{return arrival\?.*?:(.*?)f;',sky)[1])
+    sources=[[sun,flux,(.5*radius)**2]]
+    for d,f,s in re.findall(r'\{V\((.*?)\), V\((.*?)\),sq\((.*?)f\)\}',light):
+        sources.append([quantity(d),quantity(f),float(s)**2])
+    assert len(sources)==6
+    assert all(len(d)==len(f)==3 and abs(math.hypot(*d)-1)<.00001 and 0<s<1 for d,f,s in sources)
+    return sources
+
 def build():
     if '--full' in sys.argv:export(True)
     cache=HERE/'node_modules'/'atlas.local.json'
@@ -174,7 +216,9 @@ def build():
         version=json.loads((NPM/dep/'package.json').read_text())['version']
         legal+=f'\n{dep} {version}\n{"-"*43}\n\n'+(NPM/dep/'LICENSE').read_text().strip()+'\n\n'
     (HERE/'Third-party.txt').write_text(legal,encoding='utf-8')
-    js=subprocess.run([str(NPM/'.bin/esbuild'),str(HERE/'main.js'),'--bundle','--minify','--target=es2020','--legal-comments=none','--format=iife'],cwd=ROOT,capture_output=True)
+    js=subprocess.run([str(NPM/'.bin/esbuild'),str(HERE/'main.js'),'--bundle','--minify',
+                       '--define:__RAN_LIGHT__='+json.dumps(port_lights(),separators=(',',':')),
+                       '--target=es2020','--legal-comments=none','--format=iife'],cwd=ROOT,capture_output=True)
     if js.returncode:raise RuntimeError(js.stderr.decode())
     bundle=js.stdout.decode()
     assert '</script' not in bundle.lower()

@@ -46,16 +46,15 @@ def packet(blob,restore=False):
     return bytes(result)
 
 def surface_arrays():
-    """Use the film's 1024-wide plating mip plus its source registration masks."""
+    """The station plating mip and vehicle registration masks. No false lamps."""
     import numpy as np
     maps=HERE.parent/'workshop/maps'
     raw=np.fromfile(maps/'plating1.f',dtype='<f4').reshape(1024,1024,5)
     cast=lambda a:np.clip(np.rint(a),0,255).astype(np.uint8)
     plate=cast(raw[:,:,:4]*np.array([170.,255.,255.,255.],np.float32)+np.array([0,128,128,128],np.float32))
-    lamps=cast(raw[:,:,4]*510)
     marks=(maps/'marks.b').read_bytes()
     assert len(marks)==2048*1024
-    return {'plate':plate.tobytes(),'lamps':lamps.tobytes(),'marks':marks}
+    return {'plate':plate.tobytes(),'marks':marks}
 
 def fine_parts():
     CACHE.mkdir(exist_ok=True)

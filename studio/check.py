@@ -4,7 +4,7 @@ import json, csv, struct, math, base64, zlib
 from pathlib import Path
 import numpy as np
 from embed import packet, surface_arrays
-from models import ROOT, MODELS, SHIPS, parts, material, FILES, corners
+from models import ROOT, MODELS, SHIPS, parts, material, corners
 
 HERE=ROOT/'studio'
 T={5126:'<f4',5123:'<u2',5125:'<u4',5121:'u1'}
@@ -75,7 +75,7 @@ def inspect(buf,key,lod):
         visited=set();seen=0
         for pr in primitives:
             mat=meta['materials'][pr['material']]
-            slot=mat['extras']['filmMaterial'];expected,boost=material(slot)
+            slot=mat['extras']['filmMaterial'];expected,boost=material(slot,key)
             smooth="NORMAL" in pr["attributes"]
             assert (slot,smooth) not in visited and mat==expected
             visited.add((slot,smooth))
@@ -123,11 +123,14 @@ def rows(name):
 
 def payload():
     markup=(HERE/'Atlas.html').read_text(encoding='utf-8')
-    encoded=markup.split('<script type="application/json" id="payload">',1)[1].split('</script>',1)[0]
+    def tag_value(marker):
+        start=markup.index('>',markup.index(marker))+1
+        return markup[start:markup.index('</script>',start)]
+    encoded=tag_value('<script type="application/json" id="payload">')
     packed=json.loads(encoded)
     assert all(v not in markup for v in ['__FLEET__','__BUNDLE__','__STYLE__','__LICENSES__','__INTER__','__PLEX__'])
     for k in ['sound','tender','ark','judge','writ','thorn','gate','dock']:
-        encoded=markup.split(f'id="fine-{k}"',1)[1].split('>',1)[1].split('</script>',1)[0]
+        encoded=tag_value(f'id="fine-{k}"')
         assert packet(zlib.decompress(base64.b64decode(encoded,validate=True)),restore=True)==(MODELS/f'{k}.glb').read_bytes()
     assert len(markup.encode('utf-8'))<48_000_000
     contents={k:zlib.decompress(base64.b64decode(v,validate=True)) for k,v in packed.items()}
@@ -136,33 +139,57 @@ def payload():
     return data,{k:packet(v,restore=True) for k,v in contents.items()}
 
 def gannet_callouts(data):
-    """Recover each physical bell and forward optic independently of the UI."""
+    """Recover the measured slots and inspect the glass at both extremes."""
     ship=next(s for s in data['ships'] if s['key']=='needle')
     assert ship['lod']==2
     labels={name:np.asarray(p) for _,name,p in ship['labels']}
     _,_,_,_,points,faces,paints=next(parts('needle',2))
-    scale=np.fromfile(FILES/'meshes/needle2.dat',dtype='<f4',count=3)
     blue=points[faces[paints[:,0]==19]]
-    for side in [-1,0,1]:
-        tag='Outboard bell' if side else 'Center bell'
-        expected=labels[tag].copy()
-        if side<0:expected[2]*=-1
-        z=blue[:,:,2].mean(axis=1)
-        subset=blue[side*z>3] if side else blue[np.abs(z)<3]
-        assert len(subset)
-        lo=subset.min(axis=(0,1));hi=subset.max(axis=(0,1))
-        radius=(hi[1]-lo[1])*.5/.738*scale[0]/scale[1]
-        centre=.5*(lo+hi)
-        centre[0]=lo[0]-.254*radius
-        assert np.max(abs(centre-expected))<.00015,(tag,centre,expected)
-    glass=points[faces[paints[:,0]==13]]
+    assert np.min(np.abs(blue[:,:,2]))>.49
+    assert np.max(abs(blue[:,:,0]+16.66))<.00002
+    gross=0.
     for side in [-1,1]:
-        front=glass[(glass[:,:,0].mean(axis=1)>0)&(glass[:,:,2].mean(axis=1)*side>0)]
-        assert len(front)
-        centre=.5*(front.min(axis=(0,1))+front.max(axis=(0,1)))
-        expected=labels['Nose optic'].copy();expected[2]*=side
-        assert np.max(abs(centre-expected))<.002,('Nose optic',centre,expected)
-    print('Verified Gannet callouts against three bell mouths and both optical panes.',flush=True)
+        target=labels['Drive slot'].copy()
+        target[2]*=side
+        subset=blue[blue[:,:,2].mean(axis=1)*side>0]
+        low=subset.min(axis=(0,1));high=subset.max(axis=(0,1))
+        assert np.max(np.abs(.5*(low+high)-target))<.00002
+        assert np.max(np.abs(high-low-[0.,1.74,6.25]))<.00002
+        assert len(subset)==2*(72+2)   # two rail faces and 72 ribs
+        gross+=np.prod(high[1:]-low[1:])
+        for key,slot in [('Upper optic',13),('Keel optic',13),('Heat vane',12),('Aft datum',9)]:
+            centre=labels[key].copy();centre[2]*=side
+            candidates=points[faces[paints[:,0]==slot]].mean(axis=1)
+            if key=='Aft datum':
+                # The stencil reads on opposite wings. Its two diagonals
+                # differ, so test the common centre of the quad.
+                pair=candidates[candidates[:,2]*side>0]
+                assert len(pair)==2
+                candidates=pair.mean(axis=0,keepdims=True)
+            assert np.min(np.linalg.norm(candidates-centre,axis=1))<.00015,(key,centre)
+    assert abs(gross-21.75)<.00002
+    print('Verified two 6.25 × 1.74 m slots, four optical panes, thermal vanes and aft markings.',flush=True)
+
+def engineering(data):
+    raw=rows('engineering/drive/fleet.csv')
+    faces=rows('engineering/drive/mounts.csv')
+    count=0
+    for s in data['ships']:
+        k=s['key']
+        if 'drive' in s:
+            a=next(r for r in raw if r['hull']==k)
+            for entry,value in s['drive'].items():
+                assert value==float(a[entry]),(k,entry)
+            m=[r for r in faces if r['hull']==k and r['detail']=='2']
+            assert len(m)==s['drive']['mouths']
+            A=sum((4 if r['shape']=='rectangle' else np.pi)*float(r['r_y_m'])*float(r['r_z_m']) for r in m)
+            assert abs(A-s['drive']['area_m2'])<1e-4
+            assert np.isclose(.9*A*5e6/(1000*s['tonnes']),s['drive']['test_axial_m_s2'])
+        for c in s['studies']:
+            assert np.linalg.norm(c['eye'])>0 and c['width']>0 and c['name']
+            count+=1
+    assert count>20
+    print(f'Verified {count} close inspection cameras and engineering table.',flush=True)
 
 def tables(data):
     for table,path in [('bays','plans/bays.csv'),('years','log/designs.csv'),('changes','log/changes.csv'),
@@ -229,6 +256,7 @@ def run():
     data,web=payload()
     tables(data)
     gannet_callouts(data)
+    engineering(data)
     total=webtotal=joints=0
     manifest={s["file"]:s for s in csv.DictReader((MODELS/"Manifest.csv").open())}
     assert len(manifest)==len(data["ships"])
