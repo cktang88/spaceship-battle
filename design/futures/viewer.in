@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>TARE  /  The shape of the fleet</title>
+<style>
+@font-face{font-family:Barlow;src:local('Barlow Medium'),url('../type/Barlow-Medium.ttf') format('truetype');font-display:swap}
+@font-face{font-family:Plex;src:local('IBM Plex Mono Medium'),url('../type/IBMPlexMono-Medium.ttf') format('truetype');font-display:swap}
+:root{--black:#0d1012;--deep:#13181c;--panel:#191f23;--ink:#f1eee6;--secondary:#bdc7ca;--muted:#a0afb6;--dim:#6a7980;--wire:#37444b;--warm:#ffb57d;--cyan:#89daef;--focus:#fff9d4;--mono:Plex,'Liberation Mono',monospace;--title:Barlow,system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding:18px}
+body{margin:0;background:var(--black);color:var(--ink);font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,footer{max-width:1400px;margin:auto;padding:0 clamp(14px,4.15vw,66px)}
+header,nav,.row,.split,.strip,.choice,.mast,.cross,.pills{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px}
+header,.split,.strip,.choice,.cross{justify-content:space-between}
+header{padding:24px 0;border-bottom:1px solid var(--wire)}
+.mast{gap:20px}
+.brand{font:500 26px/1 var(--title);letter-spacing:.38em}
+small,nav,label,output,.label,.tag,button,select,.meta,summary,dt{font:12px/1.47 var(--mono)}
+small,.meta,dt{color:var(--muted)}
+.label,.tag,.eyebrow{font:12px/1.4 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.075em}
+.tag{color:var(--cyan)}
+a{color:var(--cyan);text-decoration-color:#456573;text-underline-offset:4px}
+a:hover{color:var(--focus);text-decoration-color:var(--focus)}
+nav a{text-decoration:none;color:var(--secondary)}
+button,select{color:var(--ink);border:1px solid var(--wire);background:var(--deep);border-radius:3px;padding:9px 13px;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:var(--muted)}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+button.active,.pills button[aria-pressed=true]{color:var(--cyan);border-color:var(--cyan)}
+select{font:16px/1.5 var(--title);height:44px;padding:8px 25px 8px 12px}
+input[type=range]{width:100%;min-width:0;margin:4px 0;accent-color:var(--cyan);cursor:pointer;min-height:24px}
+h1,h2,h3,h4,p,figure,dl,dd,ul{margin:0}
+h1,h2,h3,h4,dd,.display{font:500 38px/1.07 var(--title);letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(34px,4vw,55px);max-width:820px}
+h2{font-size:clamp(28px,3.1vw,38px)}
+h3{font-size:clamp(22px,2.25vw,28px);line-height:1.17}
+h4{font-size:21px;letter-spacing:0}
+p{color:var(--secondary);max-width:76ch;font-size:15px}
+p strong{color:var(--ink);font-weight:600}
+em{font-style:normal;color:var(--warm)}
+section{border-top:1px solid var(--wire);padding:32px 0 38px}
+section:first-of-type{border-top:none}
+.hero{padding:31px 0 22px}
+.hero h1{margin:9px 0 14px}
+.hero p{max-width:820px;font-size:16px}
+.pills{gap:7px}
+.pills button{padding:8px 11px}
+.rule{border-left:2px solid var(--warm);padding-left:17px}
+.eyebrow{color:var(--warm);display:block}
+.gap,.panel,.pair,.hero,.questions{min-width:0}
+.gap>*+*{margin-top:12px}
+.panel{border:1px solid var(--wire);background:var(--deep);padding:20px;border-radius:4px}
+.panel+.panel{margin-top:16px}
+.panel h4,.panel h3{color:var(--ink)}
+.controls{display:grid;gap:13px 30px;grid-template-columns:minmax(290px,36%) 1fr;padding:19px 0 15px;border-top:1px solid var(--wire);border-bottom:1px solid var(--wire)}
+.controls select{width:100%;background:#20282d;border-color:#566771;margin:5px 0 10px}
+.controls button{padding:7px 11px}
+#yearLabel,#yearControl{display:flex;align-items:center;gap:14px;justify-content:space-between}
+#yearControl{gap:15px}
+#yearControl button{padding:6px 13px;font-size:16px}
+#yearLabel strong{font:500 28px/1 var(--title);color:var(--cyan)}
+.tick{display:flex;justify-content:space-between;color:var(--muted);font:11px/1 var(--mono);padding:0 57px}
+#trialTags{align-items:stretch}
+#trialTags .label{margin-right:7px}
+#caseNotes p{max-width:none;font-size:15px}
+.duet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 26px;align-items:start}
+.duet.stage{grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:18px 37px;padding-top:23px}
+.duet.stage h2{margin:7px 0 11px}
+svg{display:block;width:100%;height:auto;color:var(--muted);font:12px var(--mono)}
+svg text{fill:var(--muted)}
+.caption{font:12px/1.5 var(--mono);color:var(--muted);display:block}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--wire);border:1px solid var(--wire);border-radius:3px;overflow:hidden}
+.metrics>div{background:var(--deep);padding:13px 15px;display:flex;flex-direction:column;gap:5px;align-content:stretch}
+.metrics dd{font-size:clamp(22px,2.4vw,30px);overflow-wrap:anywhere}
+.metrics small{font-size:11px}
+#outline{background:linear-gradient(rgba(17,22,25,.95),rgba(13,16,18,.42));border:1px solid var(--wire)}
+.titlebar{display:flex;gap:15px 22px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:0 0 21px}
+.titlebar h2{margin:6px 0}
+.titlebar select{width:min(100%,380px)}
+.titlebar>p{font-size:14px;max-width:57ch}
+.two{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:20px}
+.up{padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--wire)}
+#dependency{display:grid;grid-template-columns:minmax(0,1fr) 27px minmax(0,1.16fr) 27px minmax(0,1fr);align-items:center;padding:20px 0}
+#dependency section{padding:0;border:none}
+#dependency .label{margin:0 0 12px;display:block}
+.step{display:block;background:#141a1e;width:100%;text-align:left;min-height:65px;color:var(--secondary)}
+.step+.step{margin-top:5px}
+.step b,.step span,.step strong{display:block}
+.step strong,.facet strong{font:500 18px/1.25 var(--title);color:var(--ink);margin:1px 0 5px}
+.step b{color:var(--muted);font-weight:400;font-size:11px}
+.step span{font-size:11px;color:var(--cyan)}
+.step.changed{border-left:3px solid var(--warm)}
+.step.changed span,.late{color:var(--warm)}
+.step.present{background:#1a2730;border-color:var(--cyan)}
+.connector{text-align:center;color:var(--dim);font-size:20px}
+.join{display:block;font:10px/2 var(--mono);letter-spacing:.14em;text-align:center;color:var(--muted)}
+.col{padding:0 0 6px}
+.facet{border:1px solid var(--wire);padding:12px 15px 15px}
+.facet p{font-size:14px}
+.facet h4{margin:5px 0 8px}
+#spinoff p{font-size:14px}
+#chain .strip{margin-top:12px}
+#chain .strip .meta{max-width:64ch}
+#changes .legend{margin:14px 0 0}
+.legend{display:flex;gap:8px 21px;flex-wrap:wrap;font:12px/1.5 var(--mono);color:var(--secondary)}
+.legend span{display:inline-flex;align-items:center;gap:9px}
+.legend i{display:inline-block;width:12px;height:12px}
+i.B{background:#375865}i.X{background:var(--warm)}i.V{background:var(--cyan)}i.A{background:#1d2529;border:1px dashed var(--dim)}
+#gridWrap{width:100%;overflow:auto;max-height:475px;border:1px solid var(--wire);margin:12px 0 15px;scrollbar-color:#637685 var(--deep);position:relative}
+#matrix{display:grid;grid-template-columns:210px repeat(29,minmax(26px,1fr));min-width:966px;padding-bottom:2px;position:relative}
+#matrix button{font:12px var(--mono);display:block;height:24px;border:none;border-radius:0;padding:1px 5px;background:var(--black);transition:background .06s}
+#matrix .stamp{position:sticky;top:0;z-index:3;height:56px;border-bottom:1px solid var(--wire);color:var(--muted);writing-mode:vertical-rl;transform:rotate(180deg);padding:7px 0;text-align:left}
+#matrix .first{position:sticky;top:0;left:0;height:56px;background:var(--black);z-index:6;display:flex;align-items:center;padding-left:13px}
+#matrix .name{position:sticky;left:0;z-index:2;text-align:left;white-space:nowrap;font-size:12px;overflow:hidden;text-overflow:ellipsis;color:var(--secondary)}
+#matrix .name span{color:var(--muted)}
+#matrix .name.active,#matrix .stamp.active,#matrix .name:hover,#matrix .stamp:hover{color:var(--ink);background:#254051}
+#matrix button:focus-visible{outline-offset:-3px}
+#matrix .square{margin:1px;height:22px;padding:0;color:#102128;font-weight:bold}
+#matrix .B{background:#304b57}
+#matrix .X{background:#f7b783}
+#matrix .V{background:#89d7ef}
+#matrix .A{background:#182024;color:#a0afb6}
+#matrix .column.B{background:#557887}
+#matrix .square.chosen{box-shadow:inset 0 0 0 2px var(--focus)}
+#matrix .square:hover{outline:1px solid var(--focus)}
+#matrix .name:hover{text-decoration:underline}
+#roomDetail{padding-top:4px}
+#roomLine{font:17px/1.45 var(--title)}
+#roomShift{margin:12px 0}
+#roomText p{font-size:14px}
+#roomDoc{border-left:1px solid var(--wire);padding-left:20px}
+#roomDoc h4+p{margin-top:4px}
+#roomDoc h4{font-size:19px}
+.status{color:var(--cyan)}
+.checkField{background:var(--panel);padding:12px 16px;border-left:2px solid var(--cyan)}
+details{border-top:1px solid var(--wire);padding:10px 0}
+summary{color:var(--cyan);cursor:pointer}
+details[open] summary{margin-bottom:12px}
+ul{padding-left:22px;color:var(--secondary);font-size:14px}
+.evidence{display:flex;gap:5px;flex-wrap:wrap}
+.evidence button{padding:5px 9px;font-size:11px}
+#sourceTray{position:fixed;right:18px;bottom:18px;width:540px;max-width:calc(100% - 36px);max-height:75vh;overflow:auto;z-index:9;background:#182125;border:1px solid #7398ab;border-radius:4px;box-shadow:0 0 0 100vmax #040a0c8a,0 12px 45px #000b;padding:20px;color:var(--ink)}
+#sourceTray::backdrop{background:transparent}
+#sourceTray .label{color:var(--cyan)}
+#sourceTray h3{font-size:24px}
+#sourceTray p{font-size:15px}
+#sourceTray .label+span{color:var(--secondary);font-size:14px}
+#sourceTray .split{flex-wrap:nowrap}
+#sourceTray .split button{white-space:nowrap}
+#dates .imprint{font:13px/1.55 var(--mono);color:var(--secondary)}
+#yearText strong{font-size:17px;display:block;margin-bottom:5px}
+li+li{margin-top:7px}
+.cols{columns:2;column-gap:23px}
+th,td{font-size:13px;overflow-wrap:anywhere;color:var(--secondary);text-align:right;padding:8px 6px;border-bottom:1px solid var(--wire);vertical-align:top}
+th{font:11px/1.5 var(--mono);text-transform:uppercase;color:var(--muted)}
+td:first-child,th:first-child{text-align:left}
+td:last-child{color:var(--ink);font-family:var(--mono)}
+table{width:100%;border-collapse:collapse}
+#effects .caption{margin-top:8px}
+#effects .panel{align-self:stretch;margin-top:0}
+.hLine{height:9px;background:#34434a;overflow:hidden;position:relative}
+.hLine i{height:100%;background:var(--cyan);display:block}
+.hLine i.over{background:var(--warm)}
+#controlsLive{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 22px}
+#controlsLive label{color:var(--secondary);display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:1px 12px}
+#controlsLive output{color:var(--cyan);font-size:14px}
+#model{margin-top:24px}
+#liveMetrics{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+#liveReading{margin-top:12px}
+#liveReading h4{margin-bottom:8px}
+.mini{font:13px/1.4 var(--mono);color:var(--secondary);list-style-type:none;padding:0}
+.mini li{padding:9px 0;border-top:1px solid var(--wire);margin:0}
+.mini strong{color:var(--ink)}
+footer{padding-bottom:36px}
+footer .strip{border-top:1px solid var(--wire);padding-top:24px}
+footer p{font-size:13px;margin-top:15px}
+@media(min-width:1300px){.duet.stage h2{font-size:39px}}
+@media(max-width:970px){
+.duet,.duet.stage,.two{grid-template-columns:1fr}.controls{grid-template-columns:280px 1fr}.duet.stage{gap:20px}.duet.stage .pair:nth-child(2){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.duet.stage .pair:nth-child(2) .gap>*+*{margin-top:8px}#roomDoc{padding:10px 0 0;border:0}p{max-width:none}h1{font-size:43px}#outline{margin-top:4px}#dependency{grid-template-columns:minmax(0,1fr) 14px minmax(0,1.12fr) 14px minmax(0,1fr)}}
+@media(max-width:700px){
+body{font-size:15px}header{padding:18px 0 16px}nav{gap:9px 16px}h1{font-size:37px}.hero{padding-top:22px}.controls{grid-template-columns:1fr}.tick{font-size:10px}.duet.stage .pair:nth-child(2){display:block}.panel{padding:15px}.rule{padding-left:14px}section{padding:23px 0}.metrics{grid-template-columns:1fr 1fr}.metrics>div{padding:12px}.metrics>div:last-child:nth-child(odd){grid-column:span 2}.titlebar{align-items:start;gap:9px}.titlebar select{width:100%}
+#dependency{grid-template-columns:1fr;padding:12px 0}.connector{transform:rotate(90deg);height:35px}.panel h3{font-size:22px}.cols{columns:1}#controlsLive{grid-template-columns:1fr}#matrix{grid-template-columns:154px repeat(29,minmax(27px,1fr));min-width:937px}#matrix .name{font-size:11px}#matrix button{height:30px}#matrix .square{height:28px}#matrix .stamp{height:50px}#matrix .first{height:50px}.row,.strip,.split{gap:7px 15px}#sourceTray{bottom:8px;right:8px;max-width:calc(100% - 16px)}button{font-size:12px}.pills button{font-size:11px}.mast{gap:12px}.mast small{font-size:11px}.brand{font-size:23px}.hero p{font-size:14px}.caption{font-size:11px}.titlebar h2{font-size:29px}}
+@media(max-width:390px){.metrics dd{font-size:21px}.metrics dt{font-size:11px}.metrics small{font-size:10px}.titlebar h2{font-size:26px}header nav{gap:8px 13px}nav a{font-size:11px}#yearControl{gap:7px}.tick{padding:0 48px}p{font-size:14px}.controls #trial{font-size:15px}.hero h1{font-size:31px}#sourceTray{padding:15px}}
+@media(max-width:480px){
+.duet,.duet.stage,.two,.controls,#controlsLive,#dependency{grid-template-columns:minmax(0,1fr)}
+.duet>*,.two>*,#controlsLive>*,.titlebar>*,.split>*,.pills>*,.row>*,.strip>*{min-width:0}
+th,td{padding:8px 4px;font-size:12px}#effects table{table-layout:fixed}#effects th{font-size:10px}#effects td{font-size:11px}
+#publication{width:100%}h1,h2,h3,h4,.label,.tag{overflow-wrap:anywhere}
+}
+@media print{body{color:#000;background:white}p,small,nav,button,select,.label,.caption,#roomText,p strong,.tag,th,td,h1,h2,h3,h4{color:#111!important}.controls input,#matrix,.pills,nav a,#gridWrap{display:none}.panel,.rule,button,select,.checkField{background:white;border-color:#888}.panel,.duet,section{break-inside:avoid}section{padding:14px 0}.duet,.duet.stage{grid-template-columns:1fr}.metrics,.metrics>div{background:white;color:#000}main{max-width:none;padding:0}}
+</style>
+</head>
+<body>
+<main>
+<header id="top">
+<div class="mast"><span class="brand">TARE</span><small>Fleet studies &nbsp;/&nbsp; 2026–2300</small></div>
+<nav aria-label="Sections"><a href="#chain">Dependencies</a><a href="#changes">Ship plan</a><a href="#dates">Settlement</a><a href="#effects">Engineering</a><a href="#evidence">Methods</a></nav>
+</header>
+<div class="hero">
+<span class="eyebrow">26 trials &nbsp; · &nbsp; 36 departments</span>
+<h1>What still shapes the fleet?</h1>
+<p>Start with a station in Earth orbit. Change a discovery, a machine’s authority or a safety rule. Follow the consequences through the shipyard to the last civilian passage at Rán.</p>
+</div>
+<noscript>This offline exhibit needs JavaScript. The same dates, calculations and sources are in <a href="README.md">the field notes</a>.</noscript>
+<div class="controls">
+<div>
+<label class="label" for="trial">Choose a history</label>
+<select id="trial"></select>
+<div class="pills" id="shortcuts"><button data-trial="screen">Film</button><button data-trial="ion">20× ions</button><button data-trial="narrow">No AGI</button><button data-trial="mismatch">Coating</button></div>
+</div>
+<div>
+<div id="yearLabel"><label for="year" class="label">Year under review</label><strong id="when"></strong></div>
+<div id="yearControl"><button id="previous" aria-label="Previous date">−</button><input type="range" id="year" min="0" max="28" value="28" step="1"><button id="next" aria-label="Next date">+</button></div>
+<div class="tick"><span>2026</span><span>2090</span><span>2160</span><span>2230</span><span>2300</span></div>
+</div>
+</div>
+<details id="mix" style="border-top:0;border-bottom:1px solid var(--wire)">
+<summary>Combine histories or remove a qualification</summary>
+<div class="gap">
+<div class="duet">
+<div class="gap">
+<div><label for="left" class="label">First intervention</label><br><select id="left"></select></div>
+<div><label for="right" class="label">Second intervention</label><br><select id="right"></select></div>
+<div><label for="exclude" class="label">One additional test to remove</label><br><select id="exclude"></select></div>
+</div>
+<div class="gap">
+<p>Run the dependency rules again. A delayed technology can catch up behind a slower prerequisite. A faster engine carries no extra storage unless the trial grants it. Where the same delay occurs twice, apply the larger value once.</p>
+<div><label for="lagProject">Minimum projection delay &nbsp;<output id="projectValue">0 years</output></label><input id="lagProject" type="range" min="0" max="170" step="10" value="0"></div>
+<div><label for="lagYard">Extra industrial qualification time &nbsp;<output id="yardValue">0 years</output></label><input id="lagYard" type="range" min="0" max="80" step="10" value="0"></div>
+<div class="pills"><button id="apply" class="active">Recalculate</button><button id="clean">Reset controls</button></div>
+<small id="mixInfo">The current history changes when you select Recalculate.</small>
+</div></div>
+<div class="pills"><span class="label">Try a pair</span><button data-duo="narrow fission">Specialist yards + fission</button><button data-duo="speed ion">Speed + current</button><button data-duo="sensor loss">Weir relief + carrier loss</button><button data-duo="free volume">No anchor + volume traction</button></div>
+</div></details>
+<section aria-label="Scenario" style="padding-top:0">
+<div class="duet stage">
+<div class="pair gap" id="caseNotes" aria-live="polite">
+<div><span class="tag" id="caseGroup"></span><h2 id="question"></h2><p id="change"></p></div>
+<div class="rule"><span class="eyebrow">Consequence by 2300</span><h3 id="endTitle" style="margin:6px 0"></h3><p id="endText"></p></div>
+<p id="insight"></p><div id="findings"></div>
+<div class="pills"><button id="compare" type="button" class="active">Compare the film</button><button id="focus" type="button">Follow this dependency ↓</button></div>
+</div>
+<div class="pair gap">
+<div><div class="split"><span class="label">Sounding &nbsp; / &nbsp; 2300 reference plan</span><small id="orientation"></small></div>
+<svg id="outline" viewBox="0 0 640 216" role="img" aria-label="Sounding, actual plan silhouette with projected protected departments"></svg>
+<div class="strip"><small id="slot"></small><button id="channel" title="Switch orthographic view">Side view</button></div></div>
+<div class="gap"><dl class="metrics" id="shortMetrics"></dl>
+<small id="scope" class="caption"></small></div>
+</div>
+</div>
+</section>
+<section id="chain">
+<div class="titlebar"><div><span class="eyebrow">01 &nbsp; / &nbsp; Test sequence</span><h2>What has to happen first?</h2></div>
+<select aria-label="Qualification to inspect" id="gate"></select></div>
+<div class="duet">
+<div><p>Choose a prerequisite on the left or a consequence on the right. Every path has a calendar floor and a test duration. Either accepted route can satisfy an <strong>or</strong> clause. An <strong>and</strong> clause needs both.</p>
+<div id="dependency"></div>
+<div class="legend"><span><i class="V"></i>Selected test</span><span><i class="X"></i>Date differs from the film</span></div>
+</div>
+<div class="gap"><div id="gateReport" class="panel gap"></div><div class="facet gap" id="spinoff"></div></div>
+</div>
+<div class="strip">
+<p class="meta">Inspect an assumption below to open a result and the limit on what it establishes. Accepted dates are authored hypotheses. A missing date means the trial has no qualifying path.</p>
+<a class="meta" href="#top">Change history ↑</a>
+</div>
+</section>
+<section id="changes">
+<div class="titlebar"><div><span class="eyebrow">02 &nbsp; / &nbsp; Arrangement</span><h2>Which department has to change?</h2></div>
+<select id="department" aria-label="Department to inspect"></select></div>
+<div id="roomDetail" class="two">
+<div class="panel gap" id="roomText"></div>
+<div class="gap" id="roomDoc"></div>
+</div>
+<div class="strip" style="margin-top:23px"><h3>Every department at every date</h3><button id="jumpChange">Next changed date →</button></div>
+<div class="legend"><span><i class="B"></i>Reference assumptions</span><span><i class="X"></i>× Missing test</span><span><i class="V"></i>+ New option</span><span><i class="A"></i>· No allotment</span></div>
+<div id="gridWrap" tabindex="0" role="region" aria-label="Scrollable department history">
+<div id="matrix"></div>
+</div>
+<p class="caption">Choose a square or use the arrow keys. A missing requirement takes precedence over a new option. Values show the original mass under review. No mass becomes free cargo, and a blue cell does not certify the hardware.</p>
+<div class="strip" style="margin-top:14px"><span id="yearStatus" class="label"></span><div class="pills"><button id="refreshView">Show on the hull ↑</button><button data-scroll="top">Change history ↑</button></div></div>
+</section>
+<section id="dates">
+<div class="titlebar"><div><span class="eyebrow">03 &nbsp; / &nbsp; Port authority</span><h2>Who can sign the accords?</h2></div>
+<p>Each projected settlement needs a shipyard, a light-speed reply and a receiving office before migrants depart. The calendar is a rerun of the same settlement rules.</p></div>
+<div class="duet">
+<div class="gap">
+<div class="strip"><span class="label" id="settlementTitle"></span><small id="lag"></small></div>
+<svg id="route" viewBox="0 0 570 215" role="img" aria-label="Comparison of open ports in the original and selected calendars"></svg>
+<div id="population"></div>
+<div class="pills"><button data-trial="lag">10 years late</button><button data-trial="late">80 years late</button><button data-trial="paired">Paired only</button><button data-trial="ward">No cold transit</button></div>
+<p class="caption">The seed calendar and passenger rollout move together. A stopped calendar means that no off-world passenger port opens under these rules. Freight and slower expeditions remain separate possibilities.</p>
+</div>
+<div class="panel gap" id="yearText"></div>
+</div>
+</section>
+<section id="effects">
+<div class="titlebar"><div><span class="eyebrow">04 &nbsp; / &nbsp; Engineering limits</span><h2>The motion still has a cost</h2></div>
+<p>Run separate tests on the reference hull, including when the selected history could never build it. Each test has a different boundary. Passing one leaves the others open.</p></div>
+<div class="duet">
+<div class="panel gap" id="ionTests"></div>
+<div class="panel gap" id="driveTests"></div>
+</div>
+<div class="duet" id="model">
+<div class="gap">
+<span class="label">Adjust an independent experiment</span>
+<h3>Where does the heat go?</h3>
+<p>Replay the installed carrier through capture at T+307. The deposit includes steering, launch duties, the shield and any shortfall in steady heat rejection. No extra control changes the historical branch above.</p>
+<div id="controlsLive">
+<div><label for="temperature">Radiator face <output id="temperatureOut"></output></label><input id="temperature" type="range" min="800" max="1570" step="10"></div>
+<div><label for="loss">One-way loss <output id="lossOut"></output></label><input id="loss" type="range" min="0" max="100" step="1"></div>
+<div><label for="spares">Failed spars <output id="sparesOut"></output></label><input id="spares" type="range" min="0" max="2" step="1"></div>
+<div><label for="reach">Reachable bank <output id="reachOut"></output></label><input id="reach" type="range" min="50" max="100" step="1"></div>
+<div><label for="disposal">Weir relief <output id="disposalOut"></output></label><input id="disposal" type="range" min="0" max="35" step="1"></div>
+<div><label for="mismatch">Coating mismatch <output id="mismatchOut"></output></label><input id="mismatch" type="range" min="0" max="50" step="1"></div>
+</div>
+<div class="pills"><button id="defaults">Restore this history</button><button id="burn">Lose 0.45%</button><button id="relief">Give Weir 25 GW</button></div>
+<details><summary>What these controls assume</summary><ul>
+<li>Use 0.88 broadband emittance and a 3 K sky. Deduct an upper estimate of one spar’s direct area per failure. Keep 200 GW of standing heat and 6 GW from outside. Charge the installed active bank only for uncompensated standing heat plus transients. No unused steady reserve is credited in advance.</li>
+<li>Installed mechanical inputs and braking credit use the same loss fraction with full recovery. The peak is an upper bound. Failed spars change rejection only. Any lost structure would also need another weighing.</li>
+<li>Keep the 2300 nominal drive even when a branch lacks it. The donor test offers a second independent outlet from T+183.70, after the original line is lost. Relief watts act for 1.80 seconds.</li>
+<li>The coating calculation assumes equal biaxial restraint, 180 GPa modulus, Poisson ratio 0.25 and a uniform 200 K change. It cannot certify a material. The motion gap is a separate problem.</li>
+</ul></details>
+</div>
+<div><dl id="liveMetrics" class="metrics"></dl><div id="liveReading" aria-live="polite"></div></div>
+</div>
+</section>
+<section id="coat">
+<div class="titlebar"><div><span class="eyebrow">04 b &nbsp;/&nbsp; Exterior</span><h2>How much surface can it carry?</h2></div>
+<select id="finishHull" aria-label="Ship to test"></select></div>
+<div class="duet"><div class="gap">
+<p>Compare a protective film against the actual department 24 allocation. Charging every modeled triangle includes hidden faces, moving parts and specialized optics that should not share one coating. Treat this as a deliberate overestimate of the area of the modeled surfaces to coat.</p>
+<div><label for="micro">Thickness &nbsp;<output id="microOut"></output></label><input id="micro" min="1" max="1000" value="100" step="1" type="range"></div>
+<div><label for="rho">Density &nbsp;<output id="rhoOut"></output></label><input id="rho" min="500" max="9000" step="100" value="3000" type="range"></div>
+<div class="pills"><button data-film="25">25 µm</button><button data-film="100">100 µm</button><button data-film="1000">1 mm</button><button data-hull="needle">Gannet</button><button data-hull="sound">Sounding</button></div>
+<p class="caption">Independent of the coupon stress test. A budget pass leaves bond, frame, debris screen, penetration resistance and repair unproven. <a href="../engineering/skin_budget.csv">Measured surface ledger</a></p></div>
+<div class="gap panel" id="coating"></div>
+</div></section>
+<section id="evidence">
+<div class="titlebar"><div><span class="eyebrow">05 &nbsp; / &nbsp; Independent checks</span><h2>Evidence and assumptions</h2></div><p>These fictional choices are open to challenge. A source provides a measurement, method or limit. It provides no promised delivery date for the extrapolation.</p></div>
+<div class="duet">
+<div class="gap"><h3>Open the register</h3><label for="publication" class="label">Choose among 95 sources</label><div class="row" style="gap:8px"><select id="publication" style="width:min(100%,430px)"></select><button id="sourceRead">Read finding</button></div>
+<p>Linked readings include the distinction between pressure and thermal protection, current density and acceleration, and a witnessed power conversion and a laboratory yield.</p>
+<div class="pills"><button data-source="C01">Station</button><button data-source="C28">Fusion</button><button data-source="C82">Expansion</button><button data-source="C79">Warp</button><button data-source="C61">Automation</button></div>
+</div>
+<div class="gap"><h3>Repeat the comparison</h3><ul>
+<li><a href="README.md">Model and assumptions</a> · <a href="gates.psv">65 tests</a> · <a href="omissions.csv">Single omissions</a></li>
+<li><a href="../engineering/Bench.html">Thermal bench</a> · <a href="../engineering/propulsion/Propulsion.html">Drive viewer</a> · <a href="../review/Propulsion.md">Independent jet review</a></li>
+<li><a href="../../research/constraints/README.md">Materials hearing</a> · <a href="../physics/Photometry.md">Visibility</a> · <a href="../../research/constraints/Feed.md">Drone feed</a></li>
+<li><a href="../review/Colonies.md">Settlement audit</a> · <a href="../Dispatch.md">Emergency rules</a> · <a href="../Story.md">The story</a></li>
+</ul></div>
+</div>
+</section>
+</main>
+<dialog id="sourceTray" class="gap"><div class="split"><span id="sourceID" class="label"></span><button id="closeDoc">Close ×</button></div><div id="sourceContent" class="gap"></div></dialog>
+<footer>
+<div class="strip"><small>TARE &nbsp; / &nbsp; Offline study &nbsp; · &nbsp; No external data required to explore</small><a href="#top">Back to history ↑</a></div>
+<p>Stellar geometry from David Nash and Astronexus, HYG 4.2. The regrouped selection, transformed positions and derived stellar tables are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. See <a href="../../research/Credits.md">credits and changes</a>. Population, politics and future technology are invented.</p>
+</footer>
+<script>
+'use strict';
+const DB=/*FUTURES_DATA*/;
+/*COMBINE*/
+const el=id=>document.getElementById(id), entries=Object.entries, alphabet=Object.keys;
+const yrs=DB.years, rooms=alphabet(DB.rooms).sort(), gates=alphabet(DB.gates), base=DB.runs.screen, B=DB.bench;
+const html=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nfmt=(v,d=1)=>Number(v).toLocaleString('en-US',{maximumFractionDigits:d});
+const fmt=(v,d=1)=>Math.abs(v)>=1e6 ? nfmt(v/1e6,d)+' M' : nfmt(v,d);
+const sign=(v,d=1)=>(v>0?'+':'')+nfmt(v,d);
+const dat=v=>v?String(v):'—';
+const ready=(g,date)=>Boolean(date&&date<=yrs[year]);
+const metric=(k,v,help,warning=false)=>`<div><dt>${k}</dt><dd class="${warning?'late':''}">${v}</dd><small>${help}</small></div>`;
+const menu=(rows,key)=>entries(rows).map(([k,r])=>`<option value="${k}">${html(key(k,r))}</option>`).join('');
+const pill=(id,name)=>`<button data-node="${id}">${html(name||DB.gates[id].name)}</button>`;
+const pills=ids=>`<div class="pills">${ids.map(k=>pill(k)).join('')}</div>`;
+const docs=names=>`<div class="evidence">${names.split(' ').map(i=>`<button type="button" data-source="${i}" title="${html(DB.sources[i].title)}">${i}</button>`).join('')}</div>`;
+const trow=(metric,ref,opt)=>`<tr><td>${metric}</td><td>${ref}</td><td>${opt}</td></tr>`;
+const thead=(k,a,b)=>`<table><thead><tr><th>${k}</th><th>${a}</th><th>${b}</th></tr></thead><tbody>`;
+const symbol={B:'',X:'×',V:'+',A:'·'};
+const wording={B:'Reference assumptions',X:'Missing test',V:'New option',A:'No allotment'};
+const kinds={invention:'Fictional discovery',engineering:'Engineering extrapolation',institution:'Institutional choice',settlement:'Transport simulation',variant:'Alternate assumption',reference:'Historical reference'};
+const gateVisible=g=>DB.gates[g].kind!=='variant'||DB.tests[trial].grant.split(' ').includes(g);
+const contains=(s,k)=>s.split(' ').includes(k);
+const stateFor=(r,i)=>r.rooms[Number(i)-1];
+let trial='screen',previous='free',year=yrs.length-1,room='01',gate='reaction',view=1;
+let run=DB.runs[trial],end=run.end,spec=DB.tests[trial];
+function buildMenus(){
+  const modes=[...new Set(Object.values(DB.tests).map(t=>t.group))];
+  el('trial').innerHTML=modes.map(g=>`<optgroup label="${html(g)}">${menu(Object.fromEntries(entries(DB.tests).filter(([_,r])=>r.group===g)),(_,r)=>r.title)}</optgroup>`).join('');
+  for(const i of ['left','right'])el(i).innerHTML=el('trial').innerHTML;
+  el('exclude').innerHTML='<option value="">Leave prerequisites in place</option>'+menu(DB.sensitivity,(k,r)=>r.name);
+  el('finishHull').innerHTML=menu(DB.coatings,(i,c)=>c[0]);
+  el('department').innerHTML=rooms.map(i=>`<option value="${i}">${i} &nbsp; ${html(DB.rooms[i].room)}</option>`).join('');
+  el('publication').innerHTML=menu(DB.sources,(i,r)=>i+' · '+r.title);
+}
+function source(id){
+  const s=DB.sources[id];
+  el('publication').value=id;
+  el('sourceID').textContent=id+' · '+s.type+' · '+s.year;
+  el('sourceContent').innerHTML=`<h3>${html(s.title)}</h3><small>${html(s.publisher)} · ${html(s.locator)}</small>
+  <div class="gap"><span class="label">Finding</span><p>${html(s.finding)}</p></div>
+  <div class="gap rule"><span class="eyebrow">Limit</span><p>${html(s.limit)}</p></div>
+  <a href="${html(s.url)}" target="_blank" rel="noopener">Open publisher source ↗</a>`;
+  el('sourceTray').showModal();el('sourceTray').scrollTop=0;
+}
+function selectTrial(key,keep){
+  if(!(key in DB.tests))return;
+  if(trial!==key)previous=trial;
+  trial=key;run=DB.runs[key];end=run.end;spec=DB.tests[key];el('trial').value=key;
+  if(!keep){room=spec.room;gate=spec.focus;}
+  if(!gateVisible(gate))gate=spec.focus;
+  el('gate').innerHTML=gates.filter(gateVisible).sort((a,b)=>(run.dates[a]||9999)-(run.dates[b]||9999)).map(g=>`<option value="${g}">${dat(run.dates[g])} &nbsp; ${html(DB.gates[g].name)}</option>`).join('');
+  el('caseGroup').textContent=spec.group+'  /  '+spec.title;
+  el('question').textContent=spec.question;el('change').textContent=spec.change;
+  el('endTitle').textContent=end.title;el('endText').textContent=end.detail;
+  el('compare').textContent=trial==='screen'?'Compare · '+DB.tests[previous].title:'Compare the film';
+  document.querySelectorAll('[data-trial]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trial===trial)));
+  el('insight').innerHTML=summary();customReport();
+  el('jumpChange').disabled=!run.rows.some(r=>/[XV]/.test(r.rooms));
+  makeMatrix();
+  update(true);resetLive();
+}
+function summary(){
+  const z=run.rows[28];
+  if(trial==='custom')return 'By 2300 this schedule has <strong>'+z.ports+' passenger '+(z.ports===1?'port':'ports')+'</strong> including Sol. '+z.rooms.split('X').slice(1).length+' departments lack at least one modeled qualification.';
+  if(trial==='screen'||trial==='field')return `The last 28 seconds require <strong>${nfmt(end.saddle_GN,1)} GN</strong> at the attachments for peak translation in this comparison. The four buried steering stations carry a separate moment.`;
+  if(trial==='takeoff')return `The early route reaches the same yard requirement by <strong>2060</strong>. It waits another 20 years for the assumed acceptance and distribution network.`;
+  if(['narrow','fission','lag','late','ward','paired','absent'].includes(trial))return `By 2300 the passenger network supports <strong>${z.ports} open ${z.ports===1?'port':'ports'}</strong>, including Sol. ${end.ran_open?'Rán opens in <strong>'+end.ran_open+'</strong>.':'The rerun has no occupied Rán.'}`;
+  if(['free','ion','speed','double'].includes(trial))return `At the whole 1.28 TW plant, this ion comparison takes <strong>${nfmt(end.ion_days,2)} days</strong> for the scalar impulse with added feed. The actual dive allows <strong>28 seconds</strong>.`;
+  if(trial==='store')return `A first fill at the original 100 GW charger takes <strong>${nfmt(end.full_h/24,1)} days</strong>. A conditional stern-only comparison already needs over 550 PJ in exhaust against 480 PJ stored.`;
+  if(['jet','wide'].includes(trial))return `At the most loaded shoulder <strong>${nfmt(end.plasma_load_MPa,2)} MPa</strong> acts on ${nfmt(end.plasma_area_m2,0)} m² against a 5 MPa screen. New exhaust paths must clear the carrier.`;
+  if(['early','mismatch'].includes(trial))return `At 200 K of temperature change the illustrative restrained film sees <strong>${nfmt(z.coupon_stress_MPa)} MPa</strong>. The equation contains no panel pitch.`;
+  if(['cool','loss'].includes(trial))return `The installed replay deposits <strong>${nfmt(end.carrier_heat_TJ,2)} TJ</strong> against ${nfmt(B.sound_bank,2)} TJ reachable. Peak handling has its own 9 TW limit.`;
+  if(trial==='sensor')return `At 25 GW for 1.8 seconds the extra outlet removes <strong>45 GJ</strong>. The same trapped load now falls to 413 GJ against 420 GJ.`;
+  if(trial==='disk')return `A literal local mass at the apparent scale gives nearly <strong>${nfmt(B.fake_g/1e11,2)} × 10¹¹ m/s²</strong> at the station. It cannot be the object in this orbit.`;
+  if(trial==='seal')return 'The change is institutional. <strong>48 million tonnes</strong> remain available to the civil authority because this signer refuses the draw.';
+  return `Under these assumptions <strong>${z.rooms.split('X').length-1} departments</strong> lack one or more tests in the reference design.`;
+}
+function outline(){
+  const r=DB.rooms[room],z=run.rows[year],s=DB.shape[view],b=r.box;
+  const m=.061,cut=view===1?2:1,sgn=view===1?1:-1;
+  const x=320+b[0]*m,y=110+sgn*b[cut]*m,dx=b[3]*m,dy=b[cut+3]*m;
+  const col=stateFor(z,room)==='X'?'#ffb57d':'#89daef';
+  const other=rooms.map(id=>{const q=DB.rooms[id].box;
+    return `<rect x="${320+(q[0]-.5*q[3])*m}" y="${110+(sgn*q[cut]-.5*q[cut+3])*m}" width="${q[3]*m}" height="${q[cut+3]*m}" fill="none" stroke="#91aab5" stroke-opacity=".24" stroke-width=".5"/>`;
+  }).join('');
+  el('outline').innerHTML=`<defs><pattern id="mesh" width="61" height="61" patternUnits="userSpaceOnUse" x="48" y="42"><path d="M61,0H0V61" stroke="#263136" fill="none"/></pattern></defs>
+  <rect width="640" height="216" fill="url(#mesh)"/><path d="M22 110H618" stroke="#3f555f" stroke-dasharray="4 6"/>
+  <g transform="translate(320 110) scale(${s[0]*m})"><path d="${s[1]}" fill="#203139" stroke="#78919b" fill-rule="evenodd" vector-effect="non-scaling-stroke" stroke-width="1.1"/></g>
+  ${other}<rect x="${x-dx/2}" y="${y-dy/2}" width="${dx}" height="${dy}" fill="${col}" fill-opacity=".53" stroke="${col}"/>
+  <path d="M${x} ${y}V13H${x+24}" stroke="${col}" fill="none"/><text x="${x+30}" y="17" style="fill:${col}">${room}</text>
+  <path d="M32 197v6h61v-6" stroke="#aeccd4" fill="none"/><text x="101" y="205">1 km</text>
+  <text x="610" y="205" text-anchor="end">8,400 m ⟶</text>`;
+  el('orientation').textContent=view===1?'Plan view':'Side view';
+  el('channel').textContent=view===1?'Side view':'Plan view';
+  el('slot').textContent=room+' · '+r.room+'  /  protected volume';
+}
+function numbers(){
+  const z=run.rows[year],y=z.year;
+  el('shortMetrics').innerHTML=metric('Open ports',z.ports,'including Sol in '+y)
+    +metric('Rán residents',fmt(z.ran,2),'in '+y)
+    +metric('Missing tests',z.waiting,'among '+(z.qualified+z.waiting)+' due by '+y,z.waiting>0);
+  el('scope').textContent='The drawing always shows the 2300 production hull. The numbers follow the selected calendar. A protected volume can serve equipment elsewhere.';
+}
+function nodeButton(g){
+  const v=DB.gates[g],d=run.dates[g],r=base.dates[g];
+  const state=(!d&&r)?'No path':d&&r&&d!==r?sign(d-r,0)+' y':d&&d>yrs[year]?'Later':d?'Available':'Absent';
+  return `<button class="step ${g===gate?'present':''} ${(d||'')!==(r||'')?'changed':''}" data-node="${g}">
+    <b>${dat(d)} &nbsp; / &nbsp; ${state}</b><strong>${html(v.name)}</strong>
+    <span>Film ${dat(r)}</span></button>`;
+}
+function dependency(){
+  const g=DB.gates[gate],d=run.dates[gate],r=base.dates[gate];
+  const antecedents=g.needs.split(' ').filter(Boolean).map(group=>group.split('/').filter(gateVisible)).filter(a=>a.length);
+  const after=gates.filter(k=>gateVisible(k)&&DB.gates[k].needs.split(/[ /]/).includes(gate));
+  const join=w=>`<span class="join">${w}</span>`;
+  const before=antecedents.map(a=>a.map(nodeButton).join(join('or'))).join(join('and'));
+  const focus=nodeButton(gate);
+  const now=yrs[year];
+  const status=!d?'No path':ready(gate,d)?'Available by '+now:'Due after '+now;
+  el('gate').value=gate;
+  el('dependency').innerHTML=`<div class="col"><span class="label">Inputs</span>${before||'<small>Reference condition</small>'}</div>
+  <div class="connector">→</div><div><span class="label">Selected test</span>${focus}</div>
+  <div class="connector">→</div><div class="col"><span class="label">Used by</span>${after.map(nodeButton).join('')||'<small>End of this path</small>'}</div>`;
+  const route=(run.path[gate]||'').split(' ').filter(Boolean);
+  const names=route.map(x=>x.split('/').filter(gateVisible).map(j=>DB.gates[j].name).join(' or ')).join(' + ');
+  const last=route.filter(k=>run.dates[k]).map(k=>run.dates[k]);
+  const cards=rooms.filter(i=>contains(DB.rooms[i].gates,gate)||contains(g.extra,i));
+  const lag=spec.postpone.split(' ').find(w=>w.startsWith(gate+':'));
+  let explanation='No earlier than '+g.earliest+'. '+(g.years==='0'?'No extra years once the inputs are in place.':g.years+' years after the last required input.');
+  if(contains(spec.remove,gate))explanation='This trial explicitly removes the qualification.';
+  else if(gate==='ran')explanation='The opening dates in the transport rerun govern this milestone.';
+  else if(!d)explanation+=' At least one required route is unavailable.';
+  else if(lag)explanation+=' Add the stipulated '+lag.split(':')[1]+' years of delay.';
+  else if(last.length>0)explanation+=' The last input arrives in '+Math.max(...last)+'.';
+  el('gateReport').innerHTML=`<span class="tag">${kinds[g.kind]} &nbsp;/&nbsp; ${status}</span><h3>${html(g.name)}</h3>
+  <p>${html(g.qualification)}</p><p><strong>${dat(d)} in this history</strong> · Film ${dat(r)}<br>${explanation}</p>
+  ${names&&d?`<p class="caption">Selected inputs &nbsp; ${html(names)}</p>`:''}
+  ${cards.length?`<div class="pills">${cards.map(i=>`<button data-room="${i}">${i} · ${html(DB.rooms[i].room)}</button>`).join('')}</div>`:''}
+  <span class="label">Evidence and limits</span>${docs(g.evidence)}`;
+  const m=DB.sensitivity[gate];
+  el('spinoff').innerHTML=m?`<h4>If this one test is removed</h4><p>Starting from the film, <strong>${m.downstream_missing} later tests</strong> miss 2300, ${m.delayed} recover after a delay, and ${m.missing_rooms} departments lose at least one requirement. ${m.ports} passenger ${Number(m.ports)===1?'port remains':'ports remain'}, counting Sol.</p>
+  <small>The counts reflect this written model. An independent path omitted here could change them.</small>`:`<h4>Different kinds of evidence</h4><p>History supplies a starting point. A proposed invention changes a permitted operation. These are independent of a policy choice or a simulated settlement result.</p>`;
+}
+function selectGate(key,show=true){
+  if(!gateVisible(key))return;
+  gate=key;dependency();
+  if(show)el('chain').scrollIntoView({block:'start'});
+}
+function matrixCoords(i,j){return 'm'+i+'y'+j;}
+function makeMatrix(){
+  let m='<div class="first label">System / date</div>';
+  m+=yrs.map((y,j)=>`<button class="stamp" id="date${j}" data-year="${j}">${y}</button>`).join('');
+  for(const i of rooms){
+    let t=DB.rooms[i];
+    m+=`<button class="name" id="row${i}" data-room="${i}" title="${html(t.room)}"><span>${i}</span>&nbsp; ${html(t.room)}</button>`;
+    m+=run.rows.map((r,j)=>{
+      let c=stateFor(r,i),title=html(t.room)+' · '+r.year+' · '+wording[c];
+      return `<button class="square ${c}" tabindex="-1" data-box="${i}" data-col="${j}" title="${title}" aria-label="${title}" id="${matrixCoords(i,j)}">${symbol[c]}</button>`;
+    }).join('');
+  }
+  el('matrix').innerHTML=m;
+}
+function matrixTick(reveal=false,move=false){
+  const table=el('matrix'),wrapper=el('gridWrap');
+  for(const node of table.querySelectorAll('.active,.chosen,.column')){
+    if(node.classList.contains('chosen'))node.tabIndex=-1;
+    node.classList.remove('active','chosen','column');
+  }
+  el('row'+room).classList.add('active');el('date'+year).classList.add('active');
+  for(const i of rooms)el(matrixCoords(i,year)).classList.add('column');
+  const now=el(matrixCoords(room,year));
+  now.classList.add('chosen');now.tabIndex=0;
+  if(reveal){
+    const w=wrapper.getBoundingClientRect(),t=now.getBoundingClientRect(),h=el('date0').offsetHeight,l=el('row01').offsetWidth;
+    if(t.left<w.left+l||t.right>w.right-5)wrapper.scrollLeft+=t.left-(w.left+l+(w.width-l)/2);
+    if(t.top<w.top+h||t.bottom>w.bottom-6)wrapper.scrollTop+=t.top-(w.top+h+(w.height-h)/2);
+  }
+  if(move)now.focus({preventScroll:true});
+  const z=run.rows[year];
+  el('yearStatus').textContent=z.year+'  /  '+nfmt(z.unqualified_t,2)+' t under review  /  '+nfmt(z.reference_t,0)+' t reference';
+}
+function roomDetails(){
+  const h=DB.rooms[room],z=run.rows[year],y=z.year,c=stateFor(z,room),codes=h.gates.split(' ');
+  const lost=codes.filter(g=>base.dates[g]<=y&&(!run.dates[g]||run.dates[g]>y));
+  const due=codes.filter(g=>base.dates[g]>y&&(!run.dates[g]||run.dates[g]>y));
+  const added=gates.filter(g=>gateVisible(g)&&contains(DB.gates[g].extra,room)&&ready(g,run.dates[g]));
+  const brief=c==='A'?'The reference line reserves no dedicated mass at this date.':c==='X'?
+    'At least one requirement is missing. Its original allocation still belongs to the mass ledger.':c==='V'?
+    'The alternative changes this installation. Its original mass envelope remains the comparator.':
+    'The selected intervention leaves the dated requirements unchanged. Later tests may still be pending.';
+  const details=added.map(g=>`<p><strong>${html(DB.gates[g].name)}</strong> &nbsp; ${html(DB.gates[g].qualification)}</p>`).join('');
+  el('department').value=room;
+  el('roomText').innerHTML=`<span class="tag">${h.family} &nbsp; / &nbsp; ${y} &nbsp; / &nbsp; ${wording[c]}</span>
+   <h3>${room} &nbsp; ${html(h.room)}</h3>
+   <p id="roomLine">${html(h.steps[year][0])}</p>
+   <small>Reference allocation &nbsp; ${nfmt(h.steps[year][1],3)} t &nbsp; · &nbsp; ${nfmt(100*h.steps[year][1]/z.reference_t,2)}% of the reference mass</small>
+   <p>${brief}</p>${lost.length?'<span class="eyebrow">Missing now</span>'+pills(lost):''}
+   ${added.length?'<span class="label">Alternate equipment</span>'+details:''}
+   <div class="checkField"><h4>${html(h.challenge)}</h4><p style="margin-top:7px">${html(c==='X'?h.substitute:h.verdict)}</p></div>
+   <details><summary>Response if the test fails</summary><p>${html(h.substitute)}</p><p style="margin-top:8px">${html(h.fork)}</p><p style="margin-top:8px">${html(h.cost)}</p></details>
+   <div class="gap"><span class="label">All dependencies &nbsp; · &nbsp; ${due.length} pending after ${y}</span>
+   ${pills(codes.concat(added))}</div>`;
+  el('roomDoc').innerHTML=`<span class="eyebrow">2300 production design</span>
+  <p><strong>${html(h.pressure)}</strong></p>
+  <div><h4>Visible from outside</h4><p>${html(h.visible)}</p></div>
+  <div><h4>Behind the surface</h4><p>${html(h.protected)}</p></div>
+  <div><h4>Aboard Sounding</h4><p>${html(h.fit)} ${html(h.response)}</p></div>
+  <div><h4>The turning point</h4><p>${html(h.turn)}</p></div>
+  <div class="gap"><span class="label">Supporting evidence · select a source</span>${docs(h.evidence)}</div>
+  <div class="pills"><button data-scroll="top">Show this volume on the ship ↑</button></div>`;
+}
+function datePlot(){
+  const z=run.rows[year],r=base.rows[year],y=z.year,ref=DB.epochs[y],q=DB.guide[y];
+  let x=j=>44+502*(yrs[j]-2026)/274;
+  let v=count=>180-153*count/260;
+  let chart=[0,65,130,195,260].map(n=>`<path d="M44 ${v(n)}H546" stroke="#303b41"/><text x="32" y="${v(n)+5}" text-anchor="end">${n}</text>`).join('');
+  chart+=[0,7,14,21,28].map(j=>`<text x="${x(j)}" text-anchor="middle" y="204">${yrs[j]}</text>`).join('');
+  const points=s=>s.rows.map((r,j)=>x(j)+','+v(r.ports)).join(' ');
+  const co=points(base)===points(run);
+  chart+=`<polyline points="${points(base)}" fill="none" stroke="#8b9395" stroke-width="2" stroke-dasharray="5 3"/>
+    <polyline points="${points(run)}" fill="none" stroke="#89daef" stroke-width="2.5"/>
+    <path d="M${x(year)} 21V180" stroke="#ffb57d" stroke-dasharray="3 3"/>
+    <circle cx="${x(year)}" cy="${v(z.ports)}" r="4.5" fill="#ffb57d"/>
+    <text x="65" y="38" style="fill:#89daef">${co?'Both histories':'Selected history'}</text>
+    ${co?'':'<text x="65" y="57">Film · dashed</text>'}`;
+  el('route').innerHTML=chart;
+  el('settlementTitle').textContent='Open ports   /   '+y;
+  el('lag').textContent=z.delay==='off'?'Passenger rollout withheld':z.delay+' y delay';
+  el('population').innerHTML=thead('At '+y,'Film','Selected')
+    +trow('Open ports',r.ports,z.ports)+trow('Projects underway',r.underway,z.underway)
+    +trow('Outside Sol',nfmt(r.offworld,0),nfmt(z.offworld,0))
+    +trow('At Sirius',nfmt(r.sirius,0),nfmt(z.sirius,0))
+    +trow('At Rán',nfmt(r.ran,0),nfmt(z.ran,0))+'</tbody></table>';
+  el('yearText').innerHTML=`<span class="tag">Production chronology / ${y}</span>
+    <div><strong>Technical change</strong><p>${html(ref.change)}</p></div>
+    <div><strong>Organization</strong><p>${html(ref.organization)}</p></div>
+    <div><strong>Authority</strong><p>${html(ref.authority)}</p></div>
+    <div class="checkField"><strong>${html(q[0])}</strong><p>${html(q[1])}</p></div>
+    <div><strong>Selected calendar</strong><p>${end.ran_open?'Rán opens in '+end.ran_open+'. ':'Rán has no inhabited port in the table. '}${end.assembly?'The earliest Assembly date is '+end.assembly+'. ':'No dispatch office qualifies. '}${end.accord?'The corresponding accord falls in '+end.accord+'.':'The accord lacks a prerequisite.'} Founding an office is still a political choice.</p></div>
+    <div class="pills"><button data-node="seed">Port seed ↑</button><button data-node="ran">Rán ↑</button><button data-node="district">Assembly ↑</button><button data-scroll="top">Change date ↑</button></div>`;
+}
+function engineering(){
+  const r=base.rows[year],z=run.rows[year],yr=z.year,ref=DB.epochs[yr],pulse=end;
+  const jet=run.dates.plasma&&run.dates.plasma<=2300;
+  const dp=(value)=>value<.0001?value.toExponential(2):nfmt(value,6);
+  const refjet=base.end;
+  el('ionTests').innerHTML=`<span class="tag">Full plant / ${yr} reference vehicle</span>
+  <h3>What does 20× improve?</h3>
+  <p>Apply the Advanced NEXT 2B ratio to all ${nfmt(+ref.electricMW,2)} MW on an unchanged ${nfmt(+ref.tonnes,0)} t reference vehicle. Raising current density saves grid area. At fixed power and efficiency, faster exhaust reduces force.</p>
+  ${thead('Ion grid','Baseline','Selected')}
+  ${trow('Exhaust, km/s',nfmt(r.ion_speed_km_s,2),nfmt(z.ion_speed_km_s,2))}
+  ${trow('Area, m²',nfmt(r.ion_area_m2,2),nfmt(z.ion_area_m2,2))}
+  ${trow('Acceleration, m/s²',dp(r.ion_accel),dp(z.ion_accel))}
+  ${trow('Beam power per m²',r.ion_density_x+'×',nfmt(z.ion_density_x,0)+'×')}</tbody></table>
+  <p class="caption">The reference plant is held fixed even if its production date fails. Power electronics, other loads, grid erosion and control moments are omitted.</p>
+  <span class="label">Same 28-second dive · terminal mass 48 Mt</span>
+  ${thead('Translation only','Baseline','Selected')}
+  ${trow('Additional feed, Mt',nfmt(refjet.ion_added_Mt,3),nfmt(pulse.ion_added_Mt,3))}
+  ${trow('Peak input, PW',nfmt(refjet.ion_power_PW,1),nfmt(pulse.ion_power_PW,1))}
+  ${trow('Energy, PJ',nfmt(refjet.ion_work_PJ,1),nfmt(pulse.ion_work_PJ,1))}
+  ${trow('Days at 1.28 TW',nfmt(refjet.ion_days,2),nfmt(pulse.ion_days,2))}</tbody></table>
+  <p class="caption">The days estimate allows longer acceleration to the same scalar velocity change. It cannot reproduce the 28-second path. <a href="../engineering/propulsion/Sources.md">Test point P01</a></p>
+  <div class="pills"><button data-trial="free">No link</button><button data-trial="ion">Current</button><button data-trial="speed">Speed</button><button data-trial="double">Both</button></div>`;
+  el('driveTests').innerHTML=`<span class="tag">Alternative hulls / 2300</span><h3>Can the ship turn without Edda?</h3>
+  <p>Give it 1.687 Mt of extra feed and the best variable exhaust schedule. Translation alone demands at least <strong>${nfmt(end.ideal_work_PJ,1)} PJ</strong>. This deliberately omits steering, power conversion and the mass of new machinery.</p>
+  ${thead('Electrical plant','Original','Selected')}
+  ${trow('Pulse store, PJ',24,end.capacity_PJ)}
+  ${trow('Switch rating, PW',3,end.rate_PW)}
+  ${trow('After 72 h, PJ',24,nfmt(end.charged_PJ,2))}
+  ${trow('Full charge, h','71.7',nfmt(end.full_h,1))}</tbody></table>
+  <p>With all eleven stern ports and a feed momentum limit equivalent to the extra mass moving at 400 m/s, one generous model still needs <strong>over 550 PJ</strong> of directed exhaust to turn. <a href="../review/Propulsion.md">See the assumptions</a>.</p>
+  <span class="label">${jet?'Granted in this trial':'Separate point-jet comparison'}</span>
+  <p>Let four independent exposed shoulder jets convert 99% of their input. That uses <strong>${nfmt(end.plasma_input_PJ,1)} PJ</strong> and <strong>${nfmt(end.plasma_peak_PW,1)} PW</strong>. Retaining 1% of the losses deposits ${nfmt(end.plasma_retained_TJ,1)} TJ before other loads.</p>
+  <div><div class="strip"><small>Local requirement</small><small>${nfmt(end.plasma_load_MPa,2)} of 5 MPa</small></div><div class="hLine"><i class="${end.plasma_load_MPa>5?'over':''}" style="width:${Math.min(100,20*end.plasma_load_MPa)}%"></i></div></div>
+  <p class="caption">${nfmt(end.plasma_area_m2,0)} m² active per shoulder. The storage and thermal tests remain separate. No outward plume path exists through the buried production pads. Losing Edda also leaves ${nfmt(B.free_gate,2)} m/s of unsupported station recoil.</p>
+  <div class="pills"><button data-trial="store">Store alone</button><button data-trial="jet">Four jets</button><button data-trial="wide">New hull</button></div>`;
+}
+function resetLive(){
+  for(const [key,val] of entries({temperature:run.rows[28].face_K,loss:Math.round(end.loss_pct*100),spares:0,reach:100,disposal:run.dates.parallel&&run.dates.parallel<=2300?25:0,mismatch:run.dates.film&&run.dates.film<=2300?1:30})){
+    el(key).value=val;
+  }
+  live();
+}
+function live(){
+  const val=id=>Number(el(id).value);
+  const T=val('temperature'),f=val('loss')/10000,m=val('spares'),b=val('reach'),a=val('mismatch')/10,v=val('disposal');
+  for(const [k,s] of entries({temperature:nfmt(T,0)+' K',loss:nfmt(f*100,2)+'%',spares:String(m),reach:b+'%',mismatch:nfmt(a,1)+' ppm/K',disposal:v+' GW'}))el(k+'Out').textContent=s;
+  const cool=.88*5.670374419e-8*(T**4-3**4)*(B.fitted_low-m*B.missing)/1000;
+  const required=200000/(.88*5.670374419e-8*(T**4-3**4));
+  const bank=B.sound_bank*b/100;
+  const shortage=Math.max(206-cool,0)*307/1000;
+  const deposited=1000*f*(B.installed_gross/(1-f)+B.installed_brake)+B.cover+shortage;
+  const rate=B.analytic*.9965/(1-f)*1000*f;
+  const deficit=B.hot+B.left-B.limit-v*1.8;
+  const stress=180000*a*1e-6*200/.75;
+  el('liveMetrics').innerHTML=metric('Idle face demand',nfmt(required,2)+' km²','direct view at 200 GW')
+    +metric('Rejection',nfmt(cool,1)+' GW',nfmt(B.fitted_low-m*B.missing,3)+' km² of direct view',cool<206)
+    +metric('Heat deposited',nfmt(deposited,2)+' TJ',nfmt(bank,2)+' TJ reachable',deposited>bank)
+    +metric('Peak bound',nfmt(rate,2)+' TW','9 TW rated',rate>9)
+    +metric('Weir, local',nfmt(B.limit+deficit,1)+' GJ',nfmt(B.limit,0)+' GJ local limit',deficit>0)
+    +metric('Coupon stress',nfmt(stress,2)+' MPa','equal biaxial restraint');
+  const heated=deposited>bank||rate>9;
+  const indices={1000:2.36,1200:123,1320:755,1400:2146,1570:14052};
+  el('liveReading').innerHTML=`<div class="gap panel"><div><h4>${heated?'Carrier exceeds a limit':'Carrier fits both heat checks'}</h4>
+    <p>${sign(bank-deposited,2)} TJ left in the bank, ${sign(9-rate,2)} TW of peak transfer margin. The steady shortfall adds ${nfmt(shortage,2)} TJ. ${deficit>0?'The local Weir test is '+nfmt(deficit,2)+' GJ over.':'Weir retains '+nfmt(-deficit,2)+' GJ of local headroom.'}</p></div>
+    <div><h4>What the camera sees</h4><p>${indices[T]?('The estimated visible luminance at '+nfmt(T,0)+' K is '+nfmt(indices[T],2)+' cd/m². '):''}At 1,000 K a grey working face is about 2.36 cd/m². At 1,320 K the same estimate is 755 cd/m². Keep a cold shroud visually distinct from the hot surface behind it.</p></div>
+    <div><h4>What sets a seam?</h4><p>The coupon stress has no panel length in it. A real 2 mm relative movement imposes 10% mean extension across 20 mm and 0.4% across 500 mm. Test the bond and the actual support motion separately.</p></div>
+    <div class="pills"><button data-trial="mismatch">Coating</button><button data-trial="loss">Loss</button><button data-trial="cool">Cool hull</button><button data-trial="sensor">Separate outlet</button></div>
+    </div>`;
+}
+function update(reveal=false,move=false){
+  el('year').value=year;el('when').textContent=yrs[year];el('year').setAttribute('aria-valuetext',String(yrs[year]));
+  el('previous').disabled=year===0;el('next').disabled=year===28;
+  outline();numbers();dependency();roomDetails();matrixTick(reveal,move);datePlot();engineering();
+}
+function dateTo(j,move=false){
+  year=Math.max(0,Math.min(yrs.length-1,j));update(true,move);
+}
+function showRoom(id,show){
+  room=id;update(true);
+  if(show)el('changes').scrollIntoView({block:'start'});
+}
+function on(id,e,fn){el(id).addEventListener(e,fn)}
+on('year','input',e=>dateTo(+e.target.value));
+on('previous','click',()=>dateTo(year-1));on('next','click',()=>dateTo(year+1));
+on('trial','change',e=>selectTrial(e.target.value,false));
+on('department','change',e=>showRoom(e.target.value,false));
+on('gate','change',e=>selectGate(e.target.value,false));
+on('channel','click',()=>{view=1-view;outline()});
+on('compare','click',()=>selectTrial(trial==='screen'?previous:'screen',false));
+on('focus','click',()=>selectGate(spec.focus));
+on('jumpChange','click',()=>{
+  for(let k=1;k<=yrs.length;k++){
+    const p=(year+k)%yrs.length;
+    const j=run.rows[p].rooms.search(/[XV]/);
+    if(j!==-1){room=rooms[j];dateTo(p);break}
+  }
+});
+on('refreshView','click',()=>el('top').scrollIntoView());
+on('sourceRead','click',()=>source(el('publication').value));
+on('closeDoc','click',()=>el('sourceTray').close());
+on('sourceTray','click',e=>{if(e.target===el('sourceTray')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
+on('matrix','keydown',e=>{
+  const b=e.target;if(!b.dataset.box)return;
+  let i=rooms.indexOf(b.dataset.box),j=+b.dataset.col;
+  if(e.key==='ArrowUp')i--;
+  else if(e.key==='ArrowDown')i++;
+  else if(e.key==='ArrowLeft')j--;
+  else if(e.key==='ArrowRight')j++;
+  else if(e.key==='Home')j=0;
+  else if(e.key==='End')j=28;
+  else return;
+  e.preventDefault();room=rooms[Math.max(0,Math.min(35,i))];dateTo(j,true);
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+  if(d.duo){clearMix();[el('left').value,el('right').value]=d.duo.split(' ');applyMix()}
+  if(d.film){el('micro').value=d.film;coating()}
+  if(d.hull){el('finishHull').value=d.hull;coating()}
+  if(d.trial){selectTrial(d.trial,false);if(!b.closest('#shortcuts'))el('top').scrollIntoView()}
+  if(d.node)selectGate(d.node);
+  if(d.source)source(d.source);
+  if(d.room)showRoom(d.room,!b.closest('#matrix'));
+  if(d.year)dateTo(+d.year);
+  if(d.box){room=d.box;dateTo(+d.col,true)}
+  if(d.scroll)el(d.scroll).scrollIntoView();
+});
+for(const k of ['temperature','loss','spares','reach','disposal','mismatch'])on(k,'input',live);
+on('defaults','click',resetLive);
+on('burn','click',()=>{el('loss').value=45;live()});
+on('relief','click',()=>{el('disposal').value=25;live()});
+function customReport(){
+  if(trial!=='custom'){el('findings').innerHTML='';return}
+  const extra=run.extra.length?`<p><strong>Requested changes that miss 2300</strong><br>${run.extra.map(g=>html(DB.gates[g].name)).join(' · ')}</p>`:'';
+  let lines=run.findings.slice(2).map(x=>`<li>${html(x)}</li>`).join('');
+  el('findings').innerHTML=extra+(lines?`<details><summary>Other consequences &nbsp; ${run.findings.length-2}</summary><ul>${lines}</ul></details>`:'');
+}
+function delayLabels(){
+  el('projectValue').textContent=el('lagProject').value+' years';
+  el('yardValue').textContent=el('lagYard').value+' years';
+}
+function changedMix(){
+  delayLabels();
+  el('mixInfo').textContent='Edits pending. Select Recalculate to use them.';
+}
+function clearMix(){
+  el('left').value='screen';el('right').value='screen';el('exclude').value='';
+  el('lagProject').value='0';el('lagYard').value='0';changedMix();
+}
+function applyMix(){
+  const res=combine(DB,el('left').value,el('right').value,el('exclude').value,+el('lagProject').value,+el('lagYard').value);
+  DB.tests.custom=res.spec;DB.runs.custom=res;
+  if(!el('trial').querySelector('option[value="custom"]'))el('trial').add(new Option('Combined assumptions','custom'));
+  selectTrial('custom',false);
+  el('mixInfo').textContent='Recalculated. The same combination is now in the history selector.';
+  el('caseNotes').scrollIntoView({block:'start'});
+}
+function coating(){
+  const hull=el('finishHull').value,microns=+el('micro').value,density=+el('rho').value;
+  const [name,mass,surface,hits,err,thermal,lamps]=DB.coatings[hull];
+  const demand=surface*microns*density/1e6;
+  const percent=100*demand/mass;
+  el('microOut').textContent=nfmt(microns,0)+' µm';el('rhoOut').textContent=nfmt(density,0)+' kg/m³';
+  const display=v=>v>9999?nfmt(v/1e6,2)+' km²':nfmt(v,1)+' m²';
+  el('coating').innerHTML=`<span class="label">${html(name)} &nbsp; / &nbsp; the production vehicle</span>
+    <h3 class="${demand>mass?'late':''}">${nfmt(percent,2)}% of the skin allocation</h3>
+    <div class="hLine"><i class="${demand>mass?'over':''}" style="width:${Math.min(100,percent)}%"></i></div>
+    <p>${nfmt(demand/1000,3)} t of finish over ${display(surface)} against ${nfmt(mass/1000,3)} t assigned to the entire department. ${demand>mass?'Even the coating alone exceeds that allowance.':'Other parts of the department still need mass.'}</p>
+    <p><strong>${display(hits)}</strong> of isotropic exposure, with a sampling error of ${display(err)}. Of the measured first hits, ${nfmt(thermal,2)}% reach a thermal slot and ${nfmt(lamps,3)}% reach a light material. These classes describe orientation-averaged encounters. They cannot predict brightness or literal area fractions.</p>
+    <p class="caption">The exposure estimate weights the first face seen from every direction. Internal and concealed surfaces can have a large area and a small optical signature.</p>`;
+}
+for(const id of ['lagProject','lagYard','left','right','exclude'])on(id,'input',changedMix);
+on('apply','click',applyMix);on('clean','click',clearMix);
+for(const id of ['finishHull','micro','rho'])on(id,'input',coating);
+on('finishHull','change',coating);
+
+buildMenus();coating();
+let initial=new URLSearchParams(location.search);
+const chosen=initial.get('case');
+selectTrial(Object.hasOwn(DB.tests,chosen)?chosen:'screen',false);
+if(yrs.includes(Number(initial.get('year'))))dateTo(yrs.indexOf(Number(initial.get('year'))));
+if(rooms.includes(initial.get('room')))showRoom(initial.get('room'),false);
+if(gates.includes(initial.get('gate')))selectGate(initial.get('gate'),false);
+</script>
+</body></html>
