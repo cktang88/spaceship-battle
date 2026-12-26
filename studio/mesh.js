@@ -412,7 +412,12 @@ export class ModelView{
         }
         if(state.mode==='launch')this.flight.tick(step)
         this.camLayout(w,h)
+        // Let the inspection fill reach the equipment below the keel.
+        // The sun, shadow camera and other lights stay in the ship frame.
+        const below=Math.max(0,-Math.sin(c.pitch))**2
         if(actor){
+            this.main.fill.position.set(.24,.114-1.105*below,.96).multiplyScalar(this.shellMax*2.4)
+            this.main.fill.intensity=.741+1.24*below
             const shadow=this.dirty||state.mode==='compare'
             actor.shadowMap.needsUpdate=shadow
             actor.clear()
@@ -428,7 +433,7 @@ export class ModelView{
                 g.clearRect(0,0,this.glow.width,this.glow.height)
                 g.drawImage(this.canvas,0,0,this.glow.width,this.glow.height)
             }
-        }else this.soft.render(this.main.scene,this.detail.scene,this.cam)
+        }else this.soft.render(this.main.scene,this.detail.scene,this.cam,below)
         this.notes(w,h)
         if(state.mode==='launch')this.flight.draw(w,h)
         const {dist,pixels}=niceScale(this.pxPerMetre,w<470?47:w<650?76:119)
@@ -480,6 +485,7 @@ export class ModelView{
             }
             const x2=x+xsign*(Math.abs(y1-y)*.74+18)
             const px=clamp(x2-(xsign===-1?width:0),leftLimit,rightLimit)
+            if(w<=410&&px+width>w-78)y1=Math.min(y1,h-53)
             if(avoid&&px+width>bar.left-origin.left-6)
                 y1=Math.min(h-21,Math.max(y1,bar.bottom-origin.top+23))
             const linkX=xsign===1?px:px+width
@@ -527,8 +533,18 @@ export class ModelView{
                 if(k==='sound'&&state.bay==='25'&&w>570)label(this.anchor.children[7].position,'16 physical mounts',null,1,-1)
             }
         }else if(mode==='hull'&&annotations){
-            const list=S.labels.slice(0,w<475?1:2)
-            list.forEach(([id,name,pos],i)=>label(new V(...pos),name,id,i%2?-1:1,i%2?1:-1))
+            let visible=S.labels
+            if(k==='needle'){
+                const [x,y,z]=this.control.vector
+                // Sightlines from the stern or keel obscure the nose optics.
+                // Use the nearer side of each paired fitting on this hull.
+                const pair=y<-.62?[4,3]:x<-.82?[0,2]:x>.72?[1,6]:y>.78?[5,6]:[0,1]
+                visible=pair.map(i=>{
+                    const [id,name,pos]=S.labels[i]
+                    return [id,name,[pos[0],pos[1],pos[2]*(z<0?-1:1)]]
+                })
+            }
+            visible.slice(0,w<475?1:2).forEach(([id,name,pos],i)=>label(new V(...pos),name,id,i%2?-1:1,i%2?1:-1))
         }
         const markup=(lines?`<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%">${lines}</svg>`:'')+tags
         if(this.prev!==markup){this.labels.innerHTML=markup;this.prev=markup}

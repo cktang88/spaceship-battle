@@ -2,7 +2,7 @@ file,class,role,bytes,vertices,triangles,parts,joints,primitives,smooth_triangle
 sound.glb,Sounding,Escort carrier,21961952,675923,791804,7,6,127,111495,672
 tender.glb,Weir,Screen cruiser,4059376,142949,168888,2,1,42,29136,64
 picket.glb,Shoal,Picket,2492832,96526,107414,1,0,24,16196,16
-needle.glb,Gannet,Interceptor,297196,10012,10454,1,0,26,3344,96
+needle.glb,Gannet,Interceptor,1026536,36573,36642,1,0,30,13247,128
 pod.glb,Pharos,Return lighter,813184,29982,33558,1,0,29,7520,256
 ark.glb,Cradle,Evacuation spindle,6953180,269484,324986,4,3,68,53994,384
 judge.glb,Assize,Custody ship,16042264,527626,609224,5,4,86,79406,64

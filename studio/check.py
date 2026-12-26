@@ -135,6 +135,35 @@ def payload():
     for k,v in surface_arrays().items():assert contents.pop(k)==v
     return data,{k:packet(v,restore=True) for k,v in contents.items()}
 
+def gannet_callouts(data):
+    """Recover each physical bell and forward optic independently of the UI."""
+    ship=next(s for s in data['ships'] if s['key']=='needle')
+    assert ship['lod']==2
+    labels={name:np.asarray(p) for _,name,p in ship['labels']}
+    _,_,_,_,points,faces,paints=next(parts('needle',2))
+    scale=np.fromfile(FILES/'meshes/needle2.dat',dtype='<f4',count=3)
+    blue=points[faces[paints[:,0]==19]]
+    for side in [-1,0,1]:
+        tag='Outboard bell' if side else 'Center bell'
+        expected=labels[tag].copy()
+        if side<0:expected[2]*=-1
+        z=blue[:,:,2].mean(axis=1)
+        subset=blue[side*z>3] if side else blue[np.abs(z)<3]
+        assert len(subset)
+        lo=subset.min(axis=(0,1));hi=subset.max(axis=(0,1))
+        radius=(hi[1]-lo[1])*.5/.738*scale[0]/scale[1]
+        centre=.5*(lo+hi)
+        centre[0]=lo[0]-.254*radius
+        assert np.max(abs(centre-expected))<.00015,(tag,centre,expected)
+    glass=points[faces[paints[:,0]==13]]
+    for side in [-1,1]:
+        front=glass[(glass[:,:,0].mean(axis=1)>0)&(glass[:,:,2].mean(axis=1)*side>0)]
+        assert len(front)
+        centre=.5*(front.min(axis=(0,1))+front.max(axis=(0,1)))
+        expected=labels['Nose optic'].copy();expected[2]*=side
+        assert np.max(abs(centre-expected))<.002,('Nose optic',centre,expected)
+    print('Verified Gannet callouts against three bell mouths and both optical panes.',flush=True)
+
 def tables(data):
     for table,path in [('bays','plans/bays.csv'),('years','log/designs.csv'),('changes','log/changes.csv'),
                        ('ports','log/ports.csv'),('census','log/census.csv'),('populations','log/decades.csv'),
@@ -199,6 +228,7 @@ def tables(data):
 def run():
     data,web=payload()
     tables(data)
+    gannet_callouts(data)
     total=webtotal=joints=0
     manifest={s["file"]:s for s in csv.DictReader((MODELS/"Manifest.csv").open())}
     assert len(manifest)==len(data["ships"])

@@ -27,7 +27,7 @@ const shapeChoice=()=>`<div class="select">
  ].map(([name,text])=>`<option value="${name}"${state.axis===name?' selected':''}>${text}</option>`).join('')}</select>${icon('down',14)}</div>`
 const faceOption=h=>{
     const active=isFine(h.key)
-    if(!fineNode(h.key))return ''
+    if(!fineNode(h.key))return `<span class="quality-count">${fmt(h.triangles)} triangles · Full detail</span>`
     return `<span class="quality-count">${fmt(meshStats(h.key).triangles)} triangles</span>`+
         button('fine',active?'check':'cube',active?'Return to lighter mesh':'Show all '+fmt(+fineNode(h.key).dataset.triangles)+' triangles','Fine detail',active)
 }

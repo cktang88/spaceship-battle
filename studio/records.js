@@ -111,7 +111,7 @@ function hull(){
         case 'ark':note='Each spindle holds 32,000 evacuated civilians. The three spindles share a single booking. All 96,000 passengers remain sedated in sealed cells.';break
         case 'dock':note='The empty berth is a scenic structure. The ship registry assigns it neither a compartment plan nor a loaded mass.';break
         case 'pod':note='Two rows of eight machines hang below Sounding. The forward service room controls that hardware. It does not physically contain the sixteen lighters.';break
-        case 'needle':note='All 6,400 interceptors draw their weight from the carrier budget. A launch alters the mass even if the machine never returns.';break
+        case 'needle':note='The stern view shows a centerline bell between two smaller outboard bells. Each has a rolled lip, segmented cooling jacket and recessed hub. Twin lines run over four saddles on either side. Switch to Ventral to inspect the guide rails and their inboard braces. Launching all 6,400 interceptors takes 384,000 t off Sounding.';break
         case 'razor':note='Each of four Assize ships carries 2,048 Vanes. The loaded masses include them exactly once.';break
     }
     const payloads=massRows.filter(x=>x.payload_t)

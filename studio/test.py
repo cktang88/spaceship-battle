@@ -1,5 +1,5 @@
 """Local Playwright behavior, display and offline dependency checks for Atlas.html."""
-import argparse
+import argparse, csv
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from preview import HERE, browser, draw, frame, snap
@@ -125,6 +125,41 @@ def lighting(page,opts,soft):
         if opts.images:snap(page,opts.images/(('soft-' if soft else 'webgl-')+tag+'.jpg'))
     def click(css):
         page.evaluate('q=>document.querySelector(q).click()',css)
+    if opts.gannet:
+        click('#list [data-ship="needle"]')
+        inspect('gannet')
+        models=HERE.parent/'design/models'
+        with (models/'Manifest.csv').open(encoding='utf-8',newline='') as f:
+            row=next(r for r in csv.DictReader(f) if r['file']=='needle.glb')
+        count=f"{int(row['triangles']):,}"
+        assert count+' triangles · Full detail' in page.locator('.quality-count').inner_text()
+        assert page.locator('#labels [data-system="01"]').count()==1
+        assert page.locator('#labels [data-system="31"]').count()==1
+        click('#spec [data-do="details"]')
+        text=page.locator('#modal').inner_text()
+        for k in ['triangles','smooth_triangles','glass_triangles']:
+            assert f"{int(row[k]):,}" in text
+        assert 'centerline bell' in text and 'Ventral' in text
+        click('#close')
+        with page.expect_download() as wait:
+            page.locator('#modelTools button[data-do="export"]').click()
+        d=wait.value
+        assert d.suggested_filename=='gannet-atlas.glb'
+        assert Path(d.path()).read_bytes()==(models/row['file']).read_bytes()
+        print('Exact Gannet download',d.suggested_filename,row['bytes'],flush=True)
+        for axis in ['aft','keel']:
+            page.select_option('#view-axis',axis)
+            inspect('gannet-'+axis)
+            expected=['Outboard bell','Center bell'] if axis=='aft' else ['Outer vane','Guide rail']
+            labels=page.locator('#labels').inner_text()
+            assert all(name in labels for name in expected),labels
+        page.select_option('#view-axis','free')
+        page.set_viewport_size(dict(width=390,height=844))
+        inspect('gannet-phone')
+        click('#labels [data-system="01"]')
+        assert page.locator('#fleet').get_attribute('data-mode')=='cut'
+        assert page.locator('#spec .bay-head h2').inner_text()=='Main drive'
+        return
     inspect('sound')
     click('#list [data-ship="judge"]')
     inspect('judge')
@@ -165,7 +200,7 @@ def exercise(br,opts,soft):
         frame(page,1280,800)
     graphics='Canvas 2D' if soft else 'WebGL 2'
     assert page.locator('#model').get_attribute('data-renderer')==graphics,(graphics,issues)
-    if opts.lighting:
+    if opts.lighting or opts.gannet:
         lighting(page,opts,soft)
         assert not requests,requests
         assert not issues,issues
@@ -214,6 +249,7 @@ def exercise(br,opts,soft):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
+    parser.add_argument('--gannet',action='store_true',help='Check Gannet labels, stern and ventral views, current mesh metadata, phone selection and download.')
     parser.add_argument('--lighting',action='store_true',help='Check three shaded exteriors, labels, optical counts and a byte-accurate GLB download.')
     parser.add_argument('--software',action='store_true',help='Disable WebGL2 and test the fallback.')
     parser.add_argument('--both',action='store_true',help='Test primary and fallback renderers sequentially.')

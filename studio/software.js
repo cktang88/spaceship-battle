@@ -16,7 +16,7 @@ export class Software {
         this.z=new Float32Array(w*h)
         this.vert=new Float32Array(1);this.normal=new Float32Array(1)
     }
-    render(scene,overlay,cam){
+    render(scene,overlay,cam,below=0){
         const w=this.canvas.width,h=this.canvas.height
         const buffer=this.image.data,depth=this.z
         const units=w/(cam.right-cam.left)
@@ -28,7 +28,7 @@ export class Software {
             const inv=1/Math.hypot(a,b,c)
             return [(cm[0]*a+cm[4]*b+cm[8]*c)*inv,-(cm[1]*a+cm[5]*b+cm[9]*c)*inv,(cm[2]*a+cm[6]*b+cm[10]*c)*inv]
         }
-        const [sx,sy,sz]=light(-.38,.90,-.18),[fx,fy,fz]=light(.24,.114,.96),[rx,ry,rz]=light(.83,.202,-.512)
+        const [sx,sy,sz]=light(-.38,.90,-.18),[fx,fy,fz]=light(.24,.114-1.105*below,.96),[rx,ry,rz]=light(.83,.202,-.512)
         const [hx,hy,hz]=[sx,sy,sz+1].map(a=>a/Math.max(.00001,Math.sqrt(2+2*sz)))
         for(const root of [scene,overlay]){
             depth.fill(-Infinity)
@@ -69,7 +69,7 @@ export class Software {
                 let R,G,B,ra,ga,ba
                 const lightPixel=(x,y,z)=>{
                     const day=Math.max(0,x*sx+y*sy+z*sz)
-                    const fill=Math.max(0,x*fx+y*fy+z*fz),rim=Math.max(0,x*rx+y*ry+z*rz)
+                    const fill=Math.max(0,x*fx+y*fy+z*fz)*(1+1.67*below),rim=Math.max(0,x*rx+y*ry+z*rz)
                     const glossy=day*hot*Math.pow(Math.max(0,x*hx+y*hy+z*hz),exponent)
                     const cold=(1-z)*(1-z)*(.009+.019*rim)
                     const r=ra*(.076+.157*fill+.201*rim+day*1.29)+glossy+er+.71*cold
