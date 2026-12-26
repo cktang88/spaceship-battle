@@ -118,8 +118,11 @@ inline Pose Stage::lifter(float time,int i)const{
     V off(0,-.128,side*.051f);
     off.x=.026f*(n-3.5f);
     float d=9.f*(1-expf(-a/9.f));
+    // The outboard port row defers its climb until the carrier's roll
+    // has taken the broad underside out of its return path.
+    float recovery=.137f+.028f*n-(side<0?.043f*std::max(0,n-3):0.f);
     V e=c.at(slot)+V(.19f,0,-.002f)*a+off*d+V(-.006f+.0018f*n,.0029f,.0036f*side)*(a-d)
-        +V(-.21f-.014f*n,.137f+.028f*n,.183f*side)*(a-d);
+        +V(-.21f-.014f*n,recovery,.183f*side)*(a-d);
     return {e,c.r*flight(31*ramp(.4,5.3,a),side*-66*ramp(1.35,9.67,a),side*22*sinf(a*.19f))};
 }
 inline void Stage::evacuation(int selected){
@@ -136,7 +139,7 @@ inline void Stage::evacuation(int selected){
         float power=on*(.293f+.731f*q);
         b.clock+=i*.26774f;
         for(float s:{-1.f,1.f}){
-            V loc=p.at(V(-.032f,-.021f,s*.03f));
+            V loc=p.at(V(.00824f,-.00355f,s*.03192f));
             if(on>0){
                 flash(loc,BRASS,id==38?.029f:.017f,power*.269f);
                 if(id==37||id==47)lamp(loc,BRASS*power*.34f,.055f,false);

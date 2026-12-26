@@ -211,7 +211,7 @@ struct Lighting{
                 if(obj.h==JUDGE){anchor={-.263,.119};k=1;width=.271f;}
                 if(obj.h==TENDER){anchor={.184,.076};k=5;width=.219f;}
                 if(obj.h==PICKET){anchor={-.29,.13};k=6;width=.21f;}
-                if(obj.h==POD){anchor={-.144,.09};k=7;width=.247f;}
+                if(obj.h==POD){anchor={-.106,.166};k=7;width=.247f;}
                 V2 uv2=((V2(a.x,a.y)-anchor)/width)*V2(1.f,-16.f*bounds[obj.h].y/bounds[obj.h].x);
                 if(a.z<0.f)uv2.x=1-uv2.x;
                 float ink=tex.stencil(k,uv2);
