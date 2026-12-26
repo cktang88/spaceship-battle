@@ -447,7 +447,7 @@ function summary(){
   if(['narrow','fission','lag','late','ward','paired','absent'].includes(trial))return `By 2300 the passenger network supports <strong>${z.ports} open ${z.ports===1?'port':'ports'}</strong>, including Sol. ${end.ran_open?'Rán opens in <strong>'+end.ran_open+'</strong>.':'The rerun has no occupied Rán.'}`;
   if(['free','ion','speed','double'].includes(trial))return `At the whole 1.28 TW plant, this ion comparison takes <strong>${nfmt(end.ion_days,2)} days</strong> for the scalar impulse with added feed. The actual dive allows <strong>28 seconds</strong>.`;
   if(trial==='store')return `A first fill at the original 100 GW charger takes <strong>${nfmt(end.full_h/24,1)} days</strong>. A conditional stern-only comparison already needs over 550 PJ in exhaust against 480 PJ stored.`;
-  if(['jet','wide'].includes(trial))return `At the most loaded shoulder <strong>${nfmt(end.plasma_load_MPa,2)} MPa</strong> acts on ${nfmt(end.plasma_area_m2,0)} m² against a 5 MPa screen. New exhaust paths must clear the carrier.`;
+  if(['jet','wide'].includes(trial))return `At the most loaded shoulder <strong>${nfmt(end.plasma_load_MPa,2)} MPa</strong> acts on ${nfmt(end.plasma_area_m2,0)} m² against a 5 MPa screen. The <a href="../review/Alternatives.md">direct circular conversion</a> puts an aft outlet in the exhaust from a forward one.`;
   if(['early','mismatch'].includes(trial))return `At 200 K of temperature change the illustrative restrained film sees <strong>${nfmt(z.coupon_stress_MPa)} MPa</strong>. The equation contains no panel pitch.`;
   if(['cool','loss'].includes(trial))return `The installed replay deposits <strong>${nfmt(end.carrier_heat_TJ,2)} TJ</strong> against ${nfmt(B.sound_bank,2)} TJ reachable. Peak handling has its own 9 TW limit.`;
   if(trial==='sensor')return `At 25 GW for 1.8 seconds the extra outlet removes <strong>45 GJ</strong>. The same trapped load now falls to 413 GJ against 420 GJ.`;
@@ -798,7 +798,7 @@ function turnBudget(){
     ${trow('Lower bound',nfmt(floor,3),nfmt(100*floor/capacity,3)+'%')}
     ${trow('Fixed speed',nfmt(candidate,3),nfmt(100*candidate/capacity,3)+'%')}</tbody></table>
     <p>Initial spin contains <strong>${nfmt(row.initial_spin_PJ,4)} PJ</strong>. The candidate uses ${nfmt(row.fixed_speed_km_s,3)} km/s exhaust. Peak demand on the bus is about ${nfmt(row.fixed_total_peak_PW/eta,2)} PW. On the busiest enlarged jet face, directed flux reaches ${nfmt(row.fixed_peak_GW_m2,2)} GW/m².</p>
-    <p class="caption">This separate test can reject an energy budget. A real ship must also clear the exhaust, handle heat, release its carried mass, transmit the load and meet the terminal. <a href="Hearing.md">Derivation and objections</a> · <a href="shoulder.csv">All handovers</a></p>`;
+    <p class="caption">This separate test can reject an energy budget. An <a href="../review/Alternatives.md">exhaust trace</a> rules out simply fitting full circular outlets at these four centres. A new layout must handle heat, launch loads and terminal service. <a href="Hearing.md">Derivation and objections</a> · <a href="shoulder.csv">All handovers</a></p>`;
 }
 el('turnStart').innerHTML=DB.turns.map(r=>`<option value="${r.first_s}">T+${nfmt(r.first_s,2)} s</option>`).join('');
 el('turnStart').value='273.98';

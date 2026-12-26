@@ -2,7 +2,7 @@
 
 [Explore the combined histories](Futures.html) · [Independent omissions](omissions.csv) · [Paired results](interactions.csv) · [Timing sweep](timing.csv)
 
-**Delay industrial acceptance by ten years and the treaty can still be signed on time. Twenty years cost the Assembly its founding date. Thirty cost the carrier its fare approval.** That conclusion is conditional on maintaining the same rules about an inhabited port, a ten-year organization period and a fixed closing date. It exposes a distinction between a technology that can arrive eventually and one that can appear in this film.
+**Delay industrial acceptance by ten years and the treaty can still be signed on time. Twenty years delay consolidation of the rescue district. Thirty cost the carrier its fare approval.** That conclusion is conditional on maintaining the same rules about an inhabited port, a ten-year organization period and a fixed closing date. It exposes a distinction between a technology that can arrive eventually and one that can appear in this film.
 
 ## Why bother testing substitutes nobody uses on screen?
 
@@ -48,6 +48,22 @@ The 5 GW/m² comparison transfers a local interface rule from the [fictional fie
 
 The [ion study](../engineering/propulsion/README.md) gives the translation-only floor. The [independent four-jet test](../review/Propulsion.md) starts at T+279, treats all feed as concentrated at the centre until instantaneous ejection and carries no independent steering authority from other mechanisms.
 
+### Can circular outlets occupy the four test points?
+
+**The direct conversion fails.** The [independent exhaust trace](../review/Alternatives.md) replaces ideal point jets with equally enlarged circular faces. A 129,600 m² disk has a 203.1 m radius. In the T+279 candidate a packet emitted near T+296.55 from the forward +Z face can intersect the centre of the aft +Z disk about 0.23 seconds later. The required starting offset is about 167.5 m, well inside the emitting disk. The model already fails before adding the body, collars or any plume spreading.
+
+This test applies to that face orientation, full disk, trajectory and force allocation. A staggered installation, blanked sectors, several separate nozzles or a changed steering law would need new thrust, steering, exposure and collision checks. Even an unobstructed jet cannot jump through a finite steering angle instantly. The [drive replay](../engineering/drive/README.md) makes its angular-acceleration breaks explicit. Resolve them before sizing actual steering machinery.
+
+### Would the four jets have to look white?
+
+The camera records light. A beam may carry most of its energy as motion with little radiation in the visible band. The [yard photometry](../physics/Photometry.md) gives 35,682 lux from Rán, or 11,358 cd/m² for a perfect diffuse reflector normal to the star. Compare an **illustrative** exposed disk equal in area to the entire busiest shoulder. Give its emitted component an assumed efficacy of 100 lumens per radiant watt and a uniform diffuse angular distribution. No observation establishes that spectrum or this disk.
+
+Let F = 54.4075 GW/m² be directed kinetic power density. Express the radiative component as a fraction f of that scale, supplied from the separate losses. Its luminance is 100 f F / π. **Only 6.56 parts per billion** would match stellar diffuse white on the resolved disk. A millionth would be about 152 times brighter, roughly 1.73 million cd/m². Giving the whole disk an equivalent radius of 203 m, that millionth could illuminate a parallel surface 10 km along its axis at about 2,244 lux. Tilt, baffles, spectral lines, an optically thin plume or a smaller emitting patch change these results.
+
+A separate thermal check also matters. At 99% conversion, retaining 1% of the losses locally would leave about 5.50 MW per active square metre at this peak. A single exposed grey face of that area at 1,320 K and emissivity 0.88 would radiate only 0.1515 MW/m². Instantaneous equilibrium would demand about 3,240 K, or more than 36 times the exposed area at 1,320 K. The screen permits temporary storage and remote heat rejection. It cannot establish an operating temperature.
+
+These tests concern hypothetical exposed jets. On the installed carrier the shoulders act below the surface. Show the turn and changing reflection of the sky. Give exposed hot slats their own emission. A lit guide or optical reference requires a source with a stated viewing angle. The force itself supplies no white disk and determines no exhaust hue.
+
 ## Does the ship arrive at T+279 with its turn already paid for?
 
 **Yes.** That is the surprising limit of the otherwise successful 473.56 PJ candidate. Its first state supplies orientation and a rotating ship with 0.258 PJ of spin. The nose has already pitched through much of its sweep. The lighters have left their shoes. Move the jet handover five seconds earlier, keep the exact earlier attitude, and even during zero translation the shoulders must exert a couple.
@@ -67,7 +83,33 @@ These are **electric inputs** through T+307. A lower bound is a necessary expens
 
 **A lower bound is only as strong as the account it bounds.** At 273.98 seconds the gap is 0.083 PJ, about 0.017% of the offer. The spinning dry body holds 0.213 PJ. If some of that motion could be captured and returned, the gap in the lower bound could disappear. The explicit candidate still overruns by 8.39 PJ. Roughly 99.018% conversion instead of 99% would also remove this particular exclusion. A different moment of inertia, nozzle centre, feed momentum or control history needs a new test. The footage and fictional material properties do not support timing claims at the hundredth of a second.
 
-**Why don't the ships all use wheels?** An internal wheel can delay the need for external torque. That is an effective objection to starting the jets so early. It needs room for angular momentum, a power path for spin exchange and somewhere to dump momentum before reuse. If another machine can provide the recorded motion until T+276 without depleting this store, then this test already offers a jet allocation within the enlarged energy budget. It still needs a credible outward exhaust path, tankage, frame, heat sink, weighing and station service.
+**What if the reactor also improves twentyfold?** The enlarged store and bus already have their own twentyfold gains. Independently raise the plant to 25.6 TW at unchanged mass. Over 33.02 seconds that supplies 0.845 PJ, enough to erase the lower-bound deficit at T+273.98. The explicit 488.43 PJ candidate would still require 8.43 PJ beyond the store, equivalent to an average 255.4 TW from the plant during this interval before losses and other services. Whether a better allocation could fit remains open.
+
+A different payoff comes before the battle. A 25.6 TW plant could fill 480 PJ in an ideal 5.21 hours if charge acceptance, conversion heat, fuel supply and the switch all permit. Even with that plant the 28-second case draws about 661 times the plant output on average and 1,113 times at peak. A steady-output advance would matter enormously to ferry operations and greatly reduce recovery time. The pulse path still has a job.
+
+**Why don't the ships all use wheels?** An internal wheel can delay the need for external torque. That is an effective objection to starting the jets so early. It needs room for angular momentum, a power path for spin exchange and somewhere to dump momentum before reuse. If another machine can provide the recorded motion until T+276 without depleting this store or changing later torque requirements, then this test already offers a jet allocation within the enlarged energy budget. It still needs a credible outward exhaust path, tankage, frame, heat sink, weighing and station service.
+
+### Can a wheel fit in the steering compartment?
+
+Use the [independent angular-momentum routine](../../src/constraints.py) to evaluate both endpoints in the **same inertial axes**. From T+273.98 to T+276 the dry body gains an angular-momentum vector of magnitude 8.38 × 10¹⁴ N m s. Through T+279 that change reaches 1.327 × 10¹⁵ N m s. The magnitudes of the two spin vectors cannot simply be subtracted.
+
+Assume no outside torque, keep the same frozen dry inertia and give relative wheel motion the entire [337,315.531 tonnes in department 03](../plans/bays.csv). Treat the wheels as balanced rotors with fixed centres. Their relative angular momentum must change by the opposite vector. A set starting at rest relative to the hull must at least hold the full change. With an arbitrary initial spin even an ideally chosen preload must hold at least half the change at one endpoint. No cancellation between wheels can beat that requirement on their combined capacity.
+
+| Wheels alone from T+273.98 | Radius | Initial state | Minimum peak rim speed | Minimum peak stored motion |
+|---|---:|---|---:|---:|
+| Through T+276 | 100 m | At rest | 24.85 km/s | 104.17 PJ |
+| Through T+276 | 100 m | Arbitrary | 12.43 km/s | 26.04 PJ |
+| Through T+279 | 100 m | At rest | 39.34 km/s | 261.01 PJ |
+| Through T+279 | 100 m | Arbitrary | 19.67 km/s | 65.25 PJ |
+| Through T+279 | 1,000 m | Arbitrary | 1.97 km/s | 0.653 PJ |
+
+For capacity H, total moving mass W and maximum radius r, the peak relative speed must reach at least H/(Wr). By Cauchy, peak stored kinetic energy in the hull frame is at least H²/(2Wr²). A self-supporting thin uniform ring at rim speed v needs specific hoop strength σ/ρ = v² even before allowances for fatigue, centrifugal strain, joints, containment or flaws. A 100 m ring carrying the arbitrary-initial-spin T+279 case would need at least **387 MJ/kg** in that specific-strength comparison. Supported or externally confined rotors have other load paths.
+
+A 200 m diameter illustrates a wheel inside the reference 1,016 × 270 × 406 m protected box. A kilometre radius requires a different arrangement. Neither number certifies clearances. A larger rotor may take the form of moving mass around the hull. A bus delivering only 60 PW for the roughly two seconds until T+276 can exchange about 121 PJ at full load. The parked 100 m example ties up at least 104 PJ in relative wheel motion, and the following jet case already uses 479.84 PJ from a 480 PJ store. Preloading before departure changes that energy problem.
+
+The table prices stored relative motion. Preloaded kinetic energy need not be freshly supplied, and a gimballed rotor can redirect momentum at nearly constant speed. The next five seconds and arrival still matter. Keep the rotor momentum fixed in inertial axes after handover or add its reaction torque to the next jet calculation. Stopping or releasing a wheel also transfers its remaining momentum. Moving mass to a larger radius changes the inertia being tested. These results identify design work a wheel proposal must address without excluding the proposal.
+
+[All twelve cases](wheels.csv) · [Reproduce the endpoint test](wheels.py)
 
 ## How was the lower bound obtained?
 
@@ -87,6 +129,7 @@ Run the following from the project root. The paired qualification audit uses the
 
 ~~~sh
 python3 -B design/futures/interactions.py --check
+python3 -B design/futures/wheels.py --check
 source environment.sh
 OPENBLAS_NUM_THREADS=1 python3 -B design/futures/shoulder.py --check
 ~~~
