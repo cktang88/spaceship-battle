@@ -4,6 +4,8 @@
 
 [Engineering bench](../engineering/Bench.html) · [Field atlas](../../studio/Atlas.html) · [Hearing](Hearing.md)
 
+The browser notes below describe the earlier independent inspection. Current numerical checks and their scope appear [at the end](#current-flight-hardware).
+
 ## One tonne changes the answer
 
 In [Return](../engineering/Bench.html#return), select **+543 t**, focus **Extra active mass** and press the left arrow once. The last stream delivers 458 GJ. The larger bank holds 458.01 GJ. At 542 t it holds 457.94 GJ. The joint fails again. The old page highlighted **Film** throughout, even while the calculation used the altered bank. Now only a matching preset lights up. A custom setting clears the highlight. Each slider also reports its value with units to the browser’s accessibility interface.
@@ -44,6 +46,18 @@ I opened the HTML in offline Chromium 156 with Playwright and inspected screensh
 
 The browser review above used the earlier light direction and hull survey. The [bench template](../engineering/bench.in) retained its presentation changes. That review covered 254 quantities and 78 trials.
 
-The revised Rán light and detailed hulls prompted new eclipse, direct heating and radiator tests. The current [bench](../engineering/Bench.html) includes [266 quantities](../engineering/results.csv) and [80 trials](../engineering/alternatives.csv). From the project root, `python3 -B src/constraints.py --check` reproduced the current page and passed [26 checks](../engineering/checks.txt). The command `node design/engineering/test-bench.js` checked all 15 presets, all 13 control ranges, finite plot coordinates and the revised shadow distance, time and angle. Those numerical tests do not repeat the browser inspection.
+An intermediate revision included 266 quantities, 80 trials and 26 checks. Its numerical tests exercised 15 presets and 13 controls after the Rán light changed.
 
 This browser blocked direct file navigation by policy. I loaded the HTML into offline documents and used the atlas’s Canvas 2D fallback. I saw no external web requests. The checks leave other browsers, physical touchscreens, assistive technology and hardware graphics performance untested. The [atlas test guide](../../studio/README.md) covers both rendering paths. Keep the bench’s neighboring files for its notes and table links.
+
+## Current flight hardware
+
+The installed steering pads, launch guides, heat routing and receiving stroke are included in the current [bench](../engineering/Bench.html). It reports [410 quantities](../engineering/results.csv), [173 trials](../engineering/alternatives.csv) and [45 checks](../engineering/checks.txt). The numerical bench test exercises all 17 presets and 14 controls and checks the plotted coordinates. This retest covers the underlying values. The browser observations above still apply only to the earlier build.
+
+The [independent ledger](Exhibits.csv) records 165 measurements and counterexamples. It includes [36 other exact mass combinations](Alternatives.csv). It re-adds the named survey surfaces and checks the current thrust, energy and receiver figures using the quantities in the engineering tables. The carrier trajectory is integrated separately. The full force allocation and geometric surveys remain inputs. To compare the tables and figures without replacing them, run these commands from the project root.
+
+```sh
+python3 -B src/constraints.py --check
+node design/engineering/test-bench.js
+python3 -B design/review/assay.py --check
+```

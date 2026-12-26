@@ -6,6 +6,9 @@ from pathlib import Path
 import csv
 import math
 import datetime
+import sys
+import io
+from itertools import combinations
 from decimal import Decimal
 
 OUT=Path(__file__).resolve().parent
@@ -16,10 +19,14 @@ def table(name,sep=','):
         return list(csv.DictReader(f,delimiter=sep))
 
 def write(name,columns,values):
-    with (OUT/name).open('w',encoding='utf-8',newline='') as f:
-        w=csv.writer(f)
-        w.writerow(columns)
-        w.writerows(values)
+    f=io.StringIO(newline='')
+    w=csv.writer(f,lineterminator='\n')
+    w.writerow(columns)
+    w.writerows(values)
+    if '--check' in sys.argv:
+        assert (OUT/name).read_text(encoding='utf-8')==f.getvalue(), name
+    elif not (OUT/name).exists() or (OUT/name).read_text(encoding='utf-8')!=f.getvalue():
+        (OUT/name).write_text(f.getvalue(),encoding='utf-8')
 
 def dotunit(a,b):
     return sum(x*y for x,y in zip(a,b))/(math.hypot(*a)*math.hypot(*b))
@@ -86,7 +93,7 @@ for w in range(qty('tender')+1):
             if 0<=g<=qty('needle') and not left:
                 options.append([w,s,p,g,w+s+p+g,required])
 options.sort(key=lambda a:a[4])
-write('Alternatives.csv',['Weirs','Shoals','Pharos','Gannets','separate_bodies','tonnes'],options)
+alternative_columns=['Weirs','Shoals','Pharos','Gannets','separate_bodies','tonnes']
 note('J01','Other exact Rán load combinations',len(options),'combinations','Working stock only. One row per mix. See Alternatives.csv')
 note('J01','Smallest winning alternative by body count',options[0][4],'bodies','All bodies are separate. A mass match alone does not prove admissibility')
 note('J01','Closest Weir and Shoal group',nearest[3],'t still owed',f'{nearest[1]} Weirs and {nearest[2]} Shoals')
@@ -106,6 +113,15 @@ note('J06','Carrier density by bounding box',1000*tonnes('sound')/math.prod(prof
 note('J06','Initial shared-slot separation',.002985*340,'m','First draft, outward motion only, prior to revision')
 note('J06','Initial wave average',1/.002985,'departures/s','First draft schedule')
 note('J06','Given 24 mouths, one lane per mouth',profile('needle')[0]/(.002985*24),'m/s minimum','One body length of clearance. A second lane changes this bound')
+slots=table('engineering/drive/mounts.csv')
+for lod in ('0','1','2'):
+    apertures=[m for m in slots if m['hull']=='needle' and m['detail']==lod]
+    assert len(apertures)==2 and all(m['shape']=='rectangle' for m in apertures)
+    assert all(int(m['obstructing_triangles'])==0 for m in apertures)
+    aperture=sum(4*float(m['r_y_m'])*float(m['r_z_m']) for m in apertures)
+    assert math.isclose(aperture,21.75,rel_tol=1e-6)
+note('J06','Gannet outlet area',aperture,'m²','Two recessed openings per interceptor. All three detail levels checked')
+note('J06','Gannet width relative to carrier',100*profile('needle')[2]/profile('sound')[2],'%','26 m across one wing pair compared with the 2,620 m carrier beam')
 
 # Radiative limit from an independent source of the equation.
 epoch=epochs[-1]
@@ -120,7 +136,11 @@ assert abs(area/1e6-float(epoch['radiating_km2']))<1e-6
 # metres per sketch unit. Orientation of each slat is 0.39 rad around the keel.
 plate_length=10*8.2012
 plate_width=29*math.hypot(7.6864*math.cos(.39),7.2996*math.sin(.39))
-gross=48*plate_length*plate_width*2
+samples=table('engineering/areas.csv')
+areas={s['surface']:float(s['gross_km2'])*1.e6 for s in samples}
+gross=areas['slat_in']+areas['slat_out']
+assert math.isclose(48*plate_length*plate_width*2,gross,rel_tol=.00001)
+assert math.isclose(10*65*2.9476*43*2.7669,areas['shoulder'],rel_tol=.00001)
 note('J08','Surface flux at idle temperature',flux/1e3,'kW/m²','Emissivity 0.88. Thermal sink at 3 K')
 note('J08','Radiating area at idle',area/1e6,'km²','Both faces count if exposed')
 note('J08','Gross slat area',gross/1e6,'km²','48 slats, two faces, no obstruction correction')
@@ -129,7 +149,7 @@ note('J08','Required temperature at twice idle rejection',hot*2**.25,'K','Same e
 for key in ['tender','sound']:
     m=float(zones[(key,9)]['tonnes'])*1000
     note('J08',f'{key} illustrative whole buffer',m*140*500/1e12,'TJ','Adverse test only. Constant 140 J/kg/K, 500 K rise, entire zone active')
-note('J08','Upper Weir faces',10*65*2.9476*43*2.7669/1e6,'km²','Ten projected top grilles only, before area blocked by structure')
+note('J08','Upper Weir faces',areas['shoulder']/1e6,'km²','Ten projected top grilles only, before area blocked by structure')
 # Points taken from the shot bible. These are independent scale tests,
 # not a second physical simulation of the manufactured field.
 sun=(-.38,.90,-.18)
@@ -244,7 +264,6 @@ note('J13','Average incident energy if uniform',debris/1000/(math.pi*2100**2)*.5
 
 # Cross-check the engineering probe by re-adding only the designated faces.
 # Independent arithmetic on the same ray sample is not an independent render.
-samples=table('engineering/areas.csv')
 frames={(s['clock_s'],s['replicate']) for s in samples}
 def surface(t,k,names):
     return sum(float(s['effective_km2']) for s in samples if
@@ -291,7 +310,7 @@ for watts in (20,30):
     # Valve trips at 300 GJ with 1.58 s left on the original commitment.
     end=458-watts*(4.2-(300-38)/100)
     note('J08',f'Surviving outlet at {watts} GW',end,'GJ','Opens when 300 GJ is resident. 420 GJ threshold')
-note('J08','Local uprating that would save joint',38.e9/(140*500)/1000,'t active','At 70 kJ/kg usable storage per tonne of active material, before installation allowances')
+note('J08','Local uprating that would save joint',38.e9/(140*500)/1000,'t active','At 70 kJ/kg of active material, before installation allowances')
 flights=table('engineering/flights.csv')
 for key in ('needle','razor'):
     group=min((s for s in flights if s['hull']==key),key=lambda s:float(s['dt_s']))
@@ -301,8 +320,36 @@ for key in ('needle','razor'):
     note('J11',f'{key} later positive changes',float(group['sum_gain_J_kg'])*tonnes(key)*1.e-9,'TJ','Sum of subsequent positive kinetic increments on sampled tracks')
     note('J11',f'{key} largest sampled speed',float(group['max_m_s']),'m/s','Common tracks only. Excludes shot-specific inserts')
 note('J11','Maximum main plant contribution in 28 s',p*28/1.e12,'TJ','Even with no other services or losses')
-note('J11','Minimum photon thrust expenditure',mass*(840-190)*c/1.e21,'ZJ','Lower bound at collinear velocities, ideal directed photons')
-note('J11','Rim acceleration from ark spin',.021**2*499.275,'m/s²','Independent of the translated guide acceleration')
+note('J11','Straight collinear photon proxy',mass*(840-190)*c/1.e21,'ZJ','First estimate, ignoring direction. See the endpoint and path results below')
+normal=(.423,-.834,-.362)
+unit=tuple(x/math.hypot(*normal) for x in normal)
+start=(190.,0.,-2.)
+target=tuple(840*x for x in unit)
+dv=math.dist(start,target)
+# Derive the endpoint accelerations from the Bezier control points in
+# Stage::carrier. The derivative has constant jerk on this interval.
+finish=tuple(x*1000-5400*u for x,u in zip(intake,unit))
+travel=28.
+r0=(19010.,4130.,5862.)
+r1=tuple(x+travel*v/3 for x,v in zip(r0,start))
+r2=tuple(x-travel*v/3 for x,v in zip(finish,target))
+def bend(x,y,z):
+    return tuple(6*(u-2*v+w)/travel**2 for u,v,w in zip(x,y,z))
+first=bend(r0,r1,r2)
+last=bend(r1,r2,finish)
+def acc_at(f):
+    return math.hypot(*((1-f)*a+f*b for a,b in zip(first,last)))
+steps=16384
+integral=travel*sum(acc_at((i+.5)/steps) for i in range(steps))/steps
+assert integral>dv
+note('J11','Endpoint velocity change',dv,'m/s','3D impulse from initial velocity to scaled approach vector')
+note('J11','Absolute acceleration integral',integral,'m/s','16,384 midpoint samples on the dive cubic, before attitude control')
+note('J11','Photon energy for endpoint momentum',mass*dv*c/1.e21,'ZJ','Dry mass times vector change, any collimated photon drive')
+note('J11','Photon energy for specified path',mass*integral*c/1.e21,'ZJ','Integrate thrust magnitudes at fixed terminal mass. Excludes torque')
+assert math.isclose(dv*mass,answers['impulse'],rel_tol=2e-8)
+assert math.isclose(integral*mass,answers['total_j'],rel_tol=1e-6)
+
+
 
 # Alternative aperture and service calculations. The mass-share assumption
 # for the eight heads is a design choice, not a measured materials database.
@@ -319,8 +366,87 @@ forge=float(zones[('sound',17)]['tonnes'])
 for group,needed in [('all eight',area_increment),('six long heads',area_increment*long_share),('aft pair',area_increment*aft_share),('second power converter',float(zones[('sound',4)]['tonnes'])),('second pulse store',float(zones[('sound',8)]['tonnes']))]:
     note('J07',f'Foundry allowance after fitting {group}',forge-needed,'t left','Negative exceeds whole foundry. Equal mass need not imply equal volume')
 note('J07','Doubled plant for 28 s',2*28*p/1.e12,'TJ','No house load or transmission losses')
-note('J11','Ark bounding sphere',math.hypot(clear['ark_outer'],clear['ark_half_length']),'km','Conservative rotation envelope')
-note('J11','Combined local differential bound',math.hypot(clear['ark_outer'],clear['ark_half_length'])*1000*.0001+.021**2*499.275,'m/s²','Fictional local gradient and independent spin contribution summed')
-note('J11','Allowance above bound',9.80665*.05-(math.hypot(clear['ark_outer'],clear['ark_half_length'])*1000*.0001+.021**2*499.275),'m/s²','Assumed 0.05g ward limit')
+# Independent arithmetic on the revised local force totals. Energy
+# ledger entries are measured inputs. These checks do not solve the torque
+# allocation a second time. Other than explicit conversions, use PJ and s.
+def agrees(key,n,eps=1e-7):
+    assert math.isclose(n,answers[key],rel_tol=eps,abs_tol=1.e-7),(key,n,answers[key])
+    return n
+agrees('broad_gross',gross/1e6)
+agrees('weir_gross',areas['shoulder']/1e6)
+agrees('need_broad',area/gross)
+agrees('sweep',clear['aft_sweep'])
+agrees('area_factor',(clear['aft_keepout']/clear['aft_sweep'])**2)
+agrees('pair',area_increment*aft_share/1.e6)
+agrees('growth',area_increment*long_share/1.e6)
+agrees('cool',area_limit*flux/1000)
+twice=agrees('two_spars',(area_limit-2*worst)*flux/1000)
+note('J08','Rejection after isolating two spars',twice,'GW','Assign each loss the largest measured upper direct area')
+note('J08','Quiescent area demand',206/(area_limit*flux/1000)*100,'%','206 GW service and environmental load with heat routing at 1320 K')
+note('J08','Complete blackout before latch',206*.307+answers['installed_heat'],'TJ','Suppress all named cooling on the carrier for 307 s. No changes to flight or service demand')
+note('J08','Maximum time to hide all idle heat',answers['sound_bank']*1000/200,'s','Cold start with the full bank free. No pulses or incident heat')
+eta=.9965
+plus=agrees('installed_gross',answers['gross']+answers['branch_intact_cycle']+answers['branch_intact_reference'])
+minus=agrees('installed_brake',answers['regen']+answers['branch_intact_cycle'])
+debit=agrees('debit',plus/eta-minus*eta)
+conv=agrees('waste',(debit-(plus-minus))*1000)
+roots=6*60
+extra=agrees('cover',roots*(.25+1/.93-1)*(266-109.30)/1000)
+total_heat=agrees('installed_heat',conv+extra)
+note('J11','Installed carrier debit',debit,'PJ','Positive work divided by efficiency, less returned braking energy')
+note('J11','Unspent carrier energy',agrees('residual',24-debit),'PJ','Charge 24 PJ. No recharge during approach')
+note('J11','Total deposited heat',total_heat,'TJ','Absolute electrical loss and six shield roots with no excess cooling credit')
+note('J11','Cold bank remaining',agrees('margin',answers['sound_bank']-total_heat),'TJ','Active mass allowance from room 09')
+note('J11','Two-spar total heat',agrees('hurt_twice',total_heat+max(0,206-twice)*.307),'TJ','Subtract the largest spar twice. No credit for early overcooling')
+note('J11','Single isolation worst heating',max(answers['branch_'+k+'_heat'] for k in ('aft_minus_z','aft_plus_z','fore_minus_z','fore_plus_z')),'TJ','One spar and one steering pad lost before the dive. Individual worst cases can differ')
+note('J11','Single isolation worst carrier energy',max(answers['branch_'+k+'_debit'] for k in ('aft_minus_z','aft_plus_z','fore_minus_z','fore_plus_z')),'PJ','Four preselected failure allocations from the arm solver')
+note('J11','Single isolation worst carrier peak',max(answers['branch_'+k+'_bus'] for k in ('aft_minus_z','aft_plus_z','fore_minus_z','fore_plus_z')),'PW','Bounds on four preselected failure allocations')
+# Keep external aperture, field envelope and actual spin radius separate.
+outer=clear['ark_outer']*1000
+radius_wet=agrees('bound',math.hypot(outer,clear['ark_half_length']*1000))
+spin=agrees('spin',.021**2*outer)
+wet=agrees('wet',radius_wet*.0001+spin)
+note('J11','Rim acceleration from ark spin',spin,'m/s²','Fresh measured spin radius, independent of the translated guide acceleration')
+note('J11','Ark bounding sphere',radius_wet/1000,'km','Conservative rotation envelope')
+note('J11','Combined local differential bound',wet,'m/s²','Fictional local gradient and independent spin contribution summed')
+note('J11','Allowance above bound',9.80665*.05-wet,'m/s²','Assumed 0.05g ward limit')
+berths=table('engineering/berths.csv')
+assert len(berths)==qty('ark')
+domain=1900.
+clearance=agrees('gap',min(clear['gate_inner']*1000-domain-float(b['axis_distance_m']) for b in berths))
+note('J11','Minimum region margin against departure gate',clearance,'m','Actual fixed inner radius and 1.9 km field radii')
+note('J11','Last passenger tail clears',max(float(b['tail_clear_of_far_face_s']) for b in berths),'s','Departure clock at far frame surface')
+note('J11','Time from parked leaves to first domain',agrees('leaf_lead',min(float(b['field_at_baffles_s']) for b in berths)-clear['slat_checked']),'s','Measured aperture after final radial travel')
+note('J11','Tightest closed sector gap to bisector',clear['slat_sector_margin']*1000,'mm','Rigid meshes. No thermal bow, suspension motion or manufacturing allowance')
+v1=208+386*10
+outgoing=.5*mass*(v1**2-208**2)/1.e15
+agrees('all_energy',outgoing)
+gate_cost=agrees('gate_cost',answers['ark_draw']+answers['held_draw']+10)
+controls=agrees('controls',(10-answers['leaf_supply'])*1000/120)
+combined=agrees('system_rate',answers['ark_peak']+controls/1000)
+note('J11','Passenger kinetic change through 332 s',outgoing,'PJ','All three at full acceleration through the same stop')
+note('J11','Departure station debit',gate_cost,'PJ','Includes ten PJ auxiliary allowance and no credit for carrier or leaf recovery')
+note('J11','Gate storage under direct carrier sink',answers['gate_heat']+24-debit,'PJ','Stress test. Dump all unspent carrier energy as local heat instead of routing it out. Counts the existing quench reserve too')
+note('J11','Station peak with controls',combined,'PW','Passenger peak and continuous control load. Baffles clear before this peak')
+note('J11','Passenger pulse scale reaching bus limit',(80-controls/1000)/answers['ark_peak'],'ratio','Keep the 48.21 TW controls fixed')
+# At the cut we skip a receiver-frame segment. The film never depicts
+# this deceleration. Assumed constant acceleration over the whole region.
+v2=1597
+duration=6.5
+brake=(v1-v2)/duration
+removed=.5*mass*(v1*v1-v2*v2)/1.e15
+receiver=[(-550.,171.,-771.), (-2280.,-1260.,2330.), (-4010.,3084.,-3801.)]
+nearest=min(math.dist(a,b) for a,b in combinations(receiver,2))
+flat=min(math.dist(a[1:],b[1:]) for a,b in combinations(receiver,2))
+note('J11','Sirius deceleration',agrees('arrival_a',brake),'m/s²','The cut skips 6.5 s at the receiver. Matched endpoint frames assumed')
+note('J11','Sirius approach distance',agrees('arrival_distance',(v1+v2)*duration/2),'m','Constant acceleration from 4068 to 1597 m/s')
+note('J11','Sirius brake energy',agrees('arrival',removed),'PJ','All districts together')
+note('J11','Sirius stored recovery',agrees('arrival_kept',removed*eta),'PJ','Empty store allowance 400 PJ')
+note('J11','Sirius brake heat',agrees('arrival_hot',removed*(1-eta)),'PJ','0.35% loss')
+note('J11','Sirius arrival peak',agrees('arrival_peak',mass*v1*brake/1.e15),'PW','Peak mechanical power at start of braking')
+note('J11','Sirius pair clearance',agrees('arrival_pair',nearest-2*domain),'m','Three simultaneous domains moving with common velocity')
+note('J11','Sirius minimum constant-deceleration duration',mass*v1*(v1-v2)/80.e15,'s','Matched frames and fixed 80 PW limit on the mechanical input')
+note('J11','Sirius pair clearance without stagger',agrees('arrival_lateral',flat-2*domain),'m','Remove the 1730 m longitudinal interval. A negative margin means overlap')
+write('Alternatives.csv',alternative_columns,options)
 write('Exhibits.csv',['case','measurement','value','unit','scope'],observations)
-print(f'{len(observations)} measurements recorded, {len(options)} exact alternative loads.')
+print(f'{len(observations)} measurements checked, {len(options)} exact alternative loads.')

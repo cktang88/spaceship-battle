@@ -22,14 +22,16 @@ J06,Carrier density by bounding box,1.556412,kg/m³,Envelope includes the large 
 J06,Initial shared-slot separation,1.0149,m,"First draft, outward motion only, prior to revision"
 J06,Initial wave average,335.008375,departures/s,First draft schedule
 J06,"Given 24 mouths, one lane per mouth",530.429927,m/s minimum,One body length of clearance. A second lane changes this bound
+J06,Gannet outlet area,21.75,m²,Two recessed openings per interceptor. All three detail levels checked
+J06,Gannet width relative to carrier,0.992366,%,"26 m across one wing pair compared with the 2,620 m carrier beam"
 J08,Surface flux at idle temperature,151.492152,kW/m²,Emissivity 0.88. Thermal sink at 3 K
 J08,Radiating area at idle,1.3202,km²,Both faces count if exposed
-J08,Gross slat area,1.742481,km²,"48 slats, two faces, no obstruction correction"
-J08,Minimum view factor at idle,75.76555,%,"If these are the only emitters, uniform temperature"
+J08,Gross slat area,1.742494,km²,"48 slats, two faces, no obstruction correction"
+J08,Minimum view factor at idle,75.764997,%,"If these are the only emitters, uniform temperature"
 J08,Required temperature at twice idle rejection,1569.753392,K,"Same effective area and view factor, 3 K term ignored"
 J08,tender illustrative whole buffer,41.776833,TJ,"Adverse test only. Constant 140 J/kg/K, 500 K rise, entire zone active"
 J08,sound illustrative whole buffer,141.672523,TJ,"Adverse test only. Constant 140 J/kg/K, 500 K rise, entire zone active"
-J08,Upper Weir faces,0.227952,km²,"Ten projected top grilles only, before area blocked by structure"
+J08,Upper Weir faces,0.227954,km²,"Ten projected top grilles only, before area blocked by structure"
 J09,Separation of star and planet centres,95.929381,degrees,Sky direction vectors as modeled
 J09,Apparent radius of Edda,23.678642,degrees,"Model radius 60,000 km"
 J09,Transverse miss of the infinite shadow cylinder,88600.70622,km,Also requires displacement to the terminator
@@ -91,40 +93,74 @@ J13,Passenger metabolism,9.6,MW,"Illustrative 100 W per person, no inference on 
 J13,Entrance debris threat,87.397859,GJ/t,"At the nominal port crossing, full relative kinetic energy per tonne"
 J13,Illustrative returning branch,23561944.901923,t,10 km visitor at 900 kg/m³. Return fraction 0.005% assumed
 J13,Average incident energy if uniform,148.635814,GJ/km²,"Hypothetical column, no prediction of local cover or losses"
-J08,Broad faces at best sampled instant,0.685917,km²,More area is needed. Only direct sky counted
-J08,Credited surfaces at worst sampled instant,1.450095,km²,"Adds hot narrow slat walls and aft grilles, omits secondary ironwork"
-J08,Worst sampled credited rejection,219.678034,GW,"Isothermal 1,320 K, gross to a 3 K sink, before external loads or Monte Carlo allowance"
-J08,Best mean of two broad-face samples,0.685004,km²,Four clock means
-J08,Lowest combined mean for parent alone,1.451274,km²,Before the sampling allowance
-J08,Parent alone with margin,1.44513,km²,Lowest clock mean minus three estimated standard errors
-J08,With attached shutters and lifters,1.437076,km²,"Seven clock means, same sampling allowance"
-J08,Allowable rejection with fittings,217.705691,GW,Hot walls and aft grilles included
-J08,Rejection after isolating the worst spar,177.492444,GW,Subtract most exposed spar plus three standard errors
+J08,Broad faces at best sampled instant,1.17415,km²,More area is needed. Only direct sky counted
+J08,Credited surfaces at worst sampled instant,2.075096,km²,"Adds hot narrow slat walls and aft grilles, omits secondary ironwork"
+J08,Worst sampled credited rejection,314.360825,GW,"Isothermal 1,320 K, gross to a 3 K sink, before external loads or Monte Carlo allowance"
+J08,Best mean of two broad-face samples,1.173561,km²,Four clock means
+J08,Lowest combined mean for parent alone,2.077085,km²,Before the sampling allowance
+J08,Parent alone with margin,2.071377,km²,Lowest clock mean minus three estimated standard errors
+J08,With attached shutters and lifters,2.064942,km²,"Seven clock means, same sampling allowance"
+J08,Allowable rejection with fittings,312.822582,GW,Hot walls and aft grilles included
+J08,Rejection after isolating the worst spar,258.982308,GW,Subtract most exposed spar plus three standard errors
 J08,No remaining outlet at 100 GW,458.0,GJ,4.2 s commitment and 38 GJ initial. Joint limit 420 GJ
 J08,No remaining outlet at 91 GW,420.2,GJ,4.2 s commitment and 38 GJ initial. Joint limit 420 GJ
 J08,No remaining outlet at 90 GW,416.0,GJ,4.2 s commitment and 38 GJ initial. Joint limit 420 GJ
 J08,Surviving outlet at 20 GW,426.4,GJ,Opens when 300 GJ is resident. 420 GJ threshold
 J08,Surviving outlet at 30 GW,410.6,GJ,Opens when 300 GJ is resident. 420 GJ threshold
-J08,Local uprating that would save joint,542.857143,t active,"At 70 kJ/kg usable storage per tonne of active material, before installation allowances"
+J08,Local uprating that would save joint,542.857143,t active,"At 70 kJ/kg of active material, before installation allowances"
 J11,needle launch expenditure,155.519992,TJ,"Kinetic energy in the launcher frame, neglecting recoil and losses"
-J11,needle later positive changes,427.094469,TJ,Sum of subsequent positive kinetic increments on sampled tracks
+J11,needle later positive changes,427.046592,TJ,Sum of subsequent positive kinetic increments on sampled tracks
 J11,needle largest sampled speed,1738.470703,m/s,Common tracks only. Excludes shot-specific inserts
 J11,razor launch expenditure,84.000643,TJ,"Kinetic energy in the launcher frame, neglecting recoil and losses"
-J11,razor later positive changes,843.158376,TJ,Sum of subsequent positive kinetic increments on sampled tracks
-J11,razor largest sampled speed,3193.460205,m/s,Common tracks only. Excludes shot-specific inserts
+J11,razor later positive changes,843.168976,TJ,Sum of subsequent positive kinetic increments on sampled tracks
+J11,razor largest sampled speed,3192.509033,m/s,Common tracks only. Excludes shot-specific inserts
 J11,Maximum main plant contribution in 28 s,35.84,TJ,Even with no other services or losses
-J11,Minimum photon thrust expenditure,9.353525,ZJ,"Lower bound at collinear velocities, ideal directed photons"
-J11,Rim acceleration from ark spin,0.22018,m/s²,Independent of the translated guide acceleration
-J07,Twice area at 0.85 rad,379.449889,m half-width,"Constant proportions, one linear square-root scale"
-J07,Free transverse margin at 0.85 rad,-64.306365,m per side,Positive clears only this one geometric constraint
-J07,Twice area at 0.5 rad,276.534179,m half-width,"Constant proportions, one linear square-root scale"
-J07,Free transverse margin at 0.5 rad,38.609346,m per side,Positive clears only this one geometric constraint
+J11,Straight collinear photon proxy,9.353525,ZJ,"First estimate, ignoring direction. See the endpoint and path results below"
+J11,Endpoint velocity change,778.357986,m/s,3D impulse from initial velocity to scaled approach vector
+J11,Absolute acceleration integral,806.084432,m/s,"16,384 midpoint samples on the dive cubic, before attitude control"
+J11,Photon energy for endpoint momentum,11.200601,ZJ,"Dry mass times vector change, any collimated photon drive"
+J11,Photon energy for specified path,11.599586,ZJ,Integrate thrust magnitudes at fixed terminal mass. Excludes torque
+J07,Twice area at 0.85 rad,380.98638,m half-width,"Constant proportions, one linear square-root scale"
+J07,Free transverse margin at 0.85 rad,-65.842856,m per side,Positive clears only this one geometric constraint
+J07,Twice area at 0.5 rad,276.57599,m half-width,"Constant proportions, one linear square-root scale"
+J07,Free transverse margin at 0.5 rad,38.567534,m per side,Positive clears only this one geometric constraint
 J07,Foundry allowance after fitting all eight,-130954.355354,t left,Negative exceeds whole foundry. Equal mass need not imply equal volume
 J07,Foundry allowance after fitting six long heads,-37533.245043,t left,Negative exceeds whole foundry. Equal mass need not imply equal volume
 J07,Foundry allowance after fitting aft pair,575203.971095,t left,Negative exceeds whole foundry. Equal mass need not imply equal volume
 J07,Foundry allowance after fitting second power converter,-674631.062,t left,Negative exceeds whole foundry. Equal mass need not imply equal volume
 J07,Foundry allowance after fitting second pulse store,-674631.061,t left,Negative exceeds whole foundry. Equal mass need not imply equal volume
 J07,Doubled plant for 28 s,71.68,TJ,No house load or transmission losses
-J11,Ark bounding sphere,1.714315,km,Conservative rotation envelope
-J11,Combined local differential bound,0.391612,m/s²,Fictional local gradient and independent spin contribution summed
-J11,Allowance above bound,0.098721,m/s²,Assumed 0.05g ward limit
+J08,Rejection after isolating two spars,205.142035,GW,Assign each loss the largest measured upper direct area
+J08,Quiescent area demand,65.852023,%,206 GW service and environmental load with heat routing at 1320 K
+J08,Complete blackout before latch,153.12036,TJ,Suppress all named cooling on the carrier for 307 s. No changes to flight or service demand
+J08,Maximum time to hide all idle heat,531.271961,s,Cold start with the full bank free. No pulses or incident heat
+J11,Installed carrier debit,17.74123,PJ,"Positive work divided by efficiency, less returned braking energy"
+J11,Unspent carrier energy,6.25877,PJ,Charge 24 PJ. No recharge during approach
+J11,Total deposited heat,89.87836,TJ,Absolute electrical loss and six shield roots with no excess cooling credit
+J11,Cold bank remaining,16.376032,TJ,Active mass allowance from room 09
+J11,Two-spar total heat,90.141755,TJ,Subtract the largest spar twice. No credit for early overcooling
+J11,Single isolation worst heating,90.447984,TJ,One spar and one steering pad lost before the dive. Individual worst cases can differ
+J11,Single isolation worst carrier energy,17.827641,PJ,Four preselected failure allocations from the arm solver
+J11,Single isolation worst carrier peak,2.183819,PW,Bounds on four preselected failure allocations
+J11,Rim acceleration from ark spin,0.220315,m/s²,"Fresh measured spin radius, independent of the translated guide acceleration"
+J11,Ark bounding sphere,1.714404,km,Conservative rotation envelope
+J11,Combined local differential bound,0.391756,m/s²,Fictional local gradient and independent spin contribution summed
+J11,Allowance above bound,0.098577,m/s²,Assumed 0.05g ward limit
+J11,Minimum region margin against departure gate,171.04563,m,Actual fixed inner radius and 1.9 km field radii
+J11,Last passenger tail clears,331.817495,s,Departure clock at far frame surface
+J11,Time from parked leaves to first domain,4.79193,s,Measured aperture after final radial travel
+J11,Tightest closed sector gap to bisector,7.572271,mm,"Rigid meshes. No thermal bow, suspension motion or manufacturing allowance"
+J11,Passenger kinetic change through 332 s,396.12864,PJ,All three at full acceleration through the same stop
+J11,Departure station debit,417.246976,PJ,Includes ten PJ auxiliary allowance and no credit for carrier or leaf recovery
+J11,Gate storage under direct carrier sink,8.827405,PJ,Stress test. Dump all unspent carrier energy as local heat instead of routing it out. Counts the existing quench reserve too
+J11,Station peak with controls,76.621538,PW,Passenger peak and continuous control load. Baffles clear before this peak
+J11,Passenger pulse scale reaching bus limit,1.044121,ratio,Keep the 48.21 TW controls fixed
+J11,Sirius deceleration,380.153846,m/s²,The cut skips 6.5 s at the receiver. Matched endpoint frames assumed
+J11,Sirius approach distance,18411.25,m,Constant acceleration from 4068 to 1597 m/s
+J11,Sirius brake energy,335.95716,PJ,All districts together
+J11,Sirius stored recovery,334.78131,PJ,Empty store allowance 400 PJ
+J11,Sirius brake heat,1.17585,PJ,0.35% loss
+J11,Sirius arrival peak,74.230361,PW,Peak mechanical power at start of braking
+J11,Sirius pair clearance,28.428137,m,Three simultaneous domains moving with common velocity
+J11,Sirius minimum constant-deceleration duration,6.031217,s,Matched frames and fixed 80 PW limit on the mechanical input
+J11,Sirius pair clearance without stagger,-384.74569,m,Remove the 1730 m longitudinal interval. A negative margin means overlap

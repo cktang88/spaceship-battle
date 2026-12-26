@@ -1,12 +1,12 @@
 # TARE · The examiner’s hearing
 
-*Spoilers throughout. The figures in this file refer to the first cut under review unless the text gives a later measurement. A character’s certainty carries no weight here.*
+*Spoilers throughout. The first hearings record objections to the early cut. The [fifth hearing](#fifth-hearing--the-refit-that-would-have-worked) uses the current flight hardware, including the steering pads, thermal survey and receiving gate. Times use the departure clock through the last outgoing passenger frame. The cut to Sirius skips 6.5 seconds at the receiver.*
 
 I started with the simplest objection. Sounding has an arsenal, spare reactors and a manufacturing deck. Why would an intelligent machine surrender a perfectly good ship? Once the design team answered, I tried to defeat each part of the answer separately.
 
 The review distinguishes physical arithmetic, fictional operating rules and the evidence a viewer gets on screen. The panel can accept an invented rule if it costs both sides something, survives a counterexample and has consequences in a shot. A new exception introduced solely to rescue one scene earns another question.
 
-[Measurements](Exhibits.csv) · [Exact alternative loads](Alternatives.csv) · [Release checks](Launch.csv) · [Shot geometry](Sightlines.csv)
+[Measurements](Exhibits.csv) · [Exact alternative loads](Alternatives.csv) · [Release checks](Launch.csv) · [Shot geometry](flight/Sightlines.csv)
 
 ## First hearing · The obvious escape routes
 
@@ -175,14 +175,14 @@ The follow-up answers below are the production team's commitments under examinat
 
 **Examiner** — Launching a ship through a wall would remove mass too. I put rays through each departing machine's projected shape. Several early Gannets began inside the carrier. One overlapped its parent by almost **60 m**. On a Pharos the actual vertices penetrated the hull by over **18 m**, even though the centre cleared.
 
-**Revision** — The common firing plane moved to ±1,251 m. The evacuation rail moved to −555 m. Physical support surfaces and moving doors were added. I repeated the test against the high-detail hulls. The [old offsets](FirstStandoff.csv) and [new offsets](Standoff.csv) preserve the counterexample and the correction.
+**Revision** — The common firing plane moved to ±1,251 m. The evacuation rail moved to −555 m. Physical support surfaces and moving doors were added. I repeated the test against the high-detail hulls. The [old offsets](FirstStandoff.csv) and [first corrected offsets](Standoff.csv) preserve the counterexample and correction. The [current geometry check](Geometry.md) repeats the test on the flight models.
 
 | Challenge | Result after revision |
 |---|---|
 | Doors against supports, including the travel between endpoints | 779,280 inward rays on the 48 leaf footprints at 1 m intervals. Minimum sampled clearance 1.21 m. |
 | Can the first craft leave each lane? | 24 Assembly and 64 Compact leaders, plus 16 lighters. The centre and all eight box corners cleared the carrier skins in the sampled section. |
 | Can a later craft catch its predecessor? | Same-lane distances 64.46 m and 96.46 m at release. The protected sections gave 199,471 blue and 70,461 red near-pair tests, zero box overlaps. |
-| Are these exterior shots actually outside? | The lead Gannet occupied 11.46–12.56% of a test grid throughout shot 16. No foreground body covered its centre in 120 frames. |
+| Are these exterior shots actually outside? | The earlier Gannet occupied 11.46–12.56% of the grid in shot 16. Its [replacement](flight/Lens.csv) covers **8.75–9.99%**. The centre stays clear of the carrier, doors and other nearby Gannets across all 120 frames. |
 | Is the carrier's whole mass present? | The three types of embarked craft total 1,065,984 t across the fleets. Each is already charged to a parent. Adding the inventory rows again would count every one twice. |
 
 **Finding** — A 24 PJ energy change corresponds to about 0.267 kg of mass. Even a large fraction spent before the latch leaves ample allowance for this term. One attached Gannet exceeds the trim by 12 t with an intact keel. A coincidental 60 t loss of metal could balance its mass, so the separate prohibition on carrying an embarked vehicle matters. Physical custody precedes the first chips by 0.11 s. The fallback depends on the single certified loop. The numbers alone admit dozens of other answers.
@@ -193,11 +193,11 @@ The follow-up answers below are the production team's commitments under examinat
 
 **Examiner** — I doubled the face area of the aft pair. Why can't it fit?
 
-**Engineering reply** — With similar proportions the half-sweep rises from 268.31 m to **379.45 m**. The drive corridor allows 315.14 m. At ±0.50 radian instead of ±0.85, the enlarged pair needs only **276.53 m**.
+**Engineering reply** — The first measurement of the half-sweep was 268.31 m. On the [current bearing](../engineering/clearance.csv) it is **269.40 m** at ±0.85 rad. Doubling face area at constant proportions multiplies every length by √2. The result reaches 380.99 m, 65.84 m into the reserved service strip. Parts at different heights might pass each other. The objection here is access to the machinery. The same enlarged head at ±0.50 rad reaches **276.58 m**, leaving 38.57 m to the 315.14 m limit.
 
 **Examiner** — Then I accept the narrower traverse. Take the mass from the foundry.
 
-**Finding** — That refit wins the narrow argument. Using the design estimate that 60% of room 22 is split between the eight heads by the cube of their linear scales, the larger aft pair costs about 774,058 t. It fits the mass budget of the 1,349,262 t foundry. The ship loses repair capacity and almost 41% of its angular range on that pair. Enlarging all six long heads would exceed the full foundry allowance by about 37,533 t. A second power converter or pulse store exceeds it by about 674,631 t each. The entire doubled plant would still supply only 71.68 TJ in 28 seconds against the carrier's 16,068 TJ translational change.
+**Finding** — That refit wins the narrow argument. Using the design estimate that 60% of room 22 is split between the eight heads by the cube of their linear scales, the larger aft pair costs about 774,058 t. It fits the mass budget of the 1,349,262 t foundry. The ship loses repair capacity and 41.2% of its angular range on that pair. Enlarging all six long heads would exceed the full foundry allowance by about 37,533 t. A second power converter or pulse store exceeds it by about 674,631 t each. The entire doubled plant would still supply only 71.68 TJ in 28 seconds against the carrier's 16,068 TJ translational change.
 
 A purpose-built heavy platform is credible. It would still have to supply its own cooling, maintain the second reference, protect the pressure districts and reach the same single return collar. It cannot buy a second appointment with the scale. The carrier is a compromise. There is no evidence it is the best possible ship.
 
@@ -205,11 +205,15 @@ A purpose-built heavy platform is credible. It would still have to supply its ow
 
 **Examiner** — Count only surfaces that can see out.
 
-**Engineering reply** — On the final hulls, the best of four clock means for both broad faces is 0.685 km². Including the hot narrow walls and aft grilles gives a lowest combined mean of 1.451 km². After allowing for sampling error, the parent alone has 1.445 km². The separate [shutter and lighter survey](../engineering/fitted.csv) lowers that to 1.437 km², or **217.71 GW** at 1,320 K. Isolate the most exposed spar and rejection drops to 177.49 GW, short of the 200 GW service load.
+**Engineering reply** — The earlier pass gave 217.71 GW intact and 177.49 GW after a spar loss. **The present carrier survives that loss at idle.** On the [current surfaces](../engineering/areas.csv), the best of the four two-run means on the broad faces alone is 1.174 km². Average exposure is 67.32% against 75.76% needed for the 200 GW service load. The narrow hot walls and two aft grilles raise the lowest combined mean to 2.077 km². Subtract three estimated standard errors at each clock and the lowest result is 2.071 km². The [seven-clock survey with doors and lighters](../engineering/fitted.csv) reduces that to 2.065 km².
 
-**Examiner** — Is that much heat rejection enough under direct sunlight?
+At 1,320 K and effective emissivity 0.88, this permits **312.82 GW**. Isolation of the most exposed spar leaves 258.98 GW. Subtract its upper contribution twice and 205.14 GW remains, just below the 206 GW standby allowance. All six roots running indefinitely would demand 323.10 GW. The picture shows a finite operation with storage.
 
-**Reply** — The dock load of 213 GW includes 6 GW for the environment and parasitic heat. At the revised stellar angle, the hottest sampled orientation of the bounding box absorbs about 3.45 GW directly at the assumed 35% absorptance. With a hotter star and additional exposed area, 4.29 GW leaves 1.71 GW of that allowance. A more absorptive surface can exhaust the allowance. The [sensitivity tests](../engineering/alternatives.csv) preserve that failure.
+**Examiner** — Why are most of those surfaces dark, and what does sunlight cost?
+
+**Reply** — The [optical test](Photometry.md#could-the-same-carrier-actually-shed-its-heat) separates the glowing working faces from a cooler mask that passes infrared. The mask must reject its own absorbed energy. The ship must also regulate active area. At idle it needs only 65.85% of the rated rejection. The model assumes independent thermal circuits and a demanding spectral filter. Making every dark cover opaque and hot would fail this explanation.
+
+Dock charging brings the total to 213 GW, including 6 GW reserved for incident and parasitic heat. At 35% stellar absorptance the hottest sampled box orientation absorbs 3.45 GW directly. A hotter star and an enlarged box raise that to 4.29 GW. Allow every named hot face to absorb the full direct beam, with the rest of that larger silhouette still at 35%, and the answer reaches **5.25 GW**. Reflected light and a warm planet can exhaust the remainder. A different attitude or coating can change that verdict.
 
 **Examiner** — So add generators. What breaks first?
 
@@ -232,19 +236,52 @@ A purpose-built heavy platform is credible. It would still have to supply its ow
 
 **Examiner** — What if a ship blocks the other clock's view instead of flying for Edda?
 
-**Reply** — Losing the mutual reference freezes the travelling shear. A shadow across an optical path can do that. Ambient darkness cannot. An eclipse still leaves a working radiator and a reference transmitted by the other ship visible. Waiting for the gate to enter eclipse also fails. At the depicted date the star is 57.41° above the reference orbital plane. Its disk clears Edda throughout a circular revolution with the star held fixed. A ship staged in another orbit still has to reach the booked gate.
+**Reply** — A 100 m opaque chord moving across the reference at 2 km/s buys 50 ms. With a stipulated 10 ms grace period a single pair can be held for 40 ms. A neighbour at 200 km is only 0.667 ms away by light and may supply a fresh reference. The clock must transmit its own signal even in eclipse.
+
+The star sits 57.41° above the reference orbital plane. Its disk clears Edda throughout a circular revolution while that direction holds. The full-shadow test uses the outer edge of the [drawn disk](../../src/heavens.inl) at chord 0.00376. The heating estimate uses the middle of the softened edge at 0.00339. A ship staged in another orbit must still reach the booked gate.
+
+**Examiner** — Cover every hot face. Can I hide long enough?
+
+**Finding** — With the whole bank initially empty, 200 GW alone could stay aboard for 531 s. With the actual work and 206 GW standby through the latch, suppressing all rated cooling would demand **153.12 TJ against 106.25 TJ**. Short periods of thermal concealment remain credible. A visible face tells us little about detectability without the aspect, observing band and background.
 
 **Examiner** — Why does one Weir part when a much closer Shoal gets away?
 
-**Finding** — The 12 Hz [contact measurements](../engineering/contacts.csv) defeat both a nearest-body explanation and a simple angular selection. A Shoal approaches within about 3.4 km while the nearest face of the affected Weir is about 9 km out. The failed return is already attached to that Weir. Its neighbour separates. The dark image has no local stellar mass. The mechanical link and the image of a remote horizon are explicit inventions. Their different consequences should be visible in shots 30 and 31.
+**Finding** — The 12 Hz [contact measurements](../engineering/contacts.csv) defeat both a nearest-body explanation and a simple angular selection. At 219.958 s the nearest Shoal box is 3.407 km from the intake and the affected Weir box is 9.047 km out. The failed return is already attached to that Weir. Its neighbour separates. The dark image has no local stellar mass. The mechanical link and the image of a remote horizon are explicit inventions. Pulling the whole Weir through one half of its frame would send about 52.6 GN across the joint. Equal direct acceleration of both halves removes that load. The assumed 50 GN tolerance makes a break possible. Predicting its precise time requires a material and crack model. Shots 30 and 31 should let the viewer distinguish the coupled ship from the one that escapes.
 
 ### J11 · The invoice
 
 **Examiner** — Where did the momentum go?
 
-**Reply** — The installed translation field exchanges it with Edda. At the indicated velocities a photon drive would require at least 9.35 × 10²¹ J. The visible exhaust is a by-product. The carrier's advance charge is 24 PJ. The [engineering account](../engineering/results.csv) assigns 17.219 PJ to the terminal manoeuvre with allowances. Its heat and pulse-rate margins depend on the stated conversion efficiency. The three passenger regions draw from a separate 440 PJ station allocation.
+**Reply** — The fictional field gives Edda the opposite impulse and torque. During the roughly 0.498 s light trip to the planet’s centre the field must carry the outstanding momentum. The earlier estimate of 9.35 × 10²¹ J for photon propulsion used a straight 650 m/s change. The actual velocity **vector** changes by 778.36 m/s. Its endpoint impulse costs at least 1.120 × 10²² J in photons. Integrating acceleration magnitudes along the turn raises that to 1.160 × 10²² J before paying for rotation. Sounding’s light comes from material excited in the lane. Throwing away onboard reaction mass before custody would threaten the trim.
 
-**Finding** — The common acceleration reaches 39.36 g. Cradle III briefly reaches 41.10 g when its individual berth adjustment overlaps the start of that acceleration. The fictional translation acts on all contents. With an assumed residual gradient of 0.0001 per second squared, a 1.714 km enclosing radius and actual spin, the conservative local differential is about 0.392 m/s² against a stipulated 0.490 m/s² allowance. This tests the assumption. It offers no evidence that such a field can be built. The launch rows separately require 155.52 TJ and 84.00 TJ in the parent frames. The later positive changes on common flight tracks add about 427 TJ and 843 TJ before crediting braking. I reran the 26 engineering checks against the stored figures. The terminal manoeuvre peaks at 2.020 PW against a 3 PW limit and puts 84.63 TJ into a 106.25 TJ usable bank. The station spends 417.247 of 440 PJ, peaks at 76.573 of 80 PW and deposits 2.569 PJ into a 4.531 PJ bank. [The last tail clears](../engineering/berths.csv) the far edge at 331.8175. These are significant constraints. A 5% increase in the station peak would exceed the bus rating.
+**Examiner** — Does a reaction partner make the turn free? Can the aft rings alone do it?
+
+**Reply** — During coast the demanded torque already reaches 1.182 × 10¹⁵ N m with zero net forward force. The [drive allocation](../engineering/drive/README.md) needs four active shoulder pads and an offset spare in addition to the main and reserve rings. The planet’s quadratic recoil allowance is only 13.42 J. Work against the moving anchor matters more. The test charges 363.74 TJ for the moving reference on the common turn and 0.441 TJ for tides. A 250 m/s adverse change in reference speed would defeat the budget.
+
+The first invoice of 17.219 PJ and 84.63 TJ preceded this installation. On the current ship, route 19.020 PJ of positive work through a converter at 99.65% one-way efficiency and recover the same fraction of 1.350 PJ of braking. The net debit is **17.741 of 24 PJ**. The ship retains 6.259 PJ. Converter losses deposit 71.53 TJ and the six roots add 18.35 TJ. Without credit for surplus cooling, **89.88 of 106.25 TJ** is used. At 99.50% efficiency the required 120.68 TJ would exceed capacity.
+
+The observed peak is 2.025 PW. Counting four lighter launch shoes at once with the continuous installed bound raises the test to 2.118 PW against 3 PW. The [four alternate dispatches](../engineering/drive/reserve.csv) isolate one steering pad and one cooling spar before the turn. The largest debits across these cases are 17.828 PJ, 90.45 TJ and 2.184 PW. Different failures set the maxima. Switching after an unexpected mid-turn fault remains untested.
+
+**Examiner** — You still owe me the launch bill.
+
+**Reply** — Initial ejection takes 155.52 TJ for 6,400 Gannets and 84.00 TJ for 8,192 Vanes in their respective parent frames. Later positive changes in kinetic energy on sampled tracks add 427.05 TJ and 843.17 TJ. The [flight account](../engineering/README.md#how-quickly-can-the-wing-launch) also charges the temporary merges, rotations, reference motion and recoveries. It includes the Assembly costs in Sounding’s invoice. The Compact pays its own bills. The hardest Gannet exit requires 103.41 GJ of positive work against just 33.88 GJ carried aboard at the assumed density. Attacking earlier still depends on the external launch path.
+
+**Examiner** — What does 41 g do to the passengers?
+
+**Reply** — The common coordinate acceleration is 39.36 g. Cradle III briefly reaches 41.10 g with its berth adjustment. Each occupied district and its contents must fall together inside a 1,900 m radius region. The fitted 499.58 m spin radius and 1,640 m half-length give an enclosing radius of 1,714.40 m. At the stipulated gradient of 0.0001 s⁻² the surface differs from the centre by up to 0.17144 m/s². Spin adds 0.22032 m/s². Their sum is **0.39176 m/s² against a 0.49033 m/s² limit**. This tests the assumed residual acceleration. Ordinary thrust through the hull would fail.
+
+**Examiner** — What moves out of the way, and how fast?
+
+**Reply** — Each of the 24 cassettes slides six leaves aside. The stack clears station metal by 141.50 m and adjacent layers by 5.00 m. The narrowest closed tip has only **7.57 mm** to its sector boundary. The rigid model passes. There is no demonstrated tolerance for thermal bow, flex or assembly error. At 323.10 s all leaves have parked, 4.79 s before the first region reaches them. The tightest region has 171.05 m to the fixed frame. The [last hull tail](../engineering/berths.csv) clears its far edge at 331.8175 s on the departure clock.
+
+The station spends **417.247 of 440 PJ** including the baffles and controls. Peak passenger demand is 76.573 PW. Controls raise this to 76.622 of 80 PW. A 5% increase in passenger demand fails. Departing heat is 2.569 of 4.531 PJ. Sounding’s remaining charge alone exceeds that entire heat bank, so a separate matched sink must accept it. An instantaneous stop at the latch fails.
+
+**Examiner** — Why are the ships slower at Sirius? Do all three fit?
+
+**Finding** — The conservative departure calculation keeps all three regions accelerating through 332 s, to 4,068 m/s. **The cut to [shot 46](../../src/direction.inl) omits a 6.5 s braking stroke at Sirius.** The receiver brings them to the photographed 1,597 m/s over 18.411 km at 380.15 m/s². The two frames must be velocity matched before that stroke. The receiving station removes 335.957 PJ, returns 334.781 PJ to 400 PJ of empty storage and takes 1.176 PJ as heat. Peak input is 74.230 of 80 PW. A constant deceleration lasting less than 6.031 s fails the rate test.
+
+Place the three 1.9 km regions in one plane and the nearest pair overlaps by **384.75 m**. Their actual 1,730 m longitudinal stagger leaves just 28.43 m between surfaces, preserved by common motion. The receiver calculations price the local stroke alone. They cannot establish the feasibility or cost of the passage between stars.
+
 ## Sixth hearing · Six days to run
 
 ### J12 · Fifty million tonnes are hard to hide
@@ -275,7 +312,9 @@ I solved for a central trajectory, then propagated the initial state independent
 
 ### J15 · Repeat the clearance test after the fix
 
-The first reroute exposed a third, previously masked suspect, Harrow 490. That path was changed too. I switched from reporting just the worst case in a shot to retaining every offending pair. The revised pass found zero overlapping boxes in **764,952** primary comparisons and zero in **60,480** lighter-pair comparisons. This clears the named risks at the sampled times. It says nothing about contact between every fragment in the picture.
+The first reroute exposed a third, previously masked suspect, Harrow 490. That path was changed too. I switched from reporting just the worst case in a shot to retaining every offending pair. The [first corrected pass](Sightlines.csv) found zero overlapping boxes in 764,952 primary comparisons and 60,480 lighter-pair comparisons.
+
+The [current cast](flight/Sightlines.csv) produces **751,232 primary comparisons** and **60,480 lighter comparisons** across shots 01 through 47. No overlaps or cameras inside the tested boxes were recorded. These are samples of the bodies present in each shot. They exclude separate debris, divided hulls and free drones. The [guide test](Launch.csv) covers the first seconds of drone flight separately.
 
 ## Rulings at the blocking review
 
@@ -291,7 +330,7 @@ The first reroute exposed a third, previously masked suspect, Harrow 490. That p
 | J08 | Credible and preventable casualty | An independent surviving outlet or a larger local buffer saves this Weir |
 | J09 | Planetary shadow objection resolved | Equating sunlight with mutual clock visibility would undo the answer |
 | J10 | Requires fictional coupling | A local stellar mass or a proximity-only failure model fails |
-| J11 | Stated budgets pass | The propulsion principle, efficiency and residual field gradient are speculative |
+| J11 | Local budgets pass under stated assumptions | Excess losses, an unmatched endpoint, flex beyond the rigid leaf tolerances or loss of coordinated acceleration |
 | J12 | Conditional on documentary proof | A freely accessible courier channel or an earlier independent receipt |
 | J13 | A possible trajectory passes | Early independent departure, receiving capacity or a claim of certain destruction |
 | J14 | **Open for picture review** | The six questions above must be answered by the film itself |
