@@ -1,10 +1,30 @@
 # TARE
 
-A short film in production • Rán, Edda high orbit • 3 August 2300
+**Rán · High orbit over Edda · 3 August 2300**
 
 Three districts are leaving a ringed planet. A port can put them through to Sirius if it consumes an equal mass. The reserve was signed out three weeks ago.
 
-**Running time** 6 min 24 s • 51 shots • 24 fps • 1,920 × 804
+![An unmanned carrier opens fire across the approach to the transfer rings](design/screen/Volley.jpg)
+
+## Watch
+
+**6 min 24 s · 51 shots · 24 fps · 1,920 × 804 · stereo**
+
+The first complete edit is in review. For a quick look, play **TARE-Launch.mp4**. In nineteen seconds a carrier opens its bays, the first rank clears the hull and the camera moves into the formation. **TARE-Opening.mp4** starts at the beginning of the film and runs for seventy seconds. Both have the score and sound effects.
+
+The screening bundle keeps these files together in `movie/`. Open an MP4 directly, or open `Screening.html` to switch views at the same point in the film.
+
+| Edition | File | What to look for |
+|---|---|---|
+| Film | `TARE.mp4` | The finished print treatment, with port records in the picture |
+| Neutral | `TARE-Neutral.mp4` | Hull detail, shadows and reflected light before creative grading. Port records are optional in the player. |
+| Layout | `TARE-Layout.mp4` | A silent 8 fps study of the formations, camera moves and cuts |
+
+The public source checkout includes [full-size frames](design/screen/), [ship plans](design/plans/) and the tools to generate the screening bundle. Video, sound recordings, downloaded reference materials and render caches are distributed separately.
+
+| 00:00 | 00:24 | 01:28 | 02:27 | 03:40 | 04:49 | 05:56 |
+|---|---|---|---|---|---|---|
+| Withdrawal | Reserve | Inspection | Crossfire | Intake | Tare | Receipt |
 
 [Build from source](BUILD.md) · [Inspect the fleet](studio/README.md) · [Replay the camera moves](blocking/README.md)
 
@@ -16,7 +36,9 @@ The build guide covers a single neutral frame, the offline viewers and both movi
 
 The story follows the machinery. Every command in the battle runs locally. We see no human crew. Two fleets contest the same tow, one carrier opens twenty-four doors and the people in the three pressure hulls sleep through the crossing.
 
-The repository holds the original scene, ship designs, assumptions, staging and production tools. The movie, audio sources, large render caches and downloaded research materials are held separately. This is a work of speculative fiction. The engineering studies test the rules used in the story.
+![A Gannet passes the camera over Edda](design/screen/Outrider.jpg)
+
+The film uses original 3D geometry. The engineering studies distinguish present-day measurements from the invented physics on which the crossing depends.
 
 ## Project map
 
