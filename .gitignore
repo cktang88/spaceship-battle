@@ -1,0 +1,25 @@
+# Private generation inputs, frame caches, diagnostics, exports
+/workshop/
+/movie/*.mp4
+/movie/*.mkv
+/movie/*.mov
+/sound/*.flac
+/delivery/
+__pycache__/
+*.dat
+*.wav
+*.pcm
+*.zip
+*.part
+node_modules/
+
+# Large source materials remain in the local research archive.
+# Restore the exact files with python3 src/restore.py
+/research/plates/
+/research/media/
+/research/data/
+
+# Rebuildable geometry and browser bundles
+/design/models/*.glb
+/studio/Atlas.html
+/blocking/Blocking.html
