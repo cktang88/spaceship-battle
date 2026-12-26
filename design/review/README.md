@@ -4,9 +4,16 @@
 
 ## See the changes in the picture
 
-[How much light reaches each surface](Photometry.md) · [Geometry](Geometry.md) · [Motion and apparent exhaust position](motion/) · [Which drives light](motion/DriveLight.md) · [Fragment replacement](Fragment.md) · [First print](Press.md) · [Joins](rushes/) · [Sound](Sound.md)
+[How much light reaches each surface](Photometry.md) · [Geometry](Geometry.md) · [Motion and apparent exhaust position](motion/) · [Which drives light](motion/DriveLight.md) · [Fragment replacement](Fragment.md) · [First print](Press.md) · [Compact download](SmallPrint.md) · [Joins](rushes/) · [Sound](Sound.md)
 
 [Does the launch fit?](Release.md) · [Impact and heat return](Impacts.md) · [Fracture geometry](seams/Surface.md) · [Interior clearance and light leaks](seams/) · [Rotating collectors](flight/Wheels.md)
+
+### New takes
+
+- [Opening collision and deck](FirstReel.md) measures the depth and duration of contact between the two bodies and locates the ejecta on the exposed ridge.
+- [Following the attack](Readability.md) compares the two drone flights across cuts and the positions of the districts relative to the carrier.
+- [The intake lens](Lens.md) tests the placement of lensed images, the light captured by the horizon and a bright crescent.
+- [Escort fracture](rupture/) checks the speed and clearance of the two largest pieces after the first loss.
 
 ## What can be checked
 
