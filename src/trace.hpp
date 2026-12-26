@@ -85,11 +85,11 @@ struct Trace{
  static int cache(int h,int detail,int split,bool piece){
     return piece?(-1-detail):h*3+detail+100*split;
  }
- void prepare(int h,int detail,int split=0,bool piece=false){
-    int k=cache(h,detail,split,piece);
+ void prepare(int h,int detail,int split=0,bool piece=false,bool late=false){
+    int k=cache(h,detail,split,piece)+(late?600:0);
     if(data.count(k))return;
     HullData& obj=data[k]=piece?regolith::Rock().make(detail==2?259:detail==1?62:16):loadMesh(h,detail);
-    if(split)partialHull(obj,split,bounds[h]);
+    if(split)partialHull(obj,split,bounds[h],late?225.56f:0.f);
     for(Mesh &m:obj.parts){
         RTCScene s=rtcNewScene(dev);
         rtcSetSceneBuildQuality(s,optimize && detail>0 && m.t.size()>1500 ?
@@ -114,8 +114,9 @@ struct Trace{
  }
  void add(Body obj,int detail=2){
     bool piece=obj.h==VISITOR&&obj.size<.02f;
-    int k=cache(obj.h,detail,obj.split,piece);
-    prepare(obj.h,detail,obj.split,piece);
+    bool late=obj.split&&obj.h==TENDER&&obj.clock>=225.56f;
+    int k=cache(obj.h,detail,obj.split,piece)+(late?600:0);
+    prepare(obj.h,detail,obj.split,piece,late);
     int id=bodies.size();bodies.push_back(obj);
     for(auto &s:geo[k]){
         auto &m=*s.mesh;
