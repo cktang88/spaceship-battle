@@ -112,9 +112,45 @@ struct Spray {
             last=v;
         }
     }
+    // A broad point return can occupy a quarter-million pixels. For the
+    // two radial Gaussians, factor the exponent into column and row terms.
+    // Keep the per-pixel cutoff, occlusion and insertion order of the direct
+    // path. A straight streak, including an end-on one, still uses depth
+    // interpolation below unless both projected endpoints coincide in 3D.
+    struct AxisWeight {float x2,narrow,wide;};
+    vector<AxisWeight> weights;
+    static AxisWeight lobes(float delta,float inv){
+        float x2=delta*delta;
+        return {x2,expf((-2.88f*inv)*x2),expf((-1.25f*inv)*x2)};
+    }
+    void cloud(Image& im,const vector<float>& depth,const Streak &q,V2 begin,
+               float z,float broad,float margin,V rgb){
+        int left=std::max(0,int(begin.x-margin)),right=std::min(im.w-1,int(begin.x+margin));
+        int top=std::max(0,int(begin.y-margin)),bottom=std::min(im.h-1,int(begin.y+margin));
+        if(left>right||top>bottom)return;
+        const int width=right-left+1;
+        if(weights.size()<size_t(width))weights.resize(width);
+        float core=broad*broad+.291f,inv=1.f/core;
+        float gain=broad/sqrtf(core);
+        V color=glm::max(rgb,O)*(gain*gain);
+        float near=1.f/(1.f/z),forward=q.radius*1.4f;
+        for(int i=0;i<width;i++)weights[i]=lobes(left+i-begin.x,inv);
+        for(int j=top;j<=bottom;j++){
+            auto row=lobes(j-begin.y,inv);
+            if(row.x2*inv>10.f)continue;
+            const int k=j*im.w+left;
+            const float a=(1.f-q.feather)*row.narrow,b=q.feather*row.wide;
+            for(int i=0;i<width;i++){
+                auto col=weights[i];
+                if((row.x2+col.x2)*inv>10.f||depth[k+i]+forward<near)continue;
+                im.p[k+i]+=color*(a*col.narrow+b*col.wide);
+            }
+        }
+    }
     // Single-writer, depth-tested film splats. Rays for surfaces and plasma have
     // already contributed to the same floating point exposure.
     void expose(Image &im,const Camera &cam,const vector<float> &depth,const vector<Singularity> &wells,V2 offset,const vector<Distortion> &shifts={}){
+        const bool fast=!std::getenv("TARE_DIRECT_GLOW");
         for(auto &q:trails){
             V a=q.a,b=q.b;V color=q.color;
             float za=dot(a-cam.p,cam.f),zb=dot(b-cam.p,cam.f);
@@ -153,6 +189,10 @@ struct Spray {
                std::min(begin.y,finish.y)>im.h+margin||std::max(begin.y,finish.y)<-margin)continue;
             V2 e=finish-begin;
             float l2=length2(e),inv=1.f/std::max(l2,.00001f);
+            if(fast&&l2==0.f&&p.z==s.z&&radius>2.9f){
+                cloud(im,depth,q,begin,p.z,std::min(radius,footprint*(1.f/p.z)),margin,color);
+                continue;
+            }
             float across=l2<1e-10f?margin:1.42f*margin;
             bool vert=std::abs(e.y)>std::abs(e.x);
             int m=vert?1:0,k=1-m;
