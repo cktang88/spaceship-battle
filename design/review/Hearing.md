@@ -182,7 +182,7 @@ The follow-up answers below are the production team's commitments under examinat
 | Doors against supports, including the travel between endpoints | 779,280 inward rays on the 48 leaf footprints at 1 m intervals. Minimum sampled clearance 1.21 m. |
 | Can the first craft leave each lane? | 24 Assembly and 64 Compact leaders, plus 16 lighters. The centre and all eight box corners cleared the carrier skins in the sampled section. |
 | Can a later craft catch its predecessor? | Same-lane distances 64.46 m and 96.46 m at release. The protected sections gave 199,471 blue and 70,461 red near-pair tests, zero box overlaps. |
-| Are these exterior shots actually outside? | The lead Gannet occupied 11.45–12.57% of a test grid throughout shot 16. No foreground body covered its centre in 120 frames. |
+| Are these exterior shots actually outside? | The lead Gannet occupied 11.46–12.56% of a test grid throughout shot 16. No foreground body covered its centre in 120 frames. |
 | Is the carrier's whole mass present? | The three types of embarked craft total 1,065,984 t across the fleets. Each is already charged to a parent. Adding the inventory rows again would count every one twice. |
 
 **Finding** — A 24 PJ energy change corresponds to about 0.267 kg of mass. Even a large fraction spent before the latch leaves ample allowance for this term. One attached Gannet exceeds the trim by 12 t with an intact keel. A coincidental 60 t loss of metal could balance its mass, so the separate prohibition on carrying an embarked vehicle matters. Physical custody precedes the first chips by 0.11 s. The fallback depends on the single certified loop. The numbers alone admit dozens of other answers.
