@@ -20,7 +20,7 @@ The next study at 1,060 × 444 used the smaller debris and slower rotation teste
 
 The six protective arches on Sounding flash almost the same broad white rectangle during the climb. At 64.20 s the repetition reads as a set of glossy keycaps. It persists through the change of angle towards 68.90 s. A neutral study of frame 86 preserved the effect. A half-kilometre bridge over ten separate exchange cassettes needs some indication of how it transfers load into the dark gallery below.
 
-Keep the outer cover continuous. Confine the tight reflection to the rolled lip and bring the bearing returns into relief by their own shadows. The [candidate upper cowl](../../src/bay.inl) gives the forward face a shallow slope, a tighter bend over the back, a darker ceramic face and recessed edges. **Open for picture review.** Check the same upward sweep for a moving edge highlight and a readable dark return. A global exposure cut would also erase the gallery interior.
+Keep the outer cover continuous. Confine the tight reflection to the rolled lip and bring the bearing returns into relief by their own shadows. The [candidate upper cowl](../../src/bay.inl) gives the forward face a shallow slope, a tighter bend over the back, a darker ceramic face and recessed edges. **See the [B52 stills](#b52-still-review) below.** Check the same upward sweep for a moving edge highlight and a readable dark return. A global exposure cut would also erase the gallery interior.
 
 ### 3 • P1 and 01, The first receipt and Sun on an empty floor
 
@@ -44,13 +44,13 @@ The [mesh probe](firstreel/graze.cpp) measures two rigid bodies on the prescribe
 | Revised, tier 2 | −15 ms | +120 ms | 20 of 191 | 39.3 m at +65 ms |
 | Revised, tier 1 | −35 ms | +130 ms | 23 of 191 | 51.4 m at +100 ms |
 
-The probe samples every 5 ms from −350 to +600 ms. It transforms each visitor vertex into the moon's frame, rejecting vertices outside a bounding sphere. An outward ray from the original fitted centre then measures the distance to the first moon triangle in that direction. Negative radial gaps indicate overlap. The first and last negative samples can include gaps between contacts. This method can miss an edge crossing or contact between samples. The numbers describe overlap of undeformed meshes. They cannot predict crater depth, surface failure or recoil.
+The probe samples every 5 ms from −350 to +600 ms. It transforms each visitor vertex into the moon's frame, rejecting vertices outside a bounding sphere. An outward ray from the original fitted centre then measures the distance to the first moon triangle in that direction. Negative radial gaps indicate overlap. There are gaps between the first and last negative samples. This method can miss an edge crossing or contact between samples. The numbers describe overlap of undeformed meshes. They cannot predict crater depth, surface failure or recoil.
 
-The moon stays at tier 2. At the working print resolution the visitor uses tier 2 as well. A smaller preview can select tier 1. Its earlier overlap lasts about half a picture frame longer before the flash. Judge the contact timing at the full camera resolution.
+The moon stays at tier 2. At impact, [the renderer](../../src/production.inl) estimates the visitor's size at 168 pixels in a 1,920-wide picture, above the 145-pixel threshold for tier 2. The 1,060-wide proof gives 93 pixels and selects tier 1. The first sampled overlap in that proof comes 20 ms earlier, almost half a frame. Judge the contact timing at the full camera resolution.
 
 The early emission point lay 307 m inside the moon. To check the revised sources, I took each plume’s moving base 5 and 10 ms after release and extrapolated the constant velocity back to launch. The first sits 2.9 m above the local surface at zero. The second sits 5.0 m above it at +70 ms. Both times fall within sampled overlaps. The renderer offsets the lamp that illuminates nearby faces from these gas emission sites.
 
-For a cohesionless uniform sphere at the assumed density 900 kg/m³, balancing equatorial centrifugal acceleration against surface gravity gives a critical period of √(3π/Gρ), about 3.48 hours. The early visitor rotated once in 51 seconds, the moon in 24 minutes. Sustaining either spin would require material strength. The revised periods are 4.59 and 8.31 hours respectively. Real surface slopes, internal friction and cohesion could shift both limits.
+For a cohesionless uniform sphere at the assumed density 900 kg/m³, balancing equatorial centrifugal acceleration against surface gravity gives a critical period of √(3π/Gρ), about 3.48 hours. The early visitor rotated once in 51 seconds and the moon once in 24 minutes. Sustaining either spin would require material strength. The revised periods are 4.59 and 8.31 hours respectively. Real surface slopes, internal friction and cohesion could shift both limits.
 
 ### How large are the fragments?
 
@@ -79,3 +79,13 @@ workshop/bin/graze
 ```
 
 The test checks for a short, shallow overlap at both visitor detail levels, two exposed origins within 12 m of the surface, a largest clast under 90 m and less than 0.1% of the visitor's volume represented as visible ejecta. Those limits are production checks for this shot. More destructive encounters call for different limits.
+
+## B52 still review
+
+**Keep the revised contact and the six flush covers.** This check used neutral stills at native size with enlarged crops. Motion and compression remain open.
+
+**P2.** The gap is dark at frame 74. The white core in 77 touches both silhouettes. By 82 the warm reflection on the visitor and the plume above the ridge explain the split. In 88 and 95 a narrow spray follows the visitor down and right. At 183 the last flecks are barely visible. Check that fade into P3 on the release encode. The thin outer edge of the rings looks dotted at this resolution. Check for shimmer before adjusting its sampling.
+
+**05.** At frame 86 the brightest part of each of the three rightmost covers moved from the face to the lip. Peak grey levels fell from 219, 246 and 250 to 154, 154 and 152. These are 8-bit display values, taking the highest nine-pixel horizontal median through each centre in the 1,056- and 1,104-wide proofs. The narrow bend and dark joints carry the scale. The next surface to fix is the large pale vent housing immediately forward, conspicuously rounded in 48, 112 and 168. Lower its crown and set the grille into a shadowed recess. Keep the surrounding coating smooth.
+
+**Launch continuity.** At 15/84 the joints land on the bay dividers and the shaded exchange banks remain visible. At 16/56 check the bright drone rim for crawling pixels. At 17/13 the dark covers leave the launch paths easy to follow. Keep their separation on the wide cut.
