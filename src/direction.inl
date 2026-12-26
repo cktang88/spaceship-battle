@@ -416,7 +416,7 @@ inline void Stage::crossfire(){
         camera(p+V(-21.57f+.149f*a,4.63f,22.68f-4.326f*u),p+V(.14f,1.35f,-.7f),
            39.38f-2.141f*u,-6.f+1.82f*u,.979f,Y,.014f);
         arks(.74f);captain();blockade();wings();station();
-        Pose m=donor(t);ship(TENDER,m.p,m.r,.578f).temp=.788f;
+        Pose m=donor(t);ship(TENDER,m.p,m.r,.578f).temp=.42f;
         conflict(3440,1.06f);duel(239,1.21f);
         V o=carrier(t).p;
         for(int j=0;j<3;j++){

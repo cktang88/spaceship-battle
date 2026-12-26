@@ -99,7 +99,7 @@ struct Lighting{
         V n=opticalNormal(it,h,ng,d);
         V local=transpose(it.pose.r)*(p-it.pose.p)/it.scale;
         V flux=radiator(body,m,local);
-        V diffuse=sky.arrival?O:archive?V(.015f)*sat(dot(n,unit(sky.center))):openSky(n);
+        V diffuse=sky.arrival?O:openSky(n,archive);
         V albedo=tex.paint[m]*tint.v();
         float nl=dot(n,sky.sun);
         if(nl>0&&dot(ng,sky.sun)>0&&!tr.shadow(p+ng*bias,sky.sun,570,bias))
@@ -225,15 +225,14 @@ struct Lighting{
                     (rough<.37f||maxi(fview)>.22f);
         float visible=1.f;
         if(!sky.arrival){
-            if(archive){
-                diffuse=V(.015f)*sat(dot(n,unit(sky.center)));
-            }else{
+            const auto &patch=archive?july:yard;
+            {
                 // Convolution over the actual planetary disk and four
                 // portions of the ring. Choose the visibility ray in
                 // proportion to the cosine-weighted light at this point.
                 float cumul[5];
                 for(int k=0;k<5;k++){
-                    const auto &q=yard[k];
+                    const auto &q=patch[k];
                     float nl=dot(n,q.dir);
                     if(nl>0){
                         diffuse+=q.flux*nl;
@@ -250,7 +249,7 @@ struct Lighting{
                     int k=0;
                     float level=fract(a1+.235f)*diffuse.g;
                     while(k<4&&level>cumul[k])k++;
-                    V wi=yard[k].dir;
+                    V wi=patch[k].dir;
                     if(dot(wi,ng)<0||tr.shadow(pos,wi,145,bias))visible=0;
                 }
             }
@@ -298,7 +297,7 @@ struct Lighting{
             if(t2>k*121)continue;
             float l=sqrtf(t2+.000000001f);
             V wi=dist/l;
-            if(dot(ng,wi)<0)continue;
+            if(dot(ng,wi)<0||dot(n,wi)<=0)continue;
             if(lamp.occlude&&tr.shadow(pos,wi,l*.995f,bias))continue;
             float angle=k/(k+t2);
             s+=coat.eval(n,-d,wi,lamp.col*angle*ramp(121*k,64*k,t2),.25f*angle);

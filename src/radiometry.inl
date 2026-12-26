@@ -12,9 +12,17 @@ const SkyPatch yard[5]={
     {V(+0.477238f,-0.644104f,-0.597808f), V(0.0070169f,0.0058043f,0.0047279f),sq(.198f)},
     {V(-0.261078f,-0.710961f,-0.652972f), V(0.0054475f,0.0041831f,0.0031721f),sq(.185f)},
 };
-inline V openSky(V n){
+// Seen from the July encounter the same rings occupy the other hemisphere.
+const SkyPatch july[5]={
+    {V(-0.865239f,+0.132887f,+0.483428f), V(0.0058140f,0.0054997f,0.0055747f),sq(.213f)},
+    {V(-0.301316f,+0.139506f,+0.943264f), V(0.0058715f,0.0044541f,0.0031163f),sq(.213f)},
+    {V(+0.205713f,-0.976975f,+0.056591f), V(0.0031646f,0.0023289f,0.0015262f),sq(.213f)},
+    {V(-0.468771f,+0.001809f,-0.883318f), V(0.0102909f,0.0090605f,0.0083346f),sq(.213f)},
+    {V(+0.946797f,-0.214107f,+0.240278f), V(0.0124323f,0.0102027f,0.0083551f),sq(.213f)},
+};
+inline V openSky(V n,bool archive=false){
     V L(0);
-    for(auto& q:yard)L+=q.flux*sat(dot(q.dir,n));
+    for(auto& q:(archive?july:yard))L+=q.flux*sat(dot(q.dir,n));
     return L;
 }
 struct Coating {
