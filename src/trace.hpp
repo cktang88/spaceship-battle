@@ -8,7 +8,8 @@ template<class T> void reada(istream &f,vector<T>& ar){
  ar.resize(size);f.read((char*)ar.data(),size*sizeof(T));
 }
 inline HullData loadMesh(int id,int level){
- string file="workshop/meshes/"+key(id)+to_string(level)+".dat";
+ const char *path=std::getenv("TARE_MESH_DIR");
+ string file=string(path?path:"workshop/meshes")+"/"+key(id)+to_string(level)+".dat";
  ifstream f(file,ios::binary);
  if(!f)throw runtime_error("Missing mesh "+file);
  HullData h;
@@ -68,7 +69,7 @@ struct Trace{
  map<int,vector<Solid>> geo;
  vector<Instance> items;
  vector<Body> bodies;
- bool optimize=std::getenv("TARE_BVH")!=nullptr;
+ bool optimize=!std::getenv("TARE_QUICK_BVH");
  Trace(int n=4){
     dev=rtcNewDevice(("threads="+to_string(n)).c_str());if(!dev)throw runtime_error("Embree initialization failed");
     rtcSetDeviceErrorFunction(dev,err,nullptr);
