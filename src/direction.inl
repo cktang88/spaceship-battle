@@ -896,12 +896,14 @@ inline void Stage::preface(){
         sky.center=-(start+eye+vel*hit)/60000.f;
         sky.rock=unit(V(-.138f,.28f,-.56f));sky.other=unit(V(-.487,-1,.371));
         V tangent=unit(V(.683,.282,-.702));
-        V wound=tangent*7.52f;
-        V visitor=tangent*8.831f+relative*(hit-.13f);
+        // The moving ridges make contact for about 135 ms. The two
+        // emission sites sit just outside the measured surface.
+        V wound(5.474f,2.806f,-5.284f);
+        V visitor=tangent*10.110f+relative*(hit-.035f);
         V target=V(1.47,1.396,-2.55)+V(1.82,-2.037,-1.261)*u;
         camera(eye,target,58.61f-6.54f*u,6.452f-4.3f*u,.934f-.417f*env(hit,-.024f,.171f,.93f,2.03f),sky.pole,.007f);
-        ship(SHEPHERD,O,ry(.07f+.0044f*hit)*rx(.16f),0);
-        ship(VISITOR,visitor,rx(.123f*hit)*rz(.71f),0);
+        ship(SHEPHERD,O,ry(.07f+.00021f*hit)*rx(.16f),0);
+        ship(VISITOR,visitor,rx(.00038f*hit)*rz(.71f),0);
         // Thousands of bodies in the bright gap. The optically thin gaps
         // near the camera are resolved in depth instead of painted on a line.
         Seed r(23117);
@@ -915,15 +917,20 @@ inline void Stage::preface(){
             else spray.point(q,MILK*(.34f*sq(r.u())),.026f*mass);
         }
         V vent=unit(tangent+unit(relative)*.342f);
-        blast(wound,vent,vent*1.74f,hit*.636f,3.08f,22175);
-        blast(wound+V(1.319,-1.48,-1.21),tangent+unit(relative)*.61f,unit(relative)*2.471f,hit-.219f,1.617f,314,false);
+        // A fast surface plume and a second, smaller grazing contact.
+        // Cold debris continues on both trajectories after the flash.
+        if(hit>=0)blast(wound,vent,vent*1.42f,hit,2.39f,22175,true,true,.095f);
+        if(hit>=.07f)blast(V(5.64890f,1.94137f,-5.45662f),tangent+unit(relative)*.61f,
+                           unit(relative)*2.471f,hit-.07f,1.183f,314,false,true,.095f);
         if(hit>0){
-            chips(wound,unit(relative),relative*.78f,hit,1.87f,6228,1066);
-            chips(wound,vent,tangent*.724f,hit,2.31f,539,1148);
+            chips(wound,unit(relative),relative*.78f,hit,1.87f,6228,1066,0,.115f);
+            chips(wound,vent,tangent*.724f,hit,2.31f,539,1148,0,.115f);
             for(int i=0;i<627;i++){
                 V d=unit(tangent+r.dir()*.872f);
                 V q=wound+d*(hit*r.range(.794f,4.726f))+unit(relative)*hit*.868f;
-                float rad=r.range(.169f,5.1f);
+                // A shallow contact shears off a thin surface layer.
+                // Decametre clasts are rare in a much finer ejecta curtain.
+                float qsize=r.u(),rad=.044f+.559f*sq(cube(qsize));
                 auto &s=ship(i%3?SHARD:HAIL,q,rot(r.dir(),hit*r.range(-.94,.93)),0,rad);
                 s.temp=1.51f*expf(-hit*.89f);
             }

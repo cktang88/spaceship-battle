@@ -82,7 +82,9 @@ inline void Stage::vent(Body host,V site,V normal,float age,float scale,int seed
 }
 inline void Stage::blast(V p,V normal,V vel,float age,float scale,int seed,bool large,bool attached,float fragmentScale){
     if(age<-.17f||age>12.f)return;
-    float pop=env(age,-.12f,.148f,.04f,.35f);
+    // Unlike the deliberate field cut, a collision cannot preheat
+    // its own contact point before the two ridges meet.
+    float pop=id==50?env(age,0.f,.014f,.058f,.179f):env(age,-.12f,.148f,.04f,.35f);
     float burst=age<0?0:expf(-1.79f*age);
     V c=p+vel*age;
     if(age<4.7){
