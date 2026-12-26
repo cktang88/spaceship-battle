@@ -235,7 +235,7 @@ inline void Build::flagship(int id){
         }
     };
     // A recessed split clamp transfers line loads into each shoulder.
-    // The spoke and slot at the ends are alignment keys, not deck rails.
+    // The spoke and slot at the ends are alignment keys.
     auto seat=[&](V c,M frame,float r,float depth,float drop,int outer,int n){
         M B=frame;
         float h=r*1.22f;
@@ -276,9 +276,7 @@ inline void Build::flagship(int id){
             }
         }
     };
-    // The ceramic field windows over the protected return grooves are on the
-    // side of the bus facing the neighbouring line. An amber index mark is
-    // visible only near the two shutoff valves.
+    // Each ceramic field window has a sealed optical index at its centre.
     auto valve=[&](V u,M f,float size,int metal){
         M t=f*size;
         cyl(u,1.0f,1.68f,INK,t,18,.82f);
@@ -287,8 +285,8 @@ inline void Build::flagship(int id){
         cyl(u+t[0]*.854f,.687f,.21f,GLASS,t,18);
         box(u+t[0]*1.012f,V(.102,.23,.53),QUIET,t);
     };
-    // Recessed service cassette with two removable shield halves. Place
-    // a pair of longitudinal heat paths along one side of every opening.
+    // Recessed service cassette. Two longitudinal heat paths run
+    // along one side of every opening.
     auto cassette=[&](V p,M R,float l,float w,float height,int color,int seed){
         V normal=R[1];
         shield(p,R,l,w,height,color,1,.63f);
@@ -340,9 +338,8 @@ inline void Build::flagship(int id){
         }
         for(float x:{8.f,92.f})pipe({V(x,56,side*33.1f),V(x,56,side*29.2f),V(x,52,side*25.8f)},1.05f,INK,12);
     }
-    // Existing longitudinal return lines lie on the 68 and 104 mould
-    // ordinates. Shells, race couplings, branch isolators and optical ports
-    // share their true centre lines. Storage wraps the recesses alongside.
+    // The original return lines lie on the 68 and 104 mould ordinates.
+    // Shells, expansion couplings and branch isolators share those axes.
     for(float s:{-1.f,1.f}){
         V axis=Z*s;
         int near=s>0;
@@ -387,7 +384,7 @@ inline void Build::flagship(int id){
             V a(-81.1f,56,z);
             duct(a,V(55.3f,56,z),Y,loop?1.43f:1.83f,8,loop?STEEL:TITANIUM,near?24:16);
         }
-        for(int k=0;k<7;k++){
+        for(int k=1;k<7;k++){
             V q(-77.f+21*k,56,106*s);
             int color=k==3?ORANGE:k%3?IRON:STEEL;
             seat(q,I,3.97f,3.33f,10.68f,color,18);
@@ -405,7 +402,7 @@ inline void Build::flagship(int id){
             float x=-71.f+i*21.f;
             float y=47.42f-.0324f*(x+64);
             V q(x,y,116.92f*s);
-            shield(q-Y*4.1f,I,20.83f,11.12f,5.f,BONE,2,.76f);
+            shield(q-Y*4.1f,I,20.89f,11.12f,5.f,BONE,1,.76f);
             if(i==1||i==4)iris(q+Y*1.76f,up,5.98f,5.02f,.91f,5);
             else {
                 box(q+Y*.91f,V(5.65,.16,.56),INK);
@@ -586,14 +583,13 @@ inline void Build::flagship(int id){
         }
     }
 
-
     // The return optics at the end of the foredeck look back down the
     // aperture line. The dark fan at the cutout is the deployed shutter.
     for(float side:{-1.f,1.f}){
         V axis=Z*side;
         M look(axis,-X,-Y*side);
-        V q(123.16f,44.36f,83.2f*side);
-        cowl(q,look,42.45f,9.46f,3.18f,IRON,V2(31.6f,4.68f),1.21f,.41f,10);
+        V q(123.16f,46.29f,84.6f*side);
+        cowl(q,look,38.17f,8.62f,3.18f,IRON,V2(31.6f,4.68f),1.21f,.41f,10);
         V glass=q+look*V(.65f,2.30f,0);
         port(glass,M(-X,look[2],axis),3.12f,29.54f,.63f,BLACK,GLASS);
         for(int j=0;j<6;j++){
@@ -667,11 +663,11 @@ inline void Build::flagship(int id){
         }
         // One long shield rolls over each store. The inner slot under the
         // lip stays in shadow, with staggered vanes behind the field plate.
-        cowl(V(-115.4f,53.85f,94.9f*side),I,97.96f,47.63f,5.16f,BONE,
+        cowl(V(-115.4f,53.85f,94.9f*side),I,97.96f,47.63f,5.46f,BONE,
              V2(40.27f,13.15f),1.49f,.73f,10);
-        V u(-113.49f,57.6f,94.9f*side);
+        V u(-113.49f,57.9f,94.9f*side);
         sink(u,I,35.71f,10.28f,1.02f,24);
-        window(V(-109.7f,58.71f,110.5f*side),I,29.3f,4.78f,5);
+        window(V(-109.7f,59.01f,110.5f*side),I,29.3f,4.78f,5);
         cowl(V(-231,57.77f,99.7f*side),I,124.91f,56.4f,8.74f,STEEL,
              V2(68.2f,28.57f),2.41f,.7f,10);
         // The recessed cooler leaves the upper spine free for its bending
@@ -699,16 +695,22 @@ inline void Build::flagship(int id){
         else for(float s:{-1.f,1.f})sink(u+Z*4.31f*s,I,.51f*l,7.83f,1.67f,20);
     }
 
-
     // The asymmetric phase clock retains its alternating long and short
     // baselines. Six telescoping ceramic standoffs separate the collector
     // heads. Each head uses a circular lip to shade the reference crystal.
     cowl(V(-284,63,26),I,82.14f,36.8f,11.03f,IRON,V2(0),0,1.39f,12);
-    cowl(V(-273,73.33f,26),I,58.41f,26.9f,12.41f,BONE,
-         V2(38.16f,10.61f),.89f,.47f,10);
+    cowl(V(-282.92f,73.33f,24),I,78.34f,31.63f,12.41f,BONE,
+         V2(38.16f,10.61f),.89f,.47f,12);
     for(int j=0;j<6;j++){
         V p(-295+6*j,81,24);
         float h=j%2?13.f:26.f;
+        ring(p+Y*4.19f,2.87f,.43f,.67f,INK,up,32);
+        ring(p+Y*4.43f,2.76f,.27f,.21f,STEEL,up,32);
+        for(float d:{-1.f,1.f}){
+            V seat=p+V(0,4.24f,3.66f*d);
+            cyl(seat,.83f,.54f,IRON,up,16);
+            cyl(seat+Y*.3f,.61f,.18f,INK,up,16);
+        }
         turn(p,up,24,{{1.13f,2.58f,IRON},{4.67f,2.58f,BONE},
              {5.12f,2.37f,STEEL},{5.32f,1.95f,INK},{6.24f,1.65f,IRON},
              {7.18f,1.38f,TITANIUM},{h*.39f+4.1f,.72f,STEEL},
@@ -739,6 +741,18 @@ inline void Build::flagship(int id){
         ring(p+o.axle*(3.23f*size),8.11f*size,.39f*size,.27f*size,
              COPPER,B,48);
         part=i;
+        // Coated saddle over the indexing drive. The central waveguide
+        // sits between the arc of the two side bearings. Its top follows
+        // the original 4.05-unit vertical clearance of each moving head.
+        V saddle=c+R*V(.73f,.14f,0)*size;
+        cowl(saddle,R,17.18f*size,18.43f*size,3.87f*size,STEEL,
+             V2(11.12f*size,3.96f*size),.35f*size,.58f,9);
+        V slot=saddle+R*V(1.11f,3.74f,0)*size;
+        port(slot,M(R[1],R[2],X),2.94f*size,9.64f*size,.19f*size,IRON,GLASS,1);
+        for(float s:{-1.f,1.f}){
+            V actuator=c+R*V(1.53f,.64f,5.82f*s)*size;
+            shield(actuator,R,11.56f*size,4.59f*size,3.39f*size,STEEL,1,.67f);
+        }
         V back=c-X*(4.56f*size);
         M casing(R[2],-X,-R[1]);
         cowl(back,casing,17.75f*size,7.8f*size,4.76f*size,TITANIUM,
@@ -780,17 +794,17 @@ inline void Build::flagship(int id){
     const M keel(X,-Y,-Z);
     for(float s:{-1.f,1.f}){
         V z=Z*s;
-        V r(-185.05f,-56.98f,65.96f*s);
+        V r(-185.049f,-56.98f,65.961f*s);
         for(int j=0;j<8;j++){
-            V shoe=r+X*(36.997f*j);
+            V shoe=r+X*(36.9975f*j);
             // The slot inside the shoe is the optical release monitor.
             // Its paired dark windows reference the centreline of the pod.
-            V middle=shoe-Y*3.64f;
-            port(middle,down,4.62f,5.79f,.67f,INK,GLASS);
+            V middle=shoe-Y*4.14f;
+            port(middle,down,4.62f,5.79f,.31f,INK,GLASS);
             for(float d:{-1.f,1.f}){
-                V p=middle+Z*d*1.09f;
-                box(p,V(4.52f,.21f,1.41f),BLACK);
-                box(p-Y*.13f,V(3.93f,.085f,.31f),d>0?STEEL:QUIET);
+                V p=middle+Z*d*1.09f+Y*.051f;
+                box(p,V(4.52f,.107f,1.41f),BLACK);
+                box(p-Y*.061f,V(3.93f,.062f,.31f),d>0?STEEL:QUIET);
                 // Bearings sit entirely above the lowest bronze contact.
                 // Dark keys lock both sides until after the final handshake.
                 V bearing=shoe+X*(4.39f*d)-Y*2.68f;
@@ -802,7 +816,7 @@ inline void Build::flagship(int id){
                 V pylon=shoe+X*8.11f*d+Y*1.48f;
                 shield(pylon,keel,4.46f,10.31f,4.21f,STEEL,1,.79f);
                 V beam=shoe+X*(11.95f*d)+Y*3.29f;
-                bar(pylon-Y*1.11f,beam,7.9f,2.7f,INK,z);
+                bar(pylon-Y*1.11f,beam,3.9f,4.3f,INK,z);
                 // Outboard rail, inset pivot and the seal around the
                 // tracking pupil just past the pod's lateral silhouette.
                 V pin=shoe+z*6.28f+X*(3.56f*d)+Y*1.63f;
@@ -824,11 +838,11 @@ inline void Build::flagship(int id){
             cassette(inboard,keel,28.12f,10.12f,4.13f,IRON,j);
             for(float d:{-1.f,1.f}){
                 V q=inboard+X*(11.51f*d);
-                bar(q+Y*1.4f-z*4.f,q-Y*2.3f+z*6.f,1.31f,1.62f,TITANIUM,X);
+                bar(q+Y*1.4f-z*4.f,q-Y*1.3f+z*4.2f,1.31f,1.62f,TITANIUM,X);
             }
         }
-        // Twin loop over the keel. The transfer trunk stays inside the
-        // shoulder of the bay, separated from the ejection line by 22 m.
+        // Twin loop over the keel. The transfer trunk stays inboard of
+        // each bay and clear of the ejection corridor.
         V a(-194.8f,-57.91f,37.14f*s),b(85.7f,-57.91f,37.14f*s);
         for(int j=0;j<2;j++){
             V offset=z*(3.96f*j);
@@ -865,5 +879,223 @@ inline void Build::flagship(int id){
             window(b,keel,22.6f,5.46f,j);
         }
     }
-}
 
+    // Exhaust apertures sit on the original eleven thrust axes. The insert
+    // reaches in from the cool shoulder to the insulated lip, keeping the
+    // full light cone clear. No added surface inside the jet emits light.
+    auto exhaust=[&](V p,float r,int n,int count){
+        bool small=r<16,main=r>30;
+        M B=I*r;
+        // The stepped annulus protects the electrical break between the
+        // field lens and the load ring. All joins have a rounded return.
+        turn(p,B,n,{{.112f,.842f,INK},{.028f,.828f,IRON},{-.024f,.829f,STEEL},
+            {-.046f,.838f,INK},{-.053f,.847f,STEEL},{-.064f,.874f,TITANIUM},
+            {-.065f,.887f,INK},{-.058f,.895f,BLACK},{-.053f,.900f,BLACK},
+            {-.053f,.921f,IRON},{-.064f,.927f,BONE},{-.068f,.939f,BONE},
+            {-.068f,.964f,STEEL},{-.065f,.973f,IRON},{-.056f,.986f,INK},
+            {-.035f,.992f,IRON},{.013f,.997f,IRON}});
+        // Continuous thrust fairing, flattened only where adjacent bells
+        // meet. Small steering bells share an interlock on their midplane.
+        struct Profile{float x,y;int finish;};
+        int last=-1;
+        for(Profile a:std::initializer_list<Profile>{
+             {-.015f,.988f,IRON},{-.041f,1.012f,INK},{-.037f,1.026f,STEEL},
+             {-.021f,1.039f,IRON},{.041f,1.049f,INK},{.102f,1.055f,STEEL},
+             {.152f,1.057f,STEEL},{.288f,1.058f,IRON},{.323f,1.051f,INK},
+             {.335f,1.044f,BLACK},{.351f,1.044f,INK},{.374f,1.051f,IRON},
+             {.406f,1.061f,STEEL},{.699f,1.082f,STEEL},{.752f,1.087f,IRON},
+             {.857f,1.096f,INK},{1.18f,1.111f,IRON}}){
+            int k=m().p.size();
+            for(int i=0;i<n;i++){
+                float t=i*TAU/n;
+                float y=cosf(t),z=sinf(t);
+                if(main){y*=a.y;z*=a.y;}
+                else{
+                    float limit=small?.992f:1.038f;
+                    // Continuous flattening avoids a seam along the join.
+                    float h=std::max(0.f,std::min(1.f,(fabsf(y)-.67f)*3.1f));
+                    float f=mix(a.y,limit,h*h*(3-2*h));
+                    y*=f;z*=f;
+                }
+                m().push(p+B*V(a.x,y,z));
+            }
+            if(last>=0)for(int j=0;j<n;j++){
+                int u=(j+1)%n;
+                m().quad(last+j,last+u,k+u,k+j,a.finish);
+            }
+            last=k;
+        }
+        // Optical collimator on the central hub. The central obstruction
+        // and outer aperture have exactly the original clear radii.
+        turn(p,B,n/2,{{.121f,.045f,BLACK},{.087f,.045f,GLASS},
+            {.069f,.073f,GLASS},{.062f,.087f,INK},{.061f,.104f,TITANIUM},
+            {.069f,.122f,STEEL},{.075f,.136f,INK},{.127f,.154f,INK},
+            {.202f,.176f,IRON}});
+        ring(p+X*(.117f*r),.193f*r,.018f*r,.031f*r,STEEL,I,n/2);
+        // Discrete ceramic stops bridge the insulation gap. The witness
+        // marks are on the cold side and follow the radial load direction.
+        for(int k=0;k<count;k++){
+            float t=k*TAU/count;
+            M frame=rx(t);
+            bool gap=k%(small?3:5)==0;
+            float dt=TAU/count;
+            shell(p-X*(.061f*r),I,.922f*r,.023f*r,.012f*r,t+.08f*dt,t+.94f*dt,
+                  3,gap?COPPER:STEEL);
+            if(!small){
+                V q=p+frame*V(-.065f,.95f,0)*r;
+                box(q,V(.012f,.033f,.061f)*r,INK,frame);
+                box(q-X*(.006f*r),V(.002f,.017f,.037f)*r,
+                    k%6?STEEL:TITANIUM,frame);
+            }
+            if(gap){
+                V point=p+frame*V(.081f,.139f,0)*r;
+                bar(point,point+frame[1]*(.05f*r),.022f*r,.025f*r,STEEL,X);
+            }
+        }
+        // The inboard face of the vectoring relief remains visible through
+        // the gap at the root of the bell. Shutters face away from adjacent
+        // clearances. The big centre bell has a pair in each quadrant.
+        int leaves=main?12:small?4:8;
+        for(int k=0;k<leaves;k++){
+            float t=(k+.5f)*TAU/leaves;
+            if(!main&&fabsf(cosf(t))>.74f)continue;
+            M f=rx(t);
+            float a=TAU/leaves*.34f;
+            V centre=p+X*(.475f*r);
+            shell(centre,I,1.084f*r,.043f*r,.45f*r,t-a,t+a,10,INK,1.014f);
+            shell(centre+X*(.108f*r),I,1.108f*r,.036f*r,.30f*r,
+                  t-a*.89f,t+a*.89f,9,k%4?STEEL:TITANIUM,1.017f);
+            for(int j=0;j<5;j++){
+                float blade=t+a*(j-2)*.319f;
+                M b=rx(blade);
+                V q=p+b*V(.32f,1.089f,0)*r;
+                box(q,V(.11f,.019f,.021f)*r,j%2?BLACK:IRON,b);
+            }
+            V contact=p+f*V(.28f,1.057f,0)*r;
+            bar(contact,contact+f[1]*(.04f*r),.034f*r,.082f*r,INK,X);
+        }
+    };
+    exhaust(V(-501,0,0),32,108,40);
+    for(float s:{-1.f,1.f}){
+        for(float y:{-24.f,24.f})exhaust(V(-498,y,106*s),23,80,30);
+        for(int k=0;k<3;k++)exhaust(V(-499,-20+20*k,66*s),10,52,18);
+    }
+    // Supply and recovery loops above the steering pack. The elbows live
+    // in the shadow of the outer thrust bells. Flexible ceramic covers slide
+    // in the sealed socket where each loop enters the buried manifold.
+    for(float s:{-1.f,1.f})for(float d:{-1.f,1.f}){
+        V start(-489,44*d,50.7f*s),stop(-488,44*d,90.9f*s);
+        V axis=unit(stop-start);
+        M frame=orient(axis,-X);
+        duct(start,stop,-X,2.97f,3,STEEL,20);
+        for(int k=0;k<3;k++){
+            V p=mix(start,stop,.06f+.43f*k);
+            seat(p,frame,3.09f,3.7f,10.37f,k==0?INK:IRON,14);
+            V pressure=p-X*3.9f;
+            valve(pressure,M(-X,Y,-Z),.96f,k?STEEL:INK);
+            bar(p-Y*(3.9f*d),p+X*8.7f-Y*(8.93f*d),1.93f,2.36f,STEEL,Z);
+        }
+        V inlet(-485,33*d,29*s);
+        cyl(inlet,3.49f,4.18f,INK,I,28);
+        ring(inlet-X*2.07f,3.71f,.49f,1.19f,TITANIUM,I,28);
+        // Rigid saddle beside the heat loop. Keep the expansion joints
+        // fully behind the secondary bell, clear of its illuminated lip.
+        M frame2=orient(V(-4,11*d,20*s),-X);
+        V q=mix(inlet,start,.47f);
+        seat(q,frame2,3.19f,4.21f,9.84f,STEEL,12);
+    }
+
+    // The aft outboard side of each engine room houses a line-of-sight
+    // flux monitor in a protected recess. The cold shield over the paired
+    // sensor case is smooth except at the aperture and emergency sink.
+    for(float s:{-1.f,1.f}){
+        V axis=Z*s;
+        M R(X,axis,-Y*s);
+        V a(-391,2,147.06f*s);
+        cowl(a,R,133.6f,55.81f,11.42f,BONE,V2(90.82f,23.37f),3.71f,.87f,12);
+        V well=a+R*V(4.95f,7.86f,0);
+        for(int j=0;j<2;j++){
+            V p=well+X*(j?16.7f:21.4f)+Y*(j?5.19f:-5.17f);
+            sink(p,R,j?38.f:32.f,8.f,2.91f,20);
+        }
+        for(float d:{-1.f,1.f}){
+            V hub=well+X*(d<0?-31.4f:-12.3f);
+            M n=orient(axis);
+            turn(hub,n,40,{{-.23f,8.17f,INK},{1.27f,8.12f,IRON},
+                {2.02f,7.91f,STEEL},{2.51f,7.31f,INK},{2.61f,6.85f,TITANIUM},
+                {2.41f,6.21f,BLACK},{1.06f,5.64f,INK},{.87f,5.37f,GLASS},
+                {1.18f,3.42f,GLASS},{1.29f,.03f,GLASS}});
+            ring(hub+axis*1.57f,3.83f,.39f,.47f,STEEL,n,28);
+            ring(hub+axis*1.59f,2.31f,.31f,.48f,d<0?COPPER:IRON,n,28);
+            cyl(hub+axis*1.52f,1.67f,.91f,INK,n,24,.78f);
+            cyl(hub+axis*2.04f,1.02f,.32f,GLASS,n,24,.86f);
+        }
+        // The raised ends of the two aft banks need no exposed fasteners.
+        // Their channels return heat conducted from the exhaust mount.
+        for(float d:{-1.f,1.f}){
+            M upper(X,Y*d,Z*d);
+            V u(-383,59.73f*d,110.1f*s);
+            cowl(u,upper,140.64f,41.38f,8.82f,STEEL,V2(91.97f,16.24f),3.3f,.88f,10);
+            V q=u+upper*V(3.87f,5.71f,0);
+            for(int j=0;j<2;j++){
+                V b=q+X*(j?20.7f:-20.7f);
+                sink(b,upper,39.77f,12.4f,2.37f,22);
+                for(float k:{-1.f,1.f}){
+                    V pad=b+upper*V(18.68f*k,1.82f,0);
+                    box(pad,V(1.27f,1.66f,12.98f),INK,upper);
+                    box(pad+upper[1]*.89f,V(.59f,.29f,5.61f),k*s>0?STEEL:COPPER,upper);
+                }
+            }
+            // Optical bench on the end face, beyond the bell's shadow.
+            V p(-477.f,32*d,132.f*s);
+            M face(Y,-X,Z);
+            cowl(p,face,19.58f,9.36f,4.87f,IRON,V2(9.86f,4.37f),1.21f,.29f,7);
+            port(p+V(-3.99f,.7f,0),M(-X,Z,Y),3.25f,8.08f,.67f,INK,GLASS,1);
+        }
+    }
+    // A short visor shields each rear-facing sensor at the yaw mount
+    // from the adjacent heat slot, clear of the turning yoke.
+    for(float s:{-1.f,1.f}){
+        M frame=orient(Z*s);
+        V pupil(40,57.81f,65.37f*s);
+        for(int j=1;j<3;j++){
+            V p=pupil-X*(25.f*j);
+            port(p+frame[0]*1.91f,frame,2.61f,12.78f,.82f,INK,GLASS,1);
+            V a=p+V(-7,1.43f,1.58f*s);
+            bar(a,a+X*14.f,.76f,.62f,IRON);
+            for(float k:{-1.f,1.f}){
+                V q=p+X*(6.58f*k)+Z*1.09f*s;
+                box(q,V(.8f,2.94f,1.88f),STEEL);
+            }
+        }
+    }
+    // The ceramised lips of the escape stations contain two independent
+    // locks per shoe. The keys are flush with the contact shoulders,
+    // leaving the same clearance as the original release contacts.
+    for(float side:{-1.f,1.f})for(int j=0;j<8;j++){
+        V p(-185.049f+36.9975f*j,-60.47f,65.961f*side);
+        for(float d:{-1.f,1.f}){
+            V q=p+X*(4.38f*d);
+            // The latch slides parallel to the deck under magnetic load.
+            V r=q-Y*.706f;
+            box(r,V(1.86f,.036f,3.87f),INK);
+            for(int k=0;k<3;k++){
+                V a=r+Z*((k-1)*1.17f);
+                box(a-Y*.019f,V(1.32f,.017f,.89f),k?STEEL:TITANIUM);
+                box(a-Y*.027f,V(.91f,.017f,.42f),k==1?INK:IRON);
+            }
+            // A passive ranging pupil in the stationary cheek. A recessed
+            // star-shaped retainer allows both locks to share one housing.
+            V face=p+X*(7.96f*d)+Y*.99f;
+            cyl(face,1.44f,.83f,INK,down,22,.94f);
+            ring(face-Y*.43f,1.31f,.43f,.18f,STEEL,down,22);
+            cyl(face-Y*.46f,.87f,.19f,BLACK,down,20);
+            cyl(face-Y*.57f,.63f,.17f,GLASS,down,20);
+            for(int k=0;k<5;k++){
+                M t=down*rx(k*TAU/5);
+                box(face+t*V(.55f,1.07f,0),V(.13f,.31f,.24f),INK,t);
+            }
+        }
+    }
+    stat();
+}
