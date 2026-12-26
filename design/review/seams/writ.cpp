@@ -6,6 +6,7 @@ static V camera(int f){
     float t=(f+.5f)/24.f/6.f;
     V eye=cube(1-t)*V(1.27,.526,.943)+3.f*t*sq(1-t)*V(.174,.401,.371)
          +3.f*t*t*(1-t)*V(-.103,.029,.085)+cube(t)*V(-1.497,-.869,.384);
+    eye+=V(.095f,-.023f,-.100f)*env(t*6.f,1.2f,1.5f,3.68f,1.45f);
     M r=ry(168*DEG)*rz(-4*DEG)*rx(21*DEG);
     return transpose(r)*(eye-V(-1.923,.091,-.416));
 }

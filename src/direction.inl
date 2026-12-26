@@ -398,6 +398,9 @@ inline void Stage::crossfire(){
         }else{
             V q=V(-.103f,.029f,.085f);
             V eye=p+path(V(1.27f,.526f,.943f),V(.174f,.401f,.371f),q,V(-1.497f,-.869f,.384f),u);
+            // Sight the valve through the torn boundary of Harrow,
+            // then let the advancing edge uncover the discharge.
+            eye+=V(.095f,-.023f,-.100f)*env(a,1.2f,1.5f,3.68f,1.45f);
             V aim=p+V(-1.07f-.851f*u,-.181f+.191f*u+.377f*ramp(168.21f,171.38f,t),-.851f+.434f*u);
             camera(eye,aim,75.42f,8.4f-21.46f*u,.829f,Y,.064f);
             V p2=p+V(-1.923f,.091f,-.416f);
