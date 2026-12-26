@@ -8,6 +8,7 @@ import { finish, portLight } from './surface.js'
 
 const V=THREE.Vector3
 const cache=new Map()
+const sternDrives=__STERN_DRIVES__
 const globalDisplay=()=>state.page==='fleet'
 const DPR=()=>Math.min(2,window.devicePixelRatio||1)
 const corners=[]
@@ -571,14 +572,21 @@ export class ModelView{
             }
         }else if(mode==='hull'&&annotations&&!this.focusSite){
             let visible=S.labels
-            if(['needle','tender','picket','pod','sound'].includes(k)){
-                const [x,y,z]=this.control.vector
+            const [x,y,z]=this.control.vector
+            const stern=sternDrives[k+'-'+(meshKey(k).startsWith('fine-')?2:S.lod)]
+            if(stern&&x<-.84){
+                visible=stern
+            }else if(stern&&x>.84){
+                // On the bow axis, skip every fitting behind the forebody.
+                visible=S.labels.filter(([,name,pos])=>pos[0]>.17*S.length&&
+                    (k!=='picket'||name==='Scan pupil'))
+            }else if(['needle','tender','picket','pod','sound'].includes(k)){
                 // Use the nearer side of paired components. Hidden couplers
                 // and the underside sensor appear from their working aspect.
                 const pair=k==='needle'?
                     (y<-.62?[4,3]:x<-.82?[0,2]:x>.72?[1,6]:y>.78?[5,6]:[0,1]):
                     k==='tender'?(y<-.46?[4,2]:y>.37?[0,1]:[2,3]):
-                    k==='picket'?(y>.63?[0,2]:[0,1]):
+                    k==='picket'?(x<-.57?[1]:y>.63?[0,2]:[0,1]):
                     k==='sound'?(x<-.77?[0,3]:x>.64?[1,2]:[0,2]):[0,1]
                 visible=pair.map(i=>{
                     const [id,name,pos]=S.labels[i]

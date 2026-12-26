@@ -171,6 +171,36 @@ def data(models):
     return dict(ships=ships, systems=systems, bays=bays, years=design, changes=changes, census=census,
                 populations=ages, ports=ports, sensitivity=records(LOG/'sensitivity.csv'), launches=departures())
 
+def stern_drives():
+    """Pick measured points on the active tier, in metres. Contact labels
+    on axial views should not point through the stern to bow fittings."""
+    mounts=records(ROOT/'design/engineering/drive/mounts.csv')
+    stations={}
+    for lod in (1,2):
+        for key in ('sound','tender','picket','pod','ark','judge','writ','thorn','razor'):
+            rows=[r for r in mounts if r['hull']==key and r['detail']==lod]
+            assert rows and all(r['shape']=='ellipse' for r in rows)
+            # Equal-radius apertures can differ in the last decimal after
+            # mesh fitting. Identify the centre by its transverse offset.
+            central=min(rows,key=lambda r:(abs(r['z_m']),-r['r_y_m']*r['r_z_m']))
+            candidates=[r for r in rows if r['z_m']<-.001]
+            other=min(candidates,key=lambda r:(r['z_m'],-r['y_m'])) if candidates else None
+            def mark(name,r,offset=0.):
+                p=[r['x_m'],r['y_m'],r['z_m']+offset*r['r_z_m']]
+                return ['01',name,[round(v,4) for v in p]]
+            if key in ('tender','picket'):
+                assert abs(central['z_m'])<.001 and other
+                # Aim beside the occluding hub, on the narrow active strip.
+                points=[mark('Alignment',central,.354),mark('Outer drive',other)]
+            elif key in ('sound','ark'):
+                points=[mark('Main drive',central),mark('Outer drive',other)]
+            elif key=='pod':
+                points=[mark('Return drive',other)]
+            else:
+                points=[mark('Drive bank',central)]
+            stations[f'{key}-{lod}']=points
+    return stations
+
 def port_lights():
     """Use the sun and broad Rán sky sources of the current film build."""
     sky=(ROOT/'src/heavens.inl').read_text()
@@ -218,6 +248,7 @@ def build():
     (HERE/'Third-party.txt').write_text(legal,encoding='utf-8')
     js=subprocess.run([str(NPM/'.bin/esbuild'),str(HERE/'main.js'),'--bundle','--minify',
                        '--define:__RAN_LIGHT__='+json.dumps(port_lights(),separators=(',',':')),
+                       '--define:__STERN_DRIVES__='+json.dumps(stern_drives(),separators=(',',':')),
                        '--target=es2020','--legal-comments=none','--format=iife'],cwd=ROOT,capture_output=True)
     if js.returncode:raise RuntimeError(js.stderr.decode())
     bundle=js.stdout.decode()

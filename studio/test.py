@@ -153,9 +153,12 @@ def lighting(page,opts,soft):
         select('Stern')
         assert not page.is_disabled('[data-do="tags"]')
         inspect('weir-stern')
+        assert all(k in page.locator('#labels').inner_text() for k in ('Alignment','Outer drive'))
         click('#list [data-ship="picket"]')
         select('Stern')
         inspect('shoal-stern')
+        labels=page.locator('#labels').inner_text()
+        assert 'Scan pupil' not in labels and 'Alignment' in labels and 'Outer drive' in labels
         click('#list [data-ship="sound"]')
         select('Director')
         fine('sound')
