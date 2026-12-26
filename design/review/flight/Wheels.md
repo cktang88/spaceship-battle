@@ -18,7 +18,7 @@ The repair cuts the same 16-sided bores as the [fine models](../../../src/custod
 
 The [verifier](wheels.py) reads the serialized meshes independently of the modelling code. For each wheel it finds the outermost vertex radius and the axial extent. The [clearance calculation](rotors.py) enlarges this entire cylinder, clips fixed triangles to the expanded axial slab and computes their distance from the shaft. This covers every phase of rotation. The lower bound to the hull includes a 1 mm deduction. Both columns are rounded down to whole millimetres. The checks also preserve the original wheel topology and materials, verify the original crossings, check the gap to the other moving parts and reject collapsed faces.
 
-The revised middle tier contains 682,008 triangles. On Assize the rotating hardware clears the full launch corridors by over 78 m. The [protected-channel test](../../engineering/corridors.cpp) found zero intrusions in 168 checks with 133,519 candidate faces. All 264 [drive openings](../../engineering/drive/mounts.csv) reproduced the original measurements.
+The revised middle tier contains 682,008 triangles. On Assize the moving hardware clears the full launch corridors by over 78 m at this tier and over 60 m at full detail. The [protected-channel test](../../engineering/corridors.cpp) found zero intrusions in 168 checks with 133,519 candidate faces. All 264 [drive openings](../../engineering/drive/mounts.csv) reproduced the original measurements.
 
 ## Build a separate cache
 
