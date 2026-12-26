@@ -1,5 +1,6 @@
 #pragma once
 #include "core.hpp"
+#include "clast.hpp"
 #include <embree4/rtcore.h>
 #include <omp.h>
 template<class T> void readv(istream &f,T &t){f.read((char*)&t,sizeof(T));}
@@ -79,10 +80,15 @@ struct Trace{
     for(auto& [_,v]:geo)for(Solid &g:v)rtcReleaseScene(g.scene);
     rtcReleaseDevice(dev);
  }
- void prepare(int h,int detail,int split=0){
-    int k=h*3+detail+100*split;
+ // The P3 return is a separate fracture surface. Its parent remains
+ // available to the collision sequence and to off-camera checks.
+ static int cache(int h,int detail,int split,bool piece){
+    return piece?(-1-detail):h*3+detail+100*split;
+ }
+ void prepare(int h,int detail,int split=0,bool piece=false){
+    int k=cache(h,detail,split,piece);
     if(data.count(k))return;
-    HullData& obj=data[k]=loadMesh(h,detail);
+    HullData& obj=data[k]=piece?regolith::Rock().make(detail==2?259:detail==1?62:16):loadMesh(h,detail);
     if(split)partialHull(obj,split,bounds[h]);
     for(Mesh &m:obj.parts){
         RTCScene s=rtcNewScene(dev);
@@ -107,8 +113,9 @@ struct Trace{
     items.clear();bodies.clear();
  }
  void add(Body obj,int detail=2){
-    int k=obj.h*3+detail+obj.split*100;
-    prepare(obj.h,detail,obj.split);
+    bool piece=obj.h==VISITOR&&obj.size<.02f;
+    int k=cache(obj.h,detail,obj.split,piece);
+    prepare(obj.h,detail,obj.split,piece);
     int id=bodies.size();bodies.push_back(obj);
     for(auto &s:geo[k]){
         auto &m=*s.mesh;
