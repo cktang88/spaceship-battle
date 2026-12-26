@@ -139,12 +139,13 @@ inline void Stage::snap(Body b,float age,int seed,V tide,float factor){
         float h=i-2.f;
         V twist=r.dir();float m=r.range(.11,.43);
         float e=age*factor;
-        V pull=tide*(.26f*h*sq(e)*(.53f+.4f*r.u()))+V(0,h*.002,0);
+        V pull=tide*(.26f*h*sq(e)*(.53f+.4f*r.u()))+V(0,h*.002f*ramp(0,.14f,t),0);
         V vel=l*(b.pose.r*V(.027f*h, r.s()*.048f,r.s()*.059f));
         V drift=b.pose.r*local+vel*e+pull;
         o.pose.r=rot(twist,m*e)*b.pose.r;
         o.pose.p+=drift-o.pose.r*local;
-        o.temp=1.09f*expf(-.16f*t);
+        o.temp=b.h==TENDER?b.temp*expf(-.16f*t):
+               mix(b.temp,1.09f,ramp(0,.31f,t))*expf(-.16f*t);
         o.light=expf(-t*(i==0?.27f:.75f));
         o.thr*=i==0?1:0;
         cast.push_back(o);

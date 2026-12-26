@@ -94,7 +94,7 @@ struct Trace{
         rtcSetSharedGeometryBuffer(t,RTC_BUFFER_TYPE_INDEX,0,RTC_FORMAT_UINT3,m.t.data(),0,sizeof(Tri),m.t.size());
         rtcCommitGeometry(t);rtcAttachGeometry(s,t);rtcReleaseGeometry(t);
         rtcCommitScene(s);geo[k].push_back({s,&m});
-        if(detail>0&&!split)geo[k].back().corners.init(m);
+        if(detail>0)geo[k].back().corners.init(m);
     }
  }
  void begin(){

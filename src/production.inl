@@ -193,10 +193,10 @@ inline void Stage::finish(){
         float screen=radius/(std::max(.001f,dist)*cam.px);
         if(screen<.31f&&b.h!=NEEDLE&&b.h!=RAZOR)continue;
         int lod=screen>145?2:screen>38?1:0;
-        if(b.split)lod=screen>260?1:0;
+        if(b.split&&screen>128.f)lod=2;
         if(b.h==SHARD||b.h==HAIL||b.h==SLIVER)lod=screen>48?2:0;
         if(quality<0)lod=0;
-        if(b.h<=GATE&&b.split==0)lightdrive(b,screen);
+        if(b.h<=GATE&&(b.split==0||b.split==1))lightdrive(b,screen);
         if(screen<1.31f&&(b.h==NEEDLE||b.h==RAZOR))continue;
         tr.add(b,lod);
     }
