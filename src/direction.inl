@@ -56,7 +56,7 @@ inline void Stage::assembly(){
         camera(eye,p+V(-3.12f+.86f*u,-.16f,1.28f),48.42f+.68f*u,-2.22f-.317f*u,1.19f,Y,.009f);
         arks();
         for(int j=0;j<4;j++){
-            V q=p+V(-4.3f+.57f*a-1.41f*j,.243f+.73f*j,4.93f-.82f*j);
+            V q=p+V(-4.3f+.57f*a-1.41f*j,1.92f-.26f*j,4.93f-.82f*j);
             ship(PICKET,q,flight(4+j,14,-4-j*2),.451,1,45+j);
         }
         ship(TENDER,p+V(8.57,-2.51,-2.67),flight(0,2,9),.27f);
