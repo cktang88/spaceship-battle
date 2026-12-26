@@ -9,7 +9,9 @@ The [surface check](area.cpp) starts from the [repaired fleet cache](../flight/W
 
 ## Measurements
 
-[All eighteen runs](Surfaces.csv) cover 3,095,050 source faces, 4,022,681 after cutting, and 1,118,784 additional interior faces across the tests. Repeated meshes contribute once per run. Worst area discrepancy is **0.207 parts per million**. The largest excursion of a face beyond its own section is **1.086 mm** on the 8.4 km carrier, rounded upward. The test returns failure above 2 mm or an area change over 80 ppm. The second bound allows for the mesh writer discarding degenerate fragments near triangle tips.
+[All eighteen runs](Surfaces.csv) cover 3,095,050 source faces, 4,005,886 after cutting, and 1,028,352 additional interior faces across the tests. Repeated meshes contribute once per run. Worst area discrepancy is **0.207 parts per million**. The largest excursion of a face beyond its own section is **1.086 mm** on the 8.4 km carrier, rounded upward. The test returns failure above 2 mm or an area change over 80 ppm. The second bound allows for the mesh writer discarding degenerate fragments near triangle tips.
+
+Shoal retains five mesh sections to place its returns. Only the second joint opens. The other three boundaries have exactly the same transform on each side and retain the original skin materials. The revised ship has 11,592 interior triangles across the two exposed faces, down from 41,736 across eight. The [motion audit](../rupture/) tests both assemblies through the change of camera.
 
 The initial build reached **7.242 mm** on Sounding. Two compilers or optimization paths could round a large phase argument differently at adjacent strips. The [new profile](../../../src/fracture.hpp) evaluates both phases in double precision. It keeps the same knots and the same source of spatial variation.
 

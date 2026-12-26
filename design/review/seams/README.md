@@ -18,7 +18,7 @@ The internal mesh keys are `sound` for Sounding, `tender` for Weir, `picket` for
 | Harrow | 5.205 | 40.161 | 0.7051 |
 | Writ | 10.855 | 23.518 | 2.3907 |
 
-The [web survey](Webs.csv) counts all 325,424 new triangles on both sides of the four cuts on the five hulls. Each triangle fits a single bay and stays entirely on its own side. The same interiors serve every mesh tier. The [consistency check](verify.py) matches the design boxes to the production builder.
+The [web survey](Webs.csv) counts all 325,424 candidate triangles on both sides of the four available cuts on the five hulls. Only joint 2 opens on Shoal. The [surface check](Surface.md) counts the triangles actually emitted. Each triangle fits a single bay and stays entirely on its own side. The same interiors serve every mesh tier. The [consistency check](verify.py) matches the design boxes to the production builder.
 
 ## Where can a cassette fit?
 

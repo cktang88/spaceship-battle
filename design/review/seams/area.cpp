@@ -27,9 +27,12 @@ int main(){
                 auto part=base;
                 partialHull(part,k,s,late?225.56f:0.f);
                 Mesh interior;
-                if(k>1)breach::innards(interior,s,k-1,-1);
-                if(k<5)breach::innards(interior,s,k,1);
+                // Shoal has five mesh sections but only two assemblies.
+                // Count web geometry only on the opened faces of joint 2.
+                if(k>1&&(h!=PICKET||k-1==2))breach::innards(interior,s,k-1,-1);
+                if(k<5&&(h!=PICKET||k==2))breach::innards(interior,s,k,1);
                 auto &m=part.parts[0];
+                if(m.t.size()<=interior.t.size())return 2;
                 size_t n=m.t.size()-interior.t.size();
                 after+=area(m,n);outer+=n;inner+=interior.t.size();
                 for(int b=k-1;b<=k;b++){
