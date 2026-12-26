@@ -76,7 +76,12 @@ struct Bending{
             }
             float density=std::max(.05f,.91f+1.54f*fil+.77f*(noise(rad*48)-.5f)+.55f*(n2(v*3.f)-.5f));
             float towards=sense*sat(impact*inv*sqrtf(1.f-inv));
-            float doppler=std::clamp(1.f/(1-.53f*sqrtf(3*inv)*towards),.62f,2.01f);
+            // Circular Schwarzschild orbit in the local static frame. Combine
+            // lapse, transverse redshift and the line-of-sight Doppler term.
+            // Continue at the marginal speed across the short inner taper.
+            float beta=.5f;
+            if(r>3.f)beta=sqrtf(.5f/(r-1.f));
+            float doppler=sqrtf((1.f-inv)*(1.f-beta*beta))/(1.f-beta*towards);
             float power=active*powf(3.6f*inv,3.78f)*cube(doppler)*density;
             float hot=ramp(.08f,1.76f,power);
             V blackbody=mix(V(1,.236,.046),V(1,.854,.62),hot);
@@ -132,7 +137,7 @@ struct Singularity {
         if(b<6.17f)disk=table.annulus(k,d,q,Bending::critical*b,axis,phase,px,charge*2.34f,heat,through);
         float delta=std::abs(b-1);
         float edge=.33f*expf(-delta*33)+1.23f*expf(-delta/(.006f+.29f*px))*(.006f/(.006f+.22f*px));
-        float flow=.62f+.23f*dot(q,unit(cross(axis,d)))+.15f*sinf(21*dot(q,X)+phase*.22f);
+        float flow=.62f+.23f*dot(q,unit(cross(d,axis)))+.15f*sinf(21*dot(q,X)+phase*.22f);
         disk+=charge*heat*V(1,.73,.43)*edge*flow;
         disk+=charge*V(.008,.004,.002)*surface*expf(-1.34f*delta);
         return bent*(1.f-surface*(1.f-through))+surface*disk;

@@ -258,10 +258,11 @@ inline void Stage::aperture(V p,float size,float at,float light){
     for(int j=0;j<1176;j++){
         float drift=r.range(.05,.34);
         float q=fract(r.u()+drift*at);
-        float a=r.u()*TAU+1.13f*j+q*(2.61f+q*4.64f);
+        // Same handedness as the annulus. The streak extends forward in phase.
+        float a=r.u()*TAU+1.13f*j-q*(2.61f+q*4.64f);
         float radius=size*(1.15f+sq(1-q)*3.23f);
         V n=b[1]*cosf(a)+b[2]*sinf(a);
-        V next=b[2]*cosf(a)-b[1]*sinf(a);
+        V next=b[1]*sinf(a)-b[2]*cosf(a);
         V c=p+n*radius+b[0]*r.s()*(.026f+.102f*q)*size;
         float e=ramp(0,.25f,q)*ramp(1,.84f,q)*sq(r.u())*light;
         spray.line(c,c+(next-n*.1f)*size*(.01f+r.u()*.122f),mix(FLAME,BRASS,q)*e*.77f,size*r.range(.001,.0042),.07);
