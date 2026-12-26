@@ -675,8 +675,9 @@ inline void Stage::haul(bool hull){
         if(i==0){
             V jet=sub.at(V(hull?-4.14f:-1.39f,-.049f,0));
             V end=jet-sub.pose.r[0]*(w*(hull?1.42f:.372f));
-            spray.line(jet,end,ICE*4.16f*w,hull?.211f:.096f,.046f,.67f);
-            flash(jet,ICE,hull?.61f:.176f,w*.251f);
+            float residue=hull?.032f*ramp(1.67f,0.f,age):1.f;
+            spray.line(jet,end,ICE*4.16f*w*residue,hull?.102f:.096f,.046f,.67f);
+            flash(jet,ICE,hull?.286f:.176f,w*.251f*residue);
         }
         if(hull){
             V m=unit(mouth-q);

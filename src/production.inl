@@ -229,15 +229,19 @@ inline void Stage::lightdrive(Body &b,float pixels){
         V p=b.at(bell.lip),v=p-cam.p;
         float r=bell.radius*b.size;
         float power=b.thr;
-        if(b.h==SOUND&&t>278&&t<287){
-            float start=std::abs(bell.lip.z)<.45f?282.78f:
-                279.24f+(bell.lip.z<0?.81f:0)+(bell.lip.y<-.12f?1.612f:0.f);
-            power*=.058f+.942f*ramp(start,start+.42f,t);
+        if(b.h==SOUND){
+            int id=DryBank::station(bell.lip);
+            if(id<0)continue;
+            power=lit.bank.load[id]+.214f*lit.bank.start[id];
+            if(power<.0001f)continue;
         }
         float range=std::max(.0001f,length(v)),facing=dot(v,d)/range;
         float px=r/(range*cam.px);
         float beam=drone?3.4f+8.2f*power:2.1f+4.55f*power;
         float gain=power*b.light*resolved*flick;
+        if(b.h==SOUND){
+            gain*=.074f;beam=.51f+.77f*power;
+        }
         if(b.h>=JUDGE&&b.h<=THORN)gain*=.286f;
         if(b.h==PICKET||b.h==TENDER){
             // Transverse stations vector without a visible plume. The same
@@ -266,6 +270,7 @@ inline void Stage::lightdrive(Body &b,float pixels){
             continue;
         }
         V hue=bell.cold?V(.174f,.493f,1.f):V(1.f,.206f,.041f);
+        if(b.h==SOUND)hue=V(.44f,.669f,.821f);
         V core=mix(hue,ONE,bell.cold?.28f:.13f);
         V axis=-d*r;
         float detailed=ramp(1.74f,3.92f,px);

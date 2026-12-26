@@ -648,9 +648,11 @@ inline void Stage::exchange(){
             float at=i==4?3.78f:.24f+.806f*i;
             V ignition=z.at(V(-4.203f,i==4?-.076f:i<2?.095f:-.249f,i==4?0:i%2?-.817f:.817f));
             float heat=env(a,at,.238f,at+.267f,.751f);
-            flash(ignition,ICE,.311f,heat*.481f);
-            burstRing(ignition,-z.r[0],.319f,a-at,ICE,211+i,.931f);
-            lamp(ignition-z.r[0]*.29f,ICE*heat*1.852f,.481f,false);
+            V glint(.61f,.824f,.948f);
+            float r=i==4?.2397f:.1723f;
+            flash(ignition,glint,r*.49f,heat*.086f);
+            burstRing(ignition,-z.r[0],r*.73f,a-at,glint,211+i,.174f);
+            lamp(ignition-z.r[0]*.071f,glint*heat*.185f,r,true);
             nudge(at,i<4?.053f:.21f);
         }
         lit.look.glow=.74f;

@@ -39,6 +39,7 @@ struct FilmLook{
 };
 #include "radiometry.inl"
 #include "finish.inl"
+#include "ignition.inl"
 struct Lighting{
     Sky &sky;Textures &tex;Trace &tr;
     FilmLook look;
@@ -47,7 +48,9 @@ struct Lighting{
     int quality=1;
     V sunA,sunB;
     bool archive=false,share=!std::getenv("TARE_UNSHARED");
+    DryBank bank;
     void setSun(){
+        bank.frame(now);
         sunA=sky.starRadius()*unit(cross(sky.sun,X));
         sunB=cross(sky.sun,sunA);
         archive=length2(sky.center)<5;
@@ -71,6 +74,8 @@ struct Lighting{
     V radiator(const Body& obj,int m,V local,float footprint=0)const{
         if((obj.h==TENDER||obj.h==PICKET)&&local.x<-.409f*bounds[obj.h].x&&
            (m==COLD||m==BLUE))return escortReturn(obj,local,footprint);
+        if(obj.h==SOUND&&local.x<-4.f&&(m==COLD||m==BLUE))
+            return bank.leak(local,footprint)*obj.light;
         if(m==FURNACE||m==RADIATOR||m==GRILLE)return hotFace(obj,m,local,now);
         if(m<COLD)return O;
         bool hot=obj.h>=JUDGE&&obj.h<=RAZOR;
@@ -107,10 +112,6 @@ struct Lighting{
                       (.09f+.91f*ramp(.00085f,.00059f,strip));
                 return V(71.f,94.f,117.f)*gain;
             }
-        }
-        if(m==BLUE&&obj.h==SOUND&&now>278.f&&now<287.f){
-            float which=std::abs(local.z)<.45f?282.78f:279.24f+(local.z<0?.81f:0)+(local.y<-.12f?1.612f:0.f);
-            gain*=.058f+.942f*ramp(which,which+.42f,now);
         }
         if(m==AMBER&&obj.h==POD)gain*=.15f+env(fract(obj.clock*.31f),.1f,.026f,.19f,.1f)+env(fract(obj.clock*.31f),.32f,.025f,.43f,.13f);
         if(m==AMBER&&obj.h==ARK)gain*=.44f+.24f*sq(sinf(obj.clock*.54f));
@@ -158,6 +159,9 @@ struct Lighting{
         if((obj.h==TENDER||obj.h==PICKET)&&local.x<-.409f*bounds[obj.h].x&&
            (m==COLD||m==BLUE)){
             base=V(.0104f,.0136f,.0173f);rough=.461f;metal=0;
+        }
+        if(obj.h==SOUND&&local.x<-4.f&&(m==COLD||m==BLUE)){
+            base=V(.0097f,.0147f,.018f);rough=.39f;metal=0;
         }
         if(obj.h==NEEDLE){
             // Cooled SiC and carbon faces, protected by a low-gloss overcoat.
