@@ -18,7 +18,9 @@ struct Release {
         float f=.001f*(1.f-cube(s)*(10.f-15.f*s+6.f*s*s));
         V lane=blue?V(29.f*((i%4)-1.5f),12.f*((i/4)-2),0):
                     V(0,40.f*((i/4)-.5f),36.f*((i%4)-1.5f));
-        return p+v*age+lane*f;
+        // The tip acquires its flight acceleration before release.
+        float q=lin(-.12f,0.f,age);
+        return p+v*age+lane*f+.5f*a*sq(age)*cube(q)*(10.f-15.f*q+6.f*q*q);
     }
     int rail()const{return side==1?slot:parent*16+slot;}
 };
