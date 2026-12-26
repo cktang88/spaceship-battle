@@ -7,8 +7,11 @@
 // homogeneous material. See design/engineering/drive.
 inline void Build::traction(){
     const float pitch=.020f, active=pitch*sqrtf(.9f);
-    for(float sx:{-1.f,1.f})for(float sz:{-1.f,1.f}){
-        V p(2.700f*sx,.090f*sx,.680f*sz);
+    // The fifth site sits 830 m aft of the centre to retain torque
+    // authority with either missing forward mount, above the feeds.
+    for(V p:{V(-2.700,-.090,-.680),V(-2.700,-.090,.680),
+             V( 2.700, .090,-.680),V( 2.700, .090,.680),
+             V(-.830,0,0)}){
         for(int i=0;i<=16;i++)
             box(p+X*(pitch*(i-8)),V(.00046,.012,.180),STEEL);
         for(int j=0;j<=9;j++)

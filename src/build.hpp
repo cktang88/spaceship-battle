@@ -410,7 +410,7 @@ struct Build{
     if(rich&&id==NEEDLE){stat();gantry();}
     out.fit(bounds[id]);
     if(id==SOUND||id==JUDGE){hardpoints(id);corridors(id);}
-    if(rich&&id==SOUND){stat();traction();}
+    if(rich&&id==SOUND&&!std::getenv("TARE_BARE_DRIVE")){stat();traction();}
     return std::move(out);
  }
 };
