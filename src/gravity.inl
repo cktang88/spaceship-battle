@@ -123,6 +123,16 @@ struct Distortion {
     V tint;
     int kind=0;
     float intensity=1;
+    // The apparent direction specifies a point on the far side of the
+    // wave. It must never sample a second copy of the observer's own
+    // ship. Use the same front surface that gated the direct ray below.
+    float redirect(V o,V &d,float t,V &add,float px)const{
+        V before=d;
+        apply(o,d,t,add,px);
+        if(length2(d-before)<=1.e-14f)return 1e7f;
+        float z=kind==2?dot(axis,p-o)/dot(axis,before):dot(p-o,before)-.13f*radius;
+        return std::max(1.e-5f,z);
+    }
     // A finite standing caustic, an expanding induction wave or a passage.
     void apply(V o,V &d,float t,V &add,float px)const{
         V delta=p-o;float z=dot(delta,d);

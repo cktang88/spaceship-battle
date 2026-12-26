@@ -118,8 +118,12 @@ struct Stage {
         bool solid=h.t<9999999.f;
         V original=dir,add(0),col;
         if((flags&2)&&!shifts.empty()){
-            for(auto &x:shifts)x.apply(cam.p,dir,h.t,add,cam.px);
-            if(length2(dir-original)>1.e-14f){h.t=1e7f;solid=tr.trace(cam.p,dir,h);}
+            float nearField=1e7f;
+            for(auto &x:shifts)
+                nearField=std::min(nearField,x.redirect(cam.p,dir,h.t,add,cam.px));
+            if(nearField<1e7f&&length2(dir-original)>1.e-14f){
+                h.t=1e7f;solid=tr.trace(cam.p,dir,h,nearField);
+            }
         }
         V prior=gather?gather->rho:O;
         bool bent=false;
