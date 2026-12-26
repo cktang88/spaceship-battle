@@ -321,9 +321,10 @@ void clearances(Trace &tr,ofstream &out){
     emit("lamp_radius",lampRadius,"km");
     emit("lamp_front_gap",lampGap*1e3,"m");
     emit("slat_leading_ark_x",st.train(st.t,0).x,"km");
-    // Shot 26 places a hit and a later vent on the same shoulder.
+    // Fitted Weir coordinates used by the strike and primary vent in
+    // shot 26 of src/direction.inl. The return follows a longer route.
     auto weir=loadMesh(TENDER,2);
-    V strike(-.473,.145,.337),vent(-.256,.079,.49390);
+    V strike(-.473f,.17106f,.36306f),vent(-.256f,.079f,.493898f);
     V a=nearestSkin(weir,strike),b=nearestSkin(weir,vent);
     emit("strike_surface",length(a-strike)*1e3,"m");
     emit("vent_surface",length(b-vent)*1e3,"m");

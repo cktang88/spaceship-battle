@@ -79,10 +79,10 @@ J08,Predicted first failure,185.12,s,break
 J08,Latest stop before overload,183.32,s,latest
 J08,Minimum immediate reroute,21.111111111,GW,reroute
 J08,Relief required once normal valve opens,24.050632911,GW,pressure
-J08,Direct chord between second hit and failed coupling,275.79450683,m,chord
-J08,Nearest fixed mesh to hit focus,1.094073057,m,strike_skin
-J08,Nearest fixed mesh to vent glow origin,0.002086162567,m,vent_skin
-J08,Nearest-surface chord between cues,276.417166,m,skin_chord
+J08,Direct chord between second hit and failed coupling,269.59715474,m,chord
+J08,Nearest fixed mesh to hit focus,4.470348358e-05,m,strike_skin
+J08,Nearest fixed mesh to primary vent origin,8.940696716e-05,m,vent_skin
+J08,Nearest-surface chord between cues,269.5971131,m,skin_chord
 J08,Same duration limiting power,90.952380952,GW,limit_power
 J08,Larger local sink at original temperature rise,542.85714286,t,mod
 J08,Fraction of whole installed Weir buffer,0.090959503495,percent,mod_share

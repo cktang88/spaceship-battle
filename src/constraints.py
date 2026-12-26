@@ -387,8 +387,15 @@ def cooling():
     relief_time = tail - baseline_arrival - (300.-SEED)/LEVEL
     addon = (hot+left-LIMIT)*GJ/(cp*delta_T)
     sustained = (LIMIT-SEED)/(STRIKE-INLET)
-    chord = 1000*hypot(.473-.256, .145-.079, .49390-.337)
-    check(abs(chord-dimensions["weir_chord"]) < .001 and dimensions["weir_skin_chord"] < 450.,
+    # Shot 26, fitted Weir coordinates in metres. Check both cue positions
+    # against the fixed hull as well as the direct distance between them.
+    strike = (-473., 171.060, 363.060)
+    vent = (-256., 79., 493.898)
+    chord = norm(sub(strike, vent))
+    check(max(dimensions["strike_surface"], dimensions["vent_surface"]) < .001
+          and abs(chord-dimensions["weir_chord"]) < .001
+          and abs(chord-dimensions["weir_skin_chord"]) < .001
+          and dimensions["weir_skin_chord"] < 450.,
           "The measured shoulder endpoints can accommodate a bent 450 m return")
     for name, key, value, label in [
         ("Reachable local protection mass", "local", LOCAL/1000, "t"),
@@ -405,7 +412,7 @@ def cooling():
         ("Relief required once normal valve opens", "pressure", (hot+left-LIMIT)/relief_time, "GW"),
         ("Direct chord between second hit and failed coupling", "chord", chord, "m"),
         ("Nearest fixed mesh to hit focus", "strike_skin", dimensions["strike_surface"], "m"),
-        ("Nearest fixed mesh to vent glow origin", "vent_skin", dimensions["vent_surface"], "m"),
+        ("Nearest fixed mesh to primary vent origin", "vent_skin", dimensions["vent_surface"], "m"),
         ("Nearest-surface chord between cues", "skin_chord", dimensions["weir_skin_chord"], "m"),
         ("Same duration limiting power", "limit_power", sustained, "GW"),
         ("Larger local sink at original temperature rise", "mod", addon/1000, "t"),

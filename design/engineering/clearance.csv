@@ -20,10 +20,10 @@ lamp_depth,2.029998779,km
 lamp_radius,10.72000027,km
 lamp_front_gap,98.74892235,m
 slat_leading_ark_x,25.43833542,km
-strike_surface,1.094073057,m
-vent_surface,0.002086162567,m
-weir_chord,275.7944763,m
-weir_skin_chord,276.417166,m
+strike_surface,4.470348358e-05,m
+vent_surface,8.940696716e-05,m
+weir_chord,269.5971429,m
+weir_skin_chord,269.5971131,m
 pod_flash_0,0.08000060916,m
 pod_flash_1,0.08000060916,m
 pod_0_x,15.54712391,km
