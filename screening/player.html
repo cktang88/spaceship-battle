@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b0d">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' file: blob:; img-src data:; font-src data:; object-src 'none'; frame-src 'none'">
+<title>TARE · Screening room</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23090b0d'/%3E%3Cg fill='none' stroke='%23e9a76b' stroke-width='2'%3E%3Ccircle cx='20' cy='20' r='13'/%3E%3Cpath d='M2 25L38 15M11 14H29M20 14V30'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Paper;src:url(data:font/ttf;base64,@@TYPE@@) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Code;src:url(data:font/ttf;base64,@@MONO@@) format("truetype");font-weight:500;font-display:swap}
+@@CSS@@
+</style>
+</head>
+<body>
+<svg id="marks" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="logo" viewBox="0 0 408 68">
+  <path d="M1 4H72M36.5 4V67M117 67L153 3H155L191 67M127 49H181M242 67V4H285C309 4 309 37 285 37H242M278 37L307 67M406 4H352V64H406M352 34H397" fill="none" stroke="currentColor" stroke-width="6.6" stroke-linejoin="bevel"/>
+ </symbol>
+ <symbol id="orbit" viewBox="0 0 36 36">
+  <circle cx="18" cy="18" r="12.25"/><path d="M1 23L35 13M18 1V9M18 27V35M12 13H24M18 13V24"/>
+ </symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 3L21 12L5 21Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M5 3V21H10V3ZM14 3V21H19V3Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 12A8 8 0 1 0 8 5M2 6L8 5L7 11"/></symbol>
+ <symbol id="i-sound" viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2Z" fill="currentColor" stroke="none"/><path d="M15.5 8Q19 12 15.5 16M18.5 4.5Q25 12 18.5 19.5"/></symbol>
+ <symbol id="i-mute" viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2Z" fill="currentColor" stroke="none"/><path d="M16 9L22 15M22 9L16 15"/></symbol>
+ <symbol id="i-full" viewBox="0 0 24 24"><path d="M3 10V5H9M15 5H21V10M21 14V19H15M9 19H3V14"/></symbol>
+ <symbol id="i-exit" viewBox="0 0 24 24"><path d="M8 4V10H2M22 10H16V4M16 20V14H22M2 14H8V20"/></symbol>
+ <symbol id="i-index" viewBox="0 0 24 24"><path d="M8 5H21M3 5H4M8 12H21M3 12H4M8 19H21M3 19H4"/></symbol>
+ <symbol id="i-clips" viewBox="0 0 24 24"><path d="M2 4H22V20H2ZM10 8L16 12L10 16Z"/></symbol>
+ <symbol id="i-desk" viewBox="0 0 24 24"><path d="M12 2L22 7.5L12 13L2 7.5ZM2 12L12 17.5L22 12M2 16.5L12 22L22 16.5"/></symbol>
+ <symbol id="i-keys" viewBox="0 0 24 24"><path d="M1 5H23V19H1ZM4 9H6M8 9H10M12 9H14M16 9H20M4 12H8M10 12H12M14 12H16M18 12H20M7 15H17"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 20L20 4M7 4H20V17"/></symbol>
+ <symbol id="i-cc" viewBox="0 0 24 24"><path d="M2 5H22V19H2ZM4.7 11.5H9M11 11.5H19.3M4.7 15H13M15 15H19.3"/></symbol>
+ <symbol id="i-file" viewBox="0 0 24 24"><path d="M12 3V16M6 10L12 16L18 10M3 14V21H21V14"/></symbol>
+</svg>
+<main id="house">
+ <header>
+  <div class="brand">
+   <svg class="orbit" aria-hidden="true"><use href="#orbit"/></svg>
+   <h1><svg aria-hidden="true"><use href="#logo"/></svg><span class="sr">Tare</span></h1>
+   <span class="tag">Screening room</span>
+  </div>
+  <nav aria-label="Explore">
+   <button id="clips" aria-haspopup="dialog" aria-label="Clips from the film" title="Watch short clips"><svg><use href="#i-clips"/></svg><span>Clips</span></button>
+   <button id="index" aria-haspopup="dialog" aria-label="Chapters, shots and port records" title="Browse chapters, shots and port records (C)"><svg><use href="#i-index"/></svg><span>Chapters</span></button>
+   <button id="studies" aria-haspopup="dialog" aria-label="Production studies and local files" title="Production studies, files and credits"><svg><use href="#i-desk"/></svg><span>Studies</span></button>
+   <button id="keys" aria-haspopup="dialog" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)"><svg><use href="#i-keys"/></svg></button>
+  </nav>
+ </header>
+ <div id="stage">
+  <video id="film" playsinline preload="none" aria-label="TARE · Film"></video>
+  <div id="subs" aria-hidden="true" hidden></div>
+  <div id="cover">
+   <img src="data:image/jpeg;base64,@@COVER@@" alt="A carrier launches its screen above the rings of Edda.">
+   <div id="credit">
+    <p>Rán &nbsp;/&nbsp; 03 Aug 2300</p>
+    <svg class="wordmark" aria-hidden="true"><use href="#logo"/></svg>
+    <button id="start"><svg><use href="#i-play"/></svg><span>Play film</span></button>
+   </div>
+  </div>
+  <div id="loading" role="status" hidden>Loading…</div>
+  <section id="failure" hidden>
+   <h2>Film unavailable</h2>
+   <p id="trouble" role="alert"></p>
+   <div><button id="attach">Choose file</button><a id="direct">Open MP4 <svg><use href="#i-arrow"/></svg></a><button id="tryClips" aria-haspopup="dialog">Clips <svg><use href="#i-clips"/></svg></button></div>
+   <input id="pick" type="file" accept=".mp4,video/mp4" hidden>
+  </section>
+  <noscript>Open TARE-Review.mp4 directly or enable JavaScript for the screening controls.</noscript>
+ </div>
+ <section id="transport" aria-label="Playback">
+  <div id="lane">
+   <div id="track"><b id="progress"></b><div id="ticks"></div><i id="head"></i></div>
+   <input id="scrub" type="range" aria-label="Film position" min="0" value="0">
+   <div id="preview" hidden></div>
+  </div>
+  <div id="rail">
+   <div id="playback">
+    <button id="play" aria-label="Play" title="Play (K)"><svg><use href="#i-play"/></svg></button>
+    <button id="sound" aria-label="Mute" title="Mute (M)"><svg><use href="#i-sound"/></svg></button>
+    <input id="level" type="range" aria-label="Volume" min="0" max="100" value="100">
+    <button id="clock" aria-pressed="false" title="Toggle frame display"><span id="time">00:00</span><span class="slash">/</span><span id="duration">06:24</span></button>
+   </div>
+   <button id="chapter" aria-haspopup="dialog" title="Current chapter (C)"></button>
+   <div id="editions" role="group" aria-label="Edition">
+    <button id="print" title="Full film with port records (1)" aria-pressed="true">Film</button>
+    <button id="neutral" title="Optional ungraded master with switchable port records (2)" aria-pressed="false">Neutral</button>
+    <button id="layout" title="Silent camera study at 8 fps (3)" aria-pressed="false">Layout</button>
+   </div>
+   <div id="view">
+    <button id="cc" aria-label="Show port records" aria-pressed="false" hidden><svg><use href="#i-cc"/></svg></button>
+    <button id="full" title="Full screen (F)" aria-label="Full screen"><svg><use href="#i-full"/></svg></button>
+   </div>
+  </div>
+ </section>
+ <div class="sr" id="speech" aria-live="polite" aria-atomic="true"></div>
+ <div id="note">
+  <span id="details"></span>
+  <a id="inspect" target="_blank" rel="noopener">View camera <svg><use href="#i-arrow"/></svg></a>
+ </div>
+ <div class="sr" id="announce" role="status"></div>
+</main>
+
+<dialog id="panel" aria-labelledby="panelName">
+ <div class="dialog-head"><h2 id="panelName"></h2><button id="close" autofocus aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
+ <div id="shorts" hidden>
+  <div id="selection" role="group" aria-label="Choose a clip"></div>
+  <div id="projector">
+   <video id="clip" controls playsinline preload="metadata"></video>
+   <div id="clipError" hidden>
+    <p role="alert" id="clipMessage"></p>
+    <div><button id="findClip">Choose file</button><a id="clipLink">Open MP4 <svg><use href="#i-arrow"/></svg></a></div>
+    <input id="clipPick" type="file" accept=".mp4,video/mp4" hidden>
+   </div>
+  </div>
+  <div class="sr" id="clipSpeech" aria-live="polite" aria-atomic="true"></div>
+ </div>
+ <div id="tabs" role="group" aria-label="Film index" hidden>
+  <button id="chapters">Chapters</button><button id="shots">Shots</button><button id="records">Port records</button>
+ </div>
+ <div id="rows"></div>
+ <div id="desks" hidden>
+  <h3>Production studies</h3>
+  <section id="links"></section>
+  <h3>Film, studies and excerpts</h3>
+  <section id="files"></section>
+  <h3>Optional full-resolution masters</h3>
+  <section id="masters"></section>
+  <details><summary>About this screening</summary>
+   <p>Set at Rán, in high orbit above Edda. A passage to Sirius costs the port a mass equal to the cargo. The reserve has vanished.</p>
+   <p>Review is the complete film, with the port records in the picture. If the full-resolution Print is present, it takes priority. Neutral is an optional ungraded master with switchable records. Layout is a silent camera study. Each layout picture lasts three frames on the film clock.</p>
+   <p>The cover comes from shot 17. Barlow by the Barlow Project Authors and IBM Plex Mono by IBM are included under the SIL Open Font License.</p>
+   <details><summary>Font licenses</summary><pre>@@LICENSES@@</pre></details>
+  </details>
+ </div>
+ <div id="guide" hidden>
+  <h3>Playback</h3>
+  <dl>
+   <dt>Play or pause</dt><dd><kbd>K</kbd> <kbd>Space</kbd></dd>
+   <dt>Back or ahead five seconds</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd>
+   <dt>Step one picture</dt><dd><kbd>,</kbd> <kbd>.</kbd></dd>
+   <dt>Previous or next shot</dt><dd><kbd>[</kbd> <kbd>]</kbd></dd>
+   <dt>Beginning or last picture</dt><dd><kbd>Home</kbd> <kbd>End</kbd></dd>
+   <dt>Mute</dt><dd><kbd>M</kbd></dd>
+   <dt>Full screen</dt><dd><kbd>F</kbd></dd>
+  </dl>
+  <h3>Compare</h3>
+  <dl>
+   <dt>Film, neutral or layout</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dd>
+   <dt>Neutral port records</dt><dd><kbd>V</kbd></dd>
+   <dt>Film index</dt><dd><kbd>C</kbd></dd>
+   <dt>Keyboard guide</dt><dd><kbd>?</kbd></dd>
+  </dl>
+  <p>Click the clock to show the frame within each second. The first frame is 00:00:00. Use the camera link below the controls to open the blocking study at the selected frame.</p>
+ </div>
+</dialog>
+<script id="pack" type="application/json">@@DATA@@</script>
+<script>
+@@JS@@
+</script>
+</body>
+</html>
