@@ -73,20 +73,37 @@ inline void Stage::blast(V p,V normal,V vel,float age,float scale,int seed,bool 
         float e=pop*19+burst*9.4f;
         V flame=mix(FLAME,V(1,.827,.612),pop);
         lamp(c+normal*scale*.34f,flame*e,scale*1.843f,large);
-        flash(c,flame,scale*(.47f+.56f*pop),pop*5.35f+burst*.273f);
+        flash(c,flame,scale*(.47f+.56f*pop),pop*3.79f+burst*.071f);
         if(age>0){
-            gas.push_back({c+normal*rad*.16f,rad,age,FLAME,large?4.7f:2.9f,seed});
+            // Ejection into vacuum. A short-lived radiating column leaves the
+            // opening, followed by colder fragments with persistent speeds.
+            // The ejecta seen at late times are the slower material.
+            V axis=unit(normal);
+            M base=orient(axis)*rx(6.28f*cell(seed,17));
+            float r=scale*(.041f+1.73f*age);
+            float jet=std::min(r,1.98f*rad);
+            float open=scale*(.036f+1.16f*age);
+            V origin=c+axis*(.44f*open);
+            V width(1,.38f+.17f*cell(seed,2),.31f+.17f*cell(seed,3));
+            V tint=mix(FLAME,BRASS,.46f*cell(seed,13));
+            gas.push_back({origin,jet,age,tint,large?10.4f:6.1f,seed,base,width,large?5:3});
             if(large){
                 Seed g(seed+14);
-                for(int j=0;j<6;j++){
-                    V dir=g.dir()+normal*.54f;
-                    V point=c+dir*rad*.54f;
-                    float w=g.range(.13,.44);
-                    gas.push_back({point,rad*w,age*1.31f,BRASS,4.18f,seed+32*j});
+                for(int j=0;j<7;j++){
+                    float phi=(j+g.u())*TAU/7;
+                    float theta=g.range(.33f,1.29f);
+                    V dir=base*V(cosf(theta),sinf(theta)*cosf(phi),sinf(theta)*sinf(phi));
+                    float speed=g.range(.78f,1.72f);
+                    float spread=g.range(.22f,.62f);
+                    V point=c+dir*(open*speed);
+                    M frame=orient(dir,base[2]);
+                    V dim=V(1,g.range(.24f,.62f),g.range(.37f,.77f));
+                    gas.push_back({point,jet*spread,age*1.12f,mix(tint,BRASS,g.u()),
+                        g.range(2.23f,6.78f),seed+32*j+3,frame,dim,3});
                 }
             }
         }
-        if(large)burstRing(c,normal,scale,age,BRASS,seed,.86f);
+        if(large)burstRing(c,normal,scale,age,BRASS,seed,.214f);
     }
     if(age>0)chips(p,normal,vel,age,scale,seed,large?317:61);
 }

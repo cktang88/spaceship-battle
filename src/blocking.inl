@@ -549,7 +549,10 @@ inline void Stage::duel(int count,float ferocity){
             float s=.24f+.58f*kind;
             flash(hit,mix(hue,BRASS,.7f),s,ferocity*q*.47f);
             if(kind>.73f&&impactBudget>0){
-                gas.push_back({hit,s*(.21f+sqrtf(age)),age,FLAME,4.6f,j});
+                V axis=unit(a-b);
+                float extent=s*(.054f+1.96f*age);
+                gas.push_back({hit+axis*(extent*.34f),extent,age,FLAME,4.6f,j,
+                               orient(axis)*rx(TAU*cell(j,18)),V(1,.46f,.35f),3});
                 impactBudget--;
             }
             if(j%5==1)burstRing(hit,b-a,s,age,hue,j,q);

@@ -58,38 +58,55 @@ struct Plasma {
     V heat;
     float energy;
     int seed;
-    // Thin expanding photosphere with a receding, optically thick core. Larger
-    // bits have their own physical transforms and are traced separately.
+    // The largest semiaxis is the support radius for the screen windows.
+    // The other axes describe the opening through which the contents vent.
+    M r=I;
+    V width=ONE;
+    int samples=3;
     void mixInto(V o,V d,float depth,V &color,float &through)const{
         V s=center-o;
         float z=dot(s,d);
-        if(z<0||z>depth+radius)return;
-        V q=(d*z-s)/radius;float r=length2(q);
-        if(r>=1.f)return;
-        float h=sqrtf(1.f-r);
-        if(depth<z-h*radius)return;
-        float visible=ramp(z-h*radius,z+h*radius,depth);
-        V p=q-d*(h*.53f);
-        float t=age;
-        float scale=2.78f+.48f*std::min(3.f,t);
-        V warm=V(seed%37,seed%13,seed%71);
-        float v=fb3(p*scale+warm+t*.25f,4);
-        float u=fb3(p*scale*2.48f+warm-v*1.49f-t*.18f,3);
-        float w=fb3(p*scale*6.7f+warm+(u+v)*2.2f,3);
-        float rho=sqrtf(r)*(.95f+u*.32f+v*.29f)+.34f*v+.18f*w;
-        float ds=std::abs(rho-(.52f+.16f*ramp(.0,.38,t)));
-        float shell=expf(-ds*(7.4f+2*t));
-        float life=expf(-1.35f*t),gas=expf(-.36f*t);
-        float expo=std::max(.004f,.87f+v*1.3f+u*.83f+w*.49f);
-        float core=expf(-r*(3.2f+3.7f*t))*(.33f+life);
-        float brightness=(core*5.5f*life+shell*expo*1.7f+std::max(.0f,1-rho*1.82f))*life*energy*
-            (1.6f*expo*expo)*ramp(1,.37,r)*(.32f+.68f*visible);
-        float white=ramp(.25f,5.9f,brightness);
-        V emission=mix(heat*V(1,.63f,.46f),mix(heat,ONE,.778f),white);
-        float opacity=sat((shell*.61f+core*.7f+expo*.18f)*gas*visible*ramp(1,.47,r));
-        V dust=V(.012f,.011f,.009f)*expo+.004f;
-        color=mix(color,dust,opacity)+emission*brightness;
-        through*=1-opacity;
+        if(z<-radius||z>depth+radius||length2(s-d*z)>=radius*radius)return;
+        V a=transpose(r)*(o-center)/(radius*width);
+        V b=transpose(r)*d/(radius*width);
+        float b2=dot(b,b),t=-dot(a,b)/b2;
+        V q=a+t*b;
+        float e=1.f-dot(q,q);
+        if(e<=0)return;
+        float h=sqrtf(e/b2);
+        float entry=std::max(0.f,t-h),exit=std::min(depth,t+h);
+        if(entry>=exit)return;
+        // Never integrate behind the hull. The actual column length takes
+        // the glow to zero at grazing incidence or an intercepted front.
+        float step=(exit-entry)/samples;
+        float length=step/radius;
+        float tau=0,glow=0;
+        V phase=V(seed%37,seed%13,seed%71);
+        float flow=.48f*std::min(3.f,age);
+        for(int i=0;i<samples;i++){
+            V p=a+b*(entry+step*(i+.5f));
+            float v=fb3(p*V(1.58f,2.77f,2.16f)+phase-flow*X,3);
+            float u=fb3(p*V(4.2f,8.9f,9.3f)+phase-v*1.51f,3);
+            float fold=2.9f*v+1.48f*u;
+            float tapered=1.f-.29f*p.x+.61f*v;
+            float radial=sq(tapered)*(p.y*p.y+p.z*p.z);
+            float x=p.x-.13f*fold;
+            float edge=ramp(1.f,.32f,dot(p,p));
+            float clumps=sat(.643f+fold);
+            float dense=edge*(.032f+clumps*clumps)*expf(-1.38f*radial);
+            float hot=expf(-3.38f*radial-3.44f*sq(x+.18f));
+            float ridge=expf(-14.8f*std::abs(radial+.341f*x-.28f+.12f*u));
+            float col=length*dense;
+            glow+=col*(.032f+hot*(2.18f+1.36f*u)+1.027f*ridge);
+            tau+=col;
+        }
+        float cooling=expf(-age*1.76f)/(1.f+age*1.83f);
+        float brightness=glow*energy*cooling;
+        V incandescent=mix(heat*V(1,.68f,.56f),mix(heat,ONE,.84f),ramp(.57f,6.8f,brightness));
+        float trans=expf(-.951f*tau/(1.f+age*age*5.36f));
+        V dust=V(.018f,.015f,.014f);
+        color=mix(dust,color,trans)+incandescent*brightness;
+        through*=trans;
     }
 };
 struct Streak{
