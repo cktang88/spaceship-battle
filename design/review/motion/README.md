@@ -70,3 +70,25 @@ nice -n 13 python3 -B design/review/motion/measure.py
 ```
 
 The [measurement script](measure.py) reads the original 8-bit Y′ and Cb planes from the five compressed excerpts. Its windows and thresholds apply to the original framing and lights. Black is nominally 16 and white is 235. These measurements describe monitor visibility. They include motion, compression, occlusion and the display transfer. Integrated code values cannot establish the radiant power of a drive.
+
+## Follow-up · The image moves, so must the wake
+
+The source with three points in the old photograph is **Shoal 123**. Weir 12 is closer and its entire stern is outside the frame. The [registration test](inverse.cpp) originally searched for Weir, which yielded no witness even when the aggregate check passed. The test now requires all three projected exit locations on the right hull. The centre location moves from (743.84, 630.54) to (784.68, 666.26) in the 1,920 × 804 survey. This is a ray location at frame centre on a reduced mesh. The broad, displaced colour patches in the earlier movie have different centroids.
+
+The [inverse calculation](../../../src/deflection.inl) changes the launch direction of an emission ray to reconnect it with its solid source after the camera ray crosses a front. Both endpoints have finite depth. A separate check places a nearer light in front of the deflector at 161 screen positions. Its location and intensity stay fixed.
+
+| Frame 138 exit | Direct projection, px | Displaced projection, px | Round-trip error, angular pixel equivalents |
+|---|---|---|---:|
+| 1 | 743.84, 630.54 | 784.68, 666.26 | 0.00274 |
+| 2 | 748.12, 618.33 | 789.18, 655.95 | 0.00503 |
+| 3 | 745.60, 643.65 | 784.51, 676.76 | 0.00020 |
+
+The test visited every third frame of 14 selected shots, measuring 902,990 in-frame mouth samples whenever a phase front was present. It sent no wake for 5,909 unresolved directions and softened 119 returns. The largest retained angular error was 1.374 pixel equivalents. This optical proxy follows one image and suppresses solutions that fail to converge. It cannot account for every possible secondary image at a fold. It does not measure the registration of a wake through the separate Schwarzschild aperture.
+
+```sh
+source environment.sh
+g++ -std=c++20 -Iworkshop/tools/usr/include -O1 -march=native -ffast-math -fopenmp design/review/motion/inverse.cpp -l:libembree4.so.4 -o workshop/bin/inverse
+TARE_QUICK_BVH=1 workshop/bin/inverse
+```
+
+For the carrier's separate pressure and lighting check see [How many stations should light?](DriveLight.md).

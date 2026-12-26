@@ -7,7 +7,7 @@ int main(){
     Sky sky;
     Textures tex;
     Trace tr(1);Bending bend;
-    int total=0,used=0,culled=0,weighted=0,changed=0,near=0,inside=0;
+    int total=0,used=0,culled=0,weighted=0,changed=0,inside=0,witness=0;
     float maxError=0.f,maxShift=0.f;
     auto shots=edit(true);
     for(auto id:{7,11,12,15,16,17,18,19,20,23,28,40,44,45}){
@@ -31,13 +31,17 @@ int main(){
                     float t=length(pos-cam.p);
                     for(auto &f:s.shifts)f.apply(cam.p,d,t,colour,cam.px);
                     float pixels=length((d-direct)/cam.px);
-                    if(pixels>.15f&&result.weight==1)++near;
+
                     float shift=length((from-direct)/cam.px);
                     if(shift>.15f)++changed;
                     if(result.weight==0){++culled;continue;}
                     if(result.weight<1)++weighted;
-                    if(id==18&&j==138&&body.h==TENDER)
-                        cout<<"18/138 Weir   "<<uv.x<<" "<<uv.y<<"   registered "<<cam.proj(result.world).x<<" "<<cam.proj(result.world).y<<"   error "<<pixels<<"\n";
+                    if(id==18&&j==138&&body.h==PICKET&&body.number==123&&shift>10.f){
+                        auto where=cam.proj(result.world);
+                        cout<<"18/138 "<<key(body.h)<<" #"<<body.number<<"   "<<uv.x<<" "<<uv.y
+                            <<"   registered "<<where.x<<" "<<where.y<<"   error "<<pixels<<"\n";
+                        ++witness;
+                    }
                     maxError=std::max(maxError,pixels);
                     maxShift=std::max(maxShift,shift);
                     ++used;
@@ -56,5 +60,5 @@ int main(){
     }
     cout<<"mouths "<<total<<"   accepted "<<used<<"   refracted "<<changed<<"   fade "<<weighted<<"   unresolved "<<culled
         <<"   nearest "<<inside<<"   max error px "<<maxError<<"   max shift px "<<maxShift<<endl;
-    if(total<200||changed<5||maxError>1.41f||used<.9*total)return 1;
+    if(witness!=3||total<200||changed<5||maxError>1.41f||used<.9*total)return 1;
 }
