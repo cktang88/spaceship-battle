@@ -1,4 +1,6 @@
-PASS  All 89 mouths across the registered hulls agree in count at three detail levels
+PASS  Gannet has two measured 6.25 by 1.74 metre rectangular drives at every level
+PASS  Every Gannet slot clears the aft prism within 0.0001 square metre of projected area
+PASS  All 88 mouths across the registered hulls agree in count at three detail levels
 PASS  Every equal-area radius reproduces the fitted ellipse
 PASS  Four proposed pad centres have full measured coverage above and below at 1 and 2 metre spacing
 PASS  The earlier outboard placement leaves the measured envelope
