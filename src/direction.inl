@@ -199,7 +199,7 @@ inline void Stage::inspection(){
     case 12:{
         V p=cutmark(t);M m=flight(-2,20,5);
         V dir=unit(court(t).p-p);
-        camera(p+V(-4.187f,3.36f-.091f*a,4.56f+.817f*u),p+dir*2.04f,54.41f-7.61f*u,6.7f-2.071f*u,1.06f);
+        camera(p+V(-1.187f,3.36f-.091f*a,4.56f+.817f*u),p+dir*1.20f,54.41f-7.61f*u,6.7f-2.071f*u,1.06f);
         for(int j=-3;j<=3;j++)if(j){
             float q=ramp(1.31f,6.6f,a);
             V c=p+V(.33f*j,.45f*j,.92f*j)+V(.21f*j,.287f*j,.08f*j)*q;
@@ -378,28 +378,33 @@ inline void Stage::crossfire(){
         break;}
     case 22:{
         V center=mix(train(t),court(t).p,.592f);
-        camera(V(-18.77f+7.79f*u,11.93f+7.627f*u,37.4f+21.678f*u),center+V(.2f,1.02f,-2.2f),
-            62.86f+3.46f*u,-6.81f+3.7f*u,1.113f,Y,.011f);
+        // Start on the copied signal. As the screen commits high,
+        // widen to catch the cold flight travelling below it.
+        float high=1.f-ramp(1.28f,5.42f,a);
+        camera(V(-18.77f+7.79f*u,11.93f+7.627f*u,37.4f+21.678f*u),
+            center+V(.2f,1.02f,-2.2f)+V(3.1f,9.19f,.33f)*high,
+            55.86f+3.46f*u-22.f*high,-6.81f+3.7f*u,1.113f,Y,.011f);
         captain();arks(.689f);blockade();station();wings();
-        streams(6400);streams(8192,-1);crossing(1624,.67f);
-        spear(1.22f);duel(233,.94f);
-        for(int j=0;j<8;j++){
-            Seed r(3177+j);
-            V p=center+r.vec()*V(18,7,9);
-            float age=a-.838f*j;
-            blast(p,r.dir(),r.vec()*.429f,age,r.range(.39f,.856f),1431+j,false);
-        }
+        streams(6400);streams(8192,-1);crossing(1624,.35f);
+        spear(1.22f);duel(93,.24f);
         break;}
     case 23:case 24:{
         float b=t-165.291f;
         V p=V(10.682f,7.286f,-9.362f)+V(-.261f,.041f,.086f)*b;
         M m=flight(-5,199.34,-18.f+1.08f*b);
+        // The second clock stays seated on Writ across the change of lens.
+        V p2=p+V(-1.923f,.091f,-.416f);
+        float e=t-171.338f;
+        Body x{WRIT,{p2,flight(-4,168,21)}};x.clock=t;
+        snap(x,e,212,V(-.064f,.11f,.013f),.59f);
         if(id==23){
             V eye=p+V(2.1f-1.78f*u,.284f-.54f*u,1.732f-.637f*u);
-            camera(eye,p+V(.057f-.148f*ease,.075f,.02),53.f-5.3f*u,-12.36f+5.6f*u,1.091f,Y,.052f);
+            float carry=ramp(2.25f,5.f,a);
+            camera(eye,p+V(.057f-.148f*ease,.075f,.02)+V(-.548f,-.061f,-.069f)*carry,
+                   53.f-5.3f*u+17.f*carry,-12.36f+5.6f*u+6.f*carry,1.091f,Y,.052f);
             for(int j=0;j<8;j++){
                 float q=b-.086f*j;
-                V at=p+V(1.386f*q,.129f+.072f*sinf(j*1.51f),.258f-.427f*q-.17f*j);
+                V at=p+V(1.386f*q,.129f+.072f*sinf(j*1.51f),.389f-.427f*q+.078f*j);
                 ship(NEEDLE,at,flight(0,17,16.64f+3.77f*j+37.f*ease),.46f,1,j);
                 seam(at,p+V(.131f,0,.16f),Y,ICE,.0034f,q,env(q,-1.67,.43,-.13,.093),123);
             }
@@ -412,10 +417,6 @@ inline void Stage::crossfire(){
             eye+=V(.095f,-.023f,-.100f)*env(a,1.2f,1.5f,3.68f,1.45f);
             V aim=p+V(-1.07f-.851f*u,-.181f+.191f*u+.377f*ramp(168.21f,171.38f,t),-.851f+.434f*u);
             camera(eye,aim,75.42f,8.4f-21.46f*u,.829f,Y,.064f);
-            V p2=p+V(-1.923f,.091f,-.416f);
-            float e=a-3.338f;
-            Body x{WRIT,{p2,flight(-4,168,21)}};x.clock=t;
-            snap(x,e,212,V(-.064f,.11f,.013f),.59f);
             vent(x,V(-.799791,.19088,.160447),V(-.50506,-.333731,.795951),e,.249f,692,true);
             chips(p+V(.28,.4,.18),unit(-X-Z),V(-.28,-.076,-.167),a-.573f,.264f,1190,402);
             nudge(3.312f,.371f);
@@ -425,7 +426,7 @@ inline void Stage::crossfire(){
         snap(z,b,4031,V(-.092,.112,-.082),.653f);
         vent(z,V(-.139075,.158607,-.0971499),V(-.0500695,.998746,0),b,.116f,571,true);
         vent(z,V(.190596,.134299,-.026196),V(.979963,-.199181,0),b-.651f,.065f,123);
-        wings();blockade();station();conflict(1503,.521f);duel(82,.54f);
+        wings();blockade();station();conflict(795,.175f);duel(36,.143f);
         break;}
     case 25:{
         V p=train(t);
@@ -676,8 +677,10 @@ inline void Stage::exchange(){
         lit.look.glow=.74f;
         break;}
     case 40:{
-        V eye=V(9.148f+6.144f*u,1.29f-.568f*u,38.663f-2.433f*u);
-        camera(eye,V(22.618f,-.538f-.834f*u,-.611f),64.17f-2.28f*u,-4.14f+3.61f*u,1.027f,Y,.011f);
+        // Keep the uncrewed carrier in silhouette against the upper
+        // arc while its lighter contacts continue toward the arks.
+        V eye(9.82f+1.54f*u,18.52f+1.47f*u,19.4f+.31f*u);
+        camera(eye,V(26.f+.34f*u,-3.48f-.14f*u,-.1f),77.31f-1.43f*u,-16.2f+1.7f*u,1.027f,Y,.011f);
         captain();arks();station();blockade();intakeField();
         wings(-1,.7f);rubble(.78f);conflict(791,.561f);
         for(int j=0;j<5;j++){

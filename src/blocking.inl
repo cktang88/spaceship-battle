@@ -870,16 +870,27 @@ inline void Stage::clockRaid(float age){
         seam(returning,q,Y,BRASS,.0097f,t,.673f*link,132,1);
         seam(eye,eye+V(2.07f,1.4f,-9.43f),Y,BRASS,.0041f,t,.49f*link,189,1);
     }
-    V tail=mix(returning,anchor,1-ramp(.917f,.04f,split));
-    seam(tail,anchor,Y,BRASS,id==24?.0047f:.0085f,t,.466f*ramp(.91f,0,split),355,1);
+    // Phase loss at a stationary attachment. The far end is no longer
+    // animated as a physical cable whipping tens of kilometres in a second.
+    // The field loses coherence locally, then the rest of the line fades.
+    float decay=ramp(.49f,.048f,split);
+    V tail=returning+unit(anchor-returning)*(.56f*ramp(.03f,.41f,split));
+    seam(tail,anchor,Y,BRASS,.0064f,t,.54f*decay,355,1);
+    if(id==24){
+        // A late machine from the low flight severs the return from below.
+        V at=p+V(-1.035f,-.465f,.669f)+V(.715f,1.376f,-.525f)*split;
+        seam(at,returning,X,ICE,.0037f,t,.758f*env(split,-.518f,.168f,-.048f,.081f),935,1);
+    }
     if(id==23){
-        // The lower wing tips into the blind side of the flying clock.
-        V start=p+V(-1.318f,-2.628f,1.13f);
+        // Second flight on the far side. Offset successive six-lane
+        // ranks out of their predecessors' wake and clear of the tow.
+        V run(.715f,1.376f,-.525f),axis=unit(run);
+        V n=unit(cross(axis,Y)),up=cross(n,axis);
+        V d=unit(run+V(-.261f,.041f,.086f));
         for(int i=0;i<93;i++){
-            Seed r(728+i);
-            float at=age+.7f-r.u()*1.521f;
-            V k=mix(start,p+V(.191f,.412f,-.127f),at+.31f)+r.vec()*.219f;
-            V d=unit(p-start);
+            float at=age+.72f-.099f*(i/6);
+            V k=p+V(-.05f,-.036f,-.95f)+n*(.063f*(i%6-2.5f))
+               +.058f*up*float((i/6)%3-1)+run*at;
             smallcraft(k,d,1,i*2.13f,.36f,i,.753f);
             if(i%17==0)seam(k,eye,X,ICE,.0027f,t,env(at,-.221,.238,.343,.11)*.41f,i,1);
         }
