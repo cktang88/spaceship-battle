@@ -53,8 +53,10 @@ void draw(Trace &scene,int id,string tag,V ray,V up,int dim,int mode){
 }
 int main(int argc,char** argv){
     int n=argc>1?atoi(argv[1]):1900;
-    Trace t(4);omp_set_num_threads(4);
+    int cpus=argc>3?std::clamp(atoi(argv[3]),1,32):4;
+    Trace t(cpus);omp_set_num_threads(cpus);
     for(int i=0;i<=CRADLE;i++){
+        if(argc>2&&key(i)!=argv[2]&&string(argv[2])!="all")continue;
         t.begin();t.add({i,{O,I}});t.end();
         draw(t,i,"side",-Z,Y,n,1);
         draw(t,i,"top",-Y,-Z,n,1);
