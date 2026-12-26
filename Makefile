@@ -67,3 +67,5 @@ $(MAPS)/sky.f $(MAPS)/moon.f &: src/plates.py $(wildcard $(SKY_INPUTS)) | $(MAPS
 studies: render-assets
 	$(BIN)/tare --w 480 --quality 1 --cpu 2 --spp 1 --neutral --shot 1 --to 51 --dir workshop/studies
 
+
+include post.mk
