@@ -192,7 +192,7 @@ struct Engine{
         auto &cam=s.cam;
         int nx=(im.w+31)/32,ny=(im.h+15)/16;
         bool select=stage>1;
-        Projector project(cam,opt.packet&&!opt.plan&&!std::getenv("TARE_FULL_FRAME"));
+        Projector project(cam,!opt.plan&&!std::getenv("TARE_FULL_FRAME"));
         project.build(s);
         #pragma omp parallel for schedule(dynamic,4)
         for(int tile=0;tile<nx*ny;tile++){
@@ -235,10 +235,16 @@ struct Engine{
                 if(select&&!mask[k]){im.p[k]=pairMean.p[k];continue;}
                 V dir=cam.ray(x+j.x,y+j.y);
                 Hit h;
-                bool solid=tr.trace(cam.p,dir,h);
+                int flags=project.at(x,y);
+                bool solid=(flags&Projector::SOLIDS)&&tr.trace(cam.p,dir,h);
                 if(!opt.plan){
+                    if(!solid&&!(flags&30)){
+                        im.p[k]=s.sky.view(dir,cam.px);
+                        depth[k]=1.e7f*dot(cam.f,dir);
+                        continue;
+                    }
                     V2 j=skyJitter(k,im.w,u0,v0);
-                    im.p[k]=s.pixel(dir,j.x,j.y,depth[k],h,deferred?&aov[k]:nullptr);
+                    im.p[k]=s.pixel(dir,j.x,j.y,depth[k],h,deferred?&aov[k]:nullptr,flags);
                 }else {
                     V q=V(.003,.005,.007);
                     if(solid){
