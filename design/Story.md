@@ -5,11 +5,11 @@ The most reproduced photograph of the battle is of a numbered piece of floor. Fo
 
 ## Two accounts
 
-On 11 July two black frigates turn a copper eye and slide a white cylinder out of the civil rack at Rán. Inside its web of girders are forty-eight million tonnes of ice.
+On 11 July two black frigates turn a copper eye and slide a white cylinder out of the civil rack at Rán. The ice and its load-bearing frame weigh forty-eight million tonnes.
 
 A passage to another star burns a weight equal to the cargo. Everybody knows where to find the weight for a military return. It goes out behind the expedition on a tender. This time a neutral inspector has stopped the tender. The Solar Compact has a few hours to bring its troops home from a blockade it swore it never imposed.
 
-First Convenor **Iria Sen** is with the expedition. She claims distress on behalf of a troop carrier and takes the ice. A separate military receiver takes the garrison. Sen stays at Rán with the inspection ships, signs a public declaration that the cylinder is still in place and orders its replacement before the quarterly count. Her office has done this before. It has always managed to put the ice back.
+First Convenor **Iria Sen** is with the expedition. She claims distress on behalf of a troop carrier and takes the ice. A separate military receiver takes the garrison. Sen stays at Rán with the inspection ships, signs a public declaration that the cylinder is still in place and orders its replacement before the quarterly count. If she puts the weight back in time the receiving office sees the balance. If she is late they get to read her orders. Her office has always made the deadline.
 
 Seventeen days later a body falls through the rings.
 
@@ -31,11 +31,11 @@ The first report belongs to the scale.
 
 Three white hulls, 32,000 people in each, keep coming. The black ships spread out in front of them.
 
-Sen has issued a perfectly defensible order to quarantine a port in the path of a debris storm. The order also serves a private purpose. A scheduled pilot stroke will carry the history of every unsatisfied payment to the independent receiver at Sirius. The only way to silence the instrument is to finish closing the port before it makes that stroke. The wreck of South Arc could bury the original tally.
+Sen has issued a perfectly defensible order to quarantine a port in the path of a debris storm. The order also serves a private purpose. A scheduled pilot stroke will carry the history of every unsatisfied payment to the independent civil registrar at Sirius, another Assembly port. The only way to silence the instrument is to finish closing the port before it makes that stroke. The wreck of South Arc could bury the original tally.
 
 The pilot of the black line is **Assize**. It can act against armed machines. Its order forbids a deliberate strike on an occupied district. Assize means to close the gate and steer the counterweight intake far out of reach.
 
-A blue Shoal has already put a line on the steering eye. It is pulling the eye toward the near stop. Another fraction of a second will settle the matter. Two Compact frigates exchange a signal. The Shoal parts in the middle.
+A Shoal marked in blue has already put a line on the steering eye. It is pulling the eye toward the near stop. Another fraction of a second will settle the matter. Two Compact frigates exchange a signal. The Shoal parts in the middle.
 
 ## The blue flight
 
