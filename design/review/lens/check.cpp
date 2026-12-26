@@ -2,7 +2,7 @@
 // The scene and lighting adapters merely record which ray would be traced.
 #include "../../../src/noise.hpp"
 struct Lighting {
-    struct SkyStub { V view(V d, float) const { return d; } } sky;
+    struct SkyStub { V view(V, float) const { return O; } } sky;
     float px = .001f;
 };
 #include "../../../src/gravity.inl"
@@ -106,6 +106,71 @@ static void motion(const Bending &table) {
             abs(transmission[0] - transmission[1]) < 1e-6f, "disk transmission");
 }
 
+// With d = X, n = Z and the disk normal in the XY plane, every azimuth
+// sample is identical. Only the projected velocity changes. The red
+// component has unit color weight, so it exposes the underlying transfer.
+// Compute g from coordinate angular velocity and emitter time dilation,
+// independently of the local boost used by the implementation.
+static void redshift(const Bending &table) {
+    double worst = 0;
+    for (float b : {1.55f, 2.15f, 3.7f}) {
+        float k = table.coordinate(b), impact = b * table.critical;
+        float inv = table.radial.get(.5f * (Bending::Height - 1) / 3.1f, k);
+        float r = 1.f / inv;
+        require(r >= 3 && r < 15.81f, "outside stable emitting annulus");
+        float active = ramp(2.63f, 3.38f, r) * ramp(15.81f, 6.63f, r);
+        float angle = -1.26f * logf(r);
+        V2 v(cosf(angle), sinf(angle));
+        float rad = r * .85f + .068f * n2(v * 5.f);
+        float density = std::max(.05f, .91f + .77f * (noise(rad * 48) - .5f)
+                                  + .55f * (n2(v * 3.f) - .5f));
+        double unshifted = active * std::pow(3.6 / r, 3.78) * density;
+        double omega = std::sqrt(.5 / (r * r * r));
+        for (float projection : {-.95f, 0.f, .95f}) {
+            V axis(sqrtf(1 - sq(projection)), projection, 0);
+            float through = 1;
+            V c = table.annulus(k, X, Z, impact, axis, 0, .04f, 1, ONE, through);
+            double expected = std::sqrt(1 - 1.5 / r) / (1 - omega * impact * projection);
+            double measured = std::cbrt(c.r / unshifted);
+            worst = std::max(worst, std::abs(expected - measured));
+        }
+    }
+    cout << "9 shift factors, max absolute error " << worst << '\n';
+    require(worst < .0001, "circular orbit redshift");
+}
+
+// Shot 40 opening, in km relative to the intake. Fixtures from the 286 s
+// row in design/engineering/positions.csv and both camera records. Test
+// only the silhouetting light from the intake, without drawing the fleet.
+static void descent(const Bending &table) {
+    constexpr float t = 286;
+    V mouth(27, -7.8f, .2f);
+    V c = V(20.18556404f, 3.884641409f, 5.672040462f) - mouth;
+    V forward(.6699438691f, -.6915632486f, -.2700286508f);
+    V normal = unit(V(-.336f + .048f * sinf(.36f * t), 1, .16f));
+    Singularity lens{O, 1.753f, normal, .901f, (t - 198) * 2.56f};
+    auto dark = [](V, V, float, float){return O;};
+    for (int camera : {0, 1}) {
+        V eye = (camera ? V(9.82f, 18.52f, 19.4f) : V(9.148f, 1.29f, 38.663f)) - mouth;
+        Lighting light;
+        light.px = 2 * tanf((camera ? 77.31f : 64.17f) * DEG * .5f) / 1088.f;
+        for (float s : {0.f, 2.f}) {
+            V p = c + forward * s;
+            V across = unit(cross(forward, p - eye));
+            float y = 0;
+            for (int j = -2; j <= 2; j++) {
+                V d = unit(p + across * (.27f * j) - eye);
+                if (lens.sees(eye, d, 1e7f)) {
+                    y += luma(lens.trace(light, table, eye, d, 1e7f, dark, 0, 0)) / 5;
+                }
+            }
+            cout << "40 opening, camera " << camera << " at +" << s
+                 << " km, mean disk luminance " << y << '\n';
+            require(camera ? y > .03f : y < .0001f, "carrier contrast");
+        }
+    }
+}
+
 // Shot 43 camera curve at shutter center without camera noise, in the
 // aperture's frame. The Edda center is in planetary radii.
 static void limb(const Bending &table, int frame) {
@@ -140,7 +205,13 @@ static void limb(const Bending &table, int frame) {
         if (hit(x) == left) a = x;
         else b = x;
     }
-    cout << "43 frame " << frame << " Edda limb at y = 240, x = " << (a+b)/2 << '\n';
+    float x = (a+b)/2;
+    cout << "43 frame " << frame << " Edda limb at y = 240, x = " << x
+         << " (1088 x 456 gate, y = 333.47, x = " << x * 1088 / 784 << ")\n";
+    if (frame == 47 || frame == 96) {
+        float observed = frame == 47 ? 858.5f : 843.5f;
+        require(abs(x * 1088 / 784 - observed) < 1, "B48 Edda contact");
+    }
 }
 
 int main() {
@@ -151,5 +222,8 @@ int main() {
     angles(table);
     captured(table);
     motion(table);
-    for (int frame : {60, 70, 80, 90}) limb(table, frame);
+    redshift(table);
+    descent(table);
+    for (int frame : {47, 60, 70, 80, 90, 96}) limb(table, frame);
+    return 0;
 }
