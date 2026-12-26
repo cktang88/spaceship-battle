@@ -281,7 +281,7 @@ struct Engine{
         }
         if(stage==0)pairMean=im;
         if(stage==1)sampleMap(im,opt.adaptive);
-        s.spray.expose(im,cam,depth,s.wells,j);
+        s.spray.expose(im,cam,depth,s.wells,j,s.shifts);
     }
     void render(const Shot &shot,int f){
         int frame=round(shot.start*24)+f;

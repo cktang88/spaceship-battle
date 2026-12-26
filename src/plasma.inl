@@ -1,4 +1,5 @@
 #pragma once
+#include "deflection.inl"
 const V ICE(.291f,.669f,1.f),FLAME(1.f,.258f,.063f),BRASS(1,.49f,.17f),MILK(.827f,.94f,1.f),VIOLET(.481f,.43f,1);
 struct Skin {
     V p,rad;
@@ -113,7 +114,7 @@ struct Spray {
     }
     // Single-writer, depth-tested film splats. Rays for surfaces and plasma have
     // already contributed to the same floating point exposure.
-    void expose(Image &im,const Camera &cam,const vector<float> &depth,const vector<Singularity> &wells,V2 offset){
+    void expose(Image &im,const Camera &cam,const vector<float> &depth,const vector<Singularity> &wells,V2 offset,const vector<Distortion> &shifts={}){
         for(auto &q:trails){
             V a=q.a,b=q.b;V color=q.color;
             float za=dot(a-cam.p,cam.f),zb=dot(b-cam.p,cam.f);
@@ -133,6 +134,14 @@ struct Spray {
                 if(dz<0)continue;
                 V off=unit(delta)*hole.radius*ramp(7,2,u)*(.68f/std::max(.56f,u))*std::min(1.f,dz/hole.radius);
                 a+=off;b+=off;
+            }
+            if(!shifts.empty()){
+                auto aa=deflection::apparent(cam,a,shifts);
+                auto bb=length2(b-a)<1.e-13f?aa:deflection::apparent(cam,b,shifts);
+                // Do not join distinct branches across a caustic.
+                float stretch=length(bb.world-aa.world)/(length(b-a)+3.f*q.radius+1.e-6f);
+                color*=std::min(aa.weight,bb.weight)*ramp(5.f,2.f,stretch);
+                a=aa.world;b=bb.world;
             }
             if(maxi(color)<.0001f)continue;
             V p=cam.proj(a),s=cam.proj(b);
