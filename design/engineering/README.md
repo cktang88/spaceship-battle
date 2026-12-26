@@ -2,6 +2,8 @@
 
 [Try the interactive tests](Bench.html) · [Read the adversarial hearing](../review/Hearing.md) · [Inspect the calculation](../../src/constraints.py) · [See every competing proposal](alternatives.csv)
 
+**Which hull?** The bench and J07–J11 tables here preserve the M30 engineering survey. The [M34 flight qualification](../review/Qualification.md) repeats those tests after the carrier's aft directors and surrounding deck changed. Use its [comparison table](../review/flight/Qualification.csv) for the final sweep, cooling and power figures. The separate [exterior survey](Exterior.md) uses M34.
+
 There are two different losses in the film. At **185.12 s**, a Weir's heat return fails with most of its thermal capacity still intact. A modest refit could have saved it. At **225.56 s**, a different Weir comes apart under a mechanical load while a smaller ship passes much closer to the apparent horizon. The distinction matters. If everything near the black disk had fallen into it, the story would be physically incoherent.
 
 ## What is established here
@@ -22,12 +24,12 @@ A projector needs a view of a second clock and an articulated head. An axial pie
 
 I tested the harder proposal, doubling the face area of an existing head. In [the actual model](../../src/fleet.hpp) Sounding carries six moving heads in pairs at scales 1.72, 1.32 and 1.20, plus two short fixed heads at 0.85. The [probe](measure.cpp) finds the large aft bearing by its pivot. Each vertex projects onto the transverse axis as a sinusoid of the yaw angle. Testing its endpoints and stationary points gives the entire sweep. Neighboring plates start 41 sketch units from the centreline. Reserving that line for servicing gives a 315.14 m half-width. This test enforces a maintenance clearance. It does not assert a collision where the two parts are at different heights.
 
-| Aft pair | Projected reach | Result |
-|---|---:|---|
-| Installed, ±0.85 rad | 269.40 m | At most 1.368 times the face area inside the strip |
-| Double the area, same traverse | 380.99 m | Exceeds the strip |
-| Double the area, ±0.50 rad | 276.58 m | Fits, sacrificing 41.2% of angular range |
-| Double linear size, ±0.50 rad | 391.14 m | Exceeds the strip again |
+| Aft pair | M30 archive | M34 flight | Result |
+|---|---:|---:|---|
+| Installed, ±0.85 rad | 269.40 m | 248.83 m | Area multiplier limit rises from 1.368 to 1.604 |
+| Double the area, same traverse | 380.99 m | 351.90 m | Exceeds the strip |
+| Double the area, ±0.50 rad | 276.58 m | 240.84 m | Fits, sacrificing 41.2% of angular range |
+| Double linear size, ±0.50 rad | 391.14 m | 340.60 m | Exceeds the strip again |
 
 Assume 60% of room 22 belongs to heads and the rest to their fixed supports. Divide that share in proportion to the cubes of the eight scales. Geometrically similar heads at twice the area cost 2√2 times the original mass. **The smaller refit works.** Its 774,058 extra tonnes fit the 1,349,262 t foundry allocation. Enlarging all six moving heads costs 1,386,795 t before structural changes. A lighter support design could change that result. Doubling the arms' area alone supplies neither an extra reference nor a second exit for trapped heat.
 
@@ -40,6 +42,8 @@ This is a design trade. A different yard could build a specialist ship, requalif
 Closing a hole only re-establishes field continuity. Receiver hardware takes the previous load. A branch in this film can close while hot, accept further work and lose the exit that would empty it.
 
 ### First test the whole ship
+
+These radiator samples belong to M30. The [flight survey](../review/Qualification.md) uses the same emissivity, clocks, surface definitions and seeds on M34.
 
 The 2300 [design line](../log/designs.csv) gives 200 GW standing waste at 1,320 K. With emissivity 0.88 the net flux to 3 K is εσ(T⁴ − 3⁴), about 151.5 kW/m². Required direct area is **1.3202 km²**.
 
@@ -114,6 +118,8 @@ The film's [ray calculation](../../src/gravity.inl) uses tabulated null-ray defl
 - A single half-frame carrying force for the other half transmits roughly 52.60 GN. With a hypothetical 50 GN sustained allowance it is overloaded. If both halves take their own equal share of acceleration, this extra internal reaction disappears. This comparison states a load scale. The fracture time is staged. A validated fracture time would need an actual joint section, constitutive data and a crack model.
 
 ## J11 • Where did the impulse go?
+
+The M30 account below includes the original aft head radius and radiator views. The [M34 replay](../review/Qualification.md) reruns the carrier and its four individual steering outages with the revised measurements.
 
 The blue light marks excited material already in the lane. If a free ship tried to supply Sounding's 3.736 × 10¹³ N s change of momentum by emitting photons, the minimum energy would be 1.12 × 10²² J. The pulse store contains 24 × 10¹⁵ J. Even emptying it removes just 0.267 kg of mass equivalent.
 
@@ -281,14 +287,14 @@ The actual receiving offsets in [shot 46](../../src/direction.inl) include a 1,7
 
 The offline [bench](Bench.html) recalculates alternatives immediately. [Results](results.csv) gives the scalar quantities and units. [Checks](checks.txt) lists the comparisons that must pass. [Alternatives](alternatives.csv) compares proposals against named allowances. A passing comparison addresses only the stated constraint. It never establishes an optimum vessel.
 
-From the project root, ordinary Python 3.10 or later reads the included measurements. The first command leaves them untouched. The second regenerates the derived tables and interactive bench.
+From the project root, ordinary Python 3.10 or later reads the archived M30 measurements. The first command leaves them untouched. The second regenerates the derived tables and interactive bench.
 
 ```sh
 python3 -B src/constraints.py --check
 python3 -B src/constraints.py
 ```
 
-To repeat the mesh measurements after a design change, use the same C++ dependencies and model cache as the picture. These commands overwrite the local survey. Preserve a historical copy first if you intend to compare different cuts.
+For the M34 flight build, use the [independent replay](../review/flight/replay.sh) from the project root after building the meshes. It puts all fresh measurements and a recalculated bench in a separate workshop directory. To measure another design in place, the commands below overwrite the local survey. Preserve a historical copy first if you intend to compare different cuts.
 
 ```sh
 source environment.sh
@@ -296,7 +302,7 @@ make prep
 make workshop/meshes/complete
 g++ -std=c++20 -O1 -Iworkshop/tools/usr/include -fopenmp \
   design/engineering/measure.cpp -l:libembree4.so.4 -o workshop/bin/tare-measure
-TARE_PRECISE=1 TARE_QUICK_BVH=1 workshop/bin/tare-measure 2048
+TARE_QUICK_BVH=1 workshop/bin/tare-measure 2048
 python3 -B design/engineering/drive/study.py --reuse
 python3 -B src/constraints.py
 python3 -B design/engineering/drive/study.py --check
@@ -307,7 +313,7 @@ The optional second argument to the probe selects an existing output directory. 
 
 The probe uses the same articulated model, actor transforms and deterministic launch code as the film. It builds no movie frames. Hardware, math libraries and changed mesh order can shift the last digits of the Monte Carlo survey. The Python replay reads the stored survey. Run the C++ command after geometry or blocking changes.
 
-The optional command `node design/engineering/test-bench.js` checks all 17 presets, the five steering allocations and the extremes of the 14 controls using the embedded data. It verifies numerical behavior and finite SVG coordinates. Browser typography and layout are outside that test.
+The optional command `node design/engineering/test-bench.js` checks all 17 presets, the five steering allocations, eight combined braking and cooling faults, 28 refit combinations and the extremes of the 14 controls using the embedded data. It verifies the printed sweep against the underlying measurements, numerical behavior and finite SVG coordinates. Browser typography and layout are outside that test.
 
 ### Grounding and limits
 

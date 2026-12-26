@@ -48,6 +48,8 @@ assert.match(get("heatVerdict").textContent, /185\.12/);
 assert.equal(get("bill").textContent, measured.debit.toFixed(2)+" PJ");
 assert.equal(get("hot").textContent, measured.installed_heat.toFixed(2)+" TJ");
 const model=JSON.parse(get("data").textContent);
+assert.equal(get("fullReach").textContent,measured.sweep.toFixed(2)+" m");
+assert.equal(get("shortReach").textContent,model.yaw50.toFixed(2)+" m");
 assert.equal(model.points.length,15);
 assert.equal(model.dispatch.length,5);
 assert.ok(Math.abs(Math.max(...model.points.map(pair=>pair[1]))-measured.peak)<1e-6);
@@ -62,6 +64,23 @@ for(const [i,[status,cycle,transport,rate]] of model.dispatch.entries()){
     assert.ok(get("turnPlot").innerHTML.includes(rate.toFixed(3)+" PW"));
     assert.equal(get("powerVerdict").fail,false);
 }
+// Two worst spar losses with each steering isolation. Aft -Z is the
+// tightest thermal case in both surveys. Timing of missed return is unknown.
+get("spar").value=2;
+for(const [i,[,cycle,transport]] of model.dispatch.entries()) {
+    if(i===0)continue;
+    get("pad").value=i;
+    for(const percent of [99,98.8]){
+        get("recovery").value=percent;get("recovery").input();
+        const F=measured.gross+cycle+transport, B=measured.regen+cycle;
+        const heat=1000*(F*.0035/.9965+B*(1-.9965*percent/100))+
+            measured.cover+.307*Math.max(0,model.idle-2*measured.damaged+measured.cool);
+        assert.equal(get("hot").textContent,heat.toFixed(2)+" TJ");
+        assert.equal(get("powerVerdict").fail,heat>measured.sound_bank);
+        if(i===1)assert.equal(get("powerVerdict").fail,percent===98.8);
+    }
+}
+get("recovery").value=100;get("spar").value=0;
 get("pad").value=0;get("pad").input();
 assert.equal(get("wet").textContent, "0.0399 g");
 assert.equal(get("rim").textContent, "171 m");
@@ -79,6 +98,19 @@ for (const [id, states] of checks) for(const fail of states) {
     assert.equal(get(id).fail,fail,click.dataset.set);
 }
 assert.equal(i,presets.length);
+// Bracket the half-sweep limits of the M30 and M34 carriers separately.
+for (const scale of [1,1.36,1.37,1.60,1.61,2,3]) for (const narrow of [true,false]) {
+    for (const six of [true,false]) {
+        get("face").value=scale;
+        get("narrow").checked=narrow;
+        get("six").checked=six;
+        get("face").input();
+        const reach=Math.sqrt(scale)*(narrow?model.yaw50:measured.sweep);
+        const mass=(six?measured.growth:measured.pair)*(scale**1.5-1)/(2**1.5-1);
+        assert.equal(get("swing").textContent,reach.toFixed(1)+" m");
+        assert.equal(get("refitVerdict").fail,reach>measured.strip||mass>measured.foundry);
+    }
+}
 for (const e of inputs) {
     for (let k=0;k<2;k++) {
         if(e.type==="checkbox") e.checked=!!k;
@@ -87,5 +119,5 @@ for (const e of inputs) {
         outputsValid();
     }
 }
-console.log(i+" presets, "+inputs.length+" controls and all chart coordinates checked.");
+console.log(i+" presets, "+inputs.length+" controls, 8 braking cases, 28 refits and all chart coordinates checked.");
 

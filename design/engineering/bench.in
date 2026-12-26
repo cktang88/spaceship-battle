@@ -77,8 +77,8 @@ noscript{display:block;padding:18px;color:var(--warm)}
 <div class="lede">
 <span class="tag">Rán • 3 August 2300</span>
 <h1>Could the ship have been saved?</h1>
-<p>Change the cooling circuit, the duty order or the geometry. Each test starts at the filmed outcome. The physics of energy, heat and rotation constrain the fictional machinery. Its existence remains speculative.</p>
-<div class="references"><a href="README.md">Read the derivations</a><a href="alternatives.csv">Inspect the competing proposals</a></div>
+<p>Change the cooling circuit, the duty order or the geometry. The reference tables record the M30 survey. The M34 flight carrier has slimmer aft directors. The physics of energy, heat and rotation constrain the fictional machinery. Its existence remains speculative.</p>
+<div class="references"><a href="../review/Qualification.md">Compare the M34 flight hull</a><a href="README.md">Read the derivations</a><a href="alternatives.csv">Inspect the competing proposals</a></div>
 </div>
 <noscript>Enable local JavaScript for the experiments. The linked derivations and CSV files contain the calculated results.</noscript>
 
@@ -158,7 +158,7 @@ noscript{display:block;padding:18px;color:var(--warm)}
 <section id="refit">
 <span class="tag">04 / Yard review • Projector bearing</span>
 <h2>Spend the foundry on larger heads.</h2>
-<p>The shipyard has 1.349 Mt to trade. The aft pair has 315.14 m of lateral service clearance. The measured sweep is 268.31 m at full traverse or 195.54 m when travel is restricted.</p>
+<p>The shipyard has 1.349 Mt to trade. The aft pair has 315.14 m of lateral service clearance. In this survey the half-sweep is <span id="fullReach"></span> at full traverse or <span id="shortReach"></span> when travel is restricted.</p>
 <div class="grid">
 <div class="figure">
 <dl><div><dt>Half-sweep</dt><dd id="swing"></dd></div><div><dt>Extra mass</dt><dd id="tonnes"></dd></div><div><dt>Range kept</dt><dd id="yaw"></dd></div></dl>
@@ -205,6 +205,8 @@ const ink="#eef2f5",cold="#8ad7ee",warm="#ffad78",line="#344454",dim="#889dac";
 const set=(id,t)=>{const el=by(id);if(el.textContent!==t)el.textContent=t};
 const num=id=>Number(by(id).value), yes=id=>by(id).checked;
 const fmt=(n,d=1)=>n.toFixed(d).replace("-","−");
+set("fullReach",fmt(m.sweep,2)+" m");
+set("shortReach",fmt(model.yaw50,2)+" m");
 function verdict(id,pass,t) {set(id,t);by(id).classList.toggle("fail",!pass)}
 function l(x,y,u,v,c=line,d="") {return '<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-dasharray="'+d+'"/>'}
 function rect(x,y,w,h,c) {return '<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+h+'" fill="'+c+'"/>'}

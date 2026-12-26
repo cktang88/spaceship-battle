@@ -6,6 +6,8 @@ The design uses four buried, reversible steering pads and an offset spare. The f
 
 [Measured mounts](mounts.csv) · [Applied forces](forces.csv) · [Torque and steering bounds](moments.csv) · [Losses and alternatives](faults.csv) · [Reserve dispatch](reserve.csv) · [Numerical checks](checks.txt)
 
+These tables preserve the M30 reference survey. See the [M34 flight qualification](../../review/Qualification.md) for the revised bearing and cooling allowances, the measured steering faces in the installed mesh and a separate check of the last turn on each small machine.
+
 ## How large is a drive?
 
 Measure the recess, disk and throat ring in the fitted mesh with [the film's mount finder](../../../src/nozzles.inl). Each nominal bell of sketch radius a becomes an ellipse of semiaxes a sᵧ and a s_z after the separate axis fits. Its transverse footprint is A = πa²sᵧs_z. The quoted diameter is 2√(A/π). The outer luminous ring encloses 0.738² A, about 54.46% of that area. The hub, separate disk, gaps and webs interrupt the light. Neither area is a measurement of open exhaust flow or load-bearing wall section.
@@ -55,7 +57,7 @@ Each bell at rᵢ applies fᵢ. Require Σ fᵢ = F and Σ rᵢ × fᵢ = T. The
 | 299⁺ | 1.765 | 6.83° | 88.28–88.30° | 12.634 |
 | 307⁻ | 2.388 | 3.57° | 86.60–86.63° | 10.741 |
 
-The 299 s reversal of the verdict is real in the script. The pitch ramp ends with continuous rate and a jump in angular acceleration. At 267⁺ the torque reaches 1.18247 × 10¹⁵ N m during coast. At 279⁺ the pads must act alone. The [light cues](../../../src/production.inl) begin at 279.240, 280.050, 280.852, 281.662 and 282.780 s. Each group ramps over 0.42 s. The force first acquires a positive forward component at 280.3165 s. The translation first gains kinetic energy at 283.1018 s. The 5.8% pilot brightness and the shot's separate exposure envelope cannot be used as a throttle meter.
+The 299 s reversal of the verdict is real in the script. The pitch ramp ends with continuous rate and a jump in angular acceleration. At 267⁺ the torque reaches 1.18247 × 10¹⁵ N m during coast. At 279⁺ the pads must act alone. The [engagement cues](../../../src/ignition.inl) begin at 279.240, 280.050, 280.852, 281.662 and 282.780 s. Each group ramps over 0.42 s. The force first acquires a positive forward component at 280.3165 s. The translation first gains kinetic energy at 283.1018 s. The [revised drive light](../../review/motion/DriveLight.md) uses the pressure on five active faces. A brief starting glint can precede positive force. The six smaller rings stay in reserve.
 
 The test treats the commands as ideal, including both sides of sudden changes. A finite actuator would need advance commands and a softened trajectory. As a scale check, averaging the translated path over a centred 100 ms box bounds the position and speed changes by 0.021 m and 1.25 m/s using the peak acceleration. That estimate leaves the timing and attitude of a redesigned controller open.
 
@@ -98,7 +100,7 @@ At 279⁺ no primary has engaged yet. With any one shoulder absent, even the bes
 | Fore −Z | 251.76 | 256.99 | 184.89 | 1.049 | 0.504 | 5.032 |
 | Fore +Z | 246.38 | 251.61 | 185.31 | 1.077 | 0.503 | 4.989 |
 
-On the aft +Z outage the spare takes (−3.30, −181.12, −141.25) GN near 285.26 s. Across the four outages its highest sampled bidirectional demand is 35.31 TW and its peak converter heat is 123.22 GW. The worst site bound of 256.99 GN leaves **2.21 GN** against the assigned limit. Each run starts with a known, electrically isolated fault. Failover time, damage in flight, two simultaneous faults, broken continuity and lost physical mass are outside this claim.
+On the aft +Z outage the spare takes (−3.30, −181.12, −141.25) GN near 285.26 s. Across the four outages its highest sampled bidirectional demand is 35.31 TW and its peak converter heat is 123.22 GW. The 5 ms survey bounds site force at 256.99 GN, leaving **2.21 GN** against the assigned limit. A [finer replay on M34](../../review/Qualification.md#how-much-redundancy-survives) reduces the upper bound to 251.864 GN on the same control law. Each run starts with a known, electrically isolated fault. Failover time, damage in flight, two simultaneous site outages, broken continuity and lost physical mass are outside this claim.
 
 A different fault affects the stern. Losing outer ring 8 raises the remaining mains to 5.764 MN/m². Engaging the six auxiliary rings brings this to 4.687. Losing the centre still needs 5.542 with all six. Capping the ring load and routing the excess forward force to the pads fits that sampled case with four healthy shoulders. These comparisons assume the metal stays attached.
 
