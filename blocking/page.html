@@ -68,6 +68,7 @@
             <h3>Map layers</h3>
             <label><input type="checkbox" id="showCamera" checked>Camera &amp; frame</label>
             <label><input type="checkbox" id="showRoutes" checked>Paths &amp; links</label>
+            <label><input type="checkbox" id="showFire" checked>Fire &amp; impacts</label>
             <label><input type="checkbox" id="showTags" checked>Labels</label>
             <label><input type="checkbox" id="showGrid" checked>Reference plane</label>
             <button id="trackSubject" title="Follow the main subject (D)">Follow subject</button>
@@ -117,6 +118,10 @@
         <div class="eyebrow"><h3 id="subject"></h3><span id="eventTime"></span></div>
         <p id="note"></p>
         <button id="cue" title="Jump to the cue in this shot (C)"><svg><use href="#i-cue"/></svg><span></span><svg><use href="#i-arrow"/></svg></button>
+        <div id="formation" hidden>
+            <select id="flightGroup" aria-label="Isolate a drone formation" title="Isolate one formation in both views"></select>
+            <output id="flightCount" title="Drone paths staged on this frame. Some are outside the lens."></output>
+        </div>
     </section>
 </aside>
 <div id="deck" role="region" aria-label="Edit and transport">
@@ -163,21 +168,24 @@
 <dialog id="guide" aria-labelledby="guideTitle">
     <header><h2 id="guideTitle">How to read the blocking</h2><button id="closeGuide" aria-label="Close guide" title="Close"><svg><use href="#i-close"/></svg></button></header>
     <article>
-        <p>The cut runs for 6 minutes 24 seconds at 24 frames per second. It opens here on shot 22 for the two flight paths. Use the first transport button to return to the prologue.</p>
+        <p>Rán, 3 August 2300. The automated fleets are fighting for control of the passage to Sirius. The cut runs for 6 minutes 24 seconds at 24 frames per second. The viewer opens on shot 22 to show the two flight paths. The first transport button returns to the prologue.</p>
         <h3>Three views</h3>
         <p><b>Orbit</b> looks across the plane. Drag to rotate, scroll to zoom and Shift-drag to move. On touchscreens, pinch or move two fingers. <b>Top</b> looks down from +Y, with the convoy heading right. <b>Lens</b> swaps the map with the actual camera for this frame.</p>
         <p><b>Field</b> pulls back from the subject to fit the camera path and fixed landmarks. The distant gate is omitted from close maps so it cannot hide the action. The crosshair resets a shot. Click a ship to centre it. A cut restores the next shot’s framing. The slider beside the transport controls moves within one take. The strip below scrubs the entire film.</p>
         <h3>Viewfinder light</h3>
-        <p><b>Lit</b> previews the star, Edda and its rings, nearby flashes, drive ignition and radiator heat. <b>Fleet</b> shows the same composition in the map colours. Press K to switch without moving the camera. In the expanded view, the star angle is measured from the optical axis. Zero means looking into the light. EXP shows the exposure multiplier.</p>
+        <p><b>Lit</b> previews the star, Edda and its rings, nearby flashes, drive ignition and radiator heat. In shot 39, use the preview to check the ignition order. The finished film grades the drive brightness separately. <b>Fleet</b> shows the same composition in the map colours. Press K to switch without moving the camera. The star angle in the expanded view measures separation from the optical axis. Zero means looking into the light. EXP shows the exposure multiplier.</p>
         <h3>Follow a contact</h3>
         <p>Select a label or centre mark, or press D for this shot’s subject. Range is measured from the lens. Speed uses the local clock. Left and right measure the percentage of the frame width travelled per second of playback. Up and down use the frame height. A diamond marks the projected centre, even when another hull hides it. A short arrow shows screen direction. Press D again to release.</p>
+        <h3>Trace a flight</h3>
+        <p>In a drone shot, use <b>All drone paths</b> below the cue to isolate a formation in both views. Try Low strike in 22 or Vane crossing in 21. The counter includes paths outside the lens. Close inserts, pursuit flights and the two launch streams each have their own numbering. A count describes this shot and can include several passes by the same force.</p>
+        <p>Click a drone on the map to track its passage. With a formation isolated, D follows its machine closest to the centre of frame. A path ends when its staging pass ends. Press B to hide fire and impacts. The links between ships and the long flight guides have their own control under Layers.</p>
         <h3>Map key</h3>
         <div class="legend"><span class="ally">Rán Assembly</span><span class="opp">Solar Compact</span><span class="civil">Districts &amp; lighters</span><span class="rig">Camera &amp; frame</span><span class="well">Gravity field</span><span class="props">Station &amp; props</span></div>
         <p>The mint pyramid shows the horizontal field of view and roll. Its far rectangle is drawn at a convenient distance for each scene. The dotted optical axis points to its centre. Lens values assume a 36 mm wide gate. Move is the length of the full camera track.</p>
-        <p>Solid flight paths show the past, dashes the remainder. The short solid links connect tow eyes, projectors, shield donors and loaded hulls. Small dots mark sampled drones. The two long curves in Crossfire are the centres of the decoy and attack flights. Fine drops to the local grid show height. Hollow crosses mark fixed positions, even in close shots where the landmark itself is off set.</p>
+        <p>Solid flight paths show the past, dashes the remainder. The short solid links connect tow eyes, projectors, shield donors and loaded hulls. A short trace behind each distant drone shows its direction of travel. The two long curves in Crossfire follow the centres of the decoy and attack flights. Fine drops to the local grid show height. Hollow crosses mark fixed positions, including landmarks outside a close shot.</p>
         <h3>Space and time</h3>
         <p>Each shot uses the film’s frame-centre camera. +X is the direction of passage, +Y the local normal. P2 is centred on the shepherd. Shot 46 uses the Sirius receiver. The station clock starts at the reserve inspection. Shot 16 plays a 64 fps capture at 24 fps.</p>
-        <p>This staging model uses reduced film meshes and interpolates sampled motion. Small craft and screens are representative selections. Shields and gravity wells are schematic. Lighting is approximate. The film adds cast shadows, reflections, finer weapon effects and debris.</p>
+        <p>This model uses reduced film meshes and interpolated motion. The director supplies the drone paths, gunfire and flashes. The smallest craft use marks that stay visible at a distance. Shields and gravity wells are schematic. Lighting is approximate. The film adds cast shadows, optical bending, reflections, finer weapon effects and debris.</p>
         <h3>Keyboard</h3>
         <dl class="keys">
             <dt>Space</dt><dd>Play or pause</dd>
@@ -186,6 +194,7 @@
             <dt>Home &nbsp; End</dt><dd>First or last frame</dd>
             <dt>O &nbsp; T &nbsp; L</dt><dd>Orbit, top or lens view</dd>
             <dt>K</dt><dd>Staged light or fleet colours</dd>
+            <dt>B</dt><dd>Show or hide fire and impacts</dd>
             <dt>D</dt><dd>Follow subject or release contact</dd>
             <dt>F &nbsp; R &nbsp; + &nbsp; −</dt><dd>Field, reset, zoom</dd>
             <dt>C &nbsp; I</dt><dd>Jump to cue, loop shot</dd>

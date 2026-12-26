@@ -5,12 +5,11 @@
 #include "../src/production.inl"
 #include "../src/radiometry.inl"
 #include "../src/nozzles.inl"
-#include "../src/effects.inl"
-#include "../src/blocking.inl"
-#include "../src/direction.inl"
+#include "observations.hpp"
+#include ".work/observed.inl"  // generated from the production sources by pack.py
 
 namespace play {
-enum Auxiliary { INTAKE=100, SKIN=101, PIN=102, FLANK=103, GANNET=104, VANE=105, SURFACE=106 };
+enum Auxiliary { INTAKE=100, SKIN=101, PIN=102, FLANK=103, SURFACE=106 };
 struct Actor {
     int h,no,split,occ;
     V p;
@@ -36,13 +35,16 @@ void meshes(){
     for(const auto& patch:yard){
         put(photometry,patch.dir);put(photometry,patch.flux);put(photometry,patch.variance);
     }
+    for(const auto& patch:july){
+        put(photometry,patch.dir);put(photometry,patch.flux);put(photometry,patch.variance);
+    }
     for(int i=0;i<NMAT;i++){
         const auto& f=finishes[i];
         Coating c(i,srgb(f.color),f.rough,f.metal);
         put(photometry,c.diffuse);put(photometry,c.f0);put(photometry,c.r);put(photometry,f.glow);
     }
     for(int kelvin=715;kelvin<=1570;kelvin+=5)put(photometry,incandescence(float(kelvin)));
-    put(g,uint32_t(0x54415232));
+    put(g,uint32_t(0x54415233));
     put(g,uint32_t(NHULL));
     for(int h=0;h<NHULL;h++){
         put(g,bounds[h]);
@@ -58,6 +60,7 @@ void meshes(){
                 put(photometry,uint32_t(mounts.bells.size()));
                 for(const auto& b:mounts.bells){
                     put(photometry,b.lip);put(photometry,b.radius);put(photometry,uint32_t(b.cold));
+                    put(photometry,b.halfY);put(photometry,b.halfZ);
                 }
             }
             if(sl)partialHull(model,sl,bounds[h]);
@@ -106,29 +109,34 @@ vector<Actor> actors(Stage& s) {
     };
     const int shot=s.id;
     float t=s.t;
-    // The composition includes deliberately isolated close shots. Keep the
-    // props on the actual call sheet, as well as a sample of both screens.
-    for(const Body& b:s.cast){
+    // Preserve every named prop, screen and hand-staged craft. The bulk
+    // formations use their own compact tracks. Only resolved machines from
+    // those tracks need to be present in the articulated mesh list as well.
+    for(size_t j=0;j<s.cast.size();++j){
+        const Body& b=s.cast[j];
         int h=b.h,i=b.number;
-        if(h==HAIL||h==SHARD||h==SLIVER||h==LIP)continue;
+        if(h==HAIL||h==SHARD||h==SLIVER)continue;
+        if(h==LIP&&shot!=15&&shot!=16)continue;
         if(h>=SLAT0&&h<=SLAT5)continue;
         if(h==NEEDLE||h==RAZOR){
-            bool keep=false;
-            if(shot==16&&h==NEEDLE&&i==1837)keep=true;
-            if(shot==18&&h==NEEDLE&&(i==0||(i>=114&&i<141)))keep=true;
-            if(shot==19&&h==RAZOR&&i>=499&&i<865&&(i-499)%7==0)keep=true;
-            if(shot==20&&h==NEEDLE&&i==0)keep=true;
-            if(shot==23&&h==NEEDLE&&i<8)keep=true;
-            if(shot==33&&h==NEEDLE&&i<43&&i%4==0)keep=true;
-            if(shot==41&&h==NEEDLE&&i%21==0)keep=true;
-            if(!keep)continue;
-            if(shot==20&&h==NEEDLE&&i==0){
-                if(repeat[{h,i,b.split}]>=6)continue;
-            }else if(repeat.count({h,i,b.split}))continue;
+            int label=j<logbook::castLabels.size()?logbook::castLabels[j]:0;
+            if(label<0)continue;
+            if(label)i=label;
+            else{
+                // Egress begins inside a channel, before the corresponding
+                // Stage::smallcraft call. Raw hand-staged inserts have their
+                // own roles, even when the release numbers coincide.
+                bool staged=(shot==16&&i==1837)||(shot==18&&(i==0||i>=114&&i<141))||
+                    (shot==19&&h==RAZOR&&i>=499&&i<865)||shot==20||shot==23||shot==33;
+                if(!staged){
+                    V offset=b.pose.p-s.cam.p;
+                    float z=dot(offset,s.cam.f),size=maxi(bounds[h])/(s.cam.px*std::max(.01f,length(offset)));
+                    if(size<18.f||z<=0.f||std::abs(dot(offset,s.cam.r))>z*s.cam.tanHalf+.052f||
+                        std::abs(dot(offset,s.cam.u))>z*s.cam.tanHalf/s.cam.aspect+.052f)continue;
+                    i+=logbook::base+(h==RAZOR?logbook::tags:0);
+                }
+            }
         }
-        if(h==PICKET&&i>=20&&i%4!=0&&!b.split)continue;
-        if(h==WRIT&&i>=345&&i%3!=0&&!b.split)continue;
-        if(h==THORN&&i>=345&&i%6!=0&&!b.split)continue;
         // Reflected images in shot 45 are projection effects, not extra ships.
         if(h==ARK&&i>=10)continue;
         item(h,i,b.pose.p,b.pose.r,V(b.size),b.light,b.split);
@@ -158,45 +166,6 @@ vector<Actor> actors(Stage& s) {
             V end=b?at+V(12,7,-4):at;
             V p=path(origin,a,c,end,f);
             if((b&&t<=163)||(!b&&t<=165.3f))item(FLANK,b,p,orient(path(origin,a,c,end,f+.008f)-p));
-        }
-    }
-    // A deterministic, evenly spread selection of launch numbers. Positions
-    // come directly from the director, independent of camera culling.
-    if(shot>=15&&shot<=22)for(int side:{1,-1}){
-        for(int i=0;i<(side>0?6400:8192);i+=side>0?53:73){
-            auto b=launchOf(side,i);
-            if(t<b.utc)break;
-            float thrust,roll;V p,d;
-            s.fitMotion(i,side,p,d,thrust,roll,b);
-            if(thrust>=0)item(side>0?GANNET:VANE,i,p,orient(d)*rx(roll),ONE,thrust);
-        }
-    }
-    // Sample all six groups traversing the standing wave in shot 21.
-    // Reuse the seeded offset and turn from Stage::crossing. As guide
-    // trajectories these include each full turn even past a film impact.
-    if(shot==21){
-        for(int i=0;i<2651;i+=23){
-            Seed r(2324+i*27);
-            int sign=i%2?1:-1;
-            float q=t-(146.7f+r.u()*11.822f);
-            float speed=sign*(1.14f+r.u()*1.07f);
-            int row=i%11;
-            V drift=r.vec();
-            V base=V(.38f,3.f,.18f)+drift*V(.92,.27,.64);
-            base+=V(.2f,sign*.043f,sign*-.375f)*float(row-5);
-            float course=.085f*r.s();
-            V d=V(1,-.014f+course,-.32f+.076f*r.s())*speed;
-            float turn=sign*drift.y<0?1:-1;
-            int group=(i/3)%6;
-            base.y=3.14f+.028f*drift.y+.019f*(group-2.5f);
-            base.z=.26f+.219f*drift.z+.216f*(group-2.5f);
-            d.y*=.5f;
-            V pt=base+q*d;
-            float sp=ramp(-.43f,2.18f,t-151.52f)*(.43f+1.91f*r.u());
-            float lean=ramp(4.8f,.16f,std::abs(pt.x-.48f));
-            V push=V(.131f*sign,1.149f*turn,.031f);
-            pt+=push*(sp*lean);
-            item(sign>0?GANNET:VANE,10000+i,pt,orient(d));
         }
     }
     return rows;
@@ -229,13 +198,16 @@ int main(int argc,char** argv)try{
         string name="blocking/.work/"+to_string(s.id)+".bin";
         ofstream f(name+".writing",ios::binary);
         int count=roundf((s.end-s.start)*24);
-        put(f,uint32_t(0x54415232));
+        put(f,uint32_t(0x54415233));
         put(f,int32_t(s.id));put(f,int32_t(roundf(s.start*24)));put(f,int32_t(count));
         int total=0;
+        logbook::reset();
         for(int k=0;k<count;k++){
             float at=(roundf(s.start*24)+k+.5f)/24;
             Stage stage(sky,tiles,tr,bend,1920,804,s,at,2);
+            logbook::start(k);
             stage.action();
+            logbook::finish(stage);
             Camera& c=stage.cam;
             put(f,c.p);put(f,qt(M(c.r,c.u,-c.f)));
             put(f,2*atanf(c.tanHalf)/DEG);
@@ -243,14 +215,20 @@ int main(int argc,char** argv)try{
             put(f,sky.sun);put(f,sky.solar);put(f,sky.center);put(f,sky.day);put(f,stage.lit.look.glow);
             if(k%3==0||k==count-1){
                 auto lights=lamps(stage);many(f,lights);
-                auto cast=actors(stage);
-                total+=int(cast.size());many(f,cast);
             }
+            auto cast=actors(stage);
+            total+=int(cast.size());many(f,cast);
+            many(f,logbook::effects);
         }
+        logbook::compact();
+        many(f,logbook::segments);many(f,logbook::knots);
+        put(f,logbook::samples);put(f,logbook::worst);
         f.close();
         if(!f)throw runtime_error("Frame output failed");
         filesystem::rename(name+".writing",name);
-        cerr<<s.id<<"  "<<s.name<<"  "<<count<<" cameras  "<<total<<" sampled actors\n";
+        cerr<<s.id<<"  "<<s.name<<"  "<<count<<" cameras  "<<total<<" actors  "
+            <<logbook::observations<<" events  "<<logbook::samples<<" drone samples / "
+            <<logbook::segments.size()<<" arcs  worst "<<logbook::worst*1e3f<<" m\n";
     }
     return 0;
 }catch(const exception& err){cerr<<err.what()<<'\n';return 1;}

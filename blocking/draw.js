@@ -1,9 +1,9 @@
 import {Vector3 as V} from 'three'
 import {Depth} from './depth.js'
-import {ignition} from './lighting.js'
+import {drivePower,ramp} from './lighting.js'
 import {SkyBackdrop} from './sky.js'
-import {connections} from './links.js'
-import {D,aspect,mint,white,X,Y,Z,gate,mouth,socket,teams,branches,keel,districts} from './scene.js'
+import {stageEffects} from './links.js'
+import {D,aspect,mint,X,Y,Z,gate,mouth,socket,teams,branches,keel,districts} from './scene.js'
 
 const mono='Plex, monospace', font='Inter, sans-serif'
 const tau=2*Math.PI
@@ -77,7 +77,7 @@ export function landmarks(take) {
 }
 function fit(take,options,ratio){
     const {clip}=take
-    const top=options.mode==='plan'
+    const top=options.mode==='plan'||options.mode==='lens'&&options.back==='plan'
     const az=top?0:options.turn+clip.view[0]
     const el=top?90:clamp(options.pitch+clip.view[1],-85,85)
     let size=clip.view[2]*Math.max(1,ratio/1.77)
@@ -135,6 +135,15 @@ export class Display{
             let dist=hit.box?(px>=hit.box.x0&&px<=hit.box.x1&&py>=hit.box.y0&&py<=hit.box.y1?-1:1e6):Math.hypot(px-hit.x,py-hit.y)
             if(dist<hit.r&&dist<best){best=dist;found=hit}
         }
+        if(best<3.25)return found
+        for(let i=0;i<this.pickCount;i+=3){
+            const x=this.picks[i],y=this.picks[i+1]
+            const dist=Math.hypot(px-x,py-y)
+            if(dist<(this.compact?8:5)&&dist<best){
+                const a=this.take.flights.identify(this.picks[i+2])
+                best=dist;found={x,y,r:5,a}
+            }
+        }
         return found
     }
     paint(take,options,playing){
@@ -144,6 +153,7 @@ export class Display{
         const lens=this.lens=small?options.mode!=='lens':options.mode==='lens'
         this.options=options
         this.take=take
+        this.pickCount=0
         this.hits=[]
         this.labels=[]
         this.blocked=[]
@@ -183,15 +193,17 @@ export class Display{
         const objects=[],points=[],fields=[]
         for(const a of take.tracks){
             if(!a.node.visible)continue
+            if(options.group>=0&&a.group!==undefined&&a.group!==options.group)continue
+            if(options.group>=0&&a.h===103&&options.group!==4+a.tag)continue
             const p=this.point(a.center),rad=a.span*a.node.scale.x
             // In a close orthographic view the distant 33.5 km port can
             // occlude the entire working area. The film camera still sees
             // the station, as do Field and the wider observer scales.
             if(!lens&&!options.field&&a.h===10&&this.size<39)continue
             if(!lens&&Math.abs(p.z-640)>this.size*1.15+rad*.55)continue
-            if(a.h>=100&&a.h!==104&&a.h!==105){fields.push([a,p]);continue}
+            if(a.h>=100){fields.push([a,p]);continue}
             const extent=rad*Math.abs(p.s)
-            if((a.sparse||extent<(lens?1.6:5))&&p.z>0){
+            if(extent<(lens?2.4:5)&&p.z>0){
                 if(this.ok(p,2))points.push([a,p,extent])
             }else if(this.ok(p,extent*1.5)||lens&&Math.abs(p.z)<rad&&take.eye.distanceTo(a.center)<rad){
                 objects.push([a,p,extent])
@@ -202,13 +214,6 @@ export class Display{
             if(options.camera)this.frustum()
             if(options.grid)this.waypoints()
             if(options.routes)for(const [a,p,s] of [...objects,...points,...fields])this.trail(a,p,s)
-            if(options.routes)for(const {a,b,colour,power} of connections(take)){
-                const p=this.point(a),q=this.point(b)
-                wire(ctx,[p,q],colorWithAlpha(colour,.18*power),4)
-                wire(ctx,[p,q],colorWithAlpha(colour,.94*power),1.22)
-                if(this.ok(p))dot(ctx,p.x,p.y,2.33,colorWithAlpha(colour,power))
-                if(this.ok(q))dot(ctx,q.x,q.y,2.33,colorWithAlpha(colour,power))
-            }
         }
         // Station slats are reconstructed from their measured pitch and
         // timing. They occupy the gate until the interlock releases.
@@ -219,9 +224,14 @@ export class Display{
         }
         if(lens)for(const [a,p] of fields)if(a.h===100)this.field(a,p)
         this.depth.render(this,objects,fields)
-        if(lens&&options.routes)for(const link of connections(take))this.link(link)
+        stageEffects(this)
+        if(!lens&&options.follow?.sparse&&options.follow.node.visible){
+            const selected=options.follow,p=this.point(selected.center)
+            if(options.routes)this.trail(selected,p,8)
+            this.contact(selected,p,8)
+        }
         for(const [a,p,s] of objects)if(!a.place){
-            if(lit&&s>6&&a.h<10&&!a.split&&a.thrust>.005&&a.level>.005)this.exhaust(a)
+            if(lit&&s>6&&a.h<10&&a.split<=1&&a.thrust>.005&&a.level>.005)this.exhaust(a)
             if(a.h===4&&a.level>.05)this.signal(a,s)
             if(!lens&&this.ok(p,0))this.contact(a,p,s)
         }
@@ -320,8 +330,9 @@ export class Display{
         if(id>=17&&id<=23){
             if(this.size>23||id===17||id===22){
                 const at=(take.stationTime-124)/41.29*80
-                road(branches[0],at,'#8acbff',1.75)
-                road(branches[1],at,'#8acbff',1.4)
+                const g=this.options.group
+                if(g<0||g===4)road(branches[0],at,'#8acbff',1.75)
+                if(g<0||g===5)road(branches[1],at,'#8acbff',1.4)
             }
         }
         if(id>=34&&id<=45&&(this.options.field||this.size>32)){
@@ -332,21 +343,22 @@ export class Display{
     trail(a,p,size){
         const {take,ctx,options}=this
         const {h,priority,tag}=a
-        if(h===101||h===103||h===102||h===106||h===11||h===10||h===16||a.samples.length<2)return
+        if(h===101||h===103||h===102||h===106||h===11||h===10||h===16||h===17||a.samples.length<2)return
         const chosen=a===options.follow
         const close=a.samples
+        if(!chosen&&a.group!==undefined&&priority<35)return
         if(!chosen&&!a.sparse&&h!==4&&h!==9&&priority<35&&size<9)return
         if(!chosen&&(h===0||h===5)&&take.clip.id>=34&&take.clip.id<=45&&(options.field||this.size>32)&&!a.split)return
         const colour=a.colour
         const past=[],future=[]
-        const short=a.sparse&&!a.feature||h===9||h===3&&tag>0
+        const short=!chosen&&(h===9||h===3&&tag>0)
         for(const u of close){
             if(short&&(u.frame<take.local-14||u.frame>take.local+6))continue
             if(u.frame>take.local)future.push(this.point(u.actual||u.p))
             else past.push(this.point(u.actual||u.p))
         }
         past.push(p);future.unshift(p)
-        const alpha=chosen||a.feature?1:a.crossing?.73:a.sparse?.42:priority>68?.82:priority>35?.5:.4
+        const alpha=chosen?1:priority>68?.82:priority>35?.5:.4
         if(options.grid&&priority>58&&!this.small&&this.ok(p)&&tag<17){
             const under=this.point(new V(a.center.x,this.floor,a.center.z))
             if(Math.abs(p.y-under.y)>9){
@@ -354,7 +366,7 @@ export class Display{
                 dot(ctx,under.x,under.y,1.75,null,colour+'55',.85)
             }
         }
-        const width=chosen||a.feature?1.85:short?.88:priority>55?1.29:.89
+        const width=chosen?1.85:short?.88:priority>55?1.29:.89
         wire(ctx,past,colorWithAlpha(colour,alpha),width)
         if(!short)wire(ctx,future,colorWithAlpha(colour,alpha*.82),width,[4,4])
         if((chosen||priority>65)&&future.length>1){
@@ -426,13 +438,13 @@ export class Display{
     speck(a,p,size){
         const {ctx,lens,small}=this
         if(!this.ok(p))return
-        const point=a.sparse
-        const strength=a.feature?3.1:a.crossing?1.46:point?1.06:Math.min(2.65,Math.max(.99,size*.44))
+        const ix=(p.y*this.dpr|0)*this.depth.w+(p.x*this.dpr|0)
+        if(this.depth.z[ix]>(lens?1/p.z:-p.z))return
+        const strength=Math.min(2.65,Math.max(.99,size*.44))
         const r=small?Math.min(.92,strength*.7):strength
-        if(a.feature||a.h===4&&a.level>.35||a.priority>75)halo(ctx,p.x,p.y,r*4,a.colour+'70')
-        dot(ctx,p.x,p.y,r,a.colour+(point?'c9':'e8'))
-        if(a.feature&&!small)dot(ctx,p.x,p.y,r*.47,white)
-        if(!lens&&(!point||a.feature))this.contact(a,p,size)
+        if(a.h===4&&a.level>.35||a.priority>75)halo(ctx,p.x,p.y,r*4,a.colour+'70')
+        dot(ctx,p.x,p.y,r,a.colour+'e8')
+        if(!lens)this.contact(a,p,size)
     }
     exhaust(a){
         // Mouth centroids and radii are measured from the assembled hull.
@@ -443,13 +455,37 @@ export class Display{
         const lips=take.archive.lighting.jets[a.h],q=new V(),p=new V()
         ctx.save()
         ctx.globalCompositeOperation='lighter'
-        for(const [x,y,z,size,cold] of lips){
+        for(const [x,y,z,size,cold,halfY,halfZ] of lips){
             q.set(x,y,z).applyMatrix4(a.node.matrixWorld)
             const r=size*a.node.scale.x
-            const power=a.thrust*ignition(a.h,y,z,take.stationTime)
-            const beam=drone?3.4+8.2*power:2.1+4.55*power
-            const energy=power*a.level*(hot?.286:1)*(drone?1.72:1)*take.exposure
-            const tint=cold?'#488dff':'#ff6329'
+            const power=drivePower(a,y,z,depth.light.bank)
+            if(power<.0001)continue
+            if(halfZ){
+                // The Gannet has a pair of transverse slits. Their diffuse
+                // wake stays aligned with each mouth throughout the roll.
+                const facing=clamp(p.copy(q).sub(take.eye).normalize().dot(a.norm),0,1)
+                const level=power*a.level*ramp(.081,.574,power)*(.29+.56*facing)*take.exposure
+                if(level<.004)continue
+                const count=clamp(Math.round(2*halfZ*this.point(q).s/2),1,13)
+                const dy=2*halfZ/count,w=Math.max(.51*halfY,dy*.4)
+                for(let j=0;j<count;j++){
+                    q.set(x,y,z+(j+.5-count*.5)*dy).applyMatrix4(a.node.matrixWorld)
+                    for(let d=.74;d<1.68+power*2.5;d+=.41){
+                        const point=this.point(p.copy(q).addScaledVector(a.norm,-r*d))
+                        if(!this.ok(point))continue
+                        const ix=(point.y*dpr|0)*depth.w+(point.x*dpr|0)
+                        if(depth.z[ix]>1/Math.max(.0003,point.z-w))continue
+                        const e=level*Math.exp(-.92*(d-.74))/Math.max(1,count*w/r)
+                        halo(ctx,point.x,point.y,Math.max(.67,w*point.s*1.9),colorWithAlpha('#6a9fc2',e))
+                    }
+                }
+                continue
+            }
+            const escort=a.h===1||a.h===2
+            if(escort&&Math.abs(z)>.062)continue
+            const beam=a.h===0?.51+.77*power:escort?1.01+1.73*power:drone?3.4+8.2*power:2.1+4.55*power
+            const energy=power*a.level*(a.h===0?.074:escort?.096:hot?.286:1)*(drone?1.72:1)*take.exposure
+            const tint=a.h===0?'#a6c8e3':cold?'#488dff':'#ff6329'
             for(let d=.18;d<beam;){
                 const t=d/beam,spread=.51+.119*d
                 const point=this.point(p.copy(q).addScaledVector(a.norm,-r*d))
@@ -470,45 +506,13 @@ export class Display{
         }
         ctx.restore()
     }
-    link({a,b,colour,power}){
-        // The same physical attachment points appear in both views. Sample
-        // against the depth buffer so a connector can pass behind a hull.
-        const {ctx,depth,dpr,small}=this
-        const q=new V(),path=[]
-        const weight=clamp(power,0,1),admission=this.take.clip.id===7
-        const size=(small?.71:1.04)*(admission?1.52:1)
-        function finish(){
-            wire(ctx,path,colorWithAlpha(colour,weight*.14),size*5)
-            wire(ctx,path,colorWithAlpha(colour,weight*.3),size*2)
-            wire(ctx,path,colorWithAlpha(colour,weight*.9),size)
-            path.length=0
-        }
-        for(let k=0;k<=96;k++){
-            const p=this.point(q.lerpVectors(a,b,k/96))
-            if(!this.ok(p)){
-                if(path.length)finish()
-                continue
-            }
-            const ix=(p.y*dpr|0)*depth.w+(p.x*dpr|0)
-            if(depth.z[ix]>1/Math.max(.0003,p.z-.0007)){
-                if(path.length)finish()
-                continue
-            }
-            path.push(p)
-            if(k===0||k===96||admission&&k===48){
-                halo(ctx,p.x,p.y,size*8,colorWithAlpha(colour,weight*.66))
-                dot(ctx,p.x,p.y,size*1.36,colorWithAlpha('#fffcf5',weight))
-            }
-        }
-        if(path.length)finish()
-    }
     signal(a,size){
         // The two repeaters, phase and envelope are those of
         // Stage::evacuation. Make the pair legible on the last lighter.
-        const power=a.level*(.293+.731*pulse(this.take.stationTime,a.tag))
+        const power=clamp((a.level-.035)/.965,0,1)*(.293+.731*pulse(this.take.stationTime,a.tag))
         const radius=clamp(size*.014,.69,2.5)*(.52+.83*power)
         for(const sign of [-1,1]){
-            const p=this.point(new V(-.032,-.021,.03*sign).applyMatrix4(a.node.matrixWorld))
+            const p=this.point(new V(.00824,-.00355,.03192*sign).applyMatrix4(a.node.matrixWorld))
             if(!this.ok(p))continue
             halo(this.ctx,p.x,p.y,radius*6.5,colorWithAlpha('#ffa548',power))
             dot(this.ctx,p.x,p.y,radius,colorWithAlpha('#fff0bc',.36+.64*power))
@@ -551,19 +555,11 @@ export class Display{
             const r=clamp(rad*.26,4,22)
             dot(ctx,p.x,p.y,r,null,mint,1.3)
             halo(ctx,p.x,p.y,r*2,mint+'b8')
-        }else if(h===103&&(!lens||take.clip.id===17||take.clip.id===22)){
-            if(!lens&&this.size<12)return
+        }else if(h===103&&!lens){
+            if(this.size<12)return
             const d=this.point(a.center.clone().addScaledVector(a.norm,.22))
-            const count=lens?18:12
-            for(let j=0;j<count;j++){
-                const dX=(Math.sin(13.42*j)+Math.cos(7.325*j))*(lens?.9:1.75)
-                const dY=Math.cos(37.16*j)*(lens?1.45:3.3)
-                dot(ctx,p.x+dX,p.y+dY,lens?.74:1.11,j%5===0?white:frost)
-            }
-            if(!lens){
-                dot(ctx,p.x,p.y,7,null,frost+'ce',.8)
-                arrow(ctx,p,{x:p.x+(d.x-p.x)*4,y:p.y+(d.y-p.y)*4},frost,4)
-            }
+            dot(ctx,p.x,p.y,7,null,frost+'ce',.8)
+            arrow(ctx,p,{x:p.x+(d.x-p.x)*4,y:p.y+(d.y-p.y)*4},frost,4)
         }else if(h===106){
             const strength=clamp(a.level,0,1)
             for(const f of [.36,.65,.9,1]){

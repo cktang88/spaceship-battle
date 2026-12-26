@@ -2,6 +2,7 @@ import {Vector3 as V} from 'three'
 import {Take} from './scene.js'
 import {Display,clamp,distance} from './draw.js'
 import {measure,principal} from './tracking.js'
+import {flightGroups} from './flights.js'
 
 const $=s=>document.getElementById(s)
 const data=JSON.parse($('archive').textContent)
@@ -14,7 +15,7 @@ const pos=f=>fmt(f/24)+':'+fmt(f%24)
 const percent=p=>(p*100)+'%'
 const end=9215
 const atCue=c=>clamp(Math.round(c.cue*24-.5),0,c.count-1)
-const state={mode:'orbit',back:'orbit',turn:0,pitch:0,zoom:1,pan:new V(),follow:null,field:false,grid:true,routes:true,camera:true,tags:true,lit:true}
+const state={mode:'orbit',back:'orbit',turn:0,pitch:0,zoom:1,pan:new V(),follow:null,field:false,grid:true,routes:true,fire:true,group:-1,camera:true,tags:true,lit:true}
 let playing=false,loop=false,take=null,idx=-1,frame=0,speed=1,base=0,since=0
 let raf=0,queue=false,lastDrawn=-1,currentChapter=''
 const set=(id,text)=>{if($(id).textContent!==text)$(id).textContent=text}
@@ -60,13 +61,13 @@ function readings(){
 }
 function follow(actor){
     closeLayers()
-    state.follow=actor||null
+    state.follow=take.flights.follow(actor)||null
     state.pan.setScalar(0)
     $('readout').hidden=true
     dirty()
 }
 function choose(){
-    if(take.clip.id!==48)follow(state.follow?null:principal(take))
+    if(take.clip.id!==48)follow(state.follow?null:principal(take,state.group))
 }
 function draw(now){
     raf=0
@@ -103,6 +104,7 @@ function setPlay(b){
     dirty()
 }
 function reset(includingField=true){
+    take.flights.follow(null)
     state.zoom=1;state.turn=0;state.pitch=0;state.pan.setScalar(0);state.follow=null
     if(includingField)state.field=false
     pressed('field',state.field)
@@ -127,7 +129,7 @@ function controls(){
     $('lightSwitch').querySelector('span').textContent=state.lit?'Lit':'Fleet'
     $('lightSwitch').title=state.lit?'Switch to fleet colours (K)':'Switch to staged light (K)'
     set('smallTitle',dark?'Title card':lens?'Camera map':'Viewfinder')
-    set('gate',dark?'Hold':lens?'Orbit':'2.39 ∶ 1')
+    set('gate',dark?'Hold':lens?(state.back==='plan'?'Top':'Orbit'):'2.39 ∶ 1')
     $('plot').setAttribute('aria-label',dark?'End title':lens?'Through the shot camera':'3D blocking map. Drag to orbit, shift and drag to pan, scroll to zoom. Keyboard controls in Guide.')
     $('plot').setAttribute('aria-description',take.clip.action)
     $('readout').hidden=true
@@ -135,6 +137,15 @@ function controls(){
 function updateShot(){
     const c=take.clip
     const dark=c.id===48
+    state.group=-1
+    const list=$('flightGroup')
+    const options=Array.from(take.flights.present).sort((a,b)=>a-b)
+    $('formation').hidden=!options.length
+    list.replaceChildren(new Option('All drone paths','-1'))
+    for(const key of options){
+        const title=key===11&&c.id===19?'Vane column':flightGroups[key]
+        list.add(new Option(title,String(key)))
+    }
     set('slate','SHOT '+c.slug);set('chapter',c.chapter)
     set('duration',(c.count/24)+' s')
     set('name',c.name)
@@ -161,6 +172,11 @@ function updateShot(){
     $('rail').scrollTop=0
     controls()
 }
+function countFlights(){
+    const by=take.flights.byGroup
+    const count=state.group<0?by.reduce((a,b)=>a+b,0):by[state.group]
+    set('flightCount',count.toLocaleString('en-GB')+(count===1?' path':' paths'))
+}
 function seek(f,manual=true){
     frame=clamp(Math.round(f),0,end)
     const next=shotFor(frame)
@@ -173,6 +189,7 @@ function seek(f,manual=true){
     const c=take.clip
     const local=frame-c.start
     take.place(local)
+    if(!$('formation').hidden)countFlights()
     set('tc',time(frame))
     set('local',pos(local))
     $('begin').disabled=frame===0
@@ -274,7 +291,17 @@ $('options').onclick=()=>{
     $('layers').hidden=!open
     $('options').setAttribute('aria-expanded',String(open))
 }
-for(const [layer,key] of [['Camera','camera'],['Routes','routes'],['Tags','tags'],['Grid','grid']]){
+let pointerChoice=false
+$('flightGroup').onpointerdown=()=>{pointerChoice=true}
+$('flightGroup').onblur=()=>{pointerChoice=false}
+$('flightGroup').onchange=e=>{
+    state.group=Number(e.target.value)
+    if(state.follow)follow(null)
+    countFlights()
+    if(pointerChoice)e.target.blur()
+    dirty()
+}
+for(const [layer,key] of [['Camera','camera'],['Routes','routes'],['Fire','fire'],['Tags','tags'],['Grid','grid']]){
     $('show'+layer).onchange=e=>{state[key]=e.target.checked;dirty()}
 }
 document.addEventListener('pointerdown',e=>{
@@ -446,7 +473,10 @@ function up(e){
         if(gesture&&!gesture.moved&&e.type==='pointerup'){
             const r=plot.getBoundingClientRect()
             const hit=main.near(e.clientX-r.left,e.clientY-r.top)
-            if(hit)follow(hit.a===state.follow?null:hit.a)
+            if(hit){
+                const same=hit.a===state.follow||hit.a.code!==undefined&&hit.a.code===state.follow?.code
+                follow(same?null:hit.a)
+            }
         }
         gesture=null
     }
@@ -463,8 +493,8 @@ plot.addEventListener('wheel',e=>{
 
 document.addEventListener('keydown',e=>{
     if($('library').open||$('guide').open||e.metaKey||e.ctrlKey||e.altKey)return
-    if(e.target instanceof HTMLSelectElement)return
     const key=e.key.toLowerCase()
+    if(e.target instanceof HTMLSelectElement&&!(e.target===$('flightGroup')&&key==='d'))return
     if(e.target.type==='range'&&!e.shiftKey&&(key==='arrowleft'||key==='arrowright'))return
     if(e.target.type==='checkbox'&&key===' ')return
     if(key==='escape')closeLayers()
@@ -478,6 +508,7 @@ document.addEventListener('keydown',e=>{
     else if(key==='t')view('plan')
     else if(key==='l')toggleLens()
     else if(key==='k')lightMode(!state.lit)
+    else if(key==='b')$('showFire').click()
     else if(key==='d')choose()
     else if(key==='r')resetMap()
     else if(key==='f')toggleField()

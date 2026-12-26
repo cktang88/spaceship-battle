@@ -34,7 +34,7 @@ function distant(view){
     const z=take.forward.dot(take.sun)
     if(z>0){
         const x=w*.5+take.sun.dot(take.side)*scale/z,y=h*.5-take.sun.dot(take.up)*scale/z
-        const r=scale*.00339/z
+        const r=scale*(take.clip.id===46?.0012:.00339)/z
         if(x+60*r<0||x-60*r>w||y+60*r<0||y-60*r>h)return
         const glow=ctx.createRadialGradient(x,y,0,x,y,60*r)
         const tint=take.clip.id===46?'#b0d5ff':'#ffe2b8'
@@ -139,10 +139,10 @@ export class SkyBackdrop{
                     show=true
                 }else if(b2<1.17){
                     const alt=Math.sqrt(b2)-1,ld=(ds*pv-planet.dot(sun))/(1+alt)
-                    const day=.015+ramp(-.155,.28,ld),a=day*Math.exp(-alt*212),b=day*Math.exp(-alt*104),c=day*Math.exp(-alt*43)
-                    red+=.109*a+.046*b+.006*c
-                    green+=.257*a+.091*b+.014*c
-                    blue+=.561*a+.178*b+.028*c
+                    const day=.015+ramp(-.155,.28,ld),a=day*Math.exp(-alt*1351),b=day*Math.exp(-alt*600)
+                    red+=.17*a+.035*b
+                    green+=.32*a+.075*b
+                    blue+=.61*a+.132*b
                     show=true
                 }
                 if(t>0&&t<hit){

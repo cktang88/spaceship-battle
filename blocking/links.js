@@ -1,80 +1,138 @@
-// A handful of load-bearing connections explain the edit. Use the staging
-// functions' local attachment points and timing, leaving photon effects out.
+// The director supplies the endpoints at each frame centre. Clip the whole
+// segment in 3D before division, including pulses that leave the lens. Test
+// reciprocal depth in perspective and linear depth on the observer map.
 import {Vector3 as V} from 'three'
-import {gate,mouth} from './scene.js'
-const cold='#abe2ff',brass='#ffc482',red='#ff8c70'
-function ease(a,b,t){
-    const f=Math.min(1,Math.max(0,(t-a)/(b-a)))
-    return f*f*(3-2*f)
+import {ramp} from './lighting.js'
+
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
+const TAU=2*Math.PI
+const transparent=(tone,opacity)=>tone+Math.round(clamp(opacity,0,1)*255).toString(16).padStart(2,'0')
+function flare(ctx,x,y,r,tone,strength){
+    if(r<.28||strength<.012)return
+    const glow=ctx.createRadialGradient(x,y,0,x,y,r)
+    glow.addColorStop(0,transparent(tone,strength))
+    glow.addColorStop(.21,transparent(tone,strength*.63))
+    glow.addColorStop(.56,transparent(tone,strength*.16))
+    glow.addColorStop(1,tone+'00')
+    ctx.fillStyle=glow
+    ctx.fillRect(x-r,y-r,r*2,r*2)
 }
-function env(t,a,b,c,d){return ease(a,a+b,t)*ease(c+d,c,t)}
-export function connections(take){
-    const id=take.clip.id
-    if(![49,7,9,10,11,12,13,23,24,30,31,41].includes(id))return []
-    const t=take.stationTime,age=(take.local+.5)/24
-    const pick=(h,tag=0,occ=0)=>take.tracks.find(a=>a.h===h&&a.tag===tag&&!a.split&&a.occ===occ&&a.node.visible)
-    const at=(body,x,y,z)=>new V(x,y,z).applyMatrix4(body.node.matrixWorld)
-    const offset=(p,x,y,z)=>p.clone().add(new V(x,y,z))
-    const result=[]
-    const line=(a,b,colour,power=1)=>{if(power>.025)result.push({a,b,colour,power})}
-    const hook=pick(18)?.center
-    if(id===49&&hook){
-        for(let i=0;i<2;i++){
-            const frigate=pick(7,0,i)
-            if(frigate)line(hook,offset(frigate.center,-.82,.043,.153),brass)
-        }
-    }else if(id===7){
-        // During the establishing roll, Assize is still materialising.
-        // The admission line exists before the lead hull becomes visible.
-        const center=new V(31.2-.052*(t-66),4.89,-20.48+.041*(t-66))
-        line(offset(center,-12,1.9,17),offset(center,12,-1.47,-17),brass,env(age,1.31,2.36,5.76,3.23))
-    }else if(id>=9&&id<=12){
-        const shoal=new V(-4.8+.297*(t-89),5.22-.046*(t-89),1.4-.127*(t-89))
-        if(id===10){
-            const a=pick(7),b=pick(7,0,1)
-            if(a&&b){
-                const x=at(a,.91,0,0),y=at(b,.92,0,0)
-                const mid=x.clone().lerp(y,.5)
-                const range=ease(3.86,5.26,age)**2*8.07
-                mid.addScaledVector(shoal.clone().sub(mid).normalize(),range)
-                const glow=env(age,.61,2.43,4.62,1.73)
-                line(x,mid,brass,glow);line(y,mid,brass,glow)
-            }
-        }else if(hook){
-            const lead=id===9&&pick(2,14)
-            const tip=lead?at(lead,.441,.01,.07):offset(shoal,.436,-.023,-.084)
-            const lock=ease(72.4,89.8,t)*ease(90.8,89.51,t)
-            line(hook,offset(hook,7.736,1.29,-3.481),brass,.75)
-            if(t<90.21&&lock>.026)line(tip,tip.clone().lerp(hook,lock),cold,ease(90.03,89.57,t))
-        }
-    }else if(id===13){
-        const ship=pick(5),donor=pick(1)
-        if(ship&&donor)for(const sign of [1,-1]){
-            line(at(donor,.52*sign,.111,-.385),offset(ship.center,.262+sign*.981,.451,.337),cold,env(age,1.577,1.074,6.34,2.14))
-        }
-    }else if(id===23||id===24){
-        const other=pick(18,0,1)?.center
-        if(other&&hook){
-            const latch=ease(.412,.01,t-165.291),back=ease(.917,.04,t-171.338)
-            line(other,other.clone().lerp(hook,latch),brass,latch)
-            line(hook,offset(hook,2.07,1.4,-9.43),brass,latch*.76)
-            line(gate.clone().lerp(other,back),gate,brass,back)
-        }
-    }else if(id===30||id===31){
-        const donor=pick(1),escort=pick(1,993)
-        if(donor&&escort)line(at(donor,.31,.121,.497),offset(escort.center,-.161,-.12,.457),cold,1-ease(1.51,4.051,age))
-        const d=Math.max(0,t-213.25)**2
-        const p=offset(mouth,-11.52+.273*(t-212)+.00561*d,5.27-.00373*d,-1.2+.00031*d)
-        const destination=mouth.clone().addScaledVector(p.clone().sub(mouth).normalize(),1.673)
-        line(offset(p,.919,-.059,.226),destination,cold,env(t,212.22,3.476,223.697,2.54))
-    }else if(id===41){
-        const assize=pick(6),carrier=pick(0)
-        if(assize&&carrier){
-            const wound=at(carrier,.41,1.312,.99)
-            const lift=wound.clone().lerp(offset(carrier.center,-2.36,4.174,1.857),ease(2.35,6.13,age))
-            line(at(assize,1.46,0,0),lift,red,env(age,.31,.83,1.72,.657))
-            if(age>2.35)line(wound,lift,cold,1-ease(3.45,6.54,age))
-        }
+function hidden(view,x,y,z){
+    const {depth,dpr}=view
+    const ix=Math.floor(x*dpr),iy=Math.floor(y*dpr)
+    if(ix<0||iy<0||ix>=depth.w||iy>=depth.h)return true
+    return depth.z[iy*depth.w+ix]>z
+}
+function clip(view,a,b){
+    const p=view.point(a),q=view.point(b)
+    const near=view.camera.near
+    if(p.z<=near&&q.z<=near)return null
+    if(p.z<=near||q.z<=near){
+        const cut=a.clone().lerp(b,(near-p.z)/(q.z-p.z))
+        Object.assign(p.z<=near?p:q,view.point(cut))
     }
-    return result
+    const dx=q.x-p.x,dy=q.y-p.y
+    let left=0,right=1
+    // Restrict the segment to the rectangle, in projected coordinates.
+    for(const [x,d,bound] of [[p.x,dx,view.w],[p.y,dy,view.h]]){
+        if(Math.abs(d)<1e-12){if(x<0||x>bound)return null;continue}
+        let low=-x/d,high=(bound-x)/d
+        if(low>high)[low,high]=[high,low]
+        left=Math.max(left,low);right=Math.min(right,high)
+        if(right<=left)return null
+    }
+    const z0=view.lens?1/p.z:-p.z,z1=view.lens?1/q.z:-q.z
+    return {p,q,dx,dy,left,right,z0,z1}
+}
+function beam(view,{a,b,colour,power,width,kind}){
+    const {ctx,lens,small}=view
+    const bound=clip(view,a,b)
+    if(!bound)return
+    const {p,dx,dy,left,right,z0,z1}=bound
+    const span=(right-left)*Math.sqrt(dx*dx+dy*dy)
+    if(span<.42)return
+    const sustained=kind===0,pulse=kind===2
+    const charge=clamp(Math.sqrt(power*(pulse?2.45:sustained?1.72:1.54)),0,1)
+    const scale=lens?view.scale*(z0+(z1-z0)*(left+right)*.5):view.scale
+    const radius=small?.43:sustained?.82:.56
+    const thick=clamp(radius+width*scale*.52,radius,small?1.4:2.73)
+    const alpha=charge*(sustained?.96:lens?.83:.59)
+    const n=Math.min(1420,Math.max(3,Math.ceil(span/1.35)))
+    ctx.beginPath()
+    let continuing=false,head=null
+    for(let i=0;i<=n;i++){
+        const t=left+(right-left)*i/n
+        const x=p.x+t*dx,y=p.y+t*dy,z=z0+t*(z1-z0)
+        const margin=lens?width*z*z*.77:.0012
+        if(hidden(view,x,y,z+margin)){continuing=false;continue}
+        if(continuing)ctx.lineTo(x,y)
+        else ctx.moveTo(x,y)
+        continuing=true
+        if(i===n&&right>.999)head={x,y}
+    }
+    ctx.strokeStyle=colour
+    if(lens){
+        ctx.globalAlpha=alpha*.12;ctx.lineWidth=thick*4.7;ctx.stroke()
+        ctx.globalAlpha=alpha*.28;ctx.lineWidth=thick*1.87;ctx.stroke()
+    }
+    ctx.globalAlpha=alpha;ctx.lineWidth=thick;ctx.stroke()
+    if(pulse&&head){
+        ctx.globalAlpha=1
+        flare(ctx,head.x,head.y,thick*4.6,colour,charge*.61)
+        flare(ctx,head.x,head.y,thick*1.84,'#fff1d6',charge)
+    }
+    ctx.globalAlpha=1
+}
+function bloom(view,{a,b,colour,power,width,kind}){
+    const {ctx,lens,small}=view,p=view.point(a)
+    if(p.z<view.camera.near||!view.ok(p))return
+    // Preserve the captured position and firing time. Match the quieter
+    // stern returns introduced in the final drive-lighting pass.
+    const {clip,stationTime}=view.take
+    if(clip.id===39&&kind===3&&Math.abs(width-.311)<1e-5){
+        width=(stationTime<282.78?.1723:.2397)*.49
+        power*=.086/.481
+        colour='#cdeeff'
+    }
+    if((clip.id===42||clip.id===43)&&kind===3&&Math.abs(width-.61)<1e-5){
+        width=.286
+        power*=.032*ramp(1.67,0,stationTime-308.66)
+    }
+    const reach=lens?1/Math.max(view.camera.near,p.z-.82*width):-p.z+width
+    if(hidden(view,p.x,p.y,reach))return
+    const alpha=clamp(Math.sqrt(power),0,1)
+    const size=clamp(width*p.s,.88,lens?view.w*.135:19)
+    if(kind===5){
+        // Tangent of the moving wound on the shield. A schematic return
+        // loop indicates the opening and closing of the repair front.
+        const n=a.clone().sub(b).normalize(),eye=lens?view.take.eye.clone().sub(a).normalize():
+            new V().setFromMatrixColumn(view.camera.matrixWorld,2)
+        const q=view.point(b),angle=Math.atan2(p.y-q.y,p.x-q.x)
+        ctx.beginPath()
+        ctx.ellipse(p.x,p.y,size*Math.max(.17,Math.abs(n.dot(eye))),size,angle,0,TAU)
+        ctx.strokeStyle=transparent('#c9eaff',alpha*.79);ctx.lineWidth=small?.71:1.21;ctx.stroke()
+        flare(ctx,p.x,p.y,size*1.2,colour,alpha*.31)
+    }else if(kind===4){
+        if(size<1.2)return
+        const gain=lens?.48:.31
+        flare(ctx,p.x,p.y,size*1.18,colour,gain*alpha)
+        flare(ctx,p.x,p.y,size*.47,'#ffe8ca',gain*clamp(power,0,1))
+    }else{
+        const r=(small?.58:1.26)+size*(lens?.83:.57)
+        flare(ctx,p.x,p.y,r*1.8,colour,alpha*(lens?.54:.41))
+        flare(ctx,p.x,p.y,r*.71,colour,alpha)
+        flare(ctx,p.x,p.y,Math.max(.88,r*.32),'#fff2d4',alpha)
+    }
+}
+export function stageEffects(view){
+    const {options,take,ctx,lens}=view
+    if(!options.routes&&!options.fire)return
+    ctx.save()
+    if(lens&&options.lit)ctx.globalCompositeOperation='lighter'
+    for(const e of take.flights.contacts()){
+        if(e.kind===0?!options.routes:!options.fire)continue
+        if(e.kind<3)beam(view,e)
+        else bloom(view,e)
+    }
+    ctx.restore()
 }

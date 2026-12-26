@@ -83,6 +83,10 @@ h3{color:var(--soft);font:11px/1.4 var(--mono);letter-spacing:.09em;text-transfo
 #cue{margin-top:18px;min-height:39px;justify-content:flex-start;padding:8px 11px;color:var(--mint);border:1px solid #30504f;background:#14292b;font-size:12.5px;width:100%}
 #cue svg:last-child{margin-left:auto}
 #cue:hover{border-color:#4b7a73;background:#1b3839}
+#formation{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px}
+#flightGroup{background:#15222d;border-color:#314353;padding:5px 8px;font-size:12px;min-height:33px;flex:1;min-width:0;color:#dbe7f0}
+#flightCount{color:#adc3d2;font:11.5px var(--mono);white-space:nowrap}
+#layers{max-height:calc(100dvh - 180px);overflow-y:auto;scrollbar-width:thin}
 #deck{grid-area:deck;padding:15px var(--edge) 18px;background:#0c141c;border-top:1px solid #2d3a46;position:relative;display:flex;flex-direction:column;justify-content:space-between}
 .row,#buttons,#tweaks,#time,#within,#place{display:flex;align-items:center}
 .row{gap:clamp(13px,2.1vw,42px)}
@@ -384,5 +388,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.65 var(--mono)}
 }
 @media(orientation:landscape) and (max-height:510px){
   #trackInfo{bottom:43px}
+  #layers{max-height:max(170px,calc(100dvh - 202px))}
 }
 

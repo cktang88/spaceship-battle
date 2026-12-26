@@ -1,8 +1,9 @@
 // Three.js coordinates are the production coordinates. One world unit = one km.
 // Decode just the active take and cache the small indexed meshes across cuts.
-import {Scene, Object3D, Mesh, PerspectiveCamera, OrthographicCamera, Vector3 as V,
+import {Scene, Object3D, Mesh, MeshBasicMaterial, PerspectiveCamera, OrthographicCamera, Vector3 as V,
     Quaternion, BufferGeometry, BufferAttribute, CubicBezierCurve3} from 'three'
 import {unzlibSync} from 'fflate'
+import {Flights,DRONE_BASE,flightName} from './flights.js'
 
 export const D=Math.PI/180, aspect=1920/804
 export const mint='#80e3cf', white='#dce6eb'
@@ -24,6 +25,8 @@ export function team(h) {
 }
 export function title(a,c) {
     const {h,tag,split}=a
+    if(tag>=DRONE_BASE)return flightName(tag-DRONE_BASE)
+    if(h===17)return 'Launch lip'
     if(h===103)return tag?'High decoy':'Low flight'
     if(h===27&&c.id===51)return 'Fragment'
     if(h===10&&c.id===46)return 'Sirius receiver'
@@ -33,6 +36,9 @@ export function title(a,c) {
     if(h===3&&c.id===16&&tag===1837)return 'Gannet 1837'
     if(h===3&&c.id===18&&tag===0)return 'Outrider'
     if(h===3&&c.id===20&&a.occ)return 'Wing 0'+a.occ
+    if(h===3&&c.id===18)return 'Outrider wing '+(tag-113)
+    if(h===9&&c.id===19)return 'Vane '+tag
+    if(h===3&&c.id===23)return 'Strike '+(tag+1)
     if(h===1&&[13,25,26].includes(c.id)&&tag===0)return 'Weir · donor'
     if(h===1&&c.id===30)return tag===993?'Weir · release':'Weir · hold'
     let name=names[h]||aux[h]||'Prop'
@@ -43,7 +49,7 @@ export function title(a,c) {
 export function priority(a,c){
     let {h,tag,split,occ}=a
     let main=+c.control===h
-    if(h===104||h===105)return 0
+    if(tag>=DRONE_BASE)return 0
     if(h===103||h===100||h===106||h===102)return 96
     if(h===101)return main?94:0
     if(h===0||h===10)return 86-(split>1?40:0)+(main?10:0)
@@ -91,10 +97,11 @@ export function geometry(archive,h,split,lod) {
     shapes.set(key,g)
     return g
 }
+const sharedEmpty=new BufferGeometry(),sharedMaterial=new MeshBasicMaterial()
 function track(row,c,data){
     let [h,tag,split,occ,delta,x,y,z,series]=row
-    const sparse=h===104||h===105, samples=[]
-    const node=h<100?new Mesh():new Object3D()
+    const samples=[]
+    const node=h<100?new Mesh(sharedEmpty,sharedMaterial):new Object3D()
     const colour=teams[team(h)]
     for(let k=0;k<series.length;){
         const frame=series[k++]
@@ -103,31 +110,25 @@ function track(row,c,data){
         z+=series[k++]/delta
         const p=new V(x,y,z),q=new Quaternion(),s=new V(1,1,1)
         let weight=1,offset=0,thrust=0,heat=0,act=0
-        if(!sparse){
-            q.set(series[k++]/32760,series[k++]/32760,series[k++]/32760,series[k++]/32760).normalize()
-            if(h===101||h===106)s.set(series[k++]/1e5,series[k++]/1e5,series[k++]/1e5)
-            else if(h>=100||split||[15,18,27].includes(h))s.setScalar(series[k++]/1e5)
-            if(h===100||h===101||h===106)weight=series[k++]/100
-            if(h<100){
-                weight=series[k++]/1000
-                offset=series[k++]/1000
-                thrust=series[k++]/1000
-                heat=series[k++]/1000
-                act=series[k++]/1000
-            }
+        q.set(series[k++]/32760,series[k++]/32760,series[k++]/32760,series[k++]/32760).normalize()
+        if(h===101||h===106)s.set(series[k++]/1e5,series[k++]/1e5,series[k++]/1e5)
+        else if(h>=100||split||[15,18,27].includes(h))s.setScalar(series[k++]/1e5)
+        if(h===100||h===101||h===106)weight=series[k++]/100
+        if(h<100){
+            weight=series[k++]/1000
+            offset=series[k++]/1000
+            thrust=series[k++]/1000
+            heat=series[k++]/1000
+            act=series[k++]/1000
         }
         samples.push({frame,p,q,s,weight,offset,thrust,heat,act})
     }
-    const a={h,tag,split,occ,node,samples,colour,sparse,
+    const a={h,tag,split,occ,node,samples,colour,
         first:samples[0].frame,last:samples[samples.length-1].frame,
         span:h<100?Math.max(...data.shapes[h*10+split][0]):0,
         center:new V(),pin:new V(),norm:new V()}
     a.label=title(a,c)
     a.priority=priority(a,c)
-    // Four stored crossings straddle the principal deflection at T+153 s.
-    a.crossing=c.id===21&&sparse&&tag>=10000
-    a.feature=a.crossing&&[10092,10460,10575,10161].includes(tag)
-    if(a.feature)a.priority=68
     if(split){
         // The original pivot survives a cut. Anchor the label and trail
         // to the central point of the moving piece instead of that pivot.
@@ -138,8 +139,8 @@ function track(row,c,data){
 }
 function interpolate(a,k,t){
     const {node,norm,first,last,samples}=a
-    // The last measured sample holds until the next 8 Hz observation.
-    node.visible=k>=first&&k<last+3
+    // Birth and disappearance are measured on the 24 fps edit clock.
+    node.visible=k>=first&&k<=last
     if(!node.visible)return
     let i=0,j=samples.length-1
     while(j-i>1){let m=i+j>>1;if(samples[m].frame<=k)i=m;else j=m}
@@ -159,7 +160,7 @@ function interpolate(a,k,t){
 // their exact scalar opening law instead of shipping 144 repeated tracks.
 function cassette(k,i,data) {
     const h=i+19
-    const node=new Mesh()
+    const node=new Mesh(sharedEmpty,sharedMaterial)
     node.quaternion.setFromAxisAngle(X,k*Math.PI/12)
     const radial=Y.clone().applyQuaternion(node.quaternion)
     const start=318.26+.024*(k%6)+.088*i, duration=322.81+.056*i-start
@@ -167,7 +168,7 @@ function cassette(k,i,data) {
         let opened=Math.min(1,Math.max(0,(t-start)/duration))
         opened*=opened*(3-2*opened)
         const r=(i+.5)*1.944
-        node.position.copy(v).addScaledVector(X,(i-2.5)*.167).addScaledVector(radial,r+(12.73-r)*opened)
+        node.position.copy(v).addScaledVector(X,-2.70+(i-2.5)*.167).addScaledVector(radial,r+(12.73-r)*opened)
         plate.level=.29+.469*opened
         plate.clock=t
     }
@@ -182,7 +183,8 @@ export class Take{
         this.camera=new PerspectiveCamera(45,aspect,.0003,2000)
         this.map=new OrthographicCamera(-1,1,1,-1,.00001,2500)
         this.world=new Scene()
-        const [cc,tt,ss,ll]=archive.frames[index]
+        const [cc,tt,ss,ll,active]=archive.frames[index]
+        this.flights=new Flights(bytes(active),c.count)
         const floats=bytes(cc)
         this.data=new Float32Array(floats.buffer,floats.byteOffset,floats.byteLength/4)
         const sky=bytes(ss)
@@ -192,6 +194,7 @@ export class Take{
         this.planet=new V()
         this.lampTrack=JSON.parse(new TextDecoder().decode(bytes(ll)))
         this.tracks=JSON.parse(new TextDecoder().decode(bytes(tt))).map(x=>track(x,c,archive))
+        this.flights.register(this.tracks)
         this.tracks.sort((a,b)=>b.priority-a.priority)
         this.world.add(this.camera)
         for(const a of this.tracks)this.world.add(a.node)
@@ -235,6 +238,7 @@ export class Take{
         this.depth=clip.view[3]
         this.aim.copy(this.eye).addScaledVector(this.forward,this.depth)
         for(const a of this.tracks)interpolate(a,this.local,this.stationTime)
+        this.flights.place(this.local,this.tracks)
         for(const b of this.shutters)b.place(this.gate.center,this.stationTime)
         this.world.updateMatrixWorld(true)
         if(clip.view.length>4)origin.fromArray(clip.view,4)

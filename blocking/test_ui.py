@@ -10,6 +10,22 @@ os.environ['TMPDIR']=str(OUT)
 os.environ['XDG_CACHE_HOME']=str(OUT)
 def tick(p):
     p.evaluate("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))")
+def offline_document(page):
+    # Managed Chromium blocks file://. Pass the original HTML to a blank
+    # offline document. Bound the size of individual Playwright messages so
+    # its pipe transport does not repeatedly copy a multi-megabyte buffer.
+    html=(BASE/'Blocking.html').read_text(encoding='utf-8')
+    page.evaluate('window.chunks=[]')
+    for start in range(0,len(html),256*1024):
+        page.evaluate("part=>window.chunks.push(part)",html[start:start+256*1024])
+    page.evaluate("""()=>{
+        const html=window.chunks.join('')
+        delete window.chunks
+        document.open()
+        document.write(html)
+        document.close()
+    }""")
+    page.wait_for_load_state('domcontentloaded')
 def report(page):
     return page.evaluate("""()=>({
         shot:document.querySelector('#slate').innerText,
@@ -31,6 +47,8 @@ def shots(page,args):
             elif part.startswith('s-'):
                 page.evaluate("s=>{location.hash=s}",part[2:])
                 page.evaluate("new Promise(r=>setTimeout(r,0))")
+            elif part.startswith('g-'):
+                page.evaluate("id=>{const s=document.getElementById('flightGroup');s.value=id;s.dispatchEvent(new Event('change'))}",part[2:])
             else:page.evaluate("k=>document.getElementById(k).click()",part)
         snapshot(page,target.replace(':','-').replace(',','_'))
 def sheet(page):
@@ -77,16 +95,19 @@ def sheet(page):
     for name,pixels in zip(('map','lens'),result):
         (OUT/(name+'-sheet.jpg')).write_bytes(base64.b64decode(pixels))
     print('Captured 51 cues for visual inspection',flush=True)
-def inspected_moves(page):
+def inspected_moves(page,battle=False):
     from verify import read
-    clips=[c for c in read()['clips'] if c['id'] in (3,5,46)]
     samples={3:[0,24,48,72,96,120,144,168,191],
              5:[0,27,54,81,108,135,162,189,215],
              46:[0,53,95,131,132,145,180,222,263]}
+    if battle:
+        samples={16:[0,57,119],18:[0,60,143],19:[0,57,119],20:[0,70,119],
+                 21:[0,57,119],22:[0,85,167],23:[0,55,119],41:[0,86,167],47:[0,124,215]}
+    clips=[c for c in read()['clips'] if c['id'] in samples]
     picks=[[c['slug'],f,c['start']+f] for c in clips for f in samples[c['id']]]
     page.set_viewport_size(dict(width=1024,height=706))
     tick(page)
-    result=page.evaluate("""async picks=>{
+    result=page.evaluate("""async ([picks,battle])=>{
         const next=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))
         const $=k=>document.getElementById(k)
         const board=document.createElement('canvas'),ctx=board.getContext('2d')
@@ -107,21 +128,22 @@ def inspected_moves(page):
             $('cut').dispatchEvent(new Event('input'))
             await next()
             const plot=$('plot'),w=plot.width,h=w*804/1920
-            const x=Math.floor(i/9)*404,y=i%9*187
+            const x=(battle?i%3:Math.floor(i/9))*404,y=(battle?Math.floor(i/3):i%9)*187
             ctx.drawImage(plot,0,(plot.height-h)/2,w,h,x+2,y+1,400,167.5)
             ctx.fillText(label+'   frame '+local+'   '+$('clock').textContent,x+5,y+181)
             i++
         }
         return board.toDataURL('image/jpeg',.91).split(',')[1]
-    }""",picks)
-    (OUT/'moves.jpg').write_bytes(base64.b64decode(result))
-    print('Captured the revised rack, carrier and receiver moves',flush=True)
+    }""",[picks,battle])
+    (OUT/('battle.jpg' if battle else 'moves.jpg')).write_bytes(base64.b64decode(result))
+    print('Captured the fight and witness' if battle else 'Captured the revised rack, carrier and receiver moves',flush=True)
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('steps',nargs='*',default=['desk','390x844'])
     parser.add_argument('--verify',action='store_true')
     parser.add_argument('--sheet',action='store_true')
     parser.add_argument('--moves',action='store_true')
+    parser.add_argument('--battle',action='store_true')
     opts=parser.parse_args()
     errors=[]
     def js_error(e):
@@ -142,7 +164,7 @@ def main():
         page.on('console',console)
         page.on('request',lambda r:errors.append('Network '+r.url[:140]) if not r.url.startswith('data:') else None)
         print('Reading HTML',flush=True)
-        page.set_content((BASE/'Blocking.html').read_text(encoding='utf-8'),wait_until='domcontentloaded',timeout=600000)
+        offline_document(page)
         page.evaluate('document.fonts.ready')
         tick(page)
         print('Loaded',report(page),flush=True)
@@ -153,6 +175,7 @@ def main():
         shots(page,opts.steps)
         if opts.sheet:sheet(page)
         if opts.moves:inspected_moves(page)
+        if opts.battle:inspected_moves(page,True)
         br.close()
     assert not errors,errors
     print('Pass',flush=True)

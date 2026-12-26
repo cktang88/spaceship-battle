@@ -3,6 +3,7 @@
 import {Matrix4,Vector3} from 'three'
 import {geometry,team,teams} from './scene.js'
 import {LightPass} from './lighting.js'
+import {paintFlights} from './flights.js'
 
 const shades=[.75,.9,.97,1.16,1.06,.56,.5,1,.95,1,.68,.56,.61,.48,1.1,.9,.47,.46]
 const lamp=[0xc3f5ff,0x8bd6ff,0xff9557,0xff7869,0xffc461,0xffe6c5,0xf89059,0xaff1ff,0x66a8c0,0xffeece]
@@ -81,6 +82,7 @@ export class Depth{
             this.mesh(g,tables[a.place?6:team(a.h)],a)
             count++
         }
+        paintFlights(view)
         this.ctx.putImageData(this.frame,0,0)
         view.ctx.drawImage(this.node,0,0,view.w,view.h)
         view.count=count

@@ -53,7 +53,7 @@ def test(p,tick):
         press('orbit');check('orbit',true)
         press('options')
         eq($('layers').hidden,false,'Layer menu')
-        for(const id of ['showCamera','showTags','showGrid','showRoutes']){
+        for(const id of ['showCamera','showTags','showGrid','showRoutes','showFire']){
             press(id);eq($(id).checked,false,id)
             press(id);eq($(id).checked,true,id)
         }
@@ -74,6 +74,65 @@ def test(p,tick):
     }""",table)
     assert not info['bad'],info
     print('Verified shot decoding, stepping, loop, layers, lighting controls, search and guide',flush=True)
+    flight_check=p.evaluate("""async table=>{
+        const $=k=>document.getElementById(k), eq=(v,w,k)=>{if(v!==w)throw Error(k+' '+v+' expected '+w)}
+        const next=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))
+        const go=slug=>{
+            $('cut').value=table.find(([,n,id])=>id===slug)[0]
+            $('cut').dispatchEvent(new Event('input'))
+            $('cue').click()
+            eq($('flightGroup').value,'-1','Cleared formation')
+        }
+        const change=(id,n)=>{
+            const select=$('flightGroup')
+            select.value=String(id)
+            select.dispatchEvent(new Event('change'))
+            eq(select.value,String(id),'Formation exists')
+            if(n)eq($('flightCount').textContent,n+' paths','Count '+id)
+        }
+        const key=k=>document.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true}))
+        const readback=document.createElement('canvas')
+        const pixels=readback.getContext('2d',{willReadFrequently:true})
+        const fingerprint=()=>{
+            const c=$('plot')
+            if(readback.width!==c.width||readback.height!==c.height){
+                readback.width=c.width
+                readback.height=c.height
+            }
+            pixels.drawImage(c,0,0)
+            const a=pixels.getImageData(0,0,c.width,c.height).data
+            let h=0
+            for(let i=0;i<a.length;i+=4)h=(h+a[i]*5+a[i+1]*3+a[i+2]*7)
+            return h
+        }
+        go('19');change(11,366)
+        go('23');change(7,93)
+        go('41');change(10,516)
+        go('22');await next()
+        const count=$('flightCount').textContent, f=$('cut').value
+        if(parseInt(count.replaceAll(',',''))<10000)throw Error('Expected both launches at the flank')
+        const all=fingerprint()
+        change(6,149);change(5,395);change(4,395);await next()
+        const low=fingerprint()
+        if(low===all)throw Error('Isolated formation invisible')
+        key('b');await next()
+        eq($('showFire').checked,false,'Firing layer shortcut')
+        if(fingerprint()===low)throw Error('No fire on the flank')
+        key('b');await next()
+        eq(fingerprint(),low,'Firing layer restored')
+        eq($('cut').value,f,'Formation filter altered clock')
+        key('d');await next()
+        if(!$('trackName').textContent.startsWith('Low flight ')||!$('trackSpeed').textContent.includes('/s'))throw Error('Follow flight')
+        const actor=$('trackName').textContent
+        key('ArrowRight');await next()
+        eq($('trackName').textContent,actor,'Flight continuity')
+        change(-1);await next()
+        eq($('trackInfo').hidden,true,'Release flight')
+        go('P1')
+        eq($('formation').hidden,true,'No flights at the rack')
+        return {count,actor}
+    }""",table)
+    print('Checked formation counts, isolation, weapons and contact tracking',flight_check,flush=True)
     result=p.evaluate("""async()=>{
         const $=k=>document.getElementById(k)
         const go=(id)=>$(id).click()
@@ -122,13 +181,15 @@ def test(p,tick):
         return f()
     }""")
     print('Verified playback and keyboard. Advanced',result,'frames',flush=True)
+    p.evaluate("""f=>{const c=document.getElementById('cut');c.value=f;c.dispatchEvent(new Event('input'));document.getElementById('cue').click()}""",
+               next(start for start,n,id in table if id=='22'))
     viewport=[(320,685),(390,844),(700,375),(768,1024),(1024,768),(1280,720),(1440,900)]
     for w,h in viewport:
         p.set_viewport_size(dict(width=w,height=h))
         issues=p.evaluate("""()=>{
             const items=[]
             if(document.body.scrollWidth>innerWidth+2)items.push(['body',document.body.scrollWidth])
-            for(const el of document.querySelectorAll('#mast button,#deck button,#mapTools button,#name,#drama,.values dd,#cue,#options,.tools button,#time,#inside,#tc,#finder .eyebrow,#lightSwitch')){
+            for(const el of document.querySelectorAll('#mast button,#deck button,#mapTools button,#name,#drama,.values dd,#cue,#options,.tools button,#time,#inside,#tc,#finder .eyebrow,#lightSwitch,#formation,#flightCount')){
                 const rect=el.getBoundingClientRect()
                 if(!rect.width||!rect.height)continue
                 if(rect.left<0||rect.right>innerWidth+1)items.push([el.id,rect.left,rect.right])

@@ -60,7 +60,31 @@ export function measure(take,a){
     if(!reading.info)reading.info='Centre in frame'
     return reading
 }
-export function principal(take){
+function chosenFlight(take,group){
+    // Pick a real member of the isolated formation closest to the optical
+    // axis. A rearward contact is still selectable on the observer map.
+    const flights=take.flights,v=flights.frameData,p=new V()
+    let best=null,score=Infinity
+    const distance=position=>{
+        p.copy(position).sub(take.eye)
+        const forward=p.dot(take.forward)
+        return forward<=0?1e6-forward:Math.hypot(p.dot(take.side),aspect*p.dot(take.up))/forward
+    }
+    for(const a of take.tracks){
+        if(a.group!==group||!a.node.visible)continue
+        const rank=distance(a.center)
+        if(rank<score){score=rank;best=a}
+    }
+    const dot=new V()
+    for(let k=0;k<8*flights.live;k+=8){
+        if((v[k+7]>>13)!==group)continue
+        const rank=distance(dot.fromArray(v,k))
+        if(rank<score){score=rank;best=k}
+    }
+    return typeof best==='number'?flights.identify(best):best
+}
+export function principal(take,group=-1){
+    if(group>=0)return chosenFlight(take,group)
     const h=+take.clip.control
     const choices=take.tracks.filter(a=>a.node.visible&&a.h===h)
     if(!choices.length)return take.tracks.find(a=>a.node.visible&&a.priority>50)
