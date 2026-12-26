@@ -91,32 +91,56 @@ struct Engine{
     // sent where they disagree or a neighbour carries a small hard detail.
     // Particles always sweep all temporal subframes, even over a uniform sky.
     vector<Gather> aov;
+    struct Fluence{V radiance;float w;};
+    vector<Fluence> gi[2];
     void gather(Image &im,int count,float px,bool adaptive){
         if(aov.empty())return;
         const int w=im.w,h=im.h;
-        // Integrate only indirect irradiance over a footprint small enough
-        // to resolve panel joints. The albedo and the primary specular,
-        // occluder silhouette, emission and shadow edge stay pixel sharp.
+        // Three levels of an undecimated binomial filter. Demodulation
+        // happens in the integrator. A shared ray samples irradiance, never
+        // the albedo or direct light of a neighbouring patch. Propagate the
+        // weight too so that mixed silhouettes count only the samples on
+        // the surface, including under adaptive sampling and motion blur.
+        for(auto &buf:gi)buf.resize(w*h);
         #pragma omp parallel for schedule(dynamic,16)
-        for(int y=0;y<h;y++)for(int x=0;x<w;x++){
-            int i=y*w+x;
-            const Gather &q=aov[i];
-            if(!q.samples)continue;
-            float weight=0;
-            V color(0);
-            float scale=1.f/sq(std::max(3e-5f,q.t*px*4.55f));
-            for(int v=std::max(0,y-3);v<=std::min(h-1,y+3);v++){
-                for(int u=std::max(0,x-3);u<=std::min(w-1,x+3);u++){
-                    const Gather &b=aov[v*w+u];
+        for(int j=0;j<w*h;j++){
+            const Gather &q=aov[j];
+            if(q.samples)gi[0][j]={q.energy,float(q.samples)};
+        }
+        for(int pass=0;pass<3;pass++){
+            int step=1<<pass;
+            const auto &src=gi[pass&1];
+            auto &dst=gi[1-(pass&1)];
+            #pragma omp parallel for schedule(dynamic,8)
+            for(int y=0;y<h;y++)for(int x=0;x<w;x++){
+                int i=y*w+x;
+                const Gather &q=aov[i];
+                if(!q.samples)continue;
+                float weight=src[i].w, sum=1;
+                V flux=src[i].radiance;
+                float scale=1.f/sq(std::max(2.5e-5f,q.t*px*(1.6f+1.72f*step)));
+                for(int dy=-1;dy<=1;dy++)for(int dx=-1;dx<=1;dx++){
+                    if(!(dy||dx))continue;
+                    int u=x+step*dx,v=y+step*dy;
+                    if(unsigned(u)>=unsigned(w)||unsigned(v)>=unsigned(h))continue;
+                    int j=v*w+u;
+                    const Gather &b=aov[j];
                     if(!b.samples)continue;
-                    float ns=ramp(.798f,.996f,dot(q.guide,b.guide));
                     float z=sq(q.t-b.t)*scale;
-                    float w0=ns/(1+z+.219f*((v-y)*(v-y)+(u-x)*(u-x)));
-                    color+=b.energy*w0;weight+=b.samples*w0;
+                    if(z>12.f)continue;
+                    float ns=ramp(.814f,.992f,dot(q.guide,b.guide));
+                    float tap=dx&&dy?.25f:.5f;
+                    float edge=ns/(1+z*(1+.23f*z));
+                    float coeff=edge*tap;
+                    flux+=src[j].radiance*coeff;
+                    weight+=src[j].w*coeff;
+                    sum+=coeff;
                 }
+                if(pass==2){
+                    const int budget=adaptive&&!mask[i]?2:count;
+                    im.p[i]+=q.rho*flux/(weight*budget);
+                }else dst[i]={flux/sum,weight/sum};
             }
-            int budget=adaptive&&!mask[i]?2:count;
-            im.p[i]+=q.rho*color/(std::max(.00001f,weight)*budget);
         }
     }
     Image pairMean;
