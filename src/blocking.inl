@@ -143,7 +143,9 @@ inline void Stage::captain(float power){
     Pose p=carrier(t);
     float thr=.24f+.092f*ramp(109.f,135.f,t)-.213f*ramp(219,252,t)+1.69f*ramp(279,285.49,t);
     Body &b=ship(SOUND,p.p,p.r,thr*power);
-    b.temp=.14f+.36f*env(t,132,46,219,32);
+    // The exposed carrier loop rejects the standing load at 1,320 K.
+    // Only the excess above that operating point belongs to the launch.
+    b.temp=.42f+.08f*env(t,132,46,219,32);
     b.act=ramp(116.4f,121.f,t);
     if(t>254)b.clock-=2.37f*ramp(255,263,t);
     if(t>250&&t<301)evacuation();
@@ -557,7 +559,7 @@ inline void Stage::haul(bool hull){
     float age=t-(hull?308.66f:225.56f);
     Body base{h,origin};
     base.thr=hull?1.788f:.534f;
-    base.clock=t;base.temp=.31f+.61f*ramp(-1.3,1.7,age);base.light=1;
+    base.clock=t;base.temp=mix(hull?.42f:.31f,.92f,ramp(-1.3,1.7,age));base.light=1;
     if(age<0){cast.push_back(base);return;}
     float lengthAt[]={-.41f,-.23f,-.028f,.17f,.395f};
     V pulls[5];float visible[5];
@@ -591,7 +593,7 @@ inline void Stage::haul(bool hull){
         if(w<.001f)continue;
         sub.size=w;
         sub.pose.p=q-sub.pose.r*local*w;
-        sub.temp=.66f+.23f*age+.72f*proximity;
+        sub.temp=mix(base.temp,.66f+.23f*age+.72f*proximity,ramp(.0f,.55f,age));
         sub.light=w*(i==0?1:expf(-.354f*age));
         cast.push_back(sub);
         if(i==0){
