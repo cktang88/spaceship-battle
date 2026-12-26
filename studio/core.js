@@ -7,7 +7,7 @@ export function unpack(k){
     const b=atob(packed[k]??document.getElementById(k).textContent), ar=new Uint8Array(b.length)
     for(let j=0;j<b.length;j++)ar[j]=b.charCodeAt(j)
     const bytes=unzlibSync(ar)
-    return ['atlas','plate','lamps','marks'].includes(k)?bytes:restoreGLB(bytes)
+    return ['atlas','plate','marks'].includes(k)?bytes:restoreGLB(bytes)
 }
 export const db=JSON.parse(strFromU8(unpack('atlas')))
 delete packed.atlas
@@ -35,6 +35,7 @@ export const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').
 export const pad=n=>String(n).padStart(2,'0')
 export const normalize=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 const paths={
+    daylight:'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
     fleet:'M2 12 11 9l3-5h2l-1 4 6-2-5 5 6 3-5 1-4 5h-2l1-5-10-1zM4 5h4M2 8h4M4 18h3',
     lineage:'m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5',
     stars:'M5 9a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM15 3a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM18 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM7 10l6-3M7 13l8 4M16 8l1.7 7',
@@ -72,9 +73,9 @@ export function seg(id,options,active){
     return options.map(([k,label,ico])=>`<button data-${id}="${k}" aria-pressed="${active===k}">${ico?icon(ico,16):''}${label}</button>`).join('')
 }
 export const state={
-    page:'fleet',ship:'sound',fine:'',bay:'13',mode:'hull',compare:'ark',expanded:.37,
+    page:'fleet',ship:'needle',fine:'',bay:'01',mode:'hull',compare:'razor',expanded:.37,
     time:2300, measure:'tonnes', logScale:false,port:16496, pending:true, nlabels:true, task:'', query:'',
-    annotations:true, axis:'free', spin:false, auto:false, country:'all', mapAuto:false
+    annotations:true, portLight:false, axis:'free', spin:false, auto:false, country:'all', mapAuto:false
 }
 export const fineNode=k=>document.getElementById('fine-'+k)
 export const isFine=k=>state.mode==='hull'&&state.fine===k&&!!fineNode(k)

@@ -4,7 +4,7 @@ import { roomMesh, roomGeometry } from './rooms.js'
 import { Software } from './software.js'
 import { Orbit } from './orbit.js'
 import { Flight } from './flight.js'
-import { finish } from './surface.js'
+import { finish, portLight } from './surface.js'
 
 const V=THREE.Vector3
 const cache=new Map()
@@ -134,11 +134,12 @@ export class ModelView{
         this.flight=new Flight(this,body)
         this.control=new Orbit(this.host,()=>this.wake(),(x,y)=>this.pick(x,y))
         this.control.home=()=>this.reset()
+        this.focusSite=null
         this.control.onManual=()=>{
             this.holdScale()
             if(state.spin){state.spin=false;this.refreshSpin()}
             const preset=$('#view-axis')
-            if(preset&&preset.value!=='free'){preset.value='free';state.axis='free'}
+            if(!this.focusSite&&preset&&preset.value!=='free'){preset.value='free';state.axis='free'}
         }
         this.sizeObserver=new ResizeObserver(()=>this.wake())
         this.sizeObserver.observe(this.host)
@@ -171,13 +172,11 @@ export class ModelView{
                 r.shadowMap.type=THREE.PCFShadowMap
                 r.shadowMap.autoUpdate=false
                 this.renderer=r
-                this.glow=document.createElement('canvas')
-                this.glow.className='soft-glow';this.glow.setAttribute('aria-hidden','true')
-                this.host.append(this.glow)
-                this.glowCtx=this.glow.getContext('2d',{alpha:true})
                 canvas.addEventListener('webglcontextlost',e=>{
                     e.preventDefault()
                     this.renderer=null;this.initialise(true);this.wake()
+                    state.portLight=false
+                    $('#stageopts [data-do="port-light"]')?.remove()
                     notify('3D view switched to software rendering')
                 },{once:true})
             }catch(err){
@@ -296,7 +295,9 @@ export class ModelView{
         if(k==='dock'){yaw=.749;pitch=.471}
         if(['judge','writ','thorn','razor'].includes(k)){yaw=.721;pitch=.197}
         if(k==='needle'){yaw=-.611;pitch=.578}
+        if(k==='tender'){yaw=.663;pitch=.442}
         if(k==='pod'){yaw=.622;pitch=.316}
+        if(k==='picket'){yaw=.894;pitch=.453}
         if(state.mode==='cut'&&state.isolate){yaw=.716;pitch=.419}
         if(state.mode==='cut'&&!state.isolate&&k!=='gate'){yaw=.498;pitch=.512}
         if(state.mode==='launch'){
@@ -321,15 +322,29 @@ export class ModelView{
         state.axis=axis;state.spin=false;this.refreshSpin()
         const el=$('#view-axis')
         if(el)el.value=axis
+        const labels=$('#modelTools [data-do="tags"]')
+        if(labels)labels.disabled=false
         const settings=this.defaults()
         if(axis==='side'){settings.yaw=0;settings.pitch=0}
         if(axis==='top'){settings.yaw=0;settings.pitch=Math.PI/2-.00001}
         if(axis==='fore'){settings.yaw=Math.PI/2;settings.pitch=0}
         if(axis==='aft'){settings.yaw=-Math.PI/2;settings.pitch=0}
         if(axis==='keel'){settings.yaw=0;settings.pitch=-Math.PI/2+.00001}
+        this.focusSite=null
+        if(axis.startsWith('study-')&&state.mode==='hull'){
+            const site=shipBy[state.ship].studies[Number(axis.slice(6))]
+            if(site){
+                const eye=new V(...site.eye).normalize()
+                this.focusSite=site
+                if(labels)labels.disabled=true
+                this.control.reset(Math.atan2(eye.x,eye.z),Math.asin(eye.y))
+                return
+            }
+        }
         this.control.goto(settings)
     }
     defaultPose(){
+        this.focusSite=null
         this.fixedScale=0
         state.axis='free'
         const f=this.defaults()
@@ -374,7 +389,11 @@ export class ModelView{
             box=extent(a.vertices.concat(this.extentRoom),right,up)
         }
         const maxX=w*(w<620?.916:.871),maxY=h*(w<620?.825:.873)
-        this.currentBase=this.fixedScale||Math.min(maxX/box.w,maxY/box.h)
+        if(this.focusSite&&state.mode==='hull'){
+            const target=new V(...this.focusSite.aim)
+            box.cx=right.dot(target);box.cy=up.dot(target)
+            this.currentBase=Math.min(w,2.2*h)/this.focusSite.width
+        }else this.currentBase=this.fixedScale||Math.min(maxX/box.w,maxY/box.h)
         const unit=this.control.zoom*this.currentBase
         this.pxPerMetre=unit
         const cx=box.cx-this.control.panX/unit,cy=box.cy+this.control.panY/unit
@@ -396,7 +415,6 @@ export class ModelView{
             this.fixedScale=0
             if(actor){
                 actor.setPixelRatio(r);actor.setSize(w,h,false)
-                this.glow.width=Math.round(w*.64);this.glow.height=Math.round(h*.64)
             }else this.soft.size(w,h,r)
             this.lastSize=s
         }
@@ -416,6 +434,7 @@ export class ModelView{
         // The sun, shadow camera and other lights stay in the ship frame.
         const below=Math.max(0,-Math.sin(c.pitch))**2
         if(actor){
+            portLight.value=state.mode==='hull'&&state.portLight
             this.main.fill.position.set(.24,.114-1.105*below,.96).multiplyScalar(this.shellMax*2.4)
             this.main.fill.intensity=.741+1.24*below
             const shadow=this.dirty||state.mode==='compare'
@@ -426,12 +445,6 @@ export class ModelView{
             if(state.mode==='cut'||state.mode==='launch'&&this.flight.pods){
                 actor.clearDepth()
                 actor.render(this.detail.scene,this.cam)
-            }
-            this.glow.hidden=state.mode==='cut'||state.mode==='launch'||!!c.tween||state.spin||state.motion||c.pointers.size>0
-            if(!this.glow.hidden){
-                const g=this.glowCtx
-                g.clearRect(0,0,this.glow.width,this.glow.height)
-                g.drawImage(this.canvas,0,0,this.glow.width,this.glow.height)
             }
         }else this.soft.render(this.main.scene,this.detail.scene,this.cam,below)
         this.notes(w,h)
@@ -532,16 +545,24 @@ export class ModelView{
                 label(this.active.position,k==='sound'&&state.bay==='25'?'Rail control':sysBy[state.bay].room,null,-1,1)
                 if(k==='sound'&&state.bay==='25'&&w>570)label(this.anchor.children[7].position,'16 physical mounts',null,1,-1)
             }
-        }else if(mode==='hull'&&annotations){
+        }else if(mode==='hull'&&annotations&&!this.focusSite){
             let visible=S.labels
-            if(k==='needle'){
+            if(['needle','tender','picket','pod','sound'].includes(k)){
                 const [x,y,z]=this.control.vector
-                // Sightlines from the stern or keel obscure the nose optics.
-                // Use the nearer side of each paired fitting on this hull.
-                const pair=y<-.62?[4,3]:x<-.82?[0,2]:x>.72?[1,6]:y>.78?[5,6]:[0,1]
+                // Use the nearer side of paired components. Hidden couplers
+                // and the underside sensor appear from their working aspect.
+                const pair=k==='needle'?
+                    (y<-.62?[4,3]:x<-.82?[0,2]:x>.72?[1,6]:y>.78?[5,6]:[0,1]):
+                    k==='tender'?(y<-.46?[4,2]:y>.37?[0,1]:[2,3]):
+                    k==='picket'?(y>.63?[0,2]:[0,1]):
+                    k==='sound'?(x<-.77?[0,3]:x>.64?[1,2]:[0,2]):[0,1]
                 visible=pair.map(i=>{
                     const [id,name,pos]=S.labels[i]
-                    return [id,name,[pos[0],pos[1],pos[2]*(z<0?-1:1)]]
+                    // The measured Gannet face is 2.34 m inside the opening.
+                    // At an oblique angle it sits behind the lip, so put the
+                    // leader in the opening, at the trailing edge instead.
+                    const px=k==='needle'&&i===0&&x>-.82?-S.length*.5:pos[0]
+                    return [id,name,[px,pos[1],pos[2]*(z<0?-1:1)]]
                 })
             }
             visible.slice(0,w<475?1:2).forEach(([id,name,pos],i)=>label(new V(...pos),name,id,i%2?-1:1,i%2?1:-1))

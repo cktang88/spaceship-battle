@@ -24,14 +24,18 @@ const weightedCount=ships.reduce((v,s)=>v+(s.units||0),0)
 const shapeChoice=()=>`<div class="select">
  <select id="view-axis" aria-label="Viewing angle">${[
  ['free','Oblique'],['side','Broadside'],['top','Dorsal'],['keel','Ventral'],['fore','Bow'],['aft','Stern']
- ].map(([name,text])=>`<option value="${name}"${state.axis===name?' selected':''}>${text}</option>`).join('')}</select>${icon('down',14)}</div>`
+ ].map(([name,text])=>`<option value="${name}"${state.axis===name?' selected':''}>${text}</option>`).join('')}${
+     state.mode==='hull'&&ship().studies?.length?
+     `<optgroup label="Close views">${ship().studies.map((p,i)=>`<option value="study-${i}" ${state.axis==='study-'+i?'selected':''}>${escape(({Stern:'Drives',Registration:'Registry'})[p.name]||p.name)}</option>`).join('')}</optgroup>`:''
+ }</select>${icon('down',14)}</div>`
 const faceOption=h=>{
     const active=isFine(h.key)
-    if(!fineNode(h.key))return `<span class="quality-count">${fmt(h.triangles)} triangles · Full detail</span>`
-    return `<span class="quality-count">${fmt(meshStats(h.key).triangles)} triangles</span>`+
+    const light=model.renderer?button('port-light','daylight','Rán light · Sun, Edda and rings at the port. Toggle inspection fill.','Rán light',state.portLight):''
+    if(!fineNode(h.key))return `<span class="quality-count">${fmt(h.triangles)} triangles · Full detail</span>`+light
+    return `<span class="quality-count">${fmt(meshStats(h.key).triangles)} triangles</span>`+light+
         button('fine',active?'check':'cube',active?'Return to lighter mesh':'Show all '+fmt(+fineNode(h.key).dataset.triangles)+' triangles','Fine detail',active)
 }
-function changeDetail(){
+function changeDetail(study=''){
     const key=state.ship
     if(!fineNode(key))return
     const target=isFine(key)?'':key
@@ -41,7 +45,11 @@ function changeDetail(){
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
         if(state.ship===key&&state.mode==='hull'&&state.page==='fleet'){
             state.fine=target
-            try{fleetPage({reset:false})}
+            try{
+                if(!target&&model.focusSite)model.axis('free')
+                fleetPage({reset:false})
+                if(study)model.axis(study)
+            }
             catch(err){
                 state.fine='';fleetPage({reset:false})
                 notify('Fine geometry could not open on this device')
@@ -170,7 +178,8 @@ function fleetPage({reload=true,reset=true}={}){
     if(state.ship===state.compare)state.compare=suggest(h.key)
     if(!cut)state.isolate=false
     if(cut&&!selectedBay())state.bay=fleetRacks(h.key)[0].id
-    if(!h.joints||cut||flight)state.motion=false
+    const mechanisms=meshStats(h.key).joints
+    if(!mechanisms||cut||flight)state.motion=false
     if(reset){state.axis='free';state.spin=false;state.motion=false}
     $('#fleet').dataset.mode=state.mode
     $('#shiptitle').innerHTML=`<div class="eyebrow">${fleetBadge(h)}<span class="divide">/</span>${h.role}</div>
@@ -185,13 +194,13 @@ function fleetPage({reload=true,reset=true}={}){
         :cmp?`<label for="other" class="eyebrow">Alongside</label><div class="select"><select id="other" aria-label="Compare to">${ships.filter(k=>k.key!==state.ship).map(k=>`<option value="${k.key}" ${k.key===state.compare?'selected':''}>${k.name}</option>`).join('')}</select>${icon('down',14)}</div>`:flight?'':faceOption(h)
     $('#modelTools').innerHTML=`<div class="controls">${shapeChoice()}
         ${button('spin','orbit',state.spin?'Pause rotation':'Rotate continuously','',state.spin)}
-        ${h.joints&&!cut&&!flight?button('motion',state.motion?'pause':'play',state.motion?'Pause mechanisms':'Animate mechanisms','',state.motion):''}
+        ${mechanisms&&!cut&&!flight?button('motion',state.motion?'pause':'play',state.motion?'Pause mechanisms':'Animate mechanisms','',state.motion):''}
         ${!cmp&&!state.isolate&&!flight?button('tags','name','Toggle labels','',state.annotations):''}
         ${button('reset','reset','Reset camera')}
         <span class="tool-sep"></span>
         ${button('export','download','Save interactive GLB')}
       </div>
-      <span class="instructions">Drag to orbit · Scroll to zoom</span>
+      <span class="instructions">${state.mode==='hull'&&h.studies?.length?'Close views in angle menu':'Drag to orbit · Scroll to zoom'}</span>
       <div class="controls">${displayScale()}${button('minus','minus','Zoom out')}${button('plus','plus','Zoom in')}</div>`
     if(cut)cutawayData()
     else if(cmp)compareData()
@@ -377,7 +386,7 @@ function halt(){
     if(state.motion)motion()
 }
 function motion(){
-    if(!ship().joints||['launch','cut'].includes(state.mode))return
+    if(!meshStats(state.ship).joints||['launch','cut'].includes(state.mode))return
     state.motion=!state.motion
     const q=$('#modelTools [data-do="motion"]')
     if(q){
@@ -399,11 +408,17 @@ function act(k){
         case 'plus':orbit.changeZoom(1.28);break
         case 'minus':orbit.changeZoom(.78125);break
         case 'spin':
-           state.spin=!state.spin;if(state.spin)model.holdScale();state.axis='free'
-           $('#view-axis').value='free';model.refreshSpin();model.wake();break
+           state.spin=!state.spin;if(state.spin)model.holdScale()
+           if(!model.focusSite){state.axis='free';$('#view-axis').value='free'}
+           model.refreshSpin();model.wake();break
         case 'motion':motion();break
         case 'fine':changeDetail();break
+        case 'port-light':
+            state.portLight=!state.portLight
+            $('#stageopts [data-do="port-light"]').setAttribute('aria-pressed',String(state.portLight))
+            model.wake();break
         case 'tags':{
+            if(!stars&&model.focusSite)return
             const key=stars?'nlabels':'annotations'
             state[key]=!state[key]
             const b=$(`#${stars?'mapTools':'modelTools'} [data-do="tags"]`)
@@ -489,7 +504,10 @@ function edit(e){
 function choose(e){
     const q=e.target
     switch(q.id){
-        case 'view-axis':model.axis(q.value);break
+        case 'view-axis':
+            if(q.value.startsWith('study-')&&fineNode(state.ship)&&!isFine(state.ship))changeDetail(q.value)
+            else model.axis(q.value)
+            break
         case 'other':state.compare=q.value;fleetPage();$('#other').focus({preventScroll:true});break
         case 'country':
            state.country=q.value;state.query='';$('#search').value=''

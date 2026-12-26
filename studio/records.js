@@ -30,7 +30,8 @@ function about(){
     ])}
     <p>With a button, input or selector focused, its native keys take precedence. Current renderer · ${$('#model').dataset.renderer}.</p>
     <h3>Source and rights</h3>
-    <p>All 12 external models come from the film geometry. The viewer uses the sun direction at Rán and adds a cool inspection light. The WebGL display projects the production plate pattern, roughness and painted identifiers. Software rendering uses simpler surfaces. Select Fine detail in Hull to open a full exterior. Only the active high-resolution mesh stays in memory. The full-resolution GLBs are in <code>design/models</code>. The scene dressing, moving shutters, camera effects and projected fields belong to the film.</p>
+    <p>All 12 external models come from the film geometry. The default view adds cool inspection lights to the sun at Rán. In WebGL, choose <strong>Rán light</strong> under Hull for the sun, planet and rings at a fixed exposure. The sun casts shadows. The five broad sky sources are unoccluded. Reflections between parts and changing loads belong to the film.</p>
+    <p>WebGL samples the continuous coating in each ship’s local coordinates. The two fixed structures use the station tile pattern. Registration marks appear on selected hulls. Software rendering uses the same base materials without those fine variations. Use the angle selector in Hull to jump into a close inspection view. The scroll wheel zooms about the pointer. Double-click to restore the oblique view. Only the active high-resolution mesh stays in memory. The full-resolution GLBs are in <code>design/models</code>. The scene dressing, moving shutters, camera effects and projected fields belong to the film.</p>
     <p>Interiors are interpretive service diagrams with masses, centers and envelopes from the ship plans. Distributed systems share a representative allocation. Sizes alone do not prove packing, access, shield performance or survivability.</p>
     ${mapCaveat}<p>${credit}</p>
     <p>The displayed field of distant pinpoints is procedural. Only the settlement plot uses stellar data.</p>
@@ -105,13 +106,15 @@ function hull(){
     const header=`<h2>${s.name}</h2><p>${s.role} · ${s.flag} · ${ctr}</p>`
     let note=''
     switch(s.key){
-        case 'sound':note='A continuous proof-tested loop qualifies the carrier as substitute ballast. The three civil spindles share one booking. The carrier’s sixteen amber lighters carry the witness and the ship minds.';break
+        case 'sound':note='A continuous proof-tested loop qualifies the carrier as substitute ballast. Five main stern openings and six reserves share the thrust load with four buried vector stations and a spare. At the start of the dive the required force points 102.5° off the bow. A conventional forward-only installation misses the turn.';break
         case 'judge':note='Four custody hulls reach the same intake. Their controls move a bounded projection of a distant black hole. An independent artificial load carries the destructive pull. A compact mass placed at the port itself would destroy the scene.';break
         case 'gate':note='The model contains the permanent anchor and rotating flywheels. Sliding panels, the tow eye and projected fields are separate scene elements. Its old comparator accepts one qualified dry frame once the booking has sealed.';break
         case 'ark':note='Each spindle holds 32,000 evacuated civilians. The three spindles share a single booking. All 96,000 passengers remain sedated in sealed cells.';break
         case 'dock':note='The empty berth is a scenic structure. The ship registry assigns it neither a compartment plan nor a loaded mass.';break
-        case 'pod':note='Two rows of eight machines hang below Sounding. The forward service room controls that hardware. It does not physically contain the sixteen lighters.';break
-        case 'needle':note='The stern view shows a centerline bell between two smaller outboard bells. Each has a rolled lip, segmented cooling jacket and recessed hub. Twin lines run over four saddles on either side. Switch to Ventral to inspect the guide rails and their inboard braces. Launching all 6,400 interceptors takes 384,000 t off Sounding.';break
+        case 'pod':note='Two rows of eight machines hang below Sounding. Each refuge has a double pressure barrier. Two recessed side bars repeat the forward beacon code. The amber hoops mark the pressure envelope. The forward service room on Sounding controls all sixteen mounts.';break
+        case 'tender':note='Two wings expose thermal bars to space while the return pipes sit behind their roots. The aft handoff fits under one of the wings. When the field return breaks, coolant vents from the opposite shoulder. The forward and aft projectors share a protected load spine.';break
+        case 'picket':note='The paired look-ahead windows form a 117.55 m stereo baseline. A narrow trench above each prow helps keep the optical trains cold. The outer shield leaves room for each scanner bearing to turn.';break
+        case 'needle':note='Stern shows two recessed slots. Each active plane is 6.25 m wide and 1.74 m high, with 72 narrow returns recessed 2.34 m from the trailing edge. The outer folds shield the working surfaces. Choose Ventral for the thermal vanes and the lower half of the optical baseline. The vane hinges are modeled in a fixed flight position. Launching all 6,400 interceptors takes 384,000 t off Sounding.';break
         case 'razor':note='Each of four Assize ships carries 2,048 Vanes. The loaded masses include them exactly once.';break
     }
     const payloads=massRows.filter(x=>x.payload_t)
@@ -130,11 +133,17 @@ function hull(){
              const val=a.reduce((sum,b)=>sum+b.tonnes,0)
              return [`<span class="spark" style="--tint:${families[family]}"></span> ${family}`,a.length,fmt(val,3)+' t',fmt(val*100/(s.tonnes-load),2)+'%']
          }).filter(Boolean))}<p>Allocations above exclude released craft. Family shares use the mass after release.</p>`:''}
+        ${s.drive?`<h3>Drive aperture</h3>
+        ${table(['Full-resolution measurements','Value'],[
+            ['Openings',fmt(s.drive.mouths)],
+            ['Combined face area',fmt(s.drive.area_m2,2)+' m²'],
+            ['Ideal axial acceleration',fmt(s.drive.test_axial_m_s2,1)+' m/s²']])}
+        <p>The axial test uses 90% of all openings at a fictional operating limit of 5 MN/m², with the registered mass. It sets aside steering, heat, power and duty cycle. A larger number alone does not establish a maneuver.</p>`:''}
         <h3>Geometry</h3>
-        <p>The ${isFine(s.key)||s.lod===2?'full-detail':'interactive'} mesh has ${fmt(stats.triangles)} triangles in ${stats.parts} ${stats.parts===1?'part':'parts'}. ${s.joints?`${s.joints} ${s.joints===1?'pivot runs':'pivots run'} on the model clock. Use the play control in Hull to inspect mechanism travel at twice that rate.`:'This model has fixed geometry.'} The reference envelope is measured before joint motion, in metres with +X forward and +Y up.</p>
+        <p>The ${isFine(s.key)||s.lod===2?'full-detail':'interactive'} mesh has ${fmt(stats.triangles)} triangles in ${stats.parts} ${stats.parts===1?'part':'parts'}. ${stats.joints?`${stats.joints} ${stats.joints===1?'pivot runs':'pivots run'} on the model clock. Use the play control in Hull to inspect mechanism travel at twice that rate.`:'This model has fixed geometry.'} The reference envelope is measured before joint motion, in metres with +X forward and +Y up.</p>
         <p>On ${fmt(stats.smooth)} triangles, the renderer blends surface normals across bends up to 35°. Hard edges retain flat shading.${stats.glass?` ${fmt(stats.glass)} triangles have dark reflective optical glass.`:''}</p>
         <div class="chapter-actions">${action('export','Save this GLB')}${massRows.length?action('to-cut','Open cutaway'):''}</div>
-        <p>The download matches the selected exterior mesh. Full-resolution versions ship separately in <code>design/models</code>. Each GLB preserves the geometry, corner normals, tint and base materials. Projected lettering and weathering are part of the WebGL display. Fields, debris and separate sliding panels belong to the film.</p>`)
+        <p>The download matches the selected exterior mesh. Full-resolution versions ship separately in <code>design/models</code>. Each GLB preserves the geometry, corner normals, tint and base materials. WebGL adds directional variations in the finish and the registration marks. The viewer shows the blue disk drives of Sounding, Weir and Shoal coasting. The exported files show the disks at a low working load. Gannet uses its own channel sample. Lamp and thermal loads change in the film. Fields, debris and separate sliding panels belong to the film.</p>`)
 }
 function bay(){
     const s=shipBy[state.ship],b=allBays(s.key).find(q=>q.id===state.bay),k=sysBy[b.id]
