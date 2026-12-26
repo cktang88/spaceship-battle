@@ -23,6 +23,8 @@ def label(time):
 def ass(time):
     return f'0:{label(time)}.00'
 def animatic():
+    Path('movie').mkdir(exist_ok=True)
+    Path('workshop').mkdir(exist_ok=True)
     shots=timeline()
     subtitle=Path('workshop/layout.ass')
     with open('design/Timeline.csv','w') as e,subtitle.open('w') as q:
