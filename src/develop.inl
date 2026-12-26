@@ -101,11 +101,18 @@ inline V grade(V c,float intensity=1){
     u+=V(.002f,.007f,.014f)*(1-sat(L))*ramp(.0,.065,L);
     return sat(u);
 }
-inline vector<uint8_t> printFrame(Image &im,const Camera &cam,const FilmLook &look,int frame,bool post=true){
+inline float monitor(float x){
+    // Neutral sRGB monitor, linear to middle gray, smooth exposure roll-off.
+    x=std::max(0.f,x);
+    if(x>.52f)x=.52f+.48f*(1.f-expf((.52f-x)/.48f));
+    return x<=.0031308f?12.92f*x:1.055f*powf(x,1/2.4f)-.055f;
+}
+inline V neutral(V a){return V(monitor(a.r),monitor(a.g),monitor(a.b));}
+inline vector<uint8_t> printFrame(Image &im,const Camera &cam,const FilmLook &look,int frame,bool post=true,bool clean=false){
     int w=im.w,h=im.h;
     #pragma omp parallel for
     for(V &c:im.p)c*=cam.exposure;
-    if(post)im.bloom(look.glow,look.flare);
+    if(post)im.bloom(.18f*look.glow,.15f*look.flare);
     vector<uint8_t> pixels(w*h*3);
     uint seed=h32(frame+31911);
     #pragma omp parallel for schedule(static)
@@ -124,7 +131,7 @@ inline vector<uint8_t> printFrame(Image &im,const Camera &cam,const FilmLook &lo
             color=grade(color,look.sat);
             float grain=(rnd(i+seed)+rnd(seed-uint(i)*39233u)-1.f)*(.0074f+.011f*sqrtf(luma(color)));
             color+=grain*look.grain;
-        }else color=grade(color,1);
+        }else color=clean?neutral(color):grade(color,1);
         for(int j=0;j<3;j++)pixels[i*3+j]=uint8_t(sat(color[j])*255+.5f);
     }
     return pixels;

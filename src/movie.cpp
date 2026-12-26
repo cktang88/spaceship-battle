@@ -8,7 +8,8 @@ struct Options{
     int width=1032,height=0,passes=1,quality=0,threads=4;
     int shot=1,first=0,nframes=0,stride=1,end=0,frame=0;
     float fraction=.5f,shutter=.48f;
-    bool pipe=false,plan=false,packet=true;
+    bool pipe=false,plan=false,packet=true,neutral=false,filter=true;
+    string linear;
     float adaptive=0;
     string dir="workshop/checks",list="",csv="";
     Options(int argc,char** argv){
@@ -34,6 +35,9 @@ struct Options{
             else if(k=="--single")packet=false;
             else if(k=="--pipe")pipe=true;
             else if(k=="--layout")plan=true;
+            else if(k=="--linear")linear=next();
+            else if(k=="--neutral")neutral=true;
+            else if(k=="--unfiltered")filter=false;
             else throw runtime_error("Unknown "+k);
         }
         if(!height)height=2*int(round(width/2.39/2));
@@ -64,10 +68,40 @@ struct Engine{
         if(!q.plan){sky.load();tex.load();if(!q.list.empty()||(q.end>=28&&q.shot<=44))bend.create();}
         cerr<<"Resources "<<w.elapsed()<<" s\n";
         if(!q.pipe)filesystem::create_directories(q.dir);
+        if(!q.linear.empty())filesystem::create_directories(q.linear);
     }
     // Two complementary stratified samples seed the estimate. More rays are
     // sent where they disagree or a neighbour carries a small hard detail.
     // Particles always sweep all temporal subframes, even over a uniform sky.
+    vector<Gather> aov;
+    void gather(Image &im,int count,float px,bool adaptive){
+        if(aov.empty())return;
+        const int w=im.w,h=im.h;
+        // Integrate only indirect irradiance over a footprint small enough
+        // to resolve panel joints. The albedo and the primary specular,
+        // occluder silhouette, emission and shadow edge stay pixel sharp.
+        #pragma omp parallel for schedule(dynamic,16)
+        for(int y=0;y<h;y++)for(int x=0;x<w;x++){
+            int i=y*w+x;
+            const Gather &q=aov[i];
+            if(!q.samples)continue;
+            float weight=0;
+            V color(0);
+            float scale=1.f/sq(std::max(3e-5f,q.t*px*4.55f));
+            for(int v=std::max(0,y-3);v<=std::min(h-1,y+3);v++){
+                for(int u=std::max(0,x-3);u<=std::min(w-1,x+3);u++){
+                    const Gather &b=aov[v*w+u];
+                    if(!b.samples)continue;
+                    float ns=ramp(.798f,.996f,dot(q.guide,b.guide));
+                    float z=sq(q.t-b.t)*scale;
+                    float w0=ns/(1+z+.219f*((v-y)*(v-y)+(u-x)*(u-x)));
+                    color+=b.energy*w0;weight+=b.samples*w0;
+                }
+            }
+            int budget=adaptive&&!mask[i]?2:count;
+            im.p[i]+=q.rho*color/(std::max(.00001f,weight)*budget);
+        }
+    }
     Image pairMean;
     vector<float> contrast;
     vector<uint8_t> mask;
@@ -107,6 +141,7 @@ struct Engine{
     }
     void pass(Stage &s,Image &im,vector<float>& depth,int sample,int count,int stage){
         s.finish();
+        const bool deferred=!aov.empty()&&s.gas.empty();
         V2 j=jitterAt(sample,count);
         float u0=fract(.1f+sample*.754877667f),v0=fract(.33f+sample*.5698403f);
         auto &cam=s.cam;
@@ -136,7 +171,7 @@ struct Engine{
                     tr.packet(valid,cam.p,rays,hits);
                     for(int b=0;b<8;b++)if(valid[b]){
                         int i=(y+(b>>2))*im.w+x+(b&3);
-                        im.p[i]=s.pixel(rays[b],fract(rnd(i)+u0),fract(rnd(i+33975)+v0),depth[i],hits[b]);
+                        im.p[i]=s.pixel(rays[b],fract(rnd(i)+u0),fract(rnd(i+33975)+v0),depth[i],hits[b],deferred?&aov[i]:nullptr);
                     }
                 }
                 continue;
@@ -148,7 +183,7 @@ struct Engine{
                 Hit h;
                 bool solid=tr.trace(cam.p,dir,h);
                 if(!opt.plan){
-                    im.p[k]=s.pixel(dir,fract(rnd(k)+u0),fract(rnd(k+33975)+v0),depth[k],h);
+                    im.p[k]=s.pixel(dir,fract(rnd(k)+u0),fract(rnd(k+33975)+v0),depth[k],h,deferred?&aov[k]:nullptr);
                 }else {
                     V q=V(.003,.005,.007);
                     if(solid){
@@ -203,6 +238,8 @@ struct Engine{
         Camera camera;FilmLook look;int total=0,streaks=0;
         double planning=0,trace=0;
         bool adapt=opt.adaptive>0&&!opt.plan&&(count==4||count==6||count==8);
+        if(opt.filter&&opt.quality>0&&!opt.plan&&shot.id!=48)aov.assign(size_t(w)*h,Gather{});
+        else aov.clear();
         int next[]={0,1,2,3,4,5,6,7};
         if(adapt){int choice=count==4?0:count==8?2:1;std::swap(next[0],next[choice]);std::swap(next[1],next[count-1-choice]);}
         for(int j=0;j<count;j++){
@@ -226,7 +263,14 @@ struct Engine{
             #pragma omp parallel for
             for(int i=0;i<w*h;i++)im.p[i]+=sample.p[i]*(1.f/count);
         }
-        auto pix=printFrame(im,camera,look,frame,!opt.plan);
+        gather(im,count,camera.px,adapt);
+        if(!opt.linear.empty()){
+            ofstream pfm(opt.linear+"/"+pad(shot.id)+"-"+pad(f,4)+".pfm",ios::binary);
+            pfm<<"PF\n"<<w<<" "<<h<<"\n-1.0\n";
+            for(int j=h-1;j>=0;--j)pfm.write((const char*)&im.p[j*w],w*sizeof(V));
+            if(!pfm)throw runtime_error("Error writing scene-linear frame");
+        }
+        auto pix=printFrame(im,camera,look,frame,!opt.plan&&!opt.neutral,opt.neutral);
         if(opt.pipe)cout.write((char*)pix.data(),pix.size());
         else{
             string file=opt.dir+"/"+pad(shot.id)+"-"+pad(f,4)+".ppm";
