@@ -104,6 +104,13 @@ inline void topcoat(V local,float pixel,float cosine,const Instance &it,const Bo
         rough+=k*(.126f*mottled+.053f*heal-.031f*edge);
         deriv+=k*(back.slope*V(.0016f,.0033f,.0037f)+grain*fine.slope*.0062f);
     }
+    // Broad launch covers use a diffuse anti-spall ceramic. Preserve
+    // the narrower, polished reference lands at the exit and at the joint.
+    if(obj.h==SOUND&&m==IRON&&p.y>147.f&&p.y<266.f&&
+       std::abs(p.z)>1102.f&&p.x>-2445.f&&p.x<922.f){
+        float face=ramp(1102.f,1180.f,std::abs(p.z))*ramp(147.f,162.f,p.y);
+        rough=mix(rough,.565f,face);
+    }
     base*=1.f+variation*band;
     base*=ONE+V(.015f,-.003f,-.026f)*mixRatio;
     rough=std::clamp(rough+(working?.111f:.068f)*band,.22f,.89f);
