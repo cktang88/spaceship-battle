@@ -295,7 +295,7 @@ inline void Stage::crossfire(){
         M r=orient(V(1.142,-.156,-.661))*rx(.44f-1.33f*ease);
         // A separate observation vehicle rides the branch. Leave margin
         // for the nose and the outer coupons throughout the 76° roll.
-        V eye=p+r*V(-.0394f-.0014f*u,.0164f-.0012f*u,.0252f+.0022f*u);
+        V eye=p+r*V(-.0418f-.0014f*u,.0124f-.0015f*u,.0252f+.0022f*u);
         V aim=p+r*V(-.006f,-.0033f,-.001f);
         camera(eye,aim,58.6f-1.19f*u,5.61f-12.3f*u,1.046f,r[1],.031f);
         ship(NEEDLE,p,r,.033f+.096f*env(a,3.067,.21f,4.761,.23f));
