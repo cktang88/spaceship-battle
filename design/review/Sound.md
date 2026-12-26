@@ -4,6 +4,8 @@
 
 **One change made it into the M4 mix instructions.** At 331 seconds, when the scale takes the carrier, the brass covered the double knock from the opening. I compared the M3 balance with a louder latch, a short dip in the score and a combination of both. I used the two stems and the original master filter and limiter. The dip alone let me hear the mechanism close and kept the brass arrival on the flash. The [revised score fader](../../src/mix.py) takes off an extra 7 dB from 330.98 to 331.42 seconds and returns to its previous curve by 331.88. The readings below belong to M3.
 
+The complete M4 24-bit stereo master measures −17.97 LUFS integrated, −2.51 dBTP peak and 12.7 LU loudness range in FFmpeg loudnorm. The [cue sheet](../Mix.csv) follows that mix. The press uses the same stereo file in both cuts.
+
 ## What carried in mono
 
 The little pressure release followed by hard taps gave me a way to recognize the same machine at work across different days. In the opening it signs off on the ice. Under the audit at 362 seconds it does the same thing again. I heard no intelligible voice. The trill travels in opposite directions as fields open and close. The two short falling whistles at about 108 and 185 seconds came closest to a game sound. Each ends quickly against a much heavier mechanical rhythm.

@@ -2,6 +2,10 @@
 
 [The hearing and rulings](Hearing.md) track objections from the first cut through the current ship designs. The numbered clocks start at the opening of the empty rack. Prologue positions use negative times relative to that event. The cut into shot 46 skips 6.5 seconds of receiver braking. The film keeps its original length.
 
+## See the changes in the picture
+
+[How much light reaches each surface](Photometry.md) · [Geometry](Geometry.md) · [Motion and apparent exhaust position](motion/) · [Which drives light](motion/DriveLight.md) · [Fragment replacement](Fragment.md) · [First print](Press.md) · [Joins](rushes/) · [Sound](Sound.md)
+
 ## What can be checked
 
 - The [M34 flight qualification](Qualification.md) compares the final carrier with the M30 engineering reference. It tests steering hardware in the installed mesh, the changing director speed and whether the small craft can turn on their aft drives alone. Its [replay](flight/replay.sh) leaves the M30 tables intact.
