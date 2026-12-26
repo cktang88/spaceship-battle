@@ -1,0 +1,15 @@
+test,near_stop,tow_cuts,frame_variance_t,attempt_s,decision,arrival_persons,receipt_at_sirius
+Screen story,1,2,0,307,Booked passage,96000,Carried on crossing
+Compact waits and loses near stop,1,0,0,307,Booked passage,96000,Carried on crossing
+Attack the live mooring instead of the picket,1,2,0,307,Booked passage,96000,Carried on crossing
+Diversion fails and tow remains usable,0,0,0,,Remote disposal,0,Withheld by quarantine
+Only travelling eye severed,1,1,0,307,Booked passage,96000,Carried on crossing
+Only return splice severed,1,1,0,307,Booked passage,96000,Carried on crossing
+Last Gannet jammed,1,2,60,307,Occupied deck,0,Withheld by quarantine
+Witness lighter trapped,1,2,16000,307,Occupied deck,0,Withheld by quarantine
+49 t of armor lost before latch,1,2,-49,307,Outside trim,0,Withheld by quarantine
+"47 t of armor lost before latch, intact force loop",1,2,-47,307,Booked passage,96000,Carried on crossing
+Surrender 11 s late,1,2,0,318,Booked passage,96000,Carried on crossing
+Surrender 11.1 s late,1,2,0,318.1,Missed registration,0,Withheld by quarantine
+Never deploy custody,0,0,0,,No relief pocket,0,Scheduled no-load audit
+Break off before discharge completes,1,2,60,307,Occupied deck,0,Scheduled no-load audit

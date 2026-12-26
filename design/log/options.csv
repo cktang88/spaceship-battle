@@ -1,0 +1,37 @@
+option,measure,value,unit,assumption
+Departure,Persons,96000,people,Three fixed district manifests
+Departure,Earliest district release,-12,s,Last pressure header disconnected after previous shore service
+Departure,Certified independent service end,528,s,"Patient pumps, pressure and cold return qualified together"
+Departure,Last stern off the far side,331.817495,s,Departure-side geometry in the engineering record
+Departure,Service headroom at last crossing,196.182505,s,Assumes fast reconnection to the receiving utility
+Departure,Minimum remaining time before dense front,17.182505,s,Latest hull clearance against early arrival estimate
+Spare bunks,Crew-rated accommodation,1376,people,"All intact escort and lighter rescue wards, before losses"
+Spare bunks,Maximum share,1.433333,%,Assumes even the lighters can save all eight patients each
+Spare bunks,People left behind,94624,people,No second trip
+Transfer,Cells per ship,2000,cells,16 people per pressure unit
+Transfer,Time to empty all ships,6680,s,"Simultaneous work on all 36 collars, receiving wards already attached"
+Transfer,Minimum simultaneous collars per ship,250,collars,Whole 40 s cycles and already docked empty receiving wards
+Transfer,Time per cycle needed,2.08982,s,Twelve collars on each ship
+Transfer,Transferred by first impact,4608,people,"Unlimited receiving wards, 349 s, no walk time"
+Transfer,Deadlines to fill a day,0.077315,days,How much time an earlier evacuation would need with available receiving ships
+Ballast,Average fabrication rate,137535.816619,t/s,Ignoring casting and the 18-day proof cycle
+Ballast,Proof time / warning time,3.0,ratio,Start proof immediately at impact
+Ballast,Minimum one extra craft excess,12.0,t,An attached or unreleased Gannet is also an occupied deck
+Ballast,Office cutoff,318.02,s,Uninterrupted controlled discharge
+Ballast,Margin before cutoff,11.02,s,Registration at 307.000
+Coast 349 s,Ark reach,115.92035,km,210 m/s immediately then 0.7 m/s² without braking. Six-day result extrapolates indefinitely
+Coast 349 s,Fast tow reach,293.16,km,Instant 840 m/s trajectory toward the nearest certified safe boundary
+Coast 349 s,Required mean speed,6.017192,km/s,Straight 3D line to the survey edge. Ignore exit braking
+Coast 361 s,Ark reach,121.42235,km,210 m/s immediately then 0.7 m/s² without braking. Six-day result extrapolates indefinitely
+Coast 361 s,Fast tow reach,303.24,km,Instant 840 m/s trajectory toward the nearest certified safe boundary
+Coast 361 s,Required mean speed,5.817175,km/s,Straight 3D line to the survey edge. Ignore exit braking
+Coast 540 s,Ark reach,215.46,km,210 m/s immediately then 0.7 m/s² without braking. Six-day result extrapolates indefinitely
+Coast 540 s,Fast tow reach,453.6,km,Instant 840 m/s trajectory toward the nearest certified safe boundary
+Coast 540 s,Required mean speed,3.888889,km/s,Straight 3D line to the survey edge. Ignore exit braking
+Coast 518400 s,Ark reach,94167360.0,km,210 m/s immediately then 0.7 m/s² without braking. Six-day result extrapolates indefinitely
+Coast 518400 s,Fast tow reach,435456.0,km,Instant 840 m/s trajectory toward the nearest certified safe boundary
+Coast 518400 s,Required mean speed,0.004051,km/s,Straight 3D line to the survey edge. Ignore exit braking
+Lateral escape,Time to edge at 0.7 m/s²,2167.792536,s,Ignore braking and continue thrusting from 210 m/s
+Lateral escape,Time to edge in fast tow,2500.0,s,Give the entire group a 0.84 km/s velocity
+Lateral escape,Impulsive energy for 349 s dash,867.899983,PJ,Lower bound for constant-speed escape from initial 210 m/s. No braking
+Lateral escape,Time to edge coasting,10000.0,s,This would work with hours of independent support and an earlier release
