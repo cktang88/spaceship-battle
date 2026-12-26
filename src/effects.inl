@@ -163,6 +163,17 @@ inline void Stage::bubbles(V p,V extent,M axes,V impact,float age,float power,fl
     // Return flow along a curved tangent as the hole is closed.
     Seed r(17329);
     M basis=orient(local);
+    // Four weighted areas on the moving return seam illuminate the hull.
+    // Each follows the same ellipsoidal opening as Skin::composite.
+    float ph=.09f+.34f*ramp(-.02f,.94f,age);
+    ph*=ramp(4.9f,1.22f,age);
+    for(int j=0;j<4;j++){
+        float phi=(j+.125f)*.25f*TAU;
+        V tangent=basis[1]*cosf(phi)+basis[2]*sinf(phi);
+        V q=p+axes*(extent*(local*cosf(ph)+tangent*sinf(ph)));
+        lamp(q,mix(MILK,ICE,ramp(.23f,2.48f,age))*power*.44f*
+             env(age,.01f,.34f,3.52f,1.99f),extent.y*(.075f+.27f*ph));
+    }
     for(int j=0;j<256;j++){
         float phi=r.u()*TAU;
         V dv=basis[1]*cosf(phi)+basis[2]*sinf(phi);
