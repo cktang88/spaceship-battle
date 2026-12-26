@@ -50,10 +50,12 @@ struct Body{
  V at(V local)const{return pose.p+pose.r*(size*local);}
 };
 #include "normals.hpp"
+#include "edge-optics.hpp"
 struct Solid{
  RTCScene scene=nullptr;
  Mesh *mesh=nullptr;
  NormalMap corners;
+ FoldOptics folds;
 };
 struct Instance{
  Solid *geo;
@@ -104,6 +106,7 @@ struct Trace{
         rtcCommitGeometry(t);rtcAttachGeometry(s,t);rtcReleaseGeometry(t);
         rtcCommitScene(s);geo[k].push_back({s,&m});
         if(detail>0)geo[k].back().corners.init(m);
+        if(h==NEEDLE&&detail==2)geo[k].back().folds.init(m);
     }
  }
  void begin(){

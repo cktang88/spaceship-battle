@@ -45,20 +45,20 @@ workshop/meshes/complete: $(BIN)/model
 # separate cache so the original geometry and qualification stay reproducible.
 WHEEL_DIR ?= workshop/wheels/meshes
 .PHONY: wheels wheels-check
-$(BIN)/wheels: src/wheels.cpp src/core.hpp src/build.hpp src/gallery.inl src/trace.hpp src/clast.hpp src/fracture.hpp src/noise.hpp | $(BIN)
+$(BIN)/wheels: src/wheels.cpp src/core.hpp src/build.hpp src/gallery.inl src/trace.hpp src/edge-optics.hpp src/clast.hpp src/fracture.hpp src/noise.hpp | $(BIN)
 	$(CXX) $(CXXFLAGS) $(CPPFLAGS) $< -o $@
 wheels: $(BIN)/wheels
 	$(PYTHON) -B design/review/flight/wheels.py --build $< --output "$(WHEEL_DIR)"
 wheels-check:
 	$(PYTHON) -B design/review/flight/wheels.py --check --output "$(WHEEL_DIR)"
 
-$(BIN)/plans: src/plans.cpp src/trace.hpp src/clast.hpp src/normals.hpp src/core.hpp
+$(BIN)/plans: src/plans.cpp src/trace.hpp src/edge-optics.hpp src/clast.hpp src/normals.hpp src/core.hpp
 	$(CXX) $(CXXFLAGS) $(CPPFLAGS) $< -o $@ $(LDLIBS)
 plates: $(BIN)/plans workshop/meshes/complete
 	mkdir -p workshop/drafts design/plans
 	$(BIN)/plans 2400
 	for f in workshop/drafts/*.ppm; do convert "$$f" "design/plans/$$(basename $$f .ppm).png"; done
-$(BIN)/tare: src/movie.cpp src/negative.hpp src/sortie.hpp src/core.hpp src/trace.hpp src/clast.hpp src/normals.hpp src/noise.hpp src/fracture.hpp $(wildcard src/*.inl)
+$(BIN)/tare: src/movie.cpp src/negative.hpp src/sortie.hpp src/core.hpp src/trace.hpp src/edge-optics.hpp src/clast.hpp src/normals.hpp src/noise.hpp src/fracture.hpp $(wildcard src/*.inl)
 	$(CXX) $(CXXFLAGS) $(CPPFLAGS) $< -o $@ $(LDLIBS)
 
 $(BIN)/clouds: src/clouds.cpp src/noise.hpp src/core.hpp
