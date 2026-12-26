@@ -6,6 +6,10 @@ Three districts are leaving a ringed planet. A port can put them through to Siri
 
 **Running time** 6 min 24 s • 51 shots • 24 fps • 1,920 × 804
 
+[Build from source](BUILD.md) · [Inspect the fleet](studio/README.md) · [Replay the camera moves](blocking/README.md)
+
+The build guide covers a single neutral frame, the offline viewers and both movie editions. A source checkout generates the large viewers and restores the reference plates from the original publishers.
+
 ## The production
 
 [Story](design/Story.md) · [Emergency order](design/Dispatch.md) · [Reference notebook](research/Notebook.md) · [Shot list](design/Timeline.csv)
