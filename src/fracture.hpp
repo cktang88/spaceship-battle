@@ -202,6 +202,11 @@ inline void partialHull(HullData &data,int segment,V sz,float lateStop=0){
                     auto depth=[&](V p){return sign*(mix(l,r,dot(p,sheet.axis)/stripPitch-j)-p.x);};
                     k=clip(w,v,k,depth);
                     if(k<3)continue;
+                    // Shoal opens at one joint. Its other sections stay
+                    // attached and have neither scorch marks nor exposed webs.
+                    if(sz.x==bounds[PICKET].x && (side?upper:lower)!=2){
+                        emit(v,k,m.col[i]); continue;
+                    }
                     // Reuse the actual clipped outer surface for the scar.
                     // No detached decal, coplanar shell or light beyond a lip.
                     float rim=sz.x*(.00038f+.00116f*cell(j,sheet.seed));
@@ -213,7 +218,7 @@ inline void partialHull(HullData &data,int segment,V sz,float lateStop=0){
             }
         }
     }
-    if(lower)innards(bat,sz,lower,-1);
-    if(upper<5)innards(bat,sz,upper,1);
+    if(lower&&(sz.x!=bounds[PICKET].x||lower==2))innards(bat,sz,lower,-1);
+    if(upper<5&&(sz.x!=bounds[PICKET].x||upper==2))innards(bat,sz,upper,1);
     bat.limits();data.parts.clear();data.parts.emplace_back(std::move(bat));
 }

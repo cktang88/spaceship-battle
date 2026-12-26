@@ -1,4 +1,5 @@
 #pragma once
+#include "rupture.hpp"
 inline void Stage::rockfall(V o,V velocity,int count,float radius,int key,float scale){
     Seed g(key);
     for(int i=0;i<count;i++){
@@ -184,7 +185,12 @@ inline void Stage::snap(Body b,float age,int seed,V tide,float factor){
         float kickZ=r.s(),kickY=r.s();
         V vel=l*(b.pose.r*V(.027f*h,kickY*.048f,kickZ*.059f));
         V drift=b.pose.r*local+vel*e+pull;
-        if(b.h==TENDER){
+        if(b.h==PICKET){
+            auto part=rupture::shoal(i+1,l,t);
+            V arm=b.pose.r*X*part.pivot;
+            o.pose.r=b.pose.r*rz(part.angle);
+            o.pose.p+=arm-o.pose.r*X*part.pivot+b.pose.r*X*part.distance;
+        }else if(b.h==TENDER){
             // A failed shoulder does not throw megatonne sections hundreds
             // of metres. Integrate smoothstep to the release velocity in
             // 0.32 s, then coast. Subtract the uniform-keel mass average.
@@ -206,7 +212,7 @@ inline void Stage::snap(Body b,float age,int seed,V tide,float factor){
                mix(b.temp,1.09f,ramp(0,.31f,t))*expf(-.16f*t);
         o.light=expf(-t*(i==0?.27f:.75f));
         o.thr*=i==0?1:0;
-        if(b.h==WRIT)o.thr*=expf(-7.6f*t);
+        if(b.h==WRIT||b.h==PICKET)o.thr*=expf(-7.6f*t);
         cast.push_back(o);
     }
 }
