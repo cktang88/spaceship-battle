@@ -8,6 +8,18 @@ struct Release {
     float coast=0;
     V position(float age)const{return p+v*age+.5f*a*age*age;}
     V tangent(float age)const{return v+age*a;}
+    // Last 350 ms within the departure field. Acceleration is uniform
+    // over each craft. See research/constraints for the deeper feeds.
+    V merged(float age)const{
+        bool blue=side>0;
+        int i=blue?(n/24)%20:(n/64)%8;
+        float u=(blue?1251.f:1879.f)+(blue?900.f:628.f)*age;
+        float s=blue?lin(850,1102,u):lin(1440,1710,u);
+        float f=.001f*(1.f-cube(s)*(10.f-15.f*s+6.f*s*s));
+        V lane=blue?V(29.f*((i%4)-1.5f),12.f*((i/4)-2),0):
+                    V(0,40.f*((i/4)-.5f),40.f*((i%4)-1.5f));
+        return p+v*age+lane*f;
+    }
     int rail()const{return side==1?slot:parent*16+slot;}
 };
 inline Release launchOf(int side,int n){

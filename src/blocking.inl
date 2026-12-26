@@ -334,6 +334,15 @@ inline void Stage::fitMotion(int n,int side,V &loc,V &aim,float &thrust,float &r
     V p0=parent.at(b.position(lambda));
     V v=parent.r*b.tangent(lambda);
     V floating=side==1?V(.19,0,-.002):V(-.052,0,.041);
+    // When the craft leaves the departure connection it inherits not only
+    // the parent's drift but the velocity of a point on the rotating frame.
+    // Evaluate twice on attitude alone to avoid subtracting large origins.
+    if(age>=b.coast-.36f){
+        auto mount=[&](float t){return side>0?carrier(t).r:court(t,b.parent).r;};
+        const float h=.03125f;
+        V angular=(mount(parentAt+h)-mount(parentAt-h))*b.position(lambda)/(.0625f);
+        floating+=angular*ramp(b.coast-.36f,b.coast,age);
+    }
     if(age<=b.coast){
         loc=p0;
         aim=unit(v+floating*ramp(.39f,b.coast,age));
@@ -380,7 +389,21 @@ inline void Stage::streams(int count,int side,int variant){
         int n=i*limit/count;
         if(n==variant-1)continue;
         Release b=launchOf(side,n);
-        if(t<b.utc)break;
+        // Continue visible vehicles back through the now open aperture.
+        // At a distance the carrier hides the interior and plates the size
+        // of an entire carrier can cover fewer than a hundred pixels.
+        if(t<b.utc){
+            if(t+.35f<b.utc||count<limit)break;
+            Pose parent=side>0?carrier(t):court(t,b.parent);
+            Pose release=side>0?carrier(b.utc):court(b.utc,b.parent);
+            V loc=parent.at(b.merged(t-b.utc));
+            float apparent=maxi(bounds[side>0?NEEDLE:RAZOR])/(cam.px*std::max(.01f,length(loc-cam.p)));
+            if(apparent<.95f)continue;
+            M R=parent.r*transpose(release.r)*orient(release.r*b.v)*rx(release.r[1].z);
+            auto &unit=ship(side>0?NEEDLE:RAZOR,loc,R,.034f*ramp(-.084f,0,t-b.utc),1,n);
+            unit.light=(side==1?.611f:.856f)*ramp(-.11f,-.035f,t-b.utc);
+            continue;
+        }
         V loc,aim;float thrust,roll;
         fitMotion(n,side,loc,aim,thrust,roll,b);
         if(thrust<0)continue;
