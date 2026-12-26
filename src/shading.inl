@@ -63,8 +63,8 @@ struct Lighting{
         V p=o+d*hit.t;
         V local=transpose(it.pose.r)*(p-it.pose.p)/it.scale;
         V ng=normal(it,hit,d);
-        V n=ng;
-        V ln=transpose(it.pose.r)*n,an=glm::abs(ln);
+        V n=opticalNormal(it,hit,ng,d);
+        V ln=transpose(it.pose.r)*ng,an=glm::abs(ln);
         V xu=an.x>an.y&&an.x>an.z?Z:X;
         V xv=an.y>an.x&&an.y>an.z?Z:Y;
         V2 uv=V2(dot(xu,local),dot(xv,local));

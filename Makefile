@@ -13,12 +13,12 @@ workshop/meshes/complete: $(BIN)/model
 	mkdir -p workshop/meshes
 	$(BIN)/model
 	touch $@
-$(BIN)/plans: src/plans.cpp src/trace.hpp src/core.hpp
+$(BIN)/plans: src/plans.cpp src/trace.hpp src/normals.hpp src/core.hpp
 	$(CXX) $(CXXFLAGS) $(CPPFLAGS) $< -o $@ $(LDLIBS)
 plates: $(BIN)/plans workshop/meshes/complete
 	mkdir -p workshop/drafts design/plans
 	$(BIN)/plans 2400
 	for f in workshop/drafts/*.ppm; do convert "$$f" "design/plans/$$(basename $$f .ppm).png"; done
-$(BIN)/tare: src/movie.cpp src/sortie.hpp src/core.hpp src/trace.hpp src/noise.hpp src/fracture.hpp $(wildcard src/*.inl)
+$(BIN)/tare: src/movie.cpp src/sortie.hpp src/core.hpp src/trace.hpp src/normals.hpp src/noise.hpp src/fracture.hpp $(wildcard src/*.inl)
 	$(CXX) $(CXXFLAGS) $(CPPFLAGS) $< -o $@ $(LDLIBS)
 

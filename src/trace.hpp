@@ -47,9 +47,11 @@ struct Body{
  V vel=O;
  V at(V local)const{return pose.p+pose.r*(size*local);}
 };
+#include "normals.hpp"
 struct Solid{
  RTCScene scene=nullptr;
  Mesh *mesh=nullptr;
+ NormalMap corners;
 };
 struct Instance{
  Solid *geo;
@@ -57,7 +59,7 @@ struct Instance{
  Pose pose;
  float scale;
 };
-struct Hit{float t=1e7f;uint prim,inst;V ng;};
+struct Hit{float t=1e7f;uint prim,inst;V ng;V2 bary;};
 inline void err(void*,RTCError code,const char* m){cerr<<"Tracing error "<<int(code)<<" "<<m<<endl;abort();}
 struct Trace{
  RTCDevice dev;
@@ -92,6 +94,7 @@ struct Trace{
         rtcSetSharedGeometryBuffer(t,RTC_BUFFER_TYPE_INDEX,0,RTC_FORMAT_UINT3,m.t.data(),0,sizeof(Tri),m.t.size());
         rtcCommitGeometry(t);rtcAttachGeometry(s,t);rtcReleaseGeometry(t);
         rtcCommitScene(s);geo[k].push_back({s,&m});
+        if(detail>0&&!split)geo[k].back().corners.init(m);
     }
  }
  void begin(){
@@ -139,6 +142,7 @@ struct Trace{
     rtcIntersect8(valid,scene,&rh,&arg);
     for(int j=0;j<8;j++)if(valid[j]&&rh.hit.geomID[j]!=RTC_INVALID_GEOMETRY_ID){
         h[j].prim=rh.hit.primID[j];h[j].t=a.tfar[j];h[j].inst=rh.hit.instID[0][j];
+        h[j].bary=V2(rh.hit.u[j],rh.hit.v[j]);
         h[j].ng=unit(V(rh.hit.Ng_x[j],rh.hit.Ng_y[j],rh.hit.Ng_z[j]));
     }
  }
@@ -151,6 +155,7 @@ struct Trace{
     rtcIntersect1(scene,&rh);
     if(rh.hit.geomID==RTC_INVALID_GEOMETRY_ID)return false;
     h.prim=rh.hit.primID;h.t=rh.ray.tfar;h.inst=rh.hit.instID[0];
+    h.bary=V2(rh.hit.u,rh.hit.v);
     h.ng=unit(V(rh.hit.Ng_x,rh.hit.Ng_y,rh.hit.Ng_z));
     return true;
  }
@@ -165,4 +170,12 @@ struct Trace{
 };
 inline V normal(const Instance &it,Hit &h,V d){
  V n=it.pose.r*h.ng;return dot(n,d)>0?-n:n;
+}
+inline V opticalNormal(const Instance &it,const Hit &h,V ng,V d){
+    V f=it.geo->corners.sample(h.prim,h.bary,h.ng);
+    V n=it.pose.r*f;
+    if(dot(n,ng)<0.f)n=-n;
+    // Prevent a turned normal from looking behind its silhouette.
+    if(dot(n,d)>-.0003f)n=unit(n-d*(dot(n,d)+.0003f),ng);
+    return n;
 }
