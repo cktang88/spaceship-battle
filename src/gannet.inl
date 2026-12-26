@@ -165,7 +165,9 @@ struct Yard {
         int cells=near?72:mid?36:12;
         for(int i=0;i<cells;i++){
             float u=.5f+i*6.25f/cells;
-            plane(u+.011f,u+(near?.018f:.026f),-.935f,.126f);
+            // The area integral of 72 seven-millimetre guides stays
+            // the same when a distant strip represents two or six.
+            plane(u+.011f,u+.011f+.504f/cells,-.935f,.126f);
         }
         if(mid){
             float step=6.25f/cells;
