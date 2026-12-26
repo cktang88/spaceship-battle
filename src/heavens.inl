@@ -132,7 +132,13 @@ struct Sky{
                 V n=unit(d*pv-center);
                 float ld=dot(n,sun);
                 float daylit=ramp(-.155f,.28f,ld);
-                c+=giant*(.015f+daylit)*(V(.109,.257,.561)*expf(-alt*212.f)+V(.046,.091,.178)*expf(-alt*104.f)+V(.006,.014,.028)*expf(-alt*43.f));
+                // Radius 60,000 km. For a 2.3 g/mol H2-He mix at about 210 K
+                // and g = 17.1 m/s², H = RT/(mu g) = 44.4 km. At the
+                // tangent a thin exponential column falls as exp(-h/H).
+                // A fainter warm 475 K stratosphere has H close to 100 km.
+                // Broader scattering, if any, belongs in the lens model.
+                c+=giant*(.015f+daylit)*(V(.17f,.32f,.61f)*expf(-alt*1351.f)+
+                     V(.035f,.075f,.132f)*expf(-alt*600.f));
             }
         }
         // Planetary rings account for planet occlusion, shadow cone, incidence
