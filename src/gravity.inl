@@ -34,17 +34,27 @@ struct Bending{
                 double a=acc(u),b=acc(u+.5*h*v),c=acc(u+.5*h*(v+h*.5*a)),d=acc(u+h*(v+h*.5*b));
                 u+=h*(v+h*(a+b+c)/6.);
                 v+=h*(a+2*b+2*c+d)/6.;
-                if(u<=0||u>1)break;
+                if(u<=0)break;
+                if(u>=1){
+                    // A captured ray stays inside the horizon. Interpolating
+                    // from here to a zero-filled cell would make the ray
+                    // re-cross every emitting radius in one sample.
+                    std::fill_n(&radial.xy(k,j)+1,Height-1-k,1.f);
+                    break;
+                }
             }
         }
     }
     float coordinate(float b)const{return std::clamp(2048.f*(1+cbrtf(b-1)),1.f,float(Width-2));}
     float angle(float k)const{int i=int(k);return mix(alpha[i],alpha[i+1],k-i);}
-    V annulus(float k,V d,V n,V center,V axis,float phase,float pixel,float intensity,V heat)const{
+    V annulus(float k,V d,V n,float impact,V axis,float phase,float pixel,float intensity,V heat,float &through)const{
         float a=dot(d,axis),b=dot(n,axis);
         float phi=atan2f(a,b);if(phi<0)phi+=PI;
         V ex=unit(cross(Z,axis),X),ey=cross(axis,ex);
-        float through=1.f;
+        // azimuth = atan2(x,y), so increasing azimuth follows -axis × r.
+        // Dot the velocity with the photon heading toward the observer
+        // in a local static frame. impact is in Schwarzschild radii.
+        float sense=dot(axis,cross(n,d));
         V color(0);
         for(int j=0;j<3;j++,phi+=PI){
             float inv=radial.get(phi*((Height-1)/(3.1f*PI)),k);
@@ -55,14 +65,17 @@ struct Bending{
             V rd=n*sinf(phi)-d*cosf(phi);
             float arc=atan2f(dot(rd,ex),dot(rd,ey));
             float w=1.73f*sqrtf(inv*inv*inv);
-            float u=arc+phase*w-1.26f*logf(r);
+            float u=arc-phase*w-1.26f*logf(r);
             V2 v=V2(cosf(u),sinf(u));
             float rad=r*.85f+.068f*n2(v*5.f)+.068f*sin(arc*2+phase*.26f);
-            float foams=fb(V2(3.5f*v.x,29.f*rad+v.y*3.5f),4);
-            float band=fb(V2(8.f*v.y,76.f*rad+v.x*3.5f),3);
-            float fil=mix(foams+.51f*band,0.f,ramp(.003f,.032f,pixel));
+            float fil=0.f;
+            if(pixel<.032f){
+                float foams=fb(V2(3.5f*v.x,29.f*rad+v.y*3.5f),4);
+                float band=fb(V2(8.f*v.y,76.f*rad+v.x*3.5f),3);
+                fil=mix(foams+.51f*band,0.f,ramp(.003f,.032f,pixel));
+            }
             float density=std::max(.05f,.91f+1.54f*fil+.77f*(noise(rad*48)-.5f)+.55f*(n2(v*3.f)-.5f));
-            float towards=dot(cross(axis,rd),d);
+            float towards=sense*sat(impact*inv*sqrtf(1.f-inv));
             float doppler=std::clamp(1.f/(1-.53f*sqrtf(3*inv)*towards),.62f,2.01f);
             float power=active*powf(3.6f*inv,3.78f)*cube(doppler)*density;
             float hot=ramp(.08f,1.76f,power);
@@ -83,8 +96,13 @@ struct Singularity {
     // First ask the true scene for the nearest solid. The warp only affects
     // light originating behind the foreground, within the bounded field.
     bool sees(V o,V d,float t)const{
-        V r=p-o;float l=dot(r,d);if(l<0.f||l>t+radius*.38f)return false;
-        return length2(r-d*l)<63.5f*radius*radius;
+        V r=p-o;
+        float l=dot(r,d),s=length2(r);
+        // A thin virtual aperture is transverse to the eye-centre axis.
+        // Its intersection with this ray is s/l. Closest approach l is
+        // only the impact-parameter construction, never the depth test.
+        if(l<=0.f||l*l<=.0064f*s||l*t<s)return false;
+        return length2(r-d*l)<sq(7.89f*radius);
     }
     template<class Painter> V trace(const Lighting& lit,const Bending& table,V o,V d,float dist,const Painter& behind,float u,float v)const{
         V w=p-o;float len=length(w),l=dot(w,d);
@@ -93,27 +111,31 @@ struct Singularity {
         V q=unit(away,Y);
         float px=lit.px*l/radius;
         float k=table.coordinate(b);
-        float surface=ramp(7.89f,4.4f,b);
-        float light=ramp(.97f,1.006f,b);
+        float surface=ramp(7.89f,4.4f,b)*ramp(.08f,.52f,l/len);
         V bent(0);
         if(b>1.00001f){
             float a=table.angle(k)*surface;
             V dir=d*cosf(a)-q*sinf(a);
-            V base=o+d*l;
+            V base=o+d*(length2(w)/l);
             // Trace the second leg from the virtual image plane. Very large
             // deflections return a different sector of the astronomical sky.
-            if(dot(d,dir)<.035f)bent=lit.sky.view(dir,lit.px)*.76f;
-            else bent=behind(base,dir,u,v);
+            float forward=dot(w,dir)/len;
+            if(forward<=0.f)bent=lit.sky.view(dir,lit.px)*.76f;
+            else{
+                bent=behind(base,dir,u,v);
+                if(forward<.08f)bent=mix(lit.sky.view(dir,lit.px)*.76f,bent,ramp(0.f,.08f,forward));
+            }
             bent*=ramp(1.00001f,1.025f,b);
         }
         V disk(0);
-        if(b<6.17f)disk=table.annulus(k,d,q,w/len,axis,phase,px,charge*2.34f,heat);
+        float through=1.f;
+        if(b<6.17f)disk=table.annulus(k,d,q,Bending::critical*b,axis,phase,px,charge*2.34f,heat,through);
         float delta=std::abs(b-1);
         float edge=.33f*expf(-delta*33)+1.23f*expf(-delta/(.006f+.29f*px))*(.006f/(.006f+.22f*px));
         float flow=.62f+.23f*dot(q,unit(cross(axis,d)))+.15f*sinf(21*dot(q,X)+phase*.22f);
         disk+=charge*heat*V(1,.73,.43)*edge*flow;
         disk+=charge*V(.008,.004,.002)*surface*expf(-1.34f*delta);
-        return bent+surface*disk;
+        return bent*(1.f-surface*(1.f-through))+surface*disk;
     }
 };
 struct Distortion {
