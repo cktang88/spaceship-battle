@@ -396,6 +396,21 @@ struct Build{
     if(rich&&(id==SOUND||id==LIP)){stat();apron(id);}
     if(rich&&id==SOUND){stat();flagship(id);}
     out.fit(bounds[id]);
+    // At the closed radius the six leaves must all clear the 7.5 degree
+    // cassette bisector. Taper the return bridges into the channel while
+    // keeping distinct faces distinct. Opening only increases this margin.
+    if(id>=SLAT0&&id<=SLAT5){
+        float r=(id-SLAT0+.5f)*1.944f;
+        for(auto &part:out.parts){
+            for(auto &v:part.p){
+                if(r+v.y<.012f)v.y=.010f+(r+v.y)/6.f-r;
+                float cap=.1310f*(r+v.y),k=.82f*cap;
+                float excess=fabsf(v.z)-k;
+                if(excess>0)v.z=copysignf(k+excess*(cap-k)/(excess+cap-k),v.z);
+            }
+            part.limits();
+        }
+    }
     if(id==SOUND||id==JUDGE){hardpoints(id);corridors(id);}
     if(rich&&id==SOUND&&!std::getenv("TARE_BARE_DRIVE")){stat();traction();}
     return std::move(out);
