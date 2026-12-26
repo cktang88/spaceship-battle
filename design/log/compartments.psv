@@ -22,7 +22,7 @@ id|room|family|weights|2026|2060|2120|2170|2240|2300|breach
 21|Horizon coupler|Field|0,0,0,1,3,4|Absent|Absent|Absent|Remote ballast sensor|Leased horizon tap|Isolated tidal handle|Ground field to the anchor
 22|Projector bearing|Field|0,0,1,2,3,4|Absent|Absent|Instrument test stand|Rotatable patch arm|Nested gimbal socket|Articulated gradient collar|Stow on the intact axis
 23|Shield exchange|Field|0,0,0,3,5,6|Absent|Absent|Absent|Bus for patch tiles|Transfer manifold|Six independent feeder roots|Route the hole toward an empty compartment
-24|Skin and dust screen|Frame|6,6,7,7,7,7|Spaced debris blankets|Replaceable bumpers|Sacrificial ice skin|Field-backed tiles|Interlocking outer ribs|Shingled ceramic scales|Drop a damaged shingle
+24|Skin and dust screen|Frame|6,6,7,7,7,7|Spaced debris blankets|Replaceable bumpers|Sacrificial ice skin|Field-backed tiles|Isolated internal ribs|Compliant continuous facing|Isolate the puncture and regrow the facing
 25|Lifeboat rail|Life|5,3,2,2,2,2|Docked return vehicle|Standard rescue capsule|Train of stasis cells|Separate machine ferry|Dual-purpose lighter|Sixteen dry continuity lighters|Exit on the outboard face
 26|Wet refuge|Life|9,5,3,2,1,0.8|Pressurized habitation|Buried storm room|Torpor berth|Radiation refuge|Convertible ward|Isolated rescue bunks|Keep two barriers to vacuum
 27|Air and water|Life|7,4,3,2,1,0.8|Water recovery and air cleanup|Membrane recycle|Distributed oxygen loop|Individual closed wards|Cold standby life pack|Independent rescue atmosphere|Scrub the occupied cell only

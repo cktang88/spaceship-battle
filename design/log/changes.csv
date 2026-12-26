@@ -598,7 +598,7 @@ year,id,system,family,phase,tonnes,percent
 2180,21,Horizon coupler,Field,Remote ballast sensor → Leased horizon tap  (14%),86519.337,0.9945
 2180,22,Projector bearing,Field,Rotatable patch arm → Nested gimbal socket  (14%),144198.895,1.6575
 2180,23,Shield exchange,Field,Bus for patch tiles → Transfer manifold  (14%),221104.972,2.5414
-2180,24,Skin and dust screen,Frame,Field-backed tiles → Interlocking outer ribs  (14%),471049.724,5.4144
+2180,24,Skin and dust screen,Frame,Field-backed tiles → Isolated internal ribs  (14%),471049.724,5.4144
 2180,25,Lifeboat rail,Life,Separate machine ferry → Dual-purpose lighter  (14%),134585.635,1.547
 2180,26,Wet refuge,Life,Radiation refuge → Convertible ward  (14%),124972.376,1.4365
 2180,27,Air and water,Life,Individual closed wards → Cold standby life pack  (14%),124972.376,1.4365
@@ -634,7 +634,7 @@ year,id,system,family,phase,tonnes,percent
 2190,21,Horizon coupler,Field,Remote ballast sensor → Leased horizon tap  (29%),133588.621,1.2035
 2190,22,Projector bearing,Field,Rotatable patch arm → Nested gimbal socket  (29%),194310.722,1.7505
 2190,23,Shield exchange,Field,Bus for patch tiles → Transfer manifold  (29%),303610.503,2.7352
-2190,24,Skin and dust screen,Frame,Field-backed tiles → Interlocking outer ribs  (29%),595076.586,5.3611
+2190,24,Skin and dust screen,Frame,Field-backed tiles → Isolated internal ribs  (29%),595076.586,5.3611
 2190,25,Lifeboat rail,Life,Separate machine ferry → Dual-purpose lighter  (29%),170021.882,1.5317
 2190,26,Wet refuge,Life,Radiation refuge → Convertible ward  (29%),145733.042,1.3129
 2190,27,Air and water,Life,Individual closed wards → Cold standby life pack  (29%),145733.041,1.3129
@@ -670,7 +670,7 @@ year,id,system,family,phase,tonnes,percent
 2200,21,Horizon coupler,Field,Remote ballast sensor → Leased horizon tap  (43%),195774.648,1.4085
 2200,22,Projector bearing,Field,Rotatable patch arm → Nested gimbal socket  (43%),256013.001,1.8418
 2200,23,Shield exchange,Field,Bus for patch tiles → Transfer manifold  (43%),406608.884,2.9252
-2200,24,Skin and dust screen,Frame,Field-backed tiles → Interlocking outer ribs  (43%),737919.827,5.3088
+2200,24,Skin and dust screen,Frame,Field-backed tiles → Isolated internal ribs  (43%),737919.827,5.3088
 2200,25,Lifeboat rail,Life,Separate machine ferry → Dual-purpose lighter  (43%),210834.236,1.5168
 2200,26,Wet refuge,Life,Radiation refuge → Convertible ward  (43%),165655.471,1.1918
 2200,27,Air and water,Life,Individual closed wards → Cold standby life pack  (43%),165655.471,1.1918
@@ -706,7 +706,7 @@ year,id,system,family,phase,tonnes,percent
 2210,21,Horizon coupler,Field,Remote ballast sensor → Leased horizon tap  (57%),265557.94,1.6094
 2210,22,Projector bearing,Field,Rotatable patch arm → Nested gimbal socket  (57%),318669.528,1.9313
 2210,23,Shield exchange,Field,Bus for patch tiles → Transfer manifold  (57%),513412.017,3.1116
-2210,24,Skin and dust screen,Frame,Field-backed tiles → Interlocking outer ribs  (57%),867489.27,5.2575
+2210,24,Skin and dust screen,Frame,Field-backed tiles → Isolated internal ribs  (57%),867489.27,5.2575
 2210,25,Lifeboat rail,Life,Separate machine ferry → Dual-purpose lighter  (57%),247854.077,1.5021
 2210,26,Wet refuge,Life,Radiation refuge → Convertible ward  (57%),177038.627,1.073
 2210,27,Air and water,Life,Individual closed wards → Cold standby life pack  (57%),177038.627,1.073
@@ -742,7 +742,7 @@ year,id,system,family,phase,tonnes,percent
 2220,21,Horizon coupler,Field,Remote ballast sensor → Leased horizon tap  (71%),343251.86,1.8066
 2220,22,Projector bearing,Field,Rotatable patch arm → Nested gimbal socket  (71%),383634.431,2.0191
 2220,23,Shield exchange,Field,Bus for patch tiles → Transfer manifold  (71%),625929.862,3.2944
-2220,24,Skin and dust screen,Frame,Field-backed tiles → Interlocking outer ribs  (71%),989373.007,5.2072
+2220,24,Skin and dust screen,Frame,Field-backed tiles → Isolated internal ribs  (71%),989373.007,5.2072
 2220,25,Lifeboat rail,Life,Separate machine ferry → Dual-purpose lighter  (71%),282678.002,1.4878
 2220,26,Wet refuge,Life,Radiation refuge → Convertible ward  (71%),181721.573,0.9564
 2220,27,Air and water,Life,Individual closed wards → Cold standby life pack  (71%),181721.573,0.9564
@@ -778,7 +778,7 @@ year,id,system,family,phase,tonnes,percent
 2230,21,Horizon coupler,Field,Remote ballast sensor → Leased horizon tap  (86%),430000.0,2.0
 2230,22,Projector bearing,Field,Rotatable patch arm → Nested gimbal socket  (86%),452631.579,2.1053
 2230,23,Shield exchange,Field,Bus for patch tiles → Transfer manifold  (86%),746842.105,3.4737
-2230,24,Skin and dust screen,Frame,Field-backed tiles → Interlocking outer ribs  (86%),1108947.368,5.1579
+2230,24,Skin and dust screen,Frame,Field-backed tiles → Isolated internal ribs  (86%),1108947.368,5.1579
 2230,25,Lifeboat rail,Life,Separate machine ferry → Dual-purpose lighter  (86%),316842.105,1.4737
 2230,26,Wet refuge,Life,Radiation refuge → Convertible ward  (86%),181052.632,0.8421
 2230,27,Air and water,Life,Individual closed wards → Cold standby life pack  (86%),181052.632,0.8421
@@ -814,7 +814,7 @@ year,id,system,family,phase,tonnes,percent
 2240,21,Horizon coupler,Field,Leased horizon tap,545255.475,2.1898
 2240,22,Projector bearing,Field,Nested gimbal socket,545255.475,2.1898
 2240,23,Shield exchange,Field,Transfer manifold,908759.124,3.6496
-2240,24,Skin and dust screen,Frame,Interlocking outer ribs,1272262.774,5.1095
+2240,24,Skin and dust screen,Frame,Isolated internal ribs,1272262.774,5.1095
 2240,25,Lifeboat rail,Life,Dual-purpose lighter,363503.65,1.4599
 2240,26,Wet refuge,Life,Convertible ward,181751.825,0.7299
 2240,27,Air and water,Life,Cold standby life pack,181751.825,0.7299
@@ -850,7 +850,7 @@ year,id,system,family,phase,tonnes,percent
 2250,21,Horizon coupler,Field,Leased horizon tap → Isolated tidal handle  (17%),649945.606,2.2966
 2250,22,Projector bearing,Field,Nested gimbal socket → Articulated gradient collar  (17%),649945.606,2.2966
 2250,23,Shield exchange,Field,Transfer manifold → Six independent feeder roots  (17%),1060437.568,3.7471
-2250,24,Skin and dust screen,Frame,Interlocking outer ribs → Shingled ceramic scales  (17%),1436721.866,5.0768
+2250,24,Skin and dust screen,Frame,Isolated internal ribs → Compliant continuous facing  (17%),1436721.866,5.0768
 2250,25,Lifeboat rail,Life,Dual-purpose lighter → Sixteen dry continuity lighters  (17%),410491.962,1.4505
 2250,26,Wet refuge,Life,Convertible ward → Isolated rescue bunks  (17%),198404.448,0.7011
 2250,27,Air and water,Life,Cold standby life pack → Independent rescue atmosphere  (17%),198404.448,0.7011
@@ -886,7 +886,7 @@ year,id,system,family,phase,tonnes,percent
 2260,21,Horizon coupler,Field,Leased horizon tap → Isolated tidal handle  (33%),785491.232,2.4021
 2260,22,Projector bearing,Field,Nested gimbal socket → Articulated gradient collar  (33%),785491.232,2.4021
 2260,23,Shield exchange,Field,Transfer manifold → Six independent feeder roots  (33%),1256785.972,3.8434
-2260,24,Skin and dust screen,Frame,Interlocking outer ribs → Shingled ceramic scales  (33%),1649531.588,5.0444
+2260,24,Skin and dust screen,Frame,Isolated internal ribs → Compliant continuous facing  (33%),1649531.588,5.0444
 2260,25,Lifeboat rail,Life,Dual-purpose lighter → Sixteen dry continuity lighters  (33%),471294.739,1.4413
 2260,26,Wet refuge,Life,Convertible ward → Isolated rescue bunks  (33%),219937.545,0.6726
 2260,27,Air and water,Life,Cold standby life pack → Independent rescue atmosphere  (33%),219937.545,0.6726
@@ -922,7 +922,7 @@ year,id,system,family,phase,tonnes,percent
 2270,21,Horizon coupler,Field,Leased horizon tap → Isolated tidal handle  (50%),904761.905,2.5063
 2270,22,Projector bearing,Field,Nested gimbal socket → Articulated gradient collar  (50%),904761.905,2.5063
 2270,23,Shield exchange,Field,Transfer manifold → Six independent feeder roots  (50%),1421768.708,3.9384
-2270,24,Skin and dust screen,Frame,Interlocking outer ribs → Shingled ceramic scales  (50%),1809523.81,5.0125
+2270,24,Skin and dust screen,Frame,Isolated internal ribs → Compliant continuous facing  (50%),1809523.81,5.0125
 2270,25,Lifeboat rail,Life,Dual-purpose lighter → Sixteen dry continuity lighters  (50%),517006.803,1.4322
 2270,26,Wet refuge,Life,Convertible ward → Isolated rescue bunks  (50%),232653.061,0.6445
 2270,27,Air and water,Life,Cold standby life pack → Independent rescue atmosphere  (50%),232653.061,0.6445
@@ -958,7 +958,7 @@ year,id,system,family,phase,tonnes,percent
 2280,21,Horizon coupler,Field,Leased horizon tap → Isolated tidal handle  (67%),1038425.047,2.6091
 2280,22,Projector bearing,Field,Nested gimbal socket → Articulated gradient collar  (67%),1038425.047,2.6091
 2280,23,Shield exchange,Field,Transfer manifold → Six independent feeder roots  (67%),1604838.71,4.0323
-2280,24,Skin and dust screen,Frame,Interlocking outer ribs → Shingled ceramic scales  (67%),1982447.818,4.981
+2280,24,Skin and dust screen,Frame,Isolated internal ribs → Compliant continuous facing  (67%),1982447.818,4.981
 2280,25,Lifeboat rail,Life,Dual-purpose lighter → Sixteen dry continuity lighters  (67%),566413.662,1.4231
 2280,26,Wet refuge,Life,Convertible ward → Isolated rescue bunks  (67%),245445.92,0.6167
 2280,27,Air and water,Life,Cold standby life pack → Independent rescue atmosphere  (67%),245445.92,0.6167
@@ -994,7 +994,7 @@ year,id,system,family,phase,tonnes,percent
 2290,21,Horizon coupler,Field,Leased horizon tap → Isolated tidal handle  (83%),1181850.324,2.7107
 2290,22,Projector bearing,Field,Nested gimbal socket → Articulated gradient collar  (83%),1181850.324,2.7107
 2290,23,Shield exchange,Field,Transfer manifold → Six independent feeder roots  (83%),1798467.885,4.1249
-2290,24,Skin and dust screen,Frame,Interlocking outer ribs → Shingled ceramic scales  (83%),2158161.461,4.9499
+2290,24,Skin and dust screen,Frame,Isolated internal ribs → Compliant continuous facing  (83%),2158161.461,4.9499
 2290,25,Lifeboat rail,Life,Dual-purpose lighter → Sixteen dry continuity lighters  (83%),616617.56,1.4143
 2290,26,Wet refuge,Life,Convertible ward → Isolated rescue bunks  (83%),256923.983,0.5893
 2290,27,Air and water,Life,Cold standby life pack → Independent rescue atmosphere  (83%),256923.983,0.5893
@@ -1030,7 +1030,7 @@ year,id,system,family,phase,tonnes,percent
 2300,21,Horizon coupler,Field,Isolated tidal handle,1349262.122,2.774
 2300,22,Projector bearing,Field,Articulated gradient collar,1349262.122,2.774
 2300,23,Shield exchange,Field,Six independent feeder roots,2023893.183,4.161
-2300,24,Skin and dust screen,Frame,Shingled ceramic scales,2361208.714,4.8545
+2300,24,Skin and dust screen,Frame,Compliant continuous facing,2361208.714,4.8545
 2300,25,Lifeboat rail,Life,Sixteen dry continuity lighters,930631.061,1.9133
 2300,26,Wet refuge,Life,Isolated rescue bunks,269852.425,0.5548
 2300,27,Air and water,Life,Independent rescue atmosphere,269852.425,0.5548
