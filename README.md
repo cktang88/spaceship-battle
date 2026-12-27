@@ -16,6 +16,8 @@ Three districts are leaving a ringed planet. A port can put them through to Siri
 
 **6 min 24 s · 51 shots · 24 fps · 1,920 × 804 · stereo**
 
+The [six published videos](movie/) preserve the first complete cut. The later camera, collision and carrier revisions in the source and [review frames](design/screen/) are still in progress and do not appear in these videos.
+
 The [compact download](https://raw.githubusercontent.com/cktang88/spaceship-battle/main/movie/TARE-Review.mp4) includes all 9,216 frames of the first edit, the stereo mix and 12 chapters. It plays on its own. For a quick look, play **TARE-Launch.mp4**. In nineteen seconds a carrier opens its bays, the first rank clears the hull and the camera moves into the formation. **TARE-Opening.mp4** starts at the beginning of the film and runs for seventy seconds. Both have the score and sound effects.
 
 After downloading the project, open [Screening.html](movie/Screening.html) locally and press **Play film**. The [player](screening/) uses the compact copy if the full print is missing. It lets you switch views at the same point in the film, step a frame at a time and jump to any of 51 camera setups.
